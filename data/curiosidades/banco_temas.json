@@ -1,0 +1,294 @@
+{
+  "fecha": "2026-12-01T20:37:45+00:00",
+  "temas": [
+    {
+      "tema": "La cinta de correr nació como máquina de trabajo en una cárcel victoriana de 1818",
+      "gancho": "Tu cinta de correr se inventó para castigar, no para ejercitar.",
+      "dato_sorpresa": "William Cubitt la diseñó en 1818 como rueda de escalones que molía grano y bombeaba agua en cárceles inglesas.",
+      "fuente": "https://en.wikipedia.org/wiki/Treadmill",
+      "evidencia": "Es de la misma familia que «Tenemos que correr 10 minutitos» (7.5 M, 4.3×, CasiCreativo). Las listas de «objetos con orígenes oscuros» (WatchMojo, AOL) la repiten mucho.",
+      "subtema": "la razón oscura o inesperada detrás de un objeto cotidiano (por qué existe, para qué era en realidad)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El bolsillo pequeño de los jeans se hizo para guardar un reloj de bolsillo",
+      "gancho": "Ese bolsillo diminuto de tus jeans nunca fue para monedas.",
+      "dato_sorpresa": "Se llamaba «watch pocket»: los jeans de Levi's lo traían para el reloj de bolsillo desde el siglo XIX.",
+      "fuente": "https://en.wikipedia.org/wiki/Pocket",
+      "evidencia": "Los videos de «para qué sirve realmente esta parte de tu objeto» aparecen en todas las listas de «uso oculto de objetos cotidianos». Es la misma pregunta de fondo que «Ultraprocesado» (12 M): «¿para qué es esto?». Dato fácil de verificar.",
+      "subtema": "la razón oscura o inesperada detrás de un objeto cotidiano (por qué existe, para qué era en realidad)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El primer crucigrama se publicó el 21 de diciembre de 1913 y se llamaba «word-cross»",
+      "gancho": "El crucigrama nació por error de imprenta y con otro nombre.",
+      "dato_sorpresa": "Arthur Wynne lo publicó en el New York World el 21 de diciembre de 1913. Era un rombo sin casillas negras, y un error tipográfico lo rebautizó «cross-word».",
+      "fuente": "https://en.wikipedia.org/wiki/Crossword",
+      "evidencia": "Aniversario n.º 113. Los orígenes cotidianos con giro se parecen a «Ayudaron a construir las pirámides?» (20 M).",
+      "subtema": "inventos y costumbres con un origen que nadie imagina",
+      "fecha_clave": "2026-12-21"
+    },
+    {
+      "tema": "El ratón de computadora se mostró en 1968 y era de madera",
+      "gancho": "El primer ratón de computadora era una cajita de madera.",
+      "dato_sorpresa": "Douglas Engelbart lo presentó el 9 de diciembre de 1968. Se llamó «ratón» porque el cable parecía una cola.",
+      "fuente": "https://en.wikipedia.org/wiki/The_Mother_of_All_Demos",
+      "evidencia": "Aniversario n.º 58. El ángulo «el nombre absurdo de un objeto cotidiano» funciona en curiosidades de objetos.",
+      "subtema": "inventos y costumbres con un origen que nadie imagina",
+      "fecha_clave": "2026-12-09"
+    },
+    {
+      "tema": "El primer SMS de la historia fue un «Merry Christmas» enviado a un teléfono de oficina",
+      "gancho": "El primer mensaje de texto no se envió desde un celular.",
+      "dato_sorpresa": "El 3 de diciembre de 1992 Neil Papworth escribió «Merry Christmas» desde una computadora. El destinatario lo recibió en un teléfono Orbitel 901 y no pudo responder: ese teléfono no tenía teclado.",
+      "fuente": "https://en.wikipedia.org/wiki/SMS",
+      "evidencia": "Aniversario n.º 34. Es un dato sorpresa de origen con final inesperado, el mismo tipo de gancho de las listas de «primeras veces».",
+      "subtema": "inventos y costumbres con un origen que nadie imagina",
+      "fecha_clave": "2026-12-03"
+    },
+    {
+      "tema": "Por qué se dice «OK»: una broma de periódico de Boston en 1839",
+      "gancho": "«OK» empezó como una broma sobre faltas de ortografía.",
+      "dato_sorpresa": "Apareció en 1839 en un periódico de Boston como abreviatura jocosa de «oll korrect». Se popularizó por una campaña electoral posterior.",
+      "fuente": "https://en.wikipedia.org/wiki/OK",
+      "evidencia": "Las preguntas de origen de palabras y costumbres son muy buscadas (Google, «la gente también pregunta»). Es verificable y no toca los temas prohibidos.",
+      "subtema": "inventos y costumbres con un origen que nadie imagina",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Los tacones altos nacieron para que los jinetes persas se sujetaran en el estribo",
+      "gancho": "Los tacones altos se inventaron para montar a caballo.",
+      "dato_sorpresa": "Los jinetes persas del siglo X los usaban para fijar el pie en el estribo. De ahí pasaron a la corte europea.",
+      "fuente": "https://en.wikipedia.org/wiki/High-heeled_shoe",
+      "evidencia": "El giro «lo que usas hoy nació para algo distinto» repite la fórmula de los temas con orígenes oscuros. Es parecido en estructura a «Son complicadas» (7.6 M).",
+      "subtema": "inventos y costumbres con un origen que nadie imagina",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Por qué las manecillas del reloj giran hacia la derecha: la sombra de un reloj de sol",
+      "gancho": "Tu reloj gira así por culpa de una sombra.",
+      "dato_sorpresa": "Los relojes de sol del hemisferio norte proyectan la sombra hacia la derecha. Los primeros relojes mecánicos copiaron ese sentido.",
+      "fuente": "https://en.wikipedia.org/wiki/Clockwise",
+      "evidencia": "Es una pregunta muy repetida en buscadores: «¿por qué el reloj gira así?».",
+      "subtema": "inventos y costumbres con un origen que nadie imagina",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El oso escondido en la montaña del logo de Toblerone",
+      "gancho": "Mira bien el logo de Toblerone: hay un animal escondido.",
+      "dato_sorpresa": "En la silueta del Matterhorn hay un oso. Es un guiño a Berna, la «ciudad de los osos», donde nació la marca.",
+      "fuente": "https://en.wikipedia.org/wiki/Toblerone",
+      "evidencia": "Se parece a «El Dato Secreto de Once Upon a Studio» (3.6 M, Sowick): un detalle oculto que casi nadie ve. Es verificable en el logo.",
+      "subtema": "leyendas y secretos de marcas y productos famosos (verificados)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El derrame de 1997 que dejó millones de piezas de LEGO flotando por el océano",
+      "gancho": "Millones de piezas de LEGO llevan décadas en el mar.",
+      "dato_sorpresa": "En 1997 un oleaje tiró al mar un contenedor con unas 4.8 millones de piezas frente a Cornualles. Siguen apareciendo en playas.",
+      "fuente": "https://en.wikipedia.org/wiki/Tokio_Express",
+      "evidencia": "Historia real extraña sin víctimas. El tema de LEGO atrae mucho en shorts y se parece al caso de los patitos de goma a la deriva.",
+      "subtema": "leyendas y secretos de marcas y productos famosos (verificados)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Coca-Cola no inventó al Santa Claus rojo, pero lo popularizó",
+      "gancho": "Coca-Cola no inventó al Santa Claus rojo, y casi nadie lo sabe.",
+      "dato_sorpresa": "Santa ya aparecía de rojo antes de los anuncios de 1931 de Haddon Sundblom. La marca lo hizo universal.",
+      "fuente": "https://www.history.com/news/santa-claus-coca-cola",
+      "evidencia": "Cae en plena temporada de Navidad. Los mitos de marca desmentidos y «lo que creías de una marca famosa» funcionan bien. Es un tema de marca, sin salud ni dinero.",
+      "subtema": "leyendas y secretos de marcas y productos famosos (verificados)",
+      "fecha_clave": "2026-12-24"
+    },
+    {
+      "tema": "Por qué El Cascanueces usa una celesta que Tchaikovsky pidió en secreto a París",
+      "gancho": "Tchaikovsky escondió un instrumento nuevo para que nadie se lo copiara.",
+      "dato_sorpresa": "El ballet se estrenó el 18 de diciembre de 1892. Tchaikovsky encargó la celesta a París y pidió discreción para que nadie en Rusia la usara antes.",
+      "fuente": "https://en.wikipedia.org/wiki/The_Nutcracker",
+      "evidencia": "Aniversario n.º 134, en plena Navidad. Combina una historia secreta con un dato musical que la gente reconoce al instante.",
+      "subtema": "leyendas y secretos de marcas y productos famosos (verificados)",
+      "fecha_clave": "2026-12-18"
+    },
+    {
+      "tema": "Los Simpson se estrenaron como especial navideño el 17 de diciembre de 1989",
+      "gancho": "Los Simpson empezaron con un episodio que casi nadie recuerda.",
+      "dato_sorpresa": "«Simpsons Roasting on an Open Fire» fue el primer episodio completo emitido, el 17 de diciembre de 1989. Antes eran cortos en el Show de Tracey Ullman.",
+      "fuente": "https://en.wikipedia.org/wiki/Simpsons_Roasting_on_an_Open_Fire",
+      "evidencia": "Aniversario n.º 37. Los secretos de series animadas rinden bien: «Dato Secreto de Once Upon a Studio» (3.6 M) y «Secreto en Los Increíbles» (1.8 M).",
+      "subtema": "leyendas y secretos de marcas y productos famosos (verificados)",
+      "fecha_clave": "2026-12-17"
+    },
+    {
+      "tema": "La Puerta del Infierno de Darvaza: un cráter que arde desde hace décadas",
+      "gancho": "Un cráter en el desierto lleva ardiendo más de 50 años.",
+      "dato_sorpresa": "Una perforación de gas colapsó en 1971, según la versión más aceptada, y se encendió el gas para evitar que se esparciera. Sigue ardiendo en Turkmenistán.",
+      "fuente": "https://en.wikipedia.org/wiki/Darvaza_gas_crater",
+      "evidencia": "Los lugares inquietantes con explicación geológica son un subtema central y visualmente fuertes para animar. Se parece al interés por «lugares prohibidos y extraños».",
+      "subtema": "lugares reales prohibidos, extraños o inquietantes y por qué son así",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Centralia: el pueblo con un incendio subterráneo desde 1962",
+      "gancho": "Bajo este pueblo arde fuego desde hace más de 60 años.",
+      "dato_sorpresa": "Un incendio de carbón se encendió en 1962 en Pensilvania y sigue activo. El pueblo quedó casi vacío y se calcula que puede arder otros siglos.",
+      "fuente": "https://en.wikipedia.org/wiki/Centralia,_Pennsylvania",
+      "evidencia": "Es la clásica «ciudad fantasma» con explicación científica. Hay mucho material visual y poca competencia en español.",
+      "subtema": "lugares reales prohibidos, extraños o inquietantes y por qué son así",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "La ciudad subterránea de Derinkuyu: 18 niveles bajo tierra",
+      "gancho": "Bajo esta aldea hay una ciudad entera de 18 pisos.",
+      "dato_sorpresa": "Derinkuyu, en Capadocia, llega a unos 60 metros de profundidad. Se cree que alojaba hasta 20,000 personas, con establos y pozos de ventilación.",
+      "fuente": "https://en.wikipedia.org/wiki/Derinkuyu_underground_city",
+      "evidencia": "Se parece a «Ayudaron a construir las pirámides?» (20 M, CasiCreativo): construcciones antiguas imposibles de creer.",
+      "subtema": "lugares reales prohibidos, extraños o inquietantes y por qué son así",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El pozo de Kola: el hoyo más profundo del mundo y el mito de los gritos",
+      "gancho": "Perforaron 12 kilómetros y el mito de los gritos es falso.",
+      "dato_sorpresa": "El pozo superprofundo de Kola llegó a 12,262 metros en 1989. Se detuvo por el calor: 180 °C. El «sonido del infierno» fue un bulo.",
+      "fuente": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+      "evidencia": "Mezcla un lugar inquietante con un mito desmentido (la regla «leyenda» no se cuenta como hecho). Los videos de «el agujero más profundo» tienen muchas vistas.",
+      "subtema": "lugares reales prohibidos, extraños o inquietantes y por qué son así",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Sealand: el «país» de una plataforma militar en el mar",
+      "gancho": "Existe un país con 4 personas sobre una plataforma oxidada.",
+      "dato_sorpresa": "Roy Bates ocupó en 1967 la plataforma Roughs Tower, fuera de aguas territoriales británicas de entonces, y la declaró principado. Tiene sus propias monedas y pasaportes.",
+      "fuente": "https://en.wikipedia.org/wiki/Principality_of_Sealand",
+      "evidencia": "Historia real extraña, sin víctimas. Los micropaíses y lugares «fuera de la ley» atraen a quien busca rarezas.",
+      "subtema": "historias reales extrañas con final inesperado, sin víctimas",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "La Guerra de los Emús: el ejército australiano perdió contra las aves",
+      "gancho": "Un ejército con ametralladoras perdió contra unas aves.",
+      "dato_sorpresa": "En 1932 Australia envió soldados con ametralladoras Lewis a combatir emús que arruinaban cultivos. Los emús se dispersaban y el ejército se retiró.",
+      "fuente": "https://en.wikipedia.org/wiki/Emu_War",
+      "evidencia": "Historia real absurda con final inesperado, apta para animación. Es un tema muy compartido en redes y no tiene víctimas humanas.",
+      "subtema": "historias reales extrañas con final inesperado, sin víctimas",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El Ejército Fantasma: tanques inflables que engañaron a Hitler",
+      "gancho": "Ganaron batallas con tanques de goma inflables.",
+      "dato_sorpresa": "La 23.ª unidad especial de EE. UU. usó tanques inflables, altavoces con sonidos de tropas y radios falsas para engañar al enemigo en la Segunda Guerra Mundial.",
+      "fuente": "https://en.wikipedia.org/wiki/23rd_Headquarters_Special_Troops",
+      "evidencia": "Es una historia extraña con ingenio y sin gore. Los casos de «engaño ingenioso» triunfan en shorts de historia.",
+      "subtema": "historias reales extrañas con final inesperado, sin víctimas",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Las hadas de Cottingley: la foto falsa que engañó a Conan Doyle",
+      "gancho": "Dos niñas engañaron al creador de Sherlock Holmes con papel.",
+      "dato_sorpresa": "En 1917 Elsie y Frances fotografiaron hadas de recortes. Arthur Conan Doyle las defendió como reales. Confesaron en 1983.",
+      "fuente": "https://en.wikipedia.org/wiki/Cottingley_Fairies",
+      "evidencia": "Hoax verificado con final inesperado: ideal para el tono de misterio con giro. Es parecido al interés por «conspiraciones oscuras» (24.3 M en Horror Shorts Party), pero real.",
+      "subtema": "historias reales extrañas con final inesperado, sin víctimas",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El manuscrito Voynich: un libro que nadie ha podido leer en 600 años",
+      "gancho": "Este libro lleva siglos sin que nadie lo lea.",
+      "dato_sorpresa": "El manuscrito Voynich, datado por radiocarbono hacia el siglo XV, tiene una escritura desconocida y dibujos de plantas que no existen.",
+      "fuente": "https://en.wikipedia.org/wiki/Voynich_manuscript",
+      "evidencia": "El misterio sin resolver es uno de los ganchos más fuertes del nicho. Tiene alto interés en español.",
+      "subtema": "historias reales extrañas con final inesperado, sin víctimas",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El mecanismo de Anticitera: una computadora hecha hace más de 2,000 años",
+      "gancho": "Hallaron una computadora de hace 2,000 años en un naufragio.",
+      "dato_sorpresa": "Fue recuperado en 1901 en un pecio griego. Tenía engranajes de bronce que predecían eclipses y calendarios.",
+      "fuente": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "evidencia": "Se parece a «Ayudaron a construir las pirámides?» (20 M): tecnología antigua que desafía lo que creemos. Siempre hay nuevos estudios.",
+      "subtema": "inventos y costumbres con un origen que nadie imagina",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El relámpago del Catatumbo: una tormenta que cae casi cada noche",
+      "gancho": "En Venezuela cae un rayo casi todas las noches.",
+      "dato_sorpresa": "Sobre la desembocadura del río Catatumbo hay tormentas hasta unas 260 noches al año, con cientos de relámpagos por hora.",
+      "fuente": "https://en.wikipedia.org/wiki/Catatumbo_lightning",
+      "evidencia": "Fenómeno natural con orgullo latino, muy visual para animar. Alta afinidad con el público hispano.",
+      "subtema": "fenómenos de la naturaleza y del espacio que dan escalofrío (explicados)",
+      "fecha_clave": "",
+      "usado": true
+    },
+    {
+      "tema": "Las piedras que se mueven solas en el Valle de la Muerte (Racetrack Playa)",
+      "gancho": "Estas piedras se movían solas y nadie las veía.",
+      "dato_sorpresa": "En 2014 un estudio filmó el fenómeno: finas láminas de hielo flotante empujan las piedras con el viento. Dejan rastros de hasta cientos de metros.",
+      "fuente": "https://en.wikipedia.org/wiki/Sailing_stones",
+      "evidencia": "Misterio resuelto con un giro. El contraste «lo inexplicable tiene explicación» es un formato muy repetido en shorts de ciencia.",
+      "subtema": "fenómenos de la naturaleza y del espacio que dan escalofrío (explicados)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "La señal «Wow!» de 1977: 72 segundos desde el espacio que nadie explicó",
+      "gancho": "Una señal del espacio duró 72 segundos y nunca se repitió.",
+      "dato_sorpresa": "El radiotelescopio Big Ear la captó en 1977. Jerry Ehman escribió «Wow!» en el papel. No se ha vuelto a detectar.",
+      "fuente": "https://en.wikipedia.org/wiki/Wow!_signal",
+      "evidencia": "El misterio espacial sin víctimas es un clásico. Hay búsquedas constantes del tipo «¿qué fue la señal Wow?».",
+      "subtema": "fenómenos de la naturaleza y del espacio que dan escalofrío (explicados)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Las Gemínidas: la lluvia de estrellas que viene de un asteroide, no de un cometa",
+      "gancho": "Esta lluvia de estrellas no viene de un cometa.",
+      "dato_sorpresa": "Las Gemínidas provienen del asteroide 3200 Faetón. Alcanzan su máximo hacia el 13-14 de diciembre.",
+      "fuente": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/",
+      "evidencia": "Fecha de las próximas semanas, con tema astronómico que genera búsquedas. El dato del asteroide sorprende.",
+      "subtema": "fenómenos de la naturaleza y del espacio que dan escalofrío (explicados)",
+      "fecha_clave": "2026-12-13"
+    },
+    {
+      "tema": "La foto «Earthrise» de 1968 no estaba planeada",
+      "gancho": "La foto más famosa de la Tierra fue una improvisación.",
+      "dato_sorpresa": "En la órbita lunar del Apolo 8, el 24 de diciembre de 1968, Bill Anders la tomó al ver la Tierra salir sobre el horizonte. El plan de vuelo no incluía esa foto.",
+      "fuente": "https://www.nasa.gov/image-article/apollo-8-earthrise/",
+      "evidencia": "Aniversario n.º 58. Historias espaciales con un «error feliz» son muy compartibles. Cae en Nochebuena.",
+      "subtema": "fenómenos de la naturaleza y del espacio que dan escalofrío (explicados)",
+      "fecha_clave": "2026-12-24"
+    },
+    {
+      "tema": "El telescopio James Webb: 5 años desde su lanzamiento el 25 de diciembre",
+      "gancho": "El telescopio Webb tenía 344 puntos donde todo podía fallar.",
+      "dato_sorpresa": "Se lanzó el 25 de diciembre de 2021. Su despliegue tenía unos 344 puntos únicos de fallo y funcionó, con el espejo a unos −233 °C.",
+      "fuente": "https://science.nasa.gov/mission/webb/",
+      "evidencia": "Aniversario n.º 5. Mezcla suspense y datos del espacio que impresionan, apto para tono de misterio calmado.",
+      "subtema": "fenómenos de la naturaleza y del espacio que dan escalofrío (explicados)",
+      "fecha_clave": "2026-12-25"
+    },
+    {
+      "tema": "El botón de «cerrar puerta» del ascensor que en muchos casos no hace nada",
+      "gancho": "Ese botón del ascensor puede ser puro placebo.",
+      "dato_sorpresa": "En muchos ascensores de EE. UU. instalados tras 1990 el botón está desactivado o con retraso por normas de accesibilidad. Solo funciona con llave de mantenimiento.",
+      "fuente": "https://en.wikipedia.org/wiki/Elevator#Door_close_button",
+      "evidencia": "Es un clásico muy buscado: «¿sirve el botón de cerrar puerta?». Entra directo en el subtema de mecanismos escondidos en lugares públicos.",
+      "subtema": "trucos y mecanismos escondidos en lugares públicos (aeropuertos, hoteles, ascensores, metros)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Por qué muchos hoteles y edificios se saltan el piso 13",
+      "gancho": "Muchos edificios tienen un piso que oficialmente no existe.",
+      "dato_sorpresa": "Se estima que una buena parte de los edificios altos de EE. UU. omite el 13. El piso existe, pero se numera 14 por superstición de la gente.",
+      "fuente": "https://en.wikipedia.org/wiki/Thirteenth_floor",
+      "evidencia": "Se une a la fascinación por los espacios ocultos en hoteles y ascensores. Es un dato rápido de entender en 3 segundos.",
+      "subtema": "trucos y mecanismos escondidos en lugares públicos (aeropuertos, hoteles, ascensores, metros)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "«Mind the gap»: la voz de una estación del metro de Londres que sigue sonando",
+      "gancho": "En una estación de Londres, una voz grabada sigue sonando.",
+      "dato_sorpresa": "En la estación Embankment sonaba la voz de Oswald Laurence. Su viuda pidió una grabación de su voz tras su muerte y se la dieron. En 2013 se restituyó la grabación en esa estación.",
+      "fuente": "https://en.wikipedia.org/wiki/Mind_the_gap",
+      "evidencia": "Historia de metro con toque inquietante y cálido a la vez, sin víctimas ni tragedia como centro. Dato verificable y poco conocido en español.",
+      "subtema": "trucos y mecanismos escondidos en lugares públicos (aeropuertos, hoteles, ascensores, metros)",
+      "fecha_clave": ""
+    }
+  ]
+}
