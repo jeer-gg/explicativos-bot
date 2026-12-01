@@ -1,0 +1,112 @@
+{
+ "fecha": "2026-12-01T19:50:32+00:00",
+ "formulas": [
+  {
+   "nombre": "MINI HISTORIA ANIMADA CON GIRO",
+   "gancho": "Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).",
+   "estructura": "Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible",
+   "cierre": "Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.",
+   "duracion": "40 a 70 s para versión corta (los originales van de 1 a varios minutos)",
+   "visual": "Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.",
+   "por_que": "La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.",
+   "videos": 6,
+   "creadores": 6,
+   "vistas_mediana": 1421409,
+   "ejemplos": [
+    {
+     "titulo": "The Spider and The Butterfly - Animated Short",
+     "vistas": 102811361,
+     "canal": "Dragonfoxgirl"
+    },
+    {
+     "titulo": "What If The Other Half Got Snapped? | Alternate Endgame Animated Short",
+     "vistas": 6412546,
+     "canal": "Spectrum Cinema"
+    },
+    {
+     "titulo": "Why You Should NEVER Take a Break / Funny animated short film",
+     "vistas": 1973156,
+     "canal": "Gordon Goose"
+    },
+    {
+     "titulo": "This Charger Just Got REAL Power... | Animated Short Comedy",
+     "vistas": 869663,
+     "canal": "Sumaho Friends"
+    }
+   ],
+   "evidencia": 27.99
+  },
+  {
+   "nombre": "PREGUNTA IMPOSIBLE EN 2ª PERSONA",
+   "gancho": "Pregunta «¿Qué pasaría si…?» con un escenario extremo y cósmico o físico, planteado sobre el espectador («tú»), con una promesa implícita de que la respuesta es peor o más rara de lo que imagina.",
+   "estructura": "Pregunta extrema en pantalla y voz → Establecer la situación con una cifra real (distancia, temperatura, tiempo) → Primera consecuencia inmediata y visible → Escalada: cada consecuencia es más grave o extraña que la anterior, con un dato científico por paso → Punto límite en que ya nada se puede hacer → Resultado final para el planeta o para ti",
+   "cierre": "Remate contundente con la consecuencia final, o giro que contradice lo que el espectador suponía; a veces una pregunta que invita a comentar el siguiente escenario.",
+   "duracion": "40 a 70 s en versión corta (los originales largos duran varios minutos)",
+   "visual": "Animación o simulación 2D/3D de planetas, Tierra, océanos y cuerpos celestes; texto grande con la pregunta al inicio; cifras en pantalla al nombrar datos; zoom de lo cósmico a lo personal; ritmo de un cambio de plano cada 3 a 5 s.",
+   "por_que": "Combina curiosidad por lo imposible con escalada constante de consecuencias, por lo que cada dato obliga a seguir viendo el siguiente.",
+   "videos": 6,
+   "creadores": 2,
+   "vistas_mediana": 1373952,
+   "ejemplos": [
+    {
+     "titulo": "¿Qué pasaría si la Tierra fuera succionada por un agujero negro?",
+     "vistas": 7411285,
+     "canal": "Qué pasaría si - What If Español"
+    },
+    {
+     "titulo": "¿Y si un agujero negro pasara cerca de la Tierra a la velocidad de la luz?",
+     "vistas": 2975901,
+     "canal": "Qué pasaría si - What If Español"
+    },
+    {
+     "titulo": "¿Qué pasaría si la Antártida se derritiera por completo?",
+     "vistas": 1450444,
+     "canal": "Qué pasaría si - What If Español"
+    },
+    {
+     "titulo": "¿Qué pasaría si nadaras en el lago de Titán por 5 segundos?",
+     "vistas": 1297461,
+     "canal": "Qué pasaría si - What If Español"
+    }
+   ],
+   "evidencia": 11.97
+  },
+  {
+   "nombre": "DILEMA MORAL ¿TÚ QUÉ HARÍAS?",
+   "gancho": "Una situación injusta o incómoda ya en marcha desde el segundo 1 (un abuso, una discriminación, un peligro) que obliga a preguntarse «¿yo qué haría?».",
+   "estructura": "Escena injusta o de riesgo ya en curso → Aparecen testigos o terceros y se ve quién duda → Tensión creciente: la situación empeora y alguien decide intervenir o callar → Punto de quiebre: alguien actúa o la víctima reacciona → Resolución con la reacción de los demás",
+   "cierre": "Remate emocional: la reacción inesperada de alguien que defiende a la víctima, o una reflexión final que devuelve la pregunta al espectador («¿tú habrías intervenido?»).",
+   "duracion": "45 a 70 s en versión recortada para Reels (los originales son más largos)",
+   "visual": "Planos cortos de personajes y sus caras, primeros planos de gestos de duda o enojo, subtítulos grandes con los diálogos clave, música que sube con la tensión; en animación, personajes expresivos con una sola escena y un solo conflicto.",
+   "por_que": "Activa la empatía y la identificación: el espectador se pone en el lugar del testigo y quiere saber cómo reacciona la gente.",
+   "videos": 7,
+   "creadores": 1,
+   "vistas_mediana": 13810536,
+   "ejemplos": [
+    {
+     "titulo": "What Would You Do: Mother Uses Harsh Punishments on Son | What Would You Do? | WWYD",
+     "vistas": 38713712,
+     "canal": "What Would You Do?"
+    },
+    {
+     "titulo": "Cashier shames customer for not having enough food stamps l What Would You Do?",
+     "vistas": 22582445,
+     "canal": "What Would You Do?"
+    },
+    {
+     "titulo": "What Would You Do: Waitress discriminates against Muslim family | WWYD",
+     "vistas": 20588286,
+     "canal": "What Would You Do?"
+    },
+    {
+     "titulo": "Christian Discrimination for Praying in Public | What Would You Do? | WWYD",
+     "vistas": 13810536,
+     "canal": "What Would You Do?"
+    }
+   ],
+   "evidencia": 10.0
+  }
+ ],
+ "videos_analizados": 20,
+ "con_subtitulos": 0
+}
