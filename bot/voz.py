@@ -70,11 +70,33 @@ def unir_audios(partes: list, destino: Path):
     lista.unlink()
 
 
+class VozPendiente(Exception):
+    """La voz de Gemini no salió. Con `solo_gemini` el video NO se hace con otra voz: se guarda y se
+    vuelve a intentar más tarde, para que todos los videos de la página tengan la misma voz."""
+
+
 def narrar_guion(guion: dict, cfg: dict, carpeta_trabajo: Path, publico: Path) -> dict:
-    """Usa Gemini si hay clave; si falla, Edge TTS."""
+    """Narra el guion y le da a la voz el acabado de estudio (pedalboard)."""
+    resultado = _narrar(guion, cfg, carpeta_trabajo, publico)
+    from .acabado_voz import pulir
+    from .realce_voz import realzar
+    archivos = [publico / v["audio"] for v in resultado.values() if isinstance(v, dict) and v.get("audio")]
+    for archivo in archivos:  # primero se reconstruyen los agudos (24 → 44,1 kHz), luego el acabado
+        realzar(archivo, cfg)
+    hechas = [pulir(archivo, cfg) for archivo in archivos]
+    if any(hechas):
+        print("Acabado de estudio aplicado a la voz")
+    return resultado
+
+
+def _narrar(guion: dict, cfg: dict, carpeta_trabajo: Path, publico: Path) -> dict:
+    """Usa Gemini. Con `solo_gemini` (por defecto) nunca usa otra voz; si no, cae a Edge TTS."""
     import os
+    solo = cfg["produccion"].get("solo_gemini", True)
     if cfg["produccion"].get("voz_motor", "edge") == "gemini":
         if not os.environ.get("GEMINI_API_KEY"):
+            if solo:
+                raise VozPendiente("falta el secreto GEMINI_API_KEY")
             AVISOS.append("Falta el secreto GEMINI_API_KEY: usé la voz de respaldo.")
         else:
             try:
@@ -82,6 +104,8 @@ def narrar_guion(guion: dict, cfg: dict, carpeta_trabajo: Path, publico: Path) -
                 return narrar_guion_gemini(guion, cfg, carpeta_trabajo, publico)
             except Exception as e:  # noqa: BLE001
                 print("Gemini falló:", e)
+                if solo:
+                    raise VozPendiente(str(e)[:300]) from e
                 AVISOS.append(f"La voz de Gemini falló ({str(e)[:300]}); usé la voz de respaldo.")
     return narrar_guion_edge(guion, cfg, carpeta_trabajo, publico)
 

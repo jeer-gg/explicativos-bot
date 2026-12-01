@@ -1,0 +1,44 @@
+# PLANTILLA DE PÁGINA EN INGLÉS (explicativos de la vida cotidiana, como C MAMUD).
+# Para activarla:
+#   1. Copia este archivo con otro nombre que termine en .yaml (ej.: canales/everyday.yaml).
+#      El nombre del archivo es el de la página: sus datos irán a data/everyday/.
+#   2. Crea en GitHub los secretos META_PAGE_ID_EVERYDAY y META_PAGE_TOKEN_EVERYDAY
+#      (el final es el nombre del archivo en mayúsculas). Sin ellos la página no trabaja.
+#   3. Cambia lo que quieras: nombre, público, subtemas, horario, voz.
+# Solo va aquí lo que cambia respecto a config.yaml (lo demás se toma de ahí).
+# Las instrucciones para Claude pueden seguir en español: el video sale en el idioma de "idioma".
+
+canal:
+  etiqueta: "Everyday (EN)"          # así aparece en los avisos de Telegram
+  formato: "explicativo"
+  nombre: "Everyday Explained"
+  idioma: "natural American English, friendly and curious, with light humor"
+  codigo_idioma: "en"                # transcripción, alineación de la voz y referencias en inglés
+  # true = esta página no hace videos propios: recibe la versión en inglés de los videos de una página
+  # en español (en el archivo de esa página pon gemelo: activo: true y pagina: "<nombre de este archivo>").
+  # false = hace sus propios videos con sus propios temas, como cualquier página.
+  solo_gemelo: true
+  publico: "adults 25 to 55 in the United States, Canada, the United Kingdom and Australia"
+  ejemplo_tema: >-
+    "why bread goes hard but cookies go soft" en vez de "the science of bread"
+  tendencias:
+    paises: ["the United States", "the United Kingdom", "Canada", "Australia"]
+    google:
+      paises: ["US", "GB", "CA", "AU"]
+  referencias:
+    busquedas: ["how it works inside shorts", "why does this happen shorts", "everyday science explained shorts"]
+
+produccion:
+  voz: "en-US-AriaNeural"            # voz de respaldo (Edge)
+  voz_marca:
+    nombre: "Everyday narrator"
+    idioma: "en-US"
+    acento: "Neutral General American English, warm and clear"
+  estilo_voz_gemini: >
+    Narrate like a viral explainer creator in natural American English: close, warm, with a smile
+    in the voice, like telling a friend something fascinating. Read exactly this text, without
+    adding or removing words:
+
+publicacion:
+  horarios: ["13:00"]                # hora de RD: 12:00 en Nueva York (mediodía), 9:00 en California
+  hashtags: ["#science", "#howitworks", "#didyouknow", "#explained"]

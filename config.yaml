@@ -1,5 +1,11 @@
-# Configuración del bot de videos explicativos.
+# Configuración base del bot de videos (todas las páginas parten de aquí).
 # Puedes editar este archivo desde el iPhone en github.com (botón del lápiz).
+# Las páginas actuales (diciembre de 2026), cada una con su archivo en canales/:
+#   principal.yaml     "¿Qué pasaría si…?" en español   -> secretos META_PAGE_ID y META_PAGE_TOKEN
+#   whatif.yaml        su versión en inglés             -> META_PAGE_ID_WHATIF y META_PAGE_TOKEN_WHATIF
+#   curiosidades.yaml  "Curiosidades oscuras" en español -> META_PAGE_ID_CURIOSIDADES y META_PAGE_TOKEN_CURIOSIDADES
+#   darkfacts.yaml     su versión en inglés             -> META_PAGE_ID_DARKFACTS y META_PAGE_TOKEN_DARKFACTS
+# Las páginas anteriores (History Time, Pensan2, Curioso) quedaron en canales/archivo/.
 
 canal:
   etiqueta: "C MAMUD"   # así aparece en los avisos de Telegram
@@ -17,6 +23,10 @@ canal:
   # saca preguntas relacionadas que la gente se hace; los videos del día salen de esa lista.
   tendencias:
     activo: true
+    google:                      # trendspyg: tendencias reales de Google, gratis y sin Claude
+      activo: true
+      paises: ["DO", "MX", "US", "ES", "CO", "AR"]
+      por_pais: 10
     por_cada_clasico: 2   # 2 de actualidad por cada clásico (cerca del 70/30)
     paises: ["el mundo entero", "toda Latinoamérica", "los hispanos de Estados Unidos y España"]
   # Temas prohibidos: el director nunca los elegirá.
@@ -74,8 +84,30 @@ canal:
       escala: algo diminuto o gigante comparado con un objeto conocido; zoom continuo que cambia de escala
       proceso: línea de montaje en una maqueta, el objeto avanzando de estación en estación
       comparacion: dos versiones lado a lado (antes y ahora, bien y mal) con la diferencia resaltada
+  # Temas que ya funcionaron (yt-dlp): Shorts de YouTube con muchas más vistas de lo normal.
+  # canales: tus canales de referencia (@usuario o enlace). Se marcan los Shorts que rindieron
+  #   "multiplo_minimo" veces más que la mediana de su propio canal: la mejor señal de que un tema engancha.
+  # busquedas: búsquedas del nicho; se toman los Shorts con al menos "vistas_minimas".
+  referencias:
+    activo: true
+    canales: []                  # opcional: tus canales fijos (@usuario o enlace); se suman a los automáticos
+    descubrir: true              # el bot encuentra solo los mejores canales del nicho con las búsquedas
+    canales_auto: 6              # cuántos canales automáticos usa
+    dias_descubrir: 7            # cada cuántos días vuelve a buscar canales
+    mediana_minima: 20000        # vistas típicas por Short que debe tener un canal para contar
+    shorts_minimos: 15           # Shorts recientes mínimos (canales activos)
+    busquedas: ["por qué funciona así shorts", "cómo funciona por dentro shorts", "curiosidades de objetos cotidianos shorts"]
+    por_canal: 60
+    por_busqueda: 25
+    multiplo_minimo: 3
+    vistas_minimas: 500000
+    maximo: 40
+  # true = si entre los temas candidatos hay alguno de la misma familia que un video que ya funcionó
+  # a otros creadores, se elige solo entre esos.
+  solo_temas_probados: true
   pesos_virales:
     curiosidad: 3
+    probado: 4                   # parecido a temas que ya funcionaron (referencias)
     emocion: 2
     compartir: 2
     utilidad: 1
@@ -128,12 +160,40 @@ produccion:
     la primera frase con energía y sorpresa. Ritmo natural, con pausas breves entre frases.
     Sube la intensidad en los datos sorprendentes, baja un poco y hazlo íntimo antes de la
     respuesta, y remata con énfasis. Lee exactamente este texto, sin añadir ni quitar palabras:
+  # Acabado de estudio de la voz (pedalboard): filtro de graves, ecualización, compresión, sala leve
+  # y limitador, como la cadena de un locutor. No cambia los tiempos. activo: false para quitarlo.
+  acabado_voz:
+    activo: true
+    claridad_db: 2.5             # más = se entienden mejor las palabras (no pases de 4)
+    sala: 0.05                   # 0 = voz seca; 0,05 = apenas se nota
+    # Realce con resemble-enhance: reconstruye los agudos que Gemini no entrega (24 → 44,1 kHz).
+    # Corre en la CPU de GitHub: si tarda demasiado, baja "pasos" (16 es más rápido, 64 más fino).
+    realce:
+      activo: true
+      pasos: 32
+      limpieza: 0.1              # 0,1 = casi sin quitar ruido (la voz de Gemini ya viene limpia)
   whisper_modelo: "small"         # para saber en qué momento se dice cada palabra (small entiende bien el español)
   # Animación: "3d" (escenas 3D con luces y sombras) o "2d" (ilustración plana)
-  motor: "3d"
+  # "lienzo": el video entero se dibuja en un canvas 2D (como las muestras: personajes con cara,
+  # insertos, cortes rápidos; un solo pedido a Claude por video). "3d": el motor anterior con Remotion.
+  motor: "lienzo"
+  lienzo_correcciones: 2       # si el archivo del video falla al dibujarse, Claude lo corrige hasta 2 veces
   # true = todo el video pasa en UN mundo que evoluciona (el objeto se arma, se llena, falla,
   # se arregla), como los Reels 3D con millones de vistas. false = un escenario por escena.
   mundo_continuo: true
+  voz_por_partes: true         # Gemini graba el guion en partes cortas (no se corta ni mete silencios largos)
+  solo_gemini: true            # nunca publicar con otra voz: si Gemini falla, el video espera y se reintenta
+  banco_temas: true            # investiga cada semana qué temas funcionan en el nicho y elige de ahí
+  jurado_temas: true           # tres espectadores simulados votan los ganchos antes de elegir
+  viajes_maximos: 3            # escenas que viajan (sin cortar) a otro lugar o escala: por dentro, microscópico, la historia
+  cortes_maximos: 2          # cambios de lugar o época entre escenas (con destello)
+  # Montaje por tomas: ritmo medido en Reels virales (historia/documental: tomas de 2,5 a 5 s con algo
+  # nuevo cada 1-2 s; comedia/cotidiano: 0,5 a 1,5 s). Cada página ajusta el suyo.
+  montaje:
+    activo: true
+    toma_min: 1.2
+    toma_max: 3.5
+    toma_objetivo: 2.2
   # Producción CONTINUA: el bot hace videos sin parar cada vez que hay uso de Claude disponible
   # (también de madrugada), siempre para la página con menos videos en cola, y los deja
   # programados en Facebook para el siguiente horario libre de esa página. Descansa cuando todas
@@ -150,6 +210,49 @@ produccion:
   tiempo_maximo_min: 170          # debe ser menor que timeout-minutes del trabajo producir
   # Dos versiones del gancho (A y B) para que elijas la mejor.
   ab_gancho: false   # una sola versión, con todo el esfuerzo puesto en ella
+  # Guías de guion de content-skills (github.com/vyralcontent/content-skills): el workflow las
+  # descarga en cada producción y se le pasan al guionista y al editor de ganchos.
+  # Pon activo: false para apagarlas. Si no se pueden descargar, el bot sigue sin ellas.
+  habilidades_guion:
+    activo: true
+    guion: ["viral-short-form", "viral-instagram-reels"]
+    gancho: ["viral-hooks"]
+    caracteres_por_skill: 7000   # tope por guía, para no inflar el costo de cada llamada
+  # Reglas oficiales de Remotion (github.com/remotion-dev/skills) para el estudio. Solo se usan
+  # con el motor de Remotion ("3d"); el motor "lienzo" no escribe código de Remotion.
+  skills_remotion:
+    activo: true
+    reglas: ["animations", "timing", "sequencing", "transitions", "text-animations"]
+    caracteres_por_regla: 4000
+  # Repositorios especializados. Si alguno falla o no está instalado, el bot hace ese paso como antes.
+  # Pausa: los turnos automáticos no hacen videos (no gasta Claude). Las pruebas manuales sí
+  # funcionan: Actions → Bot de videos → Run workflow → "prueba". Ponlo en false para volver.
+  pausado: true
+  extras_lienzo:
+    activo: true                 # GSAP, Rapier, íconos (Iconify), mapas reales (world-atlas) y efectos (pixi-filters)
+  # Efectos de sonido grabados de Freesound (CC0) en cortes y golpes, en vez de los sintetizados.
+  # Necesita el secreto FREESOUND_API_KEY (gratis en freesound.org/apiv2/apply); sin él, sigue igual.
+  # Ritmo real de los virales del nicho: una vez por semana baja algunos Reels de referencia, mide
+  # cada cuánto cortan (PySceneDetect) y ajusta la duración de las tomas y lo que se le pide a Claude.
+  ritmo_viral:
+    activo: true
+    videos: 8                    # cuántos Reels de referencia mide
+    cada_dias: 7
+    ajustar_montaje: true        # false = solo se lo dice a Claude, sin tocar las duraciones
+    toma_minima: 0.9             # límites: nunca tomas más cortas o más largas que esto
+    toma_maxima: 4.5
+  sonidos_reales:
+    activo: true
+    por_tipo: 6                  # cuántos sonidos distintos de cada tipo guarda
+    volumen: 0.6
+  alineacion: "stable-ts"        # tiempos de cada palabra: "stable-ts" (alinea el guion exacto) o "whisper" (como antes)
+  volumen_dos_pasadas: true      # ffmpeg-normalize: volumen a -14 LUFS en dos pasadas
+  bandido:
+    activo: true                 # MABWiser: elige gancho, estructura y subtema con Thompson Sampling
+  control_ritmo:                 # PySceneDetect: avisa si pasa mucho tiempo sin cambio de imagen
+    activo: true
+    max_seg: 6
+    umbral: 22                   # sensibilidad del detector de cambios (más bajo = detecta más)
   # Música de fondo: pon un .mp3 con licencia en remotion/public/musica/ y
   # escribe aquí su nombre (por ejemplo "fondo.mp3"). Vacío = sin música.
   musica: ""
@@ -222,12 +325,46 @@ ganchos:
     - "SIGUE EL CAMINO: se recorre un sistema cotidiano de principio a fin en un solo mundo en corte (el agua desde la calle hasta tu llave, la luz desde el poste hasta el foco); cada tramo agrega una pieza con su nombre y lo que pasaría sin ella"
     - "EL TRUCO ESCONDIDO: un objeto cotidiano que hace algo que nadie ve; se muestra por fuera, se entra en corte o rayos X, el mecanismo aparece pieza por pieza con su nombre, el «por eso» en tu vida, y un remate que vuelve al inicio"
 
+# Fórmulas ganadoras: una vez por semana el bot estudia los videos que más rindieron a otros
+# creadores del nicho (y de la página gemela en el otro idioma), lee cómo están contados y se queda
+# SOLO con las fórmulas que se repiten en varios videos y creadores con muchas vistas.
+formulas:
+  activo: true
+  solo_probadas: true        # true = el formato de cada video sale solo de estas fórmulas (si hay)
+  cada_dias: 7
+  vistas_minimas: 100000     # cada video de ejemplo debe tener al menos esto
+  min_videos: 3              # una fórmula debe aparecer en al menos 3 videos ganadores...
+  min_creadores: 2           # ...de 2 creadores distintos (o 5 del mismo)
+  con_subtitulos: 14         # cuántos videos lee por dentro (lo que dicen) para entender la fórmula
+  maximo_formulas: 6
+  incluir_gemela: true
+  # Aprendizaje: las fórmulas que rinden más en tus páginas salen más seguido (Thompson Sampling,
+  # contando también la versión en el otro idioma). Una que rinde se queda aunque deje de salir
+  # en la investigación de la semana:
+  retener_con_videos: 2
+  retener_si_rinde: 1.0      # 1.0 = al menos como un video normal de la página
+  probar_nuevas: 0.5         # cuánto se prueba una fórmula nueva sin datos (1 = igual que una normal)
+
 series:
   # Continuación automática: si un video saca este múltiplo de las vistas normales, se hace su parte 2.
   multiplo_exito: 2.5
   minimo_videos_para_comparar: 6
   # Historias en partes: como mucho una serie nueva cada estos días, y una parte por día.
   dias_entre_series: 4
+
+# Versión gemela en otro idioma: cada video de ESTA página sale también en otra página (por ejemplo,
+# la misma animación con voz y textos en inglés). Se activa en el archivo de cada página en español,
+# no aquí, para que cada una tenga su gemela:
+#   gemelo:
+#     activo: true
+#     pagina: "everyday"     # nombre del archivo de la página gemela (canales/everyday.yaml)
+gemelo:
+  activo: false
+  pagina: ""
+  orden: "alternar"          # "alternar" (un video sale primero aquí y el siguiente primero allá),
+                             # "propia_primero" o "gemelo_primero". La segunda sale al día siguiente.
+  variar: true               # la versión gemela lleva otro gancho, otra portada y colores un poco distintos
+  giro_color: 14             # cuánto cambian los colores (grados de tono)
 
 aprobacion:
   # true = te llega a Telegram y tú decides. false = publica solo (versión A).
@@ -252,7 +389,11 @@ claude:
   busqueda_web: true
   # Tope de llamadas a la API por video, para controlar el gasto.
   max_llamadas: 75
-  # Rondas máximas en que el revisor puede pedir rehacer escenas.
+  # AHORRO DE CLAUDE (desactivado lo que más gasta). Pon true para volver a activarlo.
+  revisor: false              # el revisor mira fotos de cada escena y pide redibujar las flojas
+  control_final: false        # Claude mira el video terminado y rehace escenas con errores
+  reparar_con_claude: false   # una escena que falla al compilar o renderizar: false = se cambia por la de respaldo
+  # Rondas máximas en que el revisor puede pedir rehacer escenas (solo si revisor: true).
   rondas_revision: 1   # una sola ronda: rehace solo lo que de verdad se ve mal
   nota_minima: 5       # solo se redibujan las escenas claramente malas, no las mejorables
   # En modo automático todos los videos se programan solos. Si pones un número (por ejemplo 6.5),

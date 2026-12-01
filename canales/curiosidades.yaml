@@ -1,0 +1,162 @@
+# PÁGINA "CURIOSIDADES OSCURAS" en español (nicho 2, investigación de diciembre de 2026).
+# Lo que no está aquí se toma de config.yaml. Secretos: META_PAGE_ID_CURIOSIDADES y
+# META_PAGE_TOKEN_CURIOSIDADES. Su versión en inglés sale en canales/darkfacts.yaml.
+#
+# Por qué este nicho: es el formato de Zack D. Films, el canal de Shorts más visto del mundo en
+# octubre de 2026 (1 400 millones de vistas en una semana, ~19,5 millones por video): una sola
+# pregunta curiosa u oscura por video, contada con animación, que termina donde termina la curiosidad.
+
+canal:
+  etiqueta: "Curiosidades Oscuras (ES)"
+  nicho_id: "curiosidades-oscuras"
+  formato: "explicativo"
+  rol: "curiosidades oscuras e inquietantes: la verdad detrás de objetos, lugares, marcas e historias reales, en un minuto"
+  nicho: "curiosidades oscuras: la verdad inquietante detrás de objetos, lugares, marcas e historias reales"
+  nombre: "Curiosidades Oscuras"
+  idioma: "español latino neutro, como un narrador de misterio cercano, con calma y un punto de inquietud"
+  publico: "jóvenes y adultos de 16 a 50 años en Latinoamérica y los hispanos de Estados Unidos y España"
+  ejemplo_tema: >-
+    "por qué los aviones casi nunca tienen la fila 13" en vez de "supersticiones del mundo"
+  subtemas:
+    - "la razón oscura o inesperada detrás de un objeto cotidiano (por qué existe, para qué era en realidad)"
+    - "lugares reales prohibidos, extraños o inquietantes y por qué son así"
+    - "leyendas y secretos de marcas y productos famosos (verificados)"
+    - "inventos y costumbres con un origen que nadie imagina"
+    - "fenómenos de la naturaleza y del espacio que dan escalofrío (explicados)"
+    - "trucos y mecanismos escondidos en lugares públicos (aeropuertos, hoteles, ascensores, metros)"
+    - "historias reales extrañas con final inesperado, sin víctimas"
+  prohibidos:
+    - "consejos médicos, dosis, tratamientos o procedimientos médicos"
+    - "política partidista"
+    - "religión"
+    - "salud: lo que es bueno o malo para el cuerpo, comida y bacterias, dietas, enfermedades, riesgos"
+    - "dinero: precios, ofertas, compras, inflación, intereses, inversiones, bolsa, criptomonedas"
+    - "crímenes, muertes, tragedias o desastres con víctimas como centro de la historia"
+    - "sangre, heridas, gore o imágenes morbosas"
+    - "ficción o leyendas urbanas contadas como si fueran hechos"
+  tendencias:
+    activo: false
+  referencias:
+    busquedas: ["la verdad detrás de shorts", "por qué existe esto shorts", "datos oscuros shorts animación", "lo que nadie te dice de shorts"]
+  receta:
+    - "UNA sola pregunta por video, dicha en la primera frase como un hecho que inquieta («Las filas 13 de los aviones no existen. Y no es por mala suerte»)."
+    - "En los primeros 2 segundos ya se ve el objeto o lugar del que se habla, grande y con luz de suspenso."
+    - "Explica en pasos cortos: lo que todos creen, lo que de verdad pasa, y el detalle que lo vuelve oscuro o sorprendente."
+    - "Cada dato, nombre y fecha se verifica con la búsqueda web; si algo es leyenda, se dice que es leyenda."
+    - "Termina justo cuando la curiosidad queda resuelta: sin resumen, sin despedida, con un remate que invite a verlo otra vez."
+    - "Duración corta: de 30 a 50 segundos."
+  guia:
+    emocion_objetivo: 'curiosidad inquietante («¿en serio es por eso?»), un pequeño escalofrío y el gusto de saberlo'
+    temas_virales:
+    - por qué algo cotidiano es como es, con una razón que nadie imagina
+    - lugares reales donde no se puede entrar o que esconden algo
+    - el secreto detrás de una marca, un logo o un producto famoso
+    - mecanismos escondidos en lugares públicos que vigilan, protegen o engañan
+    - fenómenos reales que parecen sobrenaturales y tienen explicación
+    temas_flojos:
+    - listas («5 datos oscuros») sin una pregunta central
+    - leyendas sin ninguna base real
+    - temas que solo se pueden contar con víctimas o morbo
+    gancho:
+    - la primera frase es una afirmación inquietante y concreta, no una pregunta genérica
+    - el objeto o lugar se ve grande desde el primer cuadro, con luz baja y un foco
+    - nada de presentación
+    retencion:
+    - 'una sola pregunta, respondida al final: el espectador se queda para saber el porqué'
+    - 'a mitad del video, el detalle que lo vuelve más extraño («pero hay algo peor»)'
+    - 'el remate conecta con la primera imagen para que se repita'
+    ritmo: 'tenso y fluido: un cambio visual cada 2 a 3 segundos, pausas cortas antes de cada revelación'
+    evitar:
+    - imágenes gráficas o morbosas
+    - afirmar leyendas como hechos
+    - explicar de más después de la respuesta
+    estilos_por_tema:
+      objeto: el objeto grande en corte o con rayos X, la pieza clave se ilumina con un foco
+      lugar: maqueta del lugar real con niebla y luz baja; la cámara entra despacio
+      marca: el producto como objeto 3D grande, con el detalle escondido señalado por una flecha
+      fenomeno: el cielo, el mar o la naturaleza de noche, con el fenómeno destacado con luz
+  pesos_virales:
+    curiosidad: 4
+    emocion: 3
+    compartir: 2
+    utilidad: 0
+    universal: 2
+    visual: 3
+    verificable: 3
+    probado: 4
+
+produccion:
+  palabras_por_segundo: 2.5
+  duracion_min: 30
+  duracion_max: 55
+  escenas_min: 10
+  escenas_max: 15
+  voz: "es-MX-JorgeNeural"
+  velocidad_voz: "+4%"
+  voz_marca:
+    activa: true
+    nombre: "Narrador Curiosidades Oscuras"
+    genero: "male"
+    tono: "low"
+    idioma: "es-419"
+    acento: "Latin American neutral Spanish, no strong regional accent"
+    persona: "Calm mystery narrator in his thirties"
+    contexto: "Narration for short viral videos about dark and unsettling real curiosities"
+    elegir_escuchando: false
+    descripcion: >
+      A calm, deep and captivating male narrator in his thirties speaking neutral Latin American
+      Spanish. Confident and a little unsettling, like revealing a secret at night. Low pitch,
+      clear diction, steady pace with short dramatic pauses before each reveal. Never theatrical.
+  estilo_voz_gemini: >
+    Narra como un creador viral de curiosidades oscuras en español latinoamericano neutro: calmado,
+    seguro y con un punto de inquietud, como quien revela un secreto de noche. Pausa breve antes de
+    cada revelación. Lee exactamente este texto, sin añadir ni quitar palabras:
+
+estilo:
+  acabado: "dibujo"
+  descripcion_3d: >
+    Estilo de marca de la página: animación ilustrada de cine oscuro, con contornos negros finos y
+    sombreado de caricatura. Objetos y lugares reales grandes y detallados, como maquetas, con luz
+    baja, niebla y un foco cálido que señala lo importante; acentos en rojo para el detalle
+    inquietante. Personas como figuras 2D sin rasgos ni caras. Cámara que entra despacio y cortes
+    con tensión. Cada fotograma lleno y bonito. Sin emojis, sin sangre ni nada morboso.
+  escenarios:
+    cielo:    {fondo: "#141A2B", suelo: "#1E2A22", foco: "#FFE0B0", tinta: "#F2EFE9",
+               degradado: "linear-gradient(180deg, #090D18 0%, #141A2B 45%, #2A3550 85%, #3E3A52 100%)"}
+    exterior: {fondo: "#1A1B24", suelo: "#26262C", foco: "#FFD9A0", tinta: "#F2EFE9",
+               degradado: "linear-gradient(180deg, #101119 0%, #1F2030 45%, #3A2E3A 85%, #553A38 100%)"}
+    interior: {fondo: "#1A1613", suelo: "#28201A", foco: "#FFD49A", tinta: "#F2EFE9",
+               degradado: "radial-gradient(ellipse 70% 55% at 45% 35%, #3E2E22 0%, #1A1613 60%, #0A0807 100%)"}
+    estudio:  {fondo: "#121318", suelo: "#1D1E25", foco: "#FFE0B0", tinta: "#F2EFE9"}
+  guia_escenas: >
+    Esta página cuenta CURIOSIDADES OSCURAS reales. El protagonista es el objeto o el lugar: grande,
+    detallado y fiel a la realidad, iluminado por un foco cálido sobre fondo oscuro. El detalle
+    inquietante se señala en rojo (acentos[0]) con una flecha o un círculo. Las personas son figuras
+    2D sin cara. Datos, fechas y nombres en carteles grandes. Nada de sangre, heridas ni morbo.
+  paletas_3d:
+    marca: ["#101116", "#F2EFE9", "#E0352B", "#8A8D99", "#F0B44C", "#5A7BD9", "#1A1B22"]
+
+ganchos:
+  tipos:
+    - "afirmación inquietante con un objeto cotidiano («Ese agujero en la ventana del avión no está para respirar»)"
+    - "esto existe de verdad («Hay un lugar en el mundo donde está prohibido morir»)"
+    - "la razón que nadie imagina («Los aviones no tienen fila 13. Y no es por superstición»)"
+    - "secreto de marca («El logo de esta marca esconde algo que nunca viste»)"
+    - "lo que nunca te contaron («En los hoteles hay una habitación que nunca te van a dar»)"
+  estructuras:
+    - "LA VERDAD DETRÁS: un objeto o costumbre cotidiana; lo que todos creen, la razón real (oscura o sorprendente) y el remate que vuelve al inicio"
+    - "LUGAR PROHIBIDO: un lugar real donde no se puede entrar o que esconde algo; dónde está, qué hay y por qué, con el dato que da escalofrío al final"
+    - "EL SECRETO DE LA MARCA: un producto o marca famosa; el detalle escondido, su origen real verificado y por qué casi nadie lo sabe"
+    - "NO ES MAGIA: un fenómeno real que parece sobrenatural; cómo se ve, lo que la gente creía y la explicación científica"
+    - "EL MECANISMO ESCONDIDO: algo en un lugar público que vigila, protege o engaña sin que lo notes; se muestra, se entra en corte y se revela cómo funciona"
+
+publicacion:
+  horarios: ["21:00"]   # noche en todo el continente: lo inquietante rinde de noche
+  hashtags: ["#curiosidades", "#sabiasque", "#datososcuros", "#misterio"]
+
+gemelo:
+  activo: true
+  pagina: "darkfacts"
+  orden: "alternar"
+  variar: true
+  giro_color: 14

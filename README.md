@@ -1,3 +1,17 @@
+## Páginas (diciembre de 2026)
+
+| Página | Archivo | Idioma | Secretos de Facebook |
+|---|---|---|---|
+| ¿Qué pasaría si…? (principal) | `canales/principal.yaml` | español | `META_PAGE_ID`, `META_PAGE_TOKEN` |
+| What If…? | `canales/whatif.yaml` | inglés (gemela) | `META_PAGE_ID_WHATIF`, `META_PAGE_TOKEN_WHATIF` |
+| Curiosidades Oscuras | `canales/curiosidades.yaml` | español | `META_PAGE_ID_CURIOSIDADES`, `META_PAGE_TOKEN_CURIOSIDADES` |
+| Dark Facts | `canales/darkfacts.yaml` | inglés (gemela) | `META_PAGE_ID_DARKFACTS`, `META_PAGE_TOKEN_DARKFACTS` |
+
+Cada video se hace en español y su versión en inglés sale en la página gemela al día siguiente
+(alternando cuál sale primero). Video de prueba sin publicar: Actions → Bot de videos → Run workflow
+→ `prueba` (página vacía = ¿Qué pasaría si…?, `curiosidades` = Curiosidades Oscuras); llegan las dos
+versiones a Telegram. Las páginas anteriores quedaron en `canales/archivo/`.
+
 # Bot de videos explicativos
 
 Produce cada día un Reel animado de "explicativos de la vida cotidiana" y lo publica en tu
@@ -9,6 +23,9 @@ página de Facebook. Se publica solo; por Telegram te avisa y puedes cancelar.
    estructura, y elige un tema nuevo con demanda.
 2. **Guion:** Claude investiga, escribe el guion con dos versiones del gancho (A y B) y otra
    llamada verifica cada dato.
+   Antes de escribir, el bot descarga las guías de ganchos y Reels de
+   [content-skills](https://github.com/vyralcontent/content-skills) y se las pasa al guionista y al
+   editor de ganchos (`produccion.habilidades_guion` en `config.yaml`; `activo: false` las apaga).
 3. **Voz:** Edge TTS narra cada escena. Su duración y el momento de cada palabra marcan el ritmo
    de toda la animación.
 4. **Estudio:** Claude dibuja primero el **mundo compartido** (el lugar y el objeto protagonista)
@@ -104,6 +121,39 @@ prueba.
 
 ---
 
+## Repositorios especializados
+
+Cada paso usa una herramienta hecha para eso. Si alguna falla o no se instala, el bot hace ese paso como antes.
+
+| Paso | Repositorio | Qué hace | Ajuste en `config.yaml` |
+| --- | --- | --- | --- |
+| Temas probados | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Shorts de YouTube que rindieron varias veces más de lo normal en tu nicho; el director prefiere temas de esa familia | `canal.referencias` |
+| Ilustración (íconos) | [Iconify](https://github.com/iconify/icon-sets) | Más de 29 000 íconos vectoriales (solo colecciones MIT/Apache) como piezas de la ilustración | `produccion.extras_lienzo` |
+| Mapas | [world-atlas](https://github.com/topojson/world-atlas) + [d3-geo](https://github.com/d3/d3-geo) | Mapas reales, globos que giran y rutas animadas | `produccion.extras_lienzo` |
+| Efectos de luz y cámara | [pixi-filters](https://github.com/pixijs/filters) | Rayos de luz, bloom, ondas de choque, desenfoque de movimiento, zoom... (el brillo usa la sombra del lienzo, que es instantánea) | `produccion.extras_lienzo` |
+| Ritmo de edición | [yt-dlp](https://github.com/yt-dlp/yt-dlp) + [PySceneDetect](https://github.com/Breakthrough/PySceneDetect) | Mide cada semana cada cuánto cortan los Reels virales del nicho y ajusta las tomas a ese ritmo | `produccion.ritmo_viral` |
+| Transiciones virales | motor propio + pixi-filters | Zoom de golpe, barrido tipo látigo con desenfoque, flash y sacudida en los sellos, alternados solos en cada corte | `edicion` en cada video |
+| Trazos y flechas | [perfect-freehand](https://github.com/steveruizok/perfect-freehand) + [perfect-arrows](https://github.com/steveruizok/perfect-arrows) | Línea de pincel con grosor variable que se dibuja sola y flechas curvas | `produccion.extras_lienzo` |
+| Temblor orgánico | [simplex-noise](https://github.com/jwagner/simplex-noise.js) | Sacudida de cámara, cosas que respiran y líneas vivas de dibujo animado | `produccion.extras_lienzo` |
+| Efectos de sonido | [Freesound](https://freesound.org/docs/api/) | Whoosh y golpes grabados (CC0) en cada corte; se bajan una vez a `data/sfx-freesound` | `produccion.sonidos_reales` + secreto `FREESOUND_API_KEY` |
+| Fórmulas ganadoras | [yt-dlp](https://github.com/yt-dlp/yt-dlp) (subtítulos) + Claude | Cada semana estudia los videos que más rindieron a otros creadores y usa solo las fórmulas repetidas en varios videos y creadores | `formulas` |
+| Voz (realce) | [resemble-enhance](https://github.com/resemble-ai/resemble-enhance) | Reconstruye los agudos que Gemini no entrega: de 24 a 44,1 kHz | `produccion.acabado_voz.realce` |
+| Voz (acabado) | [pedalboard](https://github.com/spotify/pedalboard) | Cadena de locutor: graves, ecualización, compresión, sala leve y limitador | `produccion.acabado_voz` |
+| Tendencias | [trendspyg](https://github.com/flack0x/trendspyg) | Lo que se busca hoy en Google, por país, para el investigador | `canal.tendencias.google` |
+| Guion y gancho | [content-skills](https://github.com/vyralcontent/content-skills) | Reglas de ganchos y Reels virales | `produccion.habilidades_guion` |
+| Verificación | método de [Loki](https://github.com/Libr-AI/OpenFactVerification) | Revisa el guion afirmación por afirmación, en 5 etapas | (siempre) |
+| Tiempos | [stable-ts](https://github.com/jianfch/stable-ts) | Pega el guion exacto a la voz, palabra por palabra | `produccion.alineacion` |
+| Estudio (Remotion) | [remotion-dev/skills](https://github.com/remotion-dev/skills) | Reglas oficiales de Remotion; solo con `motor: "3d"` | `produccion.skills_remotion` |
+| Control | [PySceneDetect](https://github.com/Breakthrough/PySceneDetect) + FFmpeg | Tramos sin cambio de imagen, pantallas negras e imagen congelada | `produccion.control_ritmo` |
+| Volumen | [ffmpeg-normalize](https://github.com/slhck/ffmpeg-normalize) | -14 LUFS en dos pasadas | `produccion.volumen_dos_pasadas` |
+| Aprendizaje | [MABWiser](https://github.com/fidelity/mabwiser) | Thompson Sampling para elegir gancho, estructura y subtema | `produccion.bandido` |
+| Animación (lienzo) | [GSAP](https://github.com/greensock/GSAP) | Curvas de movimiento, líneas de tiempo y MorphSVG (`lienzo/extras.js`) | `produccion.extras_lienzo` |
+| Física (lienzo) | [Rapier](https://github.com/dimforge/rapier.js) | Física 2D determinista: caídas, rebotes, choques (`simular`) | `produccion.extras_lienzo` |
+| Efectos 3D (Remotion) | [postprocessing](https://github.com/pmndrs/postprocessing) + [threejs-skills](https://github.com/cloudai-x/threejs-skills) | Bloom y viñeta en el modo 3D | `produccion.skills_remotion` |
+
+En el registro de Actions, cada uno escribe una línea al usarse (por ejemplo «trendspyg: 48 tendencias de
+Google») o al fallar («… uso la alineación de siempre»).
+
 ## Animación 3D
 Con `produccion.motor: "3d"` cada escena es un escenario 3D (React Three Fiber) iluminado por un
 reflector, y la cámara viaja entre escenarios en un plano continuo. GitHub no tiene tarjeta
@@ -188,6 +238,29 @@ trabaja; las demás siguen igual. Cada aviso de Telegram dice de qué página es
 Para darle 2 videos al día a la página que despegue: agrega otra hora a `publicacion.horarios` en su
 archivo. Para otra página: copia uno de `canales/` con otro nombre y crea sus dos secretos.
 
+
+## Páginas en inglés
+
+El bot hace videos en el idioma de cada página. Para una página en inglés copia
+`canales/ingles.yaml.ejemplo` con un nombre terminado en `.yaml` (por ejemplo `canales/everyday.yaml`)
+y crea sus dos secretos (`META_PAGE_ID_EVERYDAY` y `META_PAGE_TOKEN_EVERYDAY`). Con
+`codigo_idioma: "en"`, la voz, la transcripción, la alineación de las palabras, el guion, los textos en
+pantalla, las tendencias (EE. UU., Reino Unido, Canadá, Australia) y los canales de referencia de YouTube
+pasan a inglés. Los avisos de Telegram siguen en español.
+
+## Un video, dos idiomas (versión gemela)
+
+Cada video de una página en español puede salir también en una página en inglés: el mismo tema y la
+misma animación, con voz, subtítulos y textos en pantalla en inglés. La versión en inglés lleva otro
+gancho, otra portada y colores un poco distintos (`gemelo.variar`), para que no sea idéntica.
+El orden se alterna: un video sale primero en español y al día siguiente en inglés; el siguiente, al revés.
+
+Para activarlo:
+1. Crea la página en inglés como dice «Páginas en inglés», con `solo_gemelo: true` (ya viene así en la plantilla).
+2. En el archivo de la página en español (por ejemplo `config.yaml` para C MAMUD) pon:
+   `gemelo: activo: true` y `pagina: "everyday"` (el nombre del archivo de la página en inglés).
+
+Cada versión gemela gasta 2 llamadas cortas de Claude (traducir el guion y los textos), no un video nuevo.
 
 ## Técnica 2.5D (3D + 2D en el mismo mundo)
 

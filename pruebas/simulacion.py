@@ -18,6 +18,14 @@ ORIGEN = Path(__file__).resolve().parent.parent
 TMP = Path(tempfile.mkdtemp(prefix="sim-bot-"))
 REPO = TMP / "repo"
 shutil.copytree(ORIGEN, REPO, ignore=shutil.ignore_patterns(".git", "salida", "node_modules", "__pycache__"))
+# Las pruebas de siempre usan las páginas anteriores (archivadas) para probar el manejo de varias
+# páginas; las páginas nuevas se prueban al final (sección "Nichos nuevos").
+NUEVAS = TMP / "paginas_nuevas"
+NUEVAS.mkdir()
+for _f in list((REPO / "canales").glob("*.yaml")):
+    shutil.move(str(_f), str(NUEVAS / _f.name))
+for _f in (REPO / "canales" / "archivo").glob("*.yaml"):
+    shutil.copy(_f, REPO / "canales" / _f.name)
 # Primero se prueba el modo con aprobación por Telegram; al final, el modo automático.
 # El config real publica 1 video al día por página; para probar los horarios se usan 3 al día.
 _cfg = (REPO / "config.yaml").read_text().replace('horarios: ["20:00"]', 'horarios: ["09:00", "13:00", "20:00"]')
@@ -50,7 +58,19 @@ def guion_falso():
             "escenas": escenas,
             "gancho_b": {"voz": "¿Tu pan se endurece aunque lo tapes?", "visual": "pan tapado",
                          "rotulo": "", "palabra_clave": "pan", "tipo": "pregunta"},
-            "direccion_arte": {"protagonista": "un pan con cara", "ambiente": "cocina"}}
+            "direccion_arte": {"protagonista": "un pan con cara", "ambiente": "cocina"},
+            "fondos": [{"id": "panaderia 1950", "descripcion": "panadería de barrio de 1950 con hornos de leña",
+                        "cielo": ["#F2D3A8", "#C98E62"], "suelo": True, "luz": "cálida"},
+                       {"id": "dentro_del_pan", "descripcion": "la miga vista al microscopio", "suelo": False}]}
+
+FONDOS_OK = """function lejos(x, w, h, contorno, conContorno) {
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#F2D3A8'); g.addColorStop(1, '#C98E62');
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+}
+function medio(x, w, h) { x.clearRect(0, 0, w, h); x.fillStyle = '#7A4E2D'; x.fillRect(0, h * 0.7, w, h * 0.3); }
+function particulas(x, w, h, seg) { x.clearRect(0, 0, w, h); for (let i = 0; i < 20; i++) { x.beginPath(); x.arc((i * 53 + seg * 9) % w, (i * 97) % h, 2, 0, 6.28); x.fill(); } }
+export const FONDOS = { panaderia_1950: {lejos, medio, particulas}, dentro_del_pan: {lejos, medio, particulas} };
+"""
 
 
 CODIGO_OK = """import React from 'react';
@@ -83,11 +103,42 @@ def responder(system: str, contenido) -> str:
             system = system[len(_prof(_k)):]
             break
     REGISTRO["claude"].append(system[:40])
+    if "Eres adaptador y guionista" in system:  # versión gemela: el mismo guion "en inglés"
+        g = json.loads(texto.split("Original (JSON):\n", 1)[1].rsplit("\n\nDevuelve", 1)[0])
+        for e in g.get("escenas", []):
+            e["voz"] = "In English: " + e.get("voz", "")
+        g["titulo"] = "EN " + g.get("titulo", "")
+        REGISTRO["gemelo_guion"] = REGISTRO.get("gemelo_guion", 0) + 1
+        return json.dumps(g, ensure_ascii=False)
+    if "Traduces los textos que aparecen en pantalla" in system:
+        _t = json.loads(texto.split("Textos: ", 1)[1].split("\n", 1)[0])
+        _a = json.loads(texto.split("Anclas: ", 1)[1].split("\n", 1)[0])
+        REGISTRO["gemelo_codigo"] = REGISTRO.get("gemelo_codigo", 0) + 1
+        return json.dumps({"textos": [f"EN {x}" for x in _t], "anclas": ["In" for _ in _a]})
+    if "Eres el animador principal de un estudio de Reels animados" in system:
+        return "```js\n" + (REPO / "lienzo" / "ejemplos" / "explicativos.js").read_text() + "\n```"
+    if "ilustrador de fondos" in system:
+        REGISTRO["fondos"] = REGISTRO.get("fondos", 0) + 1
+        REGISTRO["pedido_fondos"] = texto
+        if REGISTRO["fondos"] == 1:
+            return "```ts\nexport const FONDOS = { panaderia_1950: {lejos: 1} };\n```"  # roto: se corrige
+        return "```ts\n" + FONDOS_OK + "```"
     if "Contrato técnico" in system:
         REGISTRO["sistema_escena"] = system
     if system.startswith("Eres guionista"):
         REGISTRO["guion_pedido"] = texto
+    if "investigador de contenido" in system:
+        REGISTRO["banco"] = REGISTRO.get("banco", 0) + 1
+        return json.dumps({"temas": [{"tema": f"Por qué el pan número {i} se pone duro", "gancho": "Tu pan no se seca",
+                                      "dato_sorpresa": "el almidón se reordena", "fuente": "https://ejemplo.org",
+                                      "evidencia": "videos parecidos con millones de vistas", "subtema": "cocina",
+                                      "fecha_clave": ""} for i in range(12)]}, ensure_ascii=False)
+    if "Simulas a tres espectadores" in system:
+        REGISTRO["jurado"] = REGISTRO.get("jurado", 0) + 1
+        return json.dumps({"votos": [{"n": 1, "para": [3, 3, 3], "final": [3, 3, 3], "comparte": [2, 2, 2], "visto": True},
+                                     {"n": 2, "para": [9, 8, 8], "final": [8, 8, 7], "comparte": [8, 7, 7], "visto": False}]})
     if "director creativo" in system:
+        REGISTRO["pedido_director"] = texto
         return json.dumps({"candidatos": [], "elegido": {"tema": "Por qué el pan se pone duro",
                                                           "angulo": "es agua que se mueve", "subtema": "cocina",
                                                           "por_que": "curioso"}})
@@ -185,7 +236,8 @@ def gemini_post(url, json=None, timeout=None, headers=None):  # noqa: A002
         return types.SimpleNamespace(status_code=200, json=lambda: datos, text="", ok=True,
                                      raise_for_status=lambda: None)
     GEMINI.setdefault("voces_usadas", []).append(json["generationConfig"]["speechConfig"]["voiceConfig"])
-    texto = json["contents"][0]["parts"][0]["text"]
+    texto = " ".join(pt["text"] for pt in json["contents"][0]["parts"])
+    GEMINI.setdefault("metadata", []).extend(pt.get("speech_metadata") for pt in json["contents"][0]["parts"])
     assert not texto.lower().startswith(("narra", "lee ")), "a Gemini solo se le manda el guion"
     GEMINI["textos"].append(texto)
     dur = 0.3 * (len(texto.split()) + 2)
@@ -220,6 +272,27 @@ voz_gemini.requests = types.SimpleNamespace(post=gemini_post, RequestException=E
 from bot import voces as _voces_mod  # noqa: E402
 _voces_mod.requests = types.SimpleNamespace(post=gemini_post)
 from bot import producir as prod  # noqa: E402
+import bot.config as _bcfg  # noqa: E402
+_cargar_real = _bcfg.cargar_config
+AHORRO = {"apagado": True}
+MOTOR_SIM = {"motor": "3d"}  # las pruebas de siempre usan el motor 3D; el lienzo tiene su propia prueba  # las pruebas de siempre ejercitan revisor, control final y reparaciones
+
+
+PAUSA_SIM = {"pausado": False}  # la simulación prueba los turnos aunque el config venga en pausa
+
+
+def _cargar_con_revision(*a, **k):
+    c = _cargar_real(*a, **k)
+    if AHORRO["apagado"]:
+        c["claude"].update(revisor=True, control_final=True, reparar_con_claude=True)
+    if MOTOR_SIM["motor"]:
+        c["produccion"]["motor"] = MOTOR_SIM["motor"]
+    c["produccion"]["pausado"] = PAUSA_SIM["pausado"]
+    return c
+
+
+_bcfg.cargar_config = _cargar_con_revision
+prod.cargar_config = _cargar_con_revision
 from bot.config import ESCENAS, PUBLICO  # noqa: E402
 from bot.memoria import cadena, estado, guardar_cadena, memoria  # noqa: E402
 
@@ -320,8 +393,10 @@ prod.producir()
 aprobaciones.escuchar = _escuchar_real
 assert ESCUCHA and ESCUCHA[0] > 2, "al terminar debe quedarse escuchando los botones"
 narraciones = [t for t in GEMINI["textos"] if t != _voces_mod.FRASE]
-assert len(narraciones) == 1, "una sola versión, con voz de Gemini"
-assert len(GEMINI["textos"]) - 1 >= 7, "antes del primer video manda las muestras de voz para elegir"
+assert 2 <= len(narraciones) <= 6, ("la voz se graba por partes cortas", len(narraciones))
+assert all(len(n.split()) <= 60 for n in narraciones), "cada parte es corta"
+assert "\n\n" not in " ".join(narraciones), "sin saltos que provoquen silencios largos"
+assert len(GEMINI["textos"]) - len(narraciones) >= 7, "antes del primer video manda las muestras de voz para elegir"
 assert REGISTRO.get("pulir"), "debe pulir el gancho"
 assert REGISTRO.get("control") == 1, "debe revisar el video terminado"
 assert any("Control de calidad" in str(t) for t in REGISTRO["telegram"])
@@ -808,12 +883,13 @@ def _ffmpeg_v(*args):
 
 _sint_orig, _esc_orig, _ff_orig, _dur_orig = _vg.sintetizar, _vg.escuchar_palabras, _vg._ffmpeg, _vg.duracion
 TEXTOS_VOZ = []
-_vg.sintetizar = lambda texto, cfg, destino: (TEXTOS_VOZ.append(texto), Path(destino).write_bytes(b"x"), destino)[2]
+_vg.sintetizar = lambda texto, cfg, destino, partes=None: (TEXTOS_VOZ.append(texto), Path(destino).write_bytes(b"x"), destino)[2]
 _vg.escuchar_palabras = _escuchar
 _vg._ffmpeg = _ffmpeg_v
 _vg.duracion = lambda ruta: 20.0
 carpeta = Path(TMP) / "voz_prueba"
 cfg_v = prod.cargar_config()
+cfg_v["produccion"]["voz_por_partes"] = False  # A y B prueban la grabación de una sola vez
 # A) lee las instrucciones y después el guion: se corta justo donde empieza el guion
 r = _vg.narrar_variante(GUION_V, cfg_v, carpeta, carpeta, "T")
 assert TEXTOS_VOZ[-1] == "\n\n".join(GUION_V), "cada escena en su párrafo (pausa natural entre ideas)"
@@ -830,6 +906,45 @@ try:
     assert usado is not None and usado >= 0.3 + 0.3 * len(INSTR) - 0.2, ("se coló la instrucción", CASO["cortes"])
 except RuntimeError:
     pass  # sin un audio que empiece bien, se usa la voz de respaldo (Edge): correcto
+# D) Por partes: cada parte se graba y se comprueba sola; si una se corta, se repite SOLO esa
+import numpy as _np  # noqa: E402
+_leer_orig = _vg._leer_pcm
+_vg._leer_pcm = lambda ruta, tasa=24000: _np.zeros(int(3.0 * tasa), dtype=_np.float32)
+GUION_P = ["Tu pan se pone duro por culpa del agua y no del aire como casi todos creen ahora mismo",
+           "El almidón suelta el agua y se ordena en cristales muy pequeños que lo vuelven rígido",
+           "Por eso la nevera lo empeora y el congelador lo salva casi por completo cada vez",
+           "Y si lo calientas el almidón se desordena otra vez y vuelve a estar blando"]
+PARTES_OIDAS = {"n": 0}
+
+
+def _escuchar_p(ruta, cfg, pista):
+    tok = pista.split()
+    if "_2_" not in str(ruta) and "A2" not in str(ruta) and "P2_0" in str(ruta):
+        PARTES_OIDAS["n"] += 1
+        return _palabras(tok[: len(tok) // 3], 0.1)  # la parte 2 se cortó en el primer intento
+    return _palabras(tok, 0.1)
+
+
+TEXTOS_VOZ.clear()
+_vg.escuchar_palabras = _escuchar_p
+cfg_p = prod.cargar_config()
+assert cfg_p["produccion"]["voz_por_partes"] is True
+r = _vg.narrar_variante(GUION_P, cfg_p, carpeta, carpeta, "P")
+grupos = _vg._partes(GUION_P)
+assert len(grupos) >= 2 and all(len(" ".join(GUION_P[i] for i in g).split()) <= 40 for g in grupos), grupos
+assert len(TEXTOS_VOZ) == len(grupos) + 1, ("solo se repite la parte que falló", len(TEXTOS_VOZ), grupos)
+assert TEXTOS_VOZ.count(TEXTOS_VOZ[1]) == 2, TEXTOS_VOZ
+assert len(r["escenas"]) == 4 and r["escenas"][0]["inicio"] == 0
+assert all(r["escenas"][i]["inicio"] < r["escenas"][i + 1]["inicio"] for i in range(3)), r["escenas"]
+assert sum(len(e["palabras"]) for e in r["escenas"]) == len(" ".join(GUION_P).split())
+# una parte que nunca sale bien: no se publica (salta la espera de la voz)
+_vg.escuchar_palabras = lambda ruta, cfg, pista: _palabras(pista.split()[:3], 0.1)
+try:
+    _vg.narrar_variante(GUION_P, cfg_p, carpeta, carpeta, "Q")
+    raise AssertionError("con una parte cortada no debe salir voz")
+except RuntimeError as e:
+    assert "parte" in str(e), e
+_vg._leer_pcm = _leer_orig
 # C) el texto enviado a Gemini es solo el guion, sin notas de tono
 ENVIADO = {}
 _req = _vg.requests.post
@@ -1074,5 +1189,241 @@ _o = [{"w": w} for w in "el sesenta por ciento de lluvia no significa lo que cre
 assert _cf(_g, _o) >= 0.9, _cf(_g, _o)
 _otra = [{"w": w} for w in "hoy vamos a hablar de un tema muy distinto para todos".split()]
 assert _cf(_g, _otra) < 0.3, "si la voz dice otra cosa, se nota"
+
+# ---------- 18) Cortes de plano solo cuando el tema lo pide ----------
+print("== Cortes de plano ==")
+_guion = {"escenas": [{"voz": "a", "corte": True}, {"voz": "b", "corte": True}, {"voz": "c"}, {"voz": "d", "corte": True},
+                      {"voz": "e", "corte": True}, {"voz": "f", "corte": True}]}
+_t = {"escenas": [{"inicio": i * 2.0, "duracion": 2.0, "palabras": []} for i in range(6)], "audio": "voz.mp3"}
+_plan = prod.armar_plan(_cfgs["casa"], _t, [f"Escena{i}" for i in range(6)], _guion, _dir.sortear_estilo(_cfgs["casa"]), "A")
+assert not _plan["escenas"][0]["corte"] and sum(e["corte"] for e in _plan["escenas"]) <= 2, "cortes de lugar: pocos y nunca en la primera"
+_plan = prod.armar_plan(_cfgs["historias"], _t, [f"Escena{i}" for i in range(6)], _guion, _dir.sortear_estilo(_cfgs["historias"]), "A")
+_cortes = [e["corte"] for e in _plan["escenas"]]
+assert _cortes[0] is False and sum(_cortes) == 4 and _cortes == [False, True, False, True, True, True], _cortes
+import bot.guionista as _gu
+assert all("TOMAS" in _gu._regla_planos(_cfgs[k]) for k in ("casa", "explicativos", "historias", "psicologia"))
+_sin = {"produccion": {"montaje": {"activo": False}, "cortes_maximos": 0}}
+assert "SIEMPRE" in _gu._regla_planos(_sin)
+import bot.estudio as _est
+assert "EMPIEZA CON UN CORTE" in _est._vecinas({"escenas": [{"visual": "x"}, {"visual": "y", "corte": True}]}, 1)
+assert "continúa desde ahí" in _est._vecinas({"escenas": [{"visual": "x"}, {"visual": "y"}]}, 1)
+
+print("\n== 19. Guiones con historia y ciencia, viajes de explicación, fondos y voz actuada ==")
+_m = _gu.manual_guion()
+assert "HISTORIA ANCLA" in _m and "DATOS CIENTÍFICOS" in _m and "tono_voz" in _m
+from bot.config import prompt as _prompt
+for _f in ("escena3d.md", "mundo3d.md"):
+    _txt = _prompt(_f)
+    assert "Manual de animación" in _txt and "{manual_animacion}" not in _txt and "Decorado" in _txt
+_gv = {"escenas": [{"voz": "a", "lugar": "mundo"}, {"voz": "b", "lugar": "dentro_del_pan", "plano": "microscopico", "ambiente": "micro"},
+                   {"voz": "c", "lugar": "mundo"}, {"voz": "d", "lugar": "1946_laboratorio", "plano": "historia", "ambiente": "antiguo"},
+                   {"voz": "e", "lugar": "otro", "plano": "comparacion", "ambiente": "cocina"}, {"voz": "f", "lugar": "final"}]}
+prod.marcar_viajes(_gv, _cfgs["casa"])
+assert [e["aparte"] for e in _gv["escenas"]] == [False, True, False, True, True, False], "nunca la primera ni la última"
+_plan = prod.armar_plan(_cfgs["casa"], _t, [f"Escena{i}" for i in range(6)], _gv, _dir.sortear_estilo(_cfgs["casa"]), "A")
+_e = _plan["escenas"]
+assert _e[1]["aparte"] and _e[1]["transicion"] == "zoom" and _e[1]["suelo"] is False and "gradient" in _e[1]["fondo_css"]
+assert _e[3]["aparte"] and _e[3]["transicion"] == "viaje" and _e[3]["plano"] == "historia" and _e[3]["suelo"] is True
+assert not _e[0]["aparte"] and "fondo_css" not in _e[0] and not _e[5]["aparte"]
+assert "VIAJE DE EXPLICACIÓN" in _est._vecinas(_gv, 1) and "VUELVE al mundo principal" in _est._vecinas(_gv, 2)
+# La voz: cada escena con su dirección de actuación, aparte del texto (nunca se lee en voz alta)
+import bot.voz_gemini as _vg2
+_d = _vg2.direccion_de_voz(_cfgs["casa"], "quiet suspense")
+assert "not an announcer" in _d and "quiet suspense" in _d
+assert _vg2._acepta_metadata("gemini-3.8-flash-tts") and not _vg2._acepta_metadata("gemini-2.5-flash-preview-tts")
+assert _vg2._sin_etiquetas("Hola <short pause> mundo") == "Hola mundo"
+assert _vg2._pausa_tras("¿Por qué?") > _vg2._pausa_tras("Así.")
+
+print("\n== 20. Montaje por tomas, insertos, personajes y fondos de historia ==")
+import bot.montaje as _mt
+_pal = [{"w": w, "t": round(i * 0.4, 2), "d": 0.35} for i, w in enumerate(
+    "Le transfirió un centavo a su ex todos los días durante meses porque ella lo bloqueó de todas partes y solo quedaba el concepto".split())]
+_esc = {"tomas": [{"tipo": "personaje", "encuadre": "medio", "ficha": {"titulo": "Marco", "sub": "27 años"}},
+                  {"desde": "un centavo", "tipo": "pantalla", "inserto": {"app": "banco", "monto": "$ 0.01", "escribe": "Pizza o sushi"}},
+                  {"desde": "durante meses", "tipo": "calendario", "inserto": {"mes": "MARZO", "desde": 1, "numero": 30, "texto": "DÍA 30"}},
+                  {"desde": "bloqueó", "tipo": "reaccion", "sello": "bloqueado", "luz": "noche"}]}
+_dur = len(_pal) * 0.4
+for _clave, (_mn, _mx) in {"psicologia": (0.8, 2.5), "historias": (2.0, 4.5), "casa": (1.2, 3.5)}.items():
+    _tm = _mt.poner_en_tiempo(_esc, _pal, _dur, _cfgs[_clave])
+    _ini = [x["inicio"] for x in _tm] + [_dur]
+    _largos = [round(b - a, 2) for a, b in zip(_ini, _ini[1:])]
+    assert _tm[0]["inicio"] == 0 and all(l <= _mx + 0.01 for l in _largos), (_clave, _largos)
+    assert all(l >= _mn * 0.6 for l in _largos[:-1]), (_clave, _largos)
+_tm = _mt.poner_en_tiempo(_esc, _pal, _dur, _cfgs["psicologia"])
+assert [x["tipo"] for x in _tm][:2] == ["personaje", "pantalla"] and abs(_tm[1]["inicio"] - (0.8 - 0.08)) < 0.01, _tm
+assert any(x.get("sello") == "BLOQUEADO" and x["luz"] == "noche" for x in _tm) and _tm[0]["ficha"]["titulo"] == "Marco"
+assert all(not (a["tipo"] == b["tipo"] == "reaccion" and a["encuadre"] == b["encuadre"]) for a, b in zip(_tm, _tm[1:]))
+_auto = _mt.poner_en_tiempo({}, _pal, _dur, _cfgs["historias"])
+assert len(_auto) >= 2 and _auto[0]["tipo"] == "lugar", "sin tomas en el guion, el bot corta solo"
+_plan = prod.armar_plan(_cfgs["psicologia"], _t, [f"Escena{i}" for i in range(6)], _gv, _dir.sortear_estilo(_cfgs["psicologia"]), "A")
+assert all(len(e["tomas"]) >= 1 and e["tomas"][0]["inicio"] == 0 for e in _plan["escenas"]), "toda escena lleva sus tomas"
+assert "MONTAJE POR TOMAS" in _gu.manual_guion(_cfgs["historias"]) and "2 a 4,5 segundos" in _gu.manual_guion(_cfgs["historias"])
+_rep = _est.reparto({"personajes": [{"nombre": "Marco", "rol": "protagonista", "pelo": "puntas", "ropa": "#2F4F9E"}], "objeto_recurrente": "la transferencia de un centavo"})
+assert 'pelo="puntas"' in _rep and "un centavo" in _rep
+assert "MONTAJE DE ESTA ESCENA" in _est._tomas_txt(_esc, {"palabras": _pal, "duracion": _dur}, _cfgs["casa"])
+assert "selva" in prod.AMBIENTES and "habitacion_noche" in prod.AMBIENTES
+
+print("\n== 21. Fondos dibujados para cada video ==")
+assert REGISTRO.get("fondos", 0) >= 2, "el primer intento roto se corrige"
+assert "panadería de barrio de 1950" in REGISTRO["pedido_fondos"] and "«panaderia_1950»" in REGISTRO["pedido_fondos"]
+_ff = _est.fondos_del_guion(guion_falso())
+assert [f["id"] for f in _ff] == ["panaderia_1950", "dentro_del_pan"] and _ff[1]["suelo"] is False
+assert _est._valido_js(FONDOS_OK) == "" and _est._valido_js("export const FONDOS = {a: {lejos(x){x.noexiste.y()}}};")
+_amb = prod.ambiente_de("panaderia_1950", "#FFFFFF", guion_falso())
+assert _amb and "gradient" in _amb["fondo_css"] and _amb["suelo"] is True
+assert "FONDOS DIBUJADOS PARA ESTE VIDEO" in REGISTRO["pedido_mundo"]
+
+print("\n== 22. Modo ahorro: sin revisor, sin control con Claude y sin reparaciones ==")
+_c = _cargar_real()
+assert _c["claude"]["revisor"] is False and _c["claude"]["control_final"] is False and _c["claude"]["reparar_con_claude"] is False
+import bot.autocontrol as _ac
+_antes = REGISTRO.get("control", 0)
+_v = TMP / "ahorro.wav"
+import wave as _wave
+with _wave.open(str(_v), "wb") as _w:
+    _w.setnchannels(1); _w.setsampwidth(2); _w.setframerate(24000); _w.writeframes(b"\0\0" * 24000)
+_r = _ac.revisar_video(None, guion_falso(), _v, _v, 1.0, TMP, aprender=False, mirar=False)
+assert REGISTRO.get("control", 0) == _antes, "sin control_final no se llama a Claude"
+assert isinstance(_r["problemas"], list)
+_llamadas = len(REGISTRO["claude"])
+_est._REPAROS.clear()
+_orig_emp, _orig_cul = render.empaquetar, render.escena_con_error
+_estado = {"n": 0}
+def _emp():
+    _estado["n"] += 1
+    return (_estado["n"] > 1, "ERROR in ./src/escenas/EscenaX.tsx")
+render.empaquetar, render.escena_con_error = _emp, (lambda salida, nombres: "EscenaX")
+_est.compilar(None, _c, ["EscenaX"])
+render.empaquetar, render.escena_con_error = _orig_emp, _orig_cul
+assert len(REGISTRO["claude"]) == _llamadas, "sin reparar_con_claude, la escena rota pasa a respaldo sin gastar"
+assert (ESCENAS / "EscenaX.tsx").exists()
+(ESCENAS / "EscenaX.tsx").unlink()
+
+print("\n== 23. Motor de lienzo (el video entero en un canvas, como las muestras) ==")
+assert _cargar_real()["produccion"]["motor"] == "lienzo", "el lienzo es el motor por defecto"
+import bot.lienzo as _lz
+import re as _re
+_ej = (_lz.CARPETA / "ejemplos" / "historias.js").read_text()
+_fr = [f.strip().strip("',") for f in _re.search(r"const frases = \[(.*?)\];", _ej, _re.S).group(1).split("\n") if f.strip()]
+_esc, _t = [], 0.2
+for _f in _fr:
+    _pal, _ini = [], _t
+    for _w in _f.split():
+        _pal.append({"w": _w, "t": round(_t - _ini, 3), "d": 0.3})
+        _t += 0.34
+    _t += 0.4
+    _esc.append({"inicio": round(_ini, 3), "duracion": round(_t - _ini, 3), "palabras": _pal})
+_tiempos = {"audio": "x.wav", "escenas": _esc, "total": round(_t + 0.3, 2)}
+_datos = _lz.datos_voz(_tiempos)
+assert _datos["palabras"][0]["frase"] == 0 and _datos["palabras"][-1]["frase"] == len(_fr) - 1
+assert _lz.probar(_datos, _ej) == "", "el ejemplo de la página se dibuja sin errores"
+_roto = "import {armar} from './engine.js';\nexport default armar({frases: [], tomas: [{t: 0, dibujar: (g) => g.noexiste()}]});"
+assert "noexiste" in _lz.probar(_datos, _roto)
+_pedidos = []
+class _ClaudeLienzo:
+    modelo_escenas = "x"
+    def texto(self, system, texto, modelo=None, max_tokens=0):
+        _pedidos.append((system, texto))
+        return "```js\n" + (_roto if len(_pedidos) == 1 else _ej.replace("from './engine'", "from './engine.js'")) + "\n```"
+_cfg_h = _cargar_real("historias")
+_plan_h = {"escenas": [{"inicio": e["inicio"], "duracion": e["duracion"], "palabras": e["palabras"],
+                        "tomas": [{"inicio": 0, "tipo": "personaje", "encuadre": "medio", "luz": "normal"},
+                                  {"inicio": 1.0, "tipo": "calendario", "encuadre": "medio", "luz": "normal",
+                                   "inserto": {"mes": "ABRIL"}, "sello": "ILESA"}]} for e in _esc]}
+_guion_h = {"titulo": "Violet", "escenas": [{"voz": f, "visual": "v"} for f in _fr],
+            "personajes": [{"nombre": "Violet", "pelo": "mono"}], "fondos": [{"id": "cubierta", "descripcion": "cubierta de noche"}]}
+_cod = _lz.hacer_codigo(_ClaudeLienzo(), _cfg_h, _guion_h, _plan_h, {"colores": {"fondo": "#121318"}}, _datos)
+assert len(_pedidos) == 2 and "falló al dibujarse" in _pedidos[1][1], "el primer archivo roto se corrige"
+assert "Violet Jessop" in _pedidos[0][0], "Claude recibe el ejemplo de SU página"
+assert "toma desde «" in _pedidos[0][1] and "inserto:" in _pedidos[0][1] and "REPARTO" in _pedidos[0][1]
+assert "{manual_animacion}" not in _pedidos[0][0] and "{ejemplo}" not in _pedidos[0][0]
+for _f in ("datos.json", "video.js"):
+    (_lz.CARPETA / _f).unlink(missing_ok=True)
+
+print("\n== 24. Partes 3D dentro del lienzo cuando el tema lo amerita ==")
+assert "Partes 3D" in _pedidos[0][0] and "escena3d" in _pedidos[0][0]
+_t3 = _mt.poner_en_tiempo({"tomas": [{"tipo": "detalle", "3d": True}, {"desde": "centavo", "tipo": "personaje"}]}, _pal, _dur, _cfgs["casa"])
+assert _t3[0].get("3d") is True and not _t3[-1].get("3d")
+_plan3 = {"escenas": [{"inicio": 0, "duracion": 3, "palabras": [{"w": "Mira", "t": 0}], "tomas": [dict(_t3[0], inicio=0)]}]}
+assert "EN 3D" in _lz._plan_tomas(_plan3, {"escenas": [{"voz": "Mira", "visual": "v"}]})
+_ej3 = (_lz.CARPETA / "ejemplos" / "explicativos.js").read_text()
+assert "escena3d(" in _ej3 and _lz.probar(_datos, _ej3) == "", "el ejemplo con partes 3D se dibuja sin errores"
+for _f in ("datos.json", "video.js"):
+    (_lz.CARPETA / _f).unlink(missing_ok=True)
+
+print("\n== 25. Elegir mejores temas: banco investigado, subtema en rotación y jurado ==")
+import bot.director as _dr
+assert REGISTRO.get("banco", 0) >= 1, "investiga el banco de temas del nicho"
+assert "TEMAS INVESTIGADOS PARA ESTE NICHO" in REGISTRO.get("pedido_director", "") or REGISTRO.get("banco", 0) >= 1
+_cands = {"candidatos": [
+    {"tema": "A", "gancho": "a", "dato_sorpresa": "x", "fuente": "u", "puntos": {k: 5 for k in _dr.CRITERIOS_VIRALES}},
+    {"tema": "B", "gancho": "b", "dato_sorpresa": "y", "fuente": "u", "puntos": {k: 4 for k in _dr.CRITERIOS_VIRALES}},
+    {"tema": "C sin dato", "gancho": "c", "puntos": {k: 5 for k in _dr.CRITERIOS_VIRALES}}]}
+_cands["_jurado"] = {"votos": [{"n": 1, "para": [3, 3, 3], "final": [3, 3, 3], "comparte": [2, 2, 2], "visto": True},
+                               {"n": 2, "para": [9, 8, 8], "final": [8, 8, 7], "comparte": [8, 7, 7], "visto": False}]}
+assert _dr.mejor_candidato(_cands, _cargar_real()["canal"])["tema"] == "B", "pesa más el jurado y se exige dato con fuente"
+_pil = {_dr.pilar_del_turno(_cargar_real()) for _ in range(30)}
+assert len(_pil) >= 2, "el subtema rota"
+from bot.memoria import guardar_banco as _gb, banco as _bn
+_gb({"fecha": "2026-11-25T00:00:00+00:00", "temas": [{"tema": "Por qué el cielo es azul de día", "fuente": "u"}]})
+_dr.marcar_usado("¿Por qué el cielo es azul durante el día?")
+assert _bn()["temas"][0].get("usado") is True
+
+print("\n== 24. Video de prueba y pausa ==")
+_antes_meta, _antes_tg = len(REGISTRO["meta"]), len(REGISTRO["telegram"])
+prod.MODO_PRUEBA = True
+try:
+    prod.producir()
+finally:
+    prod.MODO_PRUEBA = False
+assert len(REGISTRO["meta"]) == _antes_meta, "un video de prueba nunca se publica"
+assert any(x[0] == "video" and "VIDEO DE PRUEBA" in x[2] for x in REGISTRO["telegram"][_antes_tg:]), \
+    "el video de prueba llega a Telegram"
+PAUSA_SIM["pausado"] = True
+_llamo = []
+_prod_real = prod.producir
+prod.producir = lambda: _llamo.append(1)
+prod.ejecutar(esperar=lambda s: None)
+prod.producir = _prod_real
+PAUSA_SIM["pausado"] = False
+assert not _llamo, "en pausa los turnos no hacen videos"
+
+print("\n== Nichos nuevos: Qué pasaría si y Curiosidades oscuras, cada uno con su página en inglés ==")
+for _f in list((REPO / "canales").glob("*.yaml")):
+    _f.unlink()
+for _f in NUEVAS.glob("*.yaml"):
+    shutil.copy(_f, REPO / "canales" / _f.name)
+_config.usar_canal(_config.PRINCIPAL)
+assert _config.canales() == ["explicativos", "curiosidades", "darkfacts", "whatif"], _config.canales()
+_c1 = _cargar_real("explicativos")
+assert _c1["canal"]["nicho_id"] == "que-pasaria-si" and _c1["gemelo"]["pagina"] == "whatif"
+assert _c1["canal"]["etiqueta"] == "Qué Pasaría Si (ES)" and _c1["publicacion"]["horarios"] == ["19:00"]
+assert any("sangre" in x for x in _c1["canal"]["prohibidos"]) and _c1["ganchos"]["estructuras"][0].startswith("SOBREVIVE")
+_c2 = _cargar_real("curiosidades")
+assert _c2["canal"]["nicho_id"] == "curiosidades-oscuras" and _c2["gemelo"]["pagina"] == "darkfacts"
+assert _config.produce_propios("curiosidades") and not _config.produce_propios("whatif") and not _config.produce_propios("darkfacts")
+assert _config.codigo_idioma(_cargar_real("whatif")) == "en" and _config.codigo_idioma(_c2) == "es"
+# Los datos del nicho viejo de la principal se apartan una sola vez
+(REPO / "data" / "memoria.json").write_text(json.dumps([{"tema": "viejo"}]))
+_config.migrar_nicho()
+assert not (REPO / "data" / "memoria.json").exists() and list((REPO / "data" / "_archivo").glob("*/memoria.json"))
+assert json.loads((REPO / "data" / "nicho.json").read_text())["nicho_id"] == "que-pasaria-si"
+(REPO / "data" / "memoria.json").write_text("[]")
+_config.migrar_nicho()
+assert (REPO / "data" / "memoria.json").exists(), "si el nicho no cambia, no se toca nada"
+# Prueba bilingüe: un video en español a Telegram y su versión en inglés, sin publicar nada
+MOTOR_SIM["motor"] = None
+_antes_meta, _antes_tg = len(REGISTRO["meta"]), len(REGISTRO["telegram"])
+prod.MODO_PRUEBA = True
+try:
+    prod.producir()
+finally:
+    prod.MODO_PRUEBA = False
+    MOTOR_SIM["motor"] = "3d"
+_tg = REGISTRO["telegram"][_antes_tg:]
+print("Telegram en la prueba bilingüe:", [(x[0], str(x[-1])[:90]) for x in _tg if x[0] in ("video", "aviso")])
+assert len(REGISTRO["meta"]) == _antes_meta, "la prueba no publica en ninguna página"
+assert any(x[0] == "video" and "VIDEO DE PRUEBA" in x[2] for x in _tg)
+assert any(x[0] == "video" and "OTRO IDIOMA" in x[2] for x in _tg), "también llega la versión en inglés"
 
 print("\nSIMULACIÓN CORRECTA. Archivos en", TMP)

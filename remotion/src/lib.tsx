@@ -12,6 +12,8 @@ export type EscenaProps = {
   palabras: Palabra[]; // palabras narradas con su tiempo en segundos (relativo a la escena)
   paleta: Paleta;
   rotulo: string; // 0 a 3 palabras, opcional
+  // Montaje: la toma que se ve ahora (el video corta la cámara en cada una); null sin montaje
+  toma?: {indice: number; tipo: string; encuadre: string; ve?: string; luz?: string} | null;
 };
 
 export const ANCHO = 1080;

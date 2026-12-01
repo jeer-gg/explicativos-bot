@@ -1,0 +1,46 @@
+# PÁGINA EN INGLÉS de "Curiosidades oscuras" (gemela de canales/curiosidades.yaml). No hace videos
+# propios: recibe la versión en inglés de cada video, con ligeras variaciones, al día siguiente.
+# Secretos: META_PAGE_ID_DARKFACTS y META_PAGE_TOKEN_DARKFACTS.
+
+canal:
+  etiqueta: "Dark Facts (EN)"
+  nicho_id: "dark-facts-en"
+  nombre: "Dark Facts"
+  nicho: "dark curiosities: the unsettling truth behind objects, places, brands and real stories"
+  idioma: "natural American English, calm and captivating, like a mystery narrator at night"
+  codigo_idioma: "en"
+  solo_gemelo: true
+  publico: "teens and adults 16 to 50 in the United States, Canada, the United Kingdom and Australia"
+  tendencias:
+    activo: false
+    paises: ["the United States", "the United Kingdom", "Canada", "Australia"]
+    google:
+      paises: ["US", "GB", "CA", "AU"]
+  referencias:
+    busquedas: ["the dark truth behind shorts", "the real reason why shorts", "creepy facts animated shorts", "things you didn't know shorts"]
+
+produccion:
+  voz: "en-US-ChristopherNeural"   # voz de respaldo (Edge)
+  voz_marca:
+    activa: true
+    nombre: "Dark Facts narrator"
+    genero: "male"
+    tono: "low"
+    idioma: "en-US"
+    acento: "Neutral General American English"
+    elegir_escuchando: false
+    descripcion: >
+      A calm, deep and captivating male narrator in his thirties speaking neutral General American
+      English. Confident and a little unsettling, like revealing a secret at night. Low pitch, clear
+      diction, steady pace with short dramatic pauses before each reveal. Never theatrical.
+  estilo_voz_gemini: >
+    Narrate like a viral dark-facts creator in natural American English: calm, confident and a bit
+    unsettling, like revealing a secret at night. Pause briefly before each reveal. Read exactly this
+    text, without adding or removing words:
+
+publicacion:
+  horarios: ["14:00"]   # hora de RD: 13:00 en Nueva York
+  hashtags: ["#darkfacts", "#didyouknow", "#creepy", "#facts"]
+
+gemelo:
+  activo: false

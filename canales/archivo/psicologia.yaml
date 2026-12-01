@@ -20,6 +20,8 @@ canal:
     - "cómo percibimos el mundo (ilusiones, el tiempo que vuela, ver caras en las cosas)"
     - "experimentos famosos de psicología que de verdad se hicieron y lo que mostraron"
     - "hábitos: por qué cuesta empezar y por qué cuesta dejar algo"
+  referencias:
+    busquedas: ["psicología datos curiosos shorts", "por qué el cerebro hace esto shorts", "comportamiento humano explicado shorts"]
   tendencias:
     activo: false   # la psicología no depende de lo que está en tendencia hoy
   # Lo de config.yaml más lo que en esta página es fácil de pisar (Facebook lo trata como salud):
@@ -87,6 +89,11 @@ canal:
     visual: 2
     verificable: 2
 produccion:
+  montaje:
+    activo: true
+    toma_min: 0.8
+    toma_max: 2.5
+    toma_objetivo: 1.5
   palabras_por_segundo: 2.2   # ritmo de la voz en esta página
   duracion_min: 35
   duracion_max: 70

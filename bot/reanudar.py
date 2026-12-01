@@ -82,3 +82,32 @@ def guardar_por_limite(mensaje: str) -> datetime:
     c["reintentar_desde"] = cuando.isoformat(timespec="seconds")
     guardar_cadena(c)
     return cuando
+
+
+ESPERAS_VOZ = [20, 40, 60, 120, 180]  # minutos entre intentos de la voz de Gemini (va creciendo)
+MAX_FALLOS_VOZ = 8  # con el mismo guion; después se escribe otro guion (siempre con voz de Gemini)
+
+
+def guardar_por_voz() -> tuple[datetime, int]:
+    """La voz de Gemini falló: se guarda el video a medias y se apunta cuándo volver a intentarlo."""
+    if AVANCE.get("tema"):
+        _guardar(EN_CURSO, {k: v for k, v in AVANCE.items() if k != "reanudado"})
+    c = cadena()
+    fallos = int(c.get("fallos_voz", 0)) + 1
+    c["fallos_voz"] = fallos
+    if fallos >= MAX_FALLOS_VOZ:
+        # Con este guion no sale: se descarta y la próxima vez se escribe otro
+        terminar()
+        c["fallos_voz"] = 0
+    espera = ESPERAS_VOZ[min(fallos, len(ESPERAS_VOZ)) - 1]
+    cuando = datetime.now(timezone.utc) + timedelta(minutes=espera)
+    c["reintentar_desde"] = cuando.isoformat(timespec="seconds")
+    guardar_cadena(c)
+    return cuando, fallos
+
+
+def voz_lista():
+    """La voz de Gemini salió: se olvidan los fallos."""
+    c = cadena()
+    if c.pop("fallos_voz", None) is not None or c.pop("avisado_voz", None) is not None:
+        guardar_cadena(c)

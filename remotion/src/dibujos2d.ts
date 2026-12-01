@@ -644,7 +644,10 @@ const cabeza: Dibujo = (x, w, h, o) => {
   x.restore();
 };
 
+import {personaje} from './personajes2d';
+
 export const DIBUJOS = {
+  personaje: personaje as Dibujo,
   mano_agarra: manoAgarra,
   mano_senala: manoSenala,
   mano_abierta: manoAbierta,

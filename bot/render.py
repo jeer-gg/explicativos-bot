@@ -1,6 +1,7 @@
 """Llamadas a Remotion y ffmpeg."""
 import json
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -52,7 +53,10 @@ def preparar_para_facebook(origen: Path, destino: Path, musica: Path | None = No
     iguala el volumen a -14 LUFS, el nivel habitual de las redes, para que suene como los videos
     profesionales: ni bajito ni saturado.
     """
-    iguala = "loudnorm=I=-14:TP=-1.5:LRA=9"
+    # Con ffmpeg-normalize el volumen se iguala después, en dos pasadas (más preciso y sin
+    # aplastar la voz); si no está, se iguala aquí en una sola pasada, como siempre.
+    dos_pasadas = OPCIONES.get("volumen_dos_pasadas", True) and shutil.which("ffmpeg-normalize")
+    iguala = "anull" if dos_pasadas else "loudnorm=I=-14:TP=-1.5:LRA=9"
     # Etalonaje: color limpio y un poco más vivo, sin grano (así se ven los Reels ganadores).
     imagen = ["-vf", "eq=saturation=1.06:contrast=1.03"]
     if musica and musica.exists():
@@ -73,6 +77,26 @@ def preparar_para_facebook(origen: Path, destino: Path, musica: Path | None = No
         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
         "-movflags", "+faststart", str(destino),
     ], check=True)
+    if dos_pasadas:
+        igualar_volumen(destino)
+
+
+def igualar_volumen(video: Path) -> None:
+    """Volumen a -14 LUFS con ffmpeg-normalize (EBU R128 en dos pasadas, video sin tocar).
+    Si falla, se iguala con el filtro loudnorm de una pasada para no publicar sin igualar."""
+    tmp = video.with_name(video.stem + "_vol.mp4")
+    try:
+        subprocess.run(["ffmpeg-normalize", str(video), "-o", str(tmp), "-f", "-q",
+                        "-nt", "ebu", "-t", "-14", "-tp", "-1.5", "-lrt", "9",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+                        "-e=-movflags +faststart"], check=True, capture_output=True, text=True, timeout=600)
+        print("Volumen igualado con ffmpeg-normalize (dos pasadas)")
+    except Exception as e:  # noqa: BLE001
+        print("ffmpeg-normalize falló; igualo en una pasada:", getattr(e, "stderr", "") or e)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-c:v", "copy",
+                        "-af", "loudnorm=I=-14:TP=-1.5:LRA=9", "-c:a", "aac", "-b:a", "160k",
+                        "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(tmp)], check=True)
+    tmp.replace(video)
 
 
 def elegir_musica(carpeta: Path, turno: int) -> Path | None:

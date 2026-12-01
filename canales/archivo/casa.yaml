@@ -21,6 +21,8 @@ canal:
     - "limpieza con ciencia (manchas, olores, sarro) y por qué funciona cada truco"
     - "herramientas y trucos de maestro que casi nadie conoce"
     - "el carro por dentro en lo básico (qué es lo que dice el mecánico)"
+  referencias:
+    busquedas: ["cómo funciona tu casa por dentro shorts", "por qué pasa esto en casa shorts", "trucos de casa explicados shorts"]
   tendencias:
     activo: false   # lo de la casa no depende de lo que está en tendencia hoy
 
@@ -75,6 +77,11 @@ canal:
     visual: 2
     verificable: 2
 produccion:
+  montaje:
+    activo: true
+    toma_min: 1.2
+    toma_max: 3.5
+    toma_objetivo: 2.2
   palabras_por_segundo: 2.5   # ritmo de la voz en esta página
   duracion_min: 35
   duracion_max: 65

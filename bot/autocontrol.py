@@ -64,6 +64,62 @@ def chequeos_tecnicos(voz: Path, duracion: float) -> list[dict]:
     return problemas
 
 
+RITMO = {"activo": True, "max_seg": 6.0, "umbral": 22.0}  # producir.py lo ajusta desde config.yaml
+
+
+def _cortes(video: Path) -> list[float] | None:
+    """Segundos donde cambia la imagen (PySceneDetect). None si no está instalado o falla."""
+    try:
+        from scenedetect import ContentDetector, detect
+        escenas = detect(str(video), ContentDetector(threshold=float(RITMO.get("umbral", 22.0))))
+        return [e[0].get_seconds() for e in escenas[1:]]
+    except Exception as e:  # noqa: BLE001
+        print("PySceneDetect no disponible o falló; sin control de ritmo:", e)
+        return None
+
+
+def _detectar(video: Path, filtro: str, patron: str) -> list[tuple[float, float]]:
+    salida = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-vf", filtro, "-an",
+                             "-f", "null", "-"], capture_output=True, text=True).stderr
+    return [(float(a), float(b)) for a, b in re.findall(patron, salida)]
+
+
+def chequeos_video(video: Path, duracion: float) -> list[dict]:
+    """Chequeos medidos sobre el MP4 terminado, sin Claude: pantallas negras, imagen congelada
+    y tramos largos sin ningún cambio visual (el ritmo de Reel pide uno cada 2,5 a 3 s)."""
+    problemas = []
+    if not video or not Path(video).exists():
+        return problemas
+    try:
+        negros = _detectar(video, "blackdetect=d=0.4:pix_th=0.03",
+                           r"black_start:([0-9.]+) black_end:([0-9.]+)")
+        if negros:
+            a, b = negros[0]
+            problemas.append({"grave": False, "area": "escenas", "segundo": round(a, 2),
+                              "problema": f"pantalla negra de {b - a:.1f} s en el segundo {a:.1f}",
+                              "regla": "Ninguna toma empieza ni termina en negro: siempre hay dibujo en pantalla."})
+        quietos = [(a, b) for a, b in _detectar(video, "freezedetect=n=0.003:d=2.5",
+                                                 r"freeze_start: ([0-9.]+)[\s\S]*?freeze_end: ([0-9.]+)")]
+        if quietos:
+            a, b = max(quietos, key=lambda x: x[1] - x[0])
+            problemas.append({"grave": False, "area": "escenas", "segundo": round(a, 2),
+                              "problema": f"imagen congelada {b - a:.1f} s desde el segundo {a:.1f}",
+                              "regla": "Algo se mueve siempre: la cámara o algún elemento, aunque la toma sea tranquila."})
+    except Exception as e:  # noqa: BLE001
+        print("No se pudieron revisar negros y congelados:", e)
+    if RITMO.get("activo", True):
+        cortes = _cortes(video)
+        if cortes is not None:
+            marcas = [0.0] + cortes + [duracion]
+            huecos = [(marcas[i], marcas[i + 1] - marcas[i]) for i in range(len(marcas) - 1)]
+            inicio, largo = max(huecos, key=lambda x: x[1])
+            if largo > float(RITMO.get("max_seg", 6.0)):
+                problemas.append({"grave": False, "area": "escenas", "segundo": round(inicio + 0.1, 2),
+                                  "problema": f"{largo:.1f} s sin un cambio claro de imagen desde el segundo {inicio:.1f}",
+                                  "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento."})
+    return problemas
+
+
 # ---------- 2. Revisión final del video editado ----------
 
 def hoja_de_fotogramas(video: Path, destino: Path, duracion: float, n: int = 8) -> Path:
@@ -182,10 +238,17 @@ def texto_reglas(area: str, maximo: int = 8) -> str:
 
 # ---------- 4. Todo junto ----------
 
+class _SinMirar(Exception):
+    pass
+
+
 def revisar_video(claude, guion: dict, video: Path, voz: Path, duracion: float, trabajo: Path,
-                  aprender: bool = True, momentos: list | None = None) -> dict:
-    problemas = chequeos_tecnicos(voz, duracion)
+                  aprender: bool = True, momentos: list | None = None, mirar: bool = True) -> dict:
+    # Los chequeos técnicos de la voz no usan Claude (siempre se hacen); mirar el video con Claude, solo si se pide
+    problemas = chequeos_tecnicos(voz, duracion) + chequeos_video(video, duracion)
     try:
+        if not mirar:
+            raise _SinMirar()
         hoja = hoja_de_fotogramas(video, trabajo / "control_final.png", duracion)
         paso = max(0.5, duracion / 8)
         for p in revision_final(claude, guion, hoja, momentos, duracion):
@@ -197,6 +260,8 @@ def revisar_video(claude, guion: dict, video: Path, voz: Path, duracion: float, 
             if 1 <= k <= 8:
                 p["segundo"] = round((k - 1) * paso + 0.1, 2)
             problemas.append(p)
+    except _SinMirar:
+        pass
     except Exception as e:  # noqa: BLE001
         print("Aviso: no se pudo mirar el video final:", e)
     # En los reintentos de arreglo no se vuelven a sumar las mismas reglas

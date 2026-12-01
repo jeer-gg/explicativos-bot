@@ -1,0 +1,46 @@
+# PÁGINA EN INGLÉS de "¿Qué pasaría si…?" (gemela de la principal). No hace videos propios: recibe
+# la versión en inglés de cada video de la principal, con ligeras variaciones, al día siguiente.
+# Secretos: META_PAGE_ID_WHATIF y META_PAGE_TOKEN_WHATIF.
+
+canal:
+  etiqueta: "What If (EN)"
+  nicho_id: "what-if-en"
+  nombre: "What If…?"
+  nicho: "What if…? in second person: survival, science and impossible situations, with real facts"
+  idioma: "natural American English, energetic and gripping, talking directly to the viewer (you)"
+  codigo_idioma: "en"
+  solo_gemelo: true
+  publico: "teens and adults 16 to 45 in the United States, Canada, the United Kingdom and Australia"
+  tendencias:
+    activo: false
+    paises: ["the United States", "the United Kingdom", "Canada", "Australia"]
+    google:
+      paises: ["US", "GB", "CA", "AU"]
+  referencias:
+    busquedas: ["what if shorts animation", "what would you do shorts", "could you survive shorts", "what if stickman shorts"]
+
+produccion:
+  voz: "en-US-GuyNeural"     # voz de respaldo (Edge)
+  voz_marca:
+    activa: true
+    nombre: "What If narrator"
+    genero: "male"
+    idioma: "en-US"
+    acento: "Neutral General American English"
+    elegir_escuchando: false
+    descripcion: >
+      An energetic, clear and confident male narrator in his late twenties speaking neutral General
+      American English, talking directly to the viewer ("you"). Gripping and slightly urgent, like
+      narrating a survival challenge as it happens. Medium pitch, crisp diction, quick pace in tense
+      moments and a short pause before each choice and the final reveal. Never shouting.
+  estilo_voz_gemini: >
+    Narrate like a viral "what if" creator in natural American English, talking directly to the
+    viewer: energetic and tense, as if it were happening right now. Pause briefly before each choice
+    and before the final fact. Read exactly this text, without adding or removing words:
+
+publicacion:
+  horarios: ["13:00"]   # hora de RD: mediodía en Nueva York
+  hashtags: ["#whatif", "#survival", "#science", "#didyouknow"]
+
+gemelo:
+  activo: false

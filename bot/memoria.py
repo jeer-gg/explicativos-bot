@@ -6,6 +6,7 @@ from .config import DATOS
 MEMORIA = DATOS / "memoria.json"
 ESTADO = DATOS / "estado.json"
 TENDENCIAS = DATOS / "tendencias.json"
+BANCO = DATOS / "banco_temas.json"  # temas investigados para el nicho (se renueva cada semana)
 
 
 def _leer(ruta, defecto):
@@ -17,6 +18,14 @@ def _leer(ruta, defecto):
 def _guardar(ruta, datos):
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def banco() -> dict:
+    return _leer(BANCO, {})
+
+
+def guardar_banco(datos: dict):
+    _guardar(BANCO, datos)
 
 
 def memoria() -> list:

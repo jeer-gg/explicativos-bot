@@ -79,8 +79,36 @@ def voz_de_marca(cfg: dict) -> str | None:
     return voz_id
 
 
-def sintetizar(texto: str, cfg: dict, destino: Path) -> Path:
-    """Devuelve un WAV con la narración, siempre con la misma voz y el mismo modelo."""
+def _sin_etiquetas(texto: str) -> str:
+    return re.sub(r"\s*<[^<>]{1,20}>\s*", " ", texto).strip()
+
+
+def _ritmo_en_ingles(cfg: dict) -> str:
+    r = float(cfg["produccion"].get("palabras_por_segundo", 2.5))
+    return ("unhurried, calm pace with clear pauses" if r < 2.4 else
+            "natural conversational pace" if r < 2.8 else "lively, agile pace, never rushed")
+
+
+def direccion_de_voz(cfg: dict, tono: str = "") -> str:
+    """La dirección de actuación de una parte (va aparte del texto: el modelo nunca la lee)."""
+    base = (cfg["produccion"].get("actuacion_voz") or
+            "A real person telling a friend something fascinating, not an announcer. Warm, "
+            "with a slight smile, natural micro-pauses, pitch that rises and falls with the meaning, "
+            "emphasis on the key word of each sentence, relaxed breathing.").strip()
+    return f"{base} {_ritmo_en_ingles(cfg)}." + (f" In this part: {tono.strip()}." if tono and tono.strip() else "")
+
+
+def _acepta_metadata(modelo: str) -> bool:
+    """Los modelos 3.8 en adelante separan la dirección del texto (speech_metadata)."""
+    m = re.search(r"gemini-(\d+)\.(\d+)", modelo)
+    return bool(m) and (int(m[1]), int(m[2])) >= (3, 8)
+
+
+def sintetizar(texto: str, cfg: dict, destino: Path, partes: list | None = None) -> Path:
+    """Devuelve un WAV con la narración, siempre con la misma voz y el mismo modelo.
+
+    partes: [(texto, dirección)] para que cada escena se actúe con su emoción (en los modelos que
+    lo permiten la dirección va aparte y nunca se lee en voz alta)."""
     p = cfg["produccion"]
     # Solo el texto que se lee. El tono ya viene en la voz de marca (diseñada con ese estilo):
     # mandar instrucciones junto al texto hacía que a veces se leyeran en voz alta al principio.
@@ -105,7 +133,11 @@ def sintetizar(texto: str, cfg: dict, destino: Path) -> Path:
         },
     }
     errores = []
-    for modelo in p.get("modelos_voz_gemini", ["gemini-2.5-flash-preview-tts"]):
+    for modelo in p.get("modelos_voz_gemini", ["gemini-3.8-flash-tts"]):
+        if partes and _acepta_metadata(modelo):
+            cuerpo["contents"] = [{"parts": [{"text": t, "speech_metadata": {"style": d}} for t, d in partes]}]
+        else:  # modelos viejos: solo el texto (sin etiquetas que podrían leerse)
+            cuerpo["contents"] = [{"parts": [{"text": _sin_etiquetas(prompt) if partes else prompt}]}]
         for intento in range(3):
             try:
                 r = requests.post(URL.format(modelo=modelo), json=cuerpo, timeout=300,
@@ -122,21 +154,25 @@ def sintetizar(texto: str, cfg: dict, destino: Path) -> Path:
                     raise RuntimeError("Google rechazó la clave GEMINI_API_KEY (no es válida). "
                                        "Créala de nuevo en aistudio.google.com/apikey y vuelve a guardarla en GitHub.")
                 errores.append(f"{modelo}: {r.status_code} {r.text[:200]}")
-                if voz_id:
-                    # este modelo no acepta la voz diseñada: se prueba con la voz fija de reserva
-                    cuerpo["generationConfig"]["speechConfig"]["voiceConfig"] = {
-                        "prebuiltVoiceConfig": {"voiceName": p.get("voz_gemini", "Laomedeia")}}
-                    voz_id = None
+                if r.status_code == 400 and "speech_metadata" in json.dumps(cuerpo["contents"]) and intento < 2:
+                    # no aceptó la dirección aparte: mismo modelo y MISMA voz, solo con el texto
+                    cuerpo["contents"] = [{"parts": [{"text": _sin_etiquetas(prompt)}]}]
                     continue
+                # Nunca se cambia a otra voz (los videos de la página suenan siempre igual):
+                # se prueba el siguiente modelo con la misma voz.
                 break
             partes = r.json()["candidates"][0]["content"]["parts"]
             dato = next(x["inlineData"] for x in partes if "inlineData" in x)
             tasa = int((re.search(r"rate=(\d+)", dato.get("mimeType", "")) or [0, 24000])[1])
-            with wave.open(str(destino), "wb") as w:
-                w.setnchannels(1)
-                w.setsampwidth(2)
-                w.setframerate(tasa)
-                w.writeframes(base64.b64decode(dato["data"]))
+            crudo = base64.b64decode(dato["data"])
+            if crudo[:4] == b"RIFF":  # los modelos nuevos ya mandan el WAV con su cabecera
+                destino.write_bytes(crudo)
+            else:
+                with wave.open(str(destino), "wb") as w:
+                    w.setnchannels(1)
+                    w.setsampwidth(2)
+                    w.setframerate(tasa)
+                    w.writeframes(crudo)
             print(f"Voz generada con {modelo}")
             return destino
     raise RuntimeError("; ".join(errores)[-800:])
@@ -155,9 +191,43 @@ def escuchar_palabras(ruta: Path, cfg: dict, pista: str) -> list:
     crudo = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(ruta), "-ac", "1", "-ar", "16000",
                             "-f", "f32le", "-"], capture_output=True, check=True).stdout
     audio = np.frombuffer(crudo, dtype=np.float32).copy()
-    segmentos, _ = _WHISPER.transcribe(audio, language="es", word_timestamps=True,
+    from .config import codigo_idioma
+    segmentos, _ = _WHISPER.transcribe(audio, language=codigo_idioma(cfg), word_timestamps=True,
                                        initial_prompt=pista[:400], vad_filter=False)
     return [{"w": w.word.strip(), "ini": w.start, "fin": w.end} for s in segmentos for w in (s.words or [])]
+
+
+_STABLE = {"modelo": None, "fallo": False}
+
+
+def alinear_forzado(ruta: Path, tokens: list[str], cfg: dict) -> list[tuple[float, float]] | None:
+    """Alineación forzada con stable-ts: pega el guion exacto al audio, palabra por palabra.
+
+    Como el bot ya sabe qué dice la voz, esto es más preciso que transcribir y emparejar
+    (sobre todo con números y palabras que Whisper escribe distinto). Devuelve None si
+    stable-ts no está, está apagado o el resultado no cuadra con el guion."""
+    if cfg["produccion"].get("alineacion", "stable-ts") != "stable-ts" or _STABLE["fallo"]:
+        return None
+    from .config import codigo_idioma
+    try:
+        import stable_whisper
+        if _STABLE["modelo"] is None:
+            _STABLE["modelo"] = stable_whisper.load_faster_whisper(
+                cfg["produccion"].get("whisper_modelo", "base"), device="cpu", compute_type="int8")
+        resultado = _STABLE["modelo"].align(str(ruta), " ".join(tokens), language=codigo_idioma(cfg))
+        palabras = [w for w in resultado.all_words() if str(w.word).strip()]
+    except Exception as e:  # noqa: BLE001
+        print("stable-ts no disponible o falló; uso la alineación de siempre:", e)
+        _STABLE["fallo"] = True
+        return None
+    if len(palabras) != len(tokens):
+        print(f"stable-ts devolvió {len(palabras)} palabras para {len(tokens)}; uso la alineación de siempre")
+        return None
+    tiempos = [(float(w.start), float(w.end)) for w in palabras]
+    if any(b < a for a, b in tiempos) or any(tiempos[i + 1][0] + 0.05 < tiempos[i][0] for i in range(len(tiempos) - 1)):
+        print("stable-ts devolvió tiempos desordenados; uso la alineación de siempre")
+        return None
+    return tiempos
 
 
 def alinear(tokens: list[str], oidas: list[dict]) -> list[tuple[float, float]]:
@@ -304,7 +374,137 @@ def _cobertura_inicio(tokens: list[str], oidas: list[dict], n: int = 12) -> floa
     return cobertura_flexible(primeras, oidas[: max(len(primeras) * 3, 20)])
 
 
-def narrar_variante(textos: list[str], cfg: dict, carpeta: Path, publico: Path, nombre: str) -> dict:
+
+# ---------- Voz por partes ----------
+# Gemini con un texto largo de una sola vez a veces se corta a la mitad o mete silencios largos.
+# Por eso el guion se graba en partes cortas (2 o 3 escenas, ~35 palabras), se comprueba cada parte
+# por separado (se repite solo la que falle) y luego se unen con pausas naturales. Misma voz y mismo
+# modelo en todas las partes.
+PALABRAS_POR_PARTE = 35
+# Acabado de estudio de radio: quita retumbe grave, comprime suave para que la voz esté siempre
+# presente, da un poco de brillo y nivela el volumen como en las plataformas (-16 LUFS).
+ACABADO_LOCUTOR = ("highpass=f=75,lowpass=f=15000,"
+                   "acompressor=threshold=0.125:ratio=2.5:attack=8:release=120:makeup=1.4,"
+                   "equalizer=f=180:t=q:w=1.0:g=1.5,equalizer=f=3200:t=q:w=1.4:g=2,"
+                   "loudnorm=I=-16:TP=-1.5:LRA=9")
+PAUSA_ENTRE_PARTES = 0.32  # segundos
+
+
+def _partes(textos: list[str]) -> list[list[int]]:
+    """Agrupa escenas seguidas en partes de ~35 palabras, sin partir nunca una escena."""
+    grupos, actual, cuenta = [], [], 0
+    for i, t in enumerate(textos):
+        n = len(t.split())
+        if actual and cuenta + n > PALABRAS_POR_PARTE:
+            grupos.append(actual)
+            actual, cuenta = [], 0
+        actual.append(i)
+        cuenta += n
+    if actual:
+        grupos.append(actual)
+    return grupos
+
+
+def _leer_pcm(ruta: Path, tasa: int = 24000):
+    import subprocess
+    import numpy as np
+    crudo = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(ruta), "-ac", "1", "-ar", str(tasa),
+                            "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(crudo, dtype=np.float32).copy()
+
+
+def _escribir_pcm(ruta: Path, datos, tasa: int = 24000):
+    import numpy as np
+    with wave.open(str(ruta), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(tasa)
+        w.writeframes((np.clip(datos, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def _recortar_bordes(origen: Path, destino: Path):
+    """Quita el silencio del principio y del final, y acorta los silencios de más de 0,8 s."""
+    filtro = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,"
+              "silenceremove=stop_periods=-1:stop_duration=0.8:stop_threshold=-45dB,"
+              "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse")
+    _ffmpeg("-i", str(origen), "-af", filtro, "-ar", "24000", "-ac", "1", str(destino))
+
+
+def _grabar_parte(texto: str, cfg: dict, carpeta: Path, etiqueta: str, intentos: int = 4,
+                  partes: list | None = None):
+    """Graba una parte hasta que diga su texto. Devuelve (ruta, palabras_oidas, cobertura)."""
+    tokens = texto.split()
+    mejor = None
+    for intento in range(intentos):
+        crudo = sintetizar(texto, cfg, carpeta / f"parte_{etiqueta}_{intento}.wav", partes=partes)
+        limpio = carpeta / f"parte_{etiqueta}_{intento}_limpia.wav"
+        _recortar_bordes(crudo, limpio)
+        oidas = escuchar_palabras(limpio, cfg, texto)
+        # Si se oyó algo antes del texto (una instrucción leída), se corta desde donde empieza
+        inicio = inicio_del_guion(tokens, oidas)
+        if inicio and inicio > 0.5:
+            cortado = carpeta / f"parte_{etiqueta}_{intento}_cortada.wav"
+            _ffmpeg("-i", str(limpio), "-ss", f"{max(0.0, inicio - 0.08):.3f}", "-ar", "24000", "-ac", "1", str(cortado))
+            limpio = cortado
+            oidas = escuchar_palabras(limpio, cfg, texto)
+        cob = cobertura_flexible(tokens, oidas)
+        ini = _cobertura_inicio(tokens, oidas, n=min(8, len(tokens)))
+        print(f"Voz parte {etiqueta}, intento {intento + 1}: {round(cob * 100)} % (comienzo {round(ini * 100)} %)")
+        if ini >= 0.5 and (mejor is None or cob > mejor[2]):
+            mejor = (limpio, oidas, cob)
+        if mejor and mejor[2] >= 0.85:
+            break
+    if mejor is None or mejor[2] < 0.65:
+        hecho = f" (la parte dijo el {round(mejor[2] * 100)} %)" if mejor else ""
+        raise RuntimeError(f"La voz no dijo la parte {etiqueta} del guion" + hecho)
+    return mejor
+
+
+def _pausa_tras(texto: str) -> float:
+    """Pausa humana entre partes: más larga tras una pregunta o un suspenso que tras un punto."""
+    t = texto.strip()
+    if t.endswith(("?", "…", "...")):
+        return 0.55
+    if t.endswith("!"):
+        return 0.38
+    return PAUSA_ENTRE_PARTES
+
+
+def _narrar_por_partes(textos: list[str], tokens: list[str], escena_de: list[int], cfg: dict,
+                       carpeta: Path, nombre: str, tonos: list[str] | None = None):
+    """Graba el guion por partes y las une. Devuelve (wav, tiempos de cada palabra, cobertura)."""
+    import numpy as np
+    tasa = 24000
+    audio = [np.zeros(int(AIRE_INICIAL * tasa), dtype=np.float32)]
+    t0 = AIRE_INICIAL
+    tiempos: list = []
+    coberturas = []
+    for n, grupo in enumerate(_partes(textos)):
+        texto = " ".join(textos[i].strip() for i in grupo)
+        tonos = tonos or []
+        partes = [(textos[i].strip(), direccion_de_voz(cfg, tonos[i] if i < len(tonos) else ""))
+                  for i in grupo]
+        ruta, oidas, cob = _grabar_parte(texto, cfg, carpeta, f"{nombre}{n + 1}", partes=partes)
+        coberturas.append(cob)
+        pcm = _leer_pcm(ruta, tasa)
+        locales = alinear_forzado(ruta, texto.split(), cfg) or alinear(texto.split(), oidas)
+        largo = len(pcm) / tasa
+        tiempos += [(t0 + max(0.0, min(a, largo)), t0 + max(0.0, min(b, largo))) for a, b in locales]
+        audio.append(pcm)
+        t0 += largo
+        pausa = _pausa_tras(texto)
+        audio.append(np.zeros(int(pausa * tasa), dtype=np.float32))
+        t0 += pausa
+    unido = carpeta / f"unido_{nombre}.wav"
+    _escribir_pcm(unido, np.concatenate(audio), tasa)
+    # La primera palabra nunca empieza después de lo que de verdad se oyó
+    tiempos[0] = (min(tiempos[0][0], AIRE_INICIAL + 0.05), tiempos[0][1])
+    if len(tiempos) != len(tokens):  # por seguridad (no debería pasar)
+        raise RuntimeError("No cuadran las palabras de las partes con el guion")
+    return unido, tiempos, sum(coberturas) / len(coberturas)
+
+def narrar_variante(textos: list[str], cfg: dict, carpeta: Path, publico: Path, nombre: str,
+                    tonos: list[str] | None = None) -> dict:
     carpeta.mkdir(parents=True, exist_ok=True)
     tokens, escena_de = [], []
     for i, t in enumerate(textos):
@@ -313,6 +513,12 @@ def narrar_variante(textos: list[str], cfg: dict, carpeta: Path, publico: Path, 
             escena_de.append(i)
     # Cada escena en su propio párrafo: la voz hace una pausa natural entre una idea y la otra
     texto = "\n\n".join(t.strip() for t in textos)
+
+    if cfg["produccion"].get("voz_por_partes", True):
+        limpio, tiempos, cob_final = _narrar_por_partes(textos, tokens, escena_de, cfg, carpeta, nombre, tonos)
+        from .autocontrol import ESTADO_VIDEO
+        ESTADO_VIDEO["cobertura_voz"] = cob_final
+        return _armar_tiempos(textos, tokens, escena_de, tiempos, limpio, cfg, publico, nombre)
 
     # Se intenta hasta 3 veces conseguir una narración que diga el guion completo desde el principio
     mejor = None
@@ -361,10 +567,14 @@ def narrar_variante(textos: list[str], cfg: dict, carpeta: Path, publico: Path, 
     _, limpio, oidas, cob_final = mejor
     from .autocontrol import ESTADO_VIDEO
     ESTADO_VIDEO["cobertura_voz"] = cob_final
-    tiempos = alinear(tokens, oidas)
+    tiempos = alinear_forzado(limpio, tokens, cfg) or alinear(tokens, oidas)
     # La primera palabra nunca empieza después de lo que de verdad se oyó
     tiempos[0] = (min(tiempos[0][0], AIRE_INICIAL + 0.05), tiempos[0][1])
+    return _armar_tiempos(textos, tokens, escena_de, tiempos, limpio, cfg, publico, nombre)
 
+
+def _armar_tiempos(textos, tokens, escena_de, tiempos, limpio, cfg, publico, nombre) -> dict:
+    """Del audio y el tiempo de cada palabra, saca el archivo final y el plan de escenas."""
     total = tiempos[-1][1] + 0.3
     # Ritmo natural: si la voz salió atropellada (más de 2,8 palabras por segundo), se frena un
     # poco (hasta un 10 %), sin pasar de los 88 s que acepta Facebook.
@@ -374,13 +584,16 @@ def narrar_variante(textos: list[str], cfg: dict, carpeta: Path, publico: Path, 
     # Cada página tiene su ritmo (psicología más pausada, explicativos más ágil)
     ritmo = float(cfg["produccion"].get("palabras_por_segundo", 2.5))
     if por_segundo > ritmo + 0.3:
-        factor = max(0.9, (ritmo + 0.1) / por_segundo)
+        # Solo un toque: estirar mucho el audio lo vuelve robótico (el ritmo ya va en la dirección)
+        factor = max(0.95, (ritmo + 0.1) / por_segundo)
         print(f"La voz va a {por_segundo:.1f} palabras por segundo: se frena a {factor:.2f}")
     if total / factor > 88:  # Facebook acepta hasta 90 s: se acelera un poco si hace falta
         factor = min(1.25, total / 86)
     archivo = f"voz_{nombre}.wav"
+    filtros = ([f"atempo={factor:.4f}"] if factor != 1 else []) + (
+        [ACABADO_LOCUTOR] if cfg["produccion"].get("acabado_locutor", True) else [])
     _ffmpeg("-i", str(limpio), "-t", f"{total:.3f}",
-            "-af", f"atempo={factor:.4f}" if factor != 1 else "anull",
+            "-af", ",".join(filtros) or "anull",
             "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(publico / archivo))
     total = duracion(publico / archivo)
     if total > 89.5:
@@ -407,9 +620,12 @@ def narrar_variante(textos: list[str], cfg: dict, carpeta: Path, publico: Path, 
 
 def narrar_guion_gemini(guion: dict, cfg: dict, carpeta_trabajo: Path, publico: Path) -> dict:
     textos = [e["voz"] for e in guion["escenas"]]
-    resultado = {"A": narrar_variante(textos, cfg, carpeta_trabajo / "voz", publico, "A")}
+    # La emoción de cada escena (la pone el guionista): sorpresa, suspenso, complicidad...
+    tonos = [str(e.get("tono_voz") or "") for e in guion["escenas"]]
+    resultado = {"A": narrar_variante(textos, cfg, carpeta_trabajo / "voz", publico, "A", tonos)}
     if cfg["produccion"].get("ab_gancho") and guion.get("gancho_b", {}).get("voz"):
         resultado["B"] = narrar_variante([guion["gancho_b"]["voz"]] + textos[1:], cfg,
-                                         carpeta_trabajo / "voz", publico, "B")
+                                         carpeta_trabajo / "voz", publico, "B",
+                                         [str(guion["gancho_b"].get("tono_voz") or "")] + tonos[1:])
     (carpeta_trabajo / "tiempos.json").write_text(json.dumps(resultado, ensure_ascii=False, indent=1))
     return resultado

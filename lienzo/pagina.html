@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Inter Display";font-weight:700;src:url(fuentes/InterDisplay-Bold.otf)}
+@font-face{font-family:"Inter Display";font-weight:800;src:url(fuentes/InterDisplay-ExtraBold.otf)}
+@font-face{font-family:"Inter Display";font-weight:900;src:url(fuentes/InterDisplay-Black.otf)}
+body{margin:0;background:#000}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// El bot pone los datos de la voz en datos.json y el video del día en video.js
+const r = await fetch('datos.json?' + Date.now());
+window.DATOS = await r.json();
+await Promise.all([700, 800, 900].map((p) => document.fonts.load(`${p} 40px "Inter Display"`)));
+try {
+  // GSAP, Rapier, íconos, mapas y filtros (si el workflow los instaló); nunca impide que cargue el video
+  let ex = null;
+  try { ex = await import('./extras.js'); await ex.iniciar(); } catch (e) { window.EXTRAS = {}; }
+  const mod = await import('./' + (new URLSearchParams(location.search).get('v') || 'video') + '.js?' + Date.now());
+  // íconos y demás imágenes que pidió el video: listos antes del primer cuadro
+  try { if (ex && ex.listos) await ex.listos(); } catch (e) { /* sigue sin ellos */ }
+  const eng = await import('./engine.js');
+  const g = document.getElementById('c').getContext('2d');
+  window.ERRORES = eng.ERRORES;
+  // el motor dibuja en coordenadas de 720 × 1280 y se graba a 1080 × 1920 (calidad de Reels)
+  window.cuadro = (t) => { g.setTransform(1.5, 0, 0, 1.5, 0, 0); mod.default(g, t); return document.getElementById('c').toDataURL('image/jpeg', 0.9); };
+  window.tomas = mod.default.tomas;
+  window.listo = true;
+} catch (e) {
+  window.fallo = String(e && (e.stack || e.message) || e);
+}
+</script></body></html>

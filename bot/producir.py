@@ -18,10 +18,11 @@ from .claude import Claude
 from . import config
 from .config import DATOS, PUBLICO, SALIDA, cargar_config
 from .director import elegir_tema, sortear_estilo
+from . import montaje
 from .guionista import escribir_guion, pulir_gancho, verificar_guion
 from .memoria import estado, guardar_estado, memoria
 from .publicador import publicar, subir_pendiente
-from .voz import narrar_guion
+from .voz import VozPendiente, narrar_guion
 
 
 def _normal(s: str) -> str:
@@ -88,6 +89,63 @@ def paleta_con_escenario(colores: dict, escenario: str, cfg: dict | None = None)
     return paleta
 
 
+# Ambientes de los viajes de explicación: (color de arriba, color de abajo, ¿tiene suelo?).
+# Se mezclan un poco con el fondo de la página para que sigan su paleta.
+AMBIENTES = {
+    "laboratorio": ("#DCEBF2", "#9FB9C8", True), "cocina": ("#FBEBD3", "#D9B48A", True),
+    "ciudad": ("#9CC6E8", "#E7DCCB", True), "naturaleza": ("#A9D8F0", "#B9D98F", True),
+    "espacio": ("#0B1030", "#1D1446", False), "micro": ("#0E2A3A", "#103F45", False),
+    "cuerpo": ("#3A0E14", "#6B1F26", False), "oceano": ("#0E5C86", "#06263F", False),
+    "taller": ("#E8D9C2", "#A88A66", True), "antiguo": ("#E9CFA0", "#9A6B3E", True),
+    "aula": ("#EEF1E6", "#B9C2A8", True),
+    "selva": ("#2E4B33", "#1A2E22", True), "desierto": ("#F6C27A", "#F3E1B8", True),
+    "montana": ("#8FB8DE", "#E3EEF5", True), "habitacion_noche": ("#22304F", "#3A3550", True),
+    "pueblo": ("#A8D3EE", "#EAF1EC", True), "playa": ("#7CC6EE", "#E9F6FB", True),
+}
+PLANOS = ("general", "detalle", "por_dentro", "microscopico", "comparacion", "historia",
+          "linea_tiempo", "diagrama", "antes_despues")
+
+
+def _mezclar_hex(a: str, b: str, k: float) -> str:
+    try:
+        ca = [int(a.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+        cb = [int(b.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    except (ValueError, IndexError):
+        return a
+    return "#" + "".join(f"{round(x + (y - x) * k):02X}" for x, y in zip(ca, cb))
+
+
+def ambiente_de(nombre: str, fondo_pagina: str, guion: dict | None = None) -> dict | None:
+    """Colores de fondo del lugar: primero los del fondo propio del video, si no, los de respaldo."""
+    clave = str(nombre or "").strip().lower()
+    for f in estudio.fondos_del_guion(guion or {}):
+        if f["id"] == clave:
+            cielo = f["cielo"] if len(f["cielo"]) == 2 else ["#BFD4E2", "#E8E2D6"]
+            arriba, abajo = (_mezclar_hex(c, fondo_pagina, 0.22) for c in cielo)
+            return {"ambiente": clave, "suelo": f["suelo"],
+                    "fondo_css": f"linear-gradient(180deg, {arriba} 0%, {abajo} 100%)"}
+    a = AMBIENTES.get(clave)
+    if not a:
+        return None
+    arriba, abajo = (_mezclar_hex(c, fondo_pagina, 0.22) for c in a[:2])
+    return {"ambiente": str(nombre).strip().lower(), "suelo": a[2],
+            "fondo_css": f"linear-gradient(180deg, {arriba} 0%, {abajo} 100%)"}
+
+
+def marcar_viajes(guion: dict, cfg: dict) -> dict:
+    """Decide qué escenas son viajes de explicación (otro lugar o escala, sin cortar el plano):
+    nunca la primera ni la última, ni una con corte, y como mucho viajes_maximos."""
+    maximo = int(cfg["produccion"].get("viajes_maximos", 3) or 0)
+    escenas = guion.get("escenas") or []
+    hechos = 0
+    for i, e in enumerate(escenas):
+        lugar = str(e.get("lugar") or "mundo").strip().lower()
+        e["aparte"] = bool(lugar not in ("", "mundo") and 0 < i < len(escenas) - 1
+                           and not e.get("corte") and hechos < maximo)
+        hechos += e["aparte"]
+    return guion
+
+
 def acabado_de(cfg: dict | None = None) -> dict:
     """Estilo de animación de la página: dibujo (contorno y sombreado de caricatura) o plastilina."""
     estilo = (cfg or {}).get("estilo") or {}
@@ -101,14 +159,39 @@ def armar_plan(cfg, tiempos_variante, nombres, guion, estilo, variante):
     if variante == "B":
         fuentes[0] = guion["gancho_b"]
     escenas = []
+    cortes_max = int(cfg["produccion"].get("cortes_maximos", 0) or 0)  # 0 = siempre un solo plano
+    viajes_max = int(cfg["produccion"].get("viajes_maximos", 3) or 0)
+    fondo_pagina = estilo["colores"].get("fondo", "#FFFFFF")
+    viajes = 0
     for nombre, t, fuente in zip(nombres, tiempos_variante["escenas"], fuentes):
+        # Viaje de explicación: la escena pasa en otro lugar o escala y la cámara viaja sin cortar
+        if "aparte" in fuente:  # ya lo decidió marcar_viajes (igual que lo vio el dibujante)
+            aparte = bool(fuente["aparte"]) and len(escenas) > 0 and viajes < viajes_max
+        else:
+            lugar = str(fuente.get("lugar") or "mundo").strip().lower()
+            ultima = len(escenas) == len(fuentes) - 1
+            aparte = (lugar not in ("", "mundo") and len(escenas) > 0 and not ultima
+                      and viajes < viajes_max and not fuente.get("corte"))
+        viajes += aparte
+        amb = ambiente_de(fuente.get("ambiente"), fondo_pagina, guion) if aparte else None
+        plano = str(fuente.get("plano") or "general").strip().lower()
         escenas.append({"componente": nombre, "inicio": t["inicio"], "duracion": t["duracion"],
                         "palabras": t["palabras"], "rotulo": fuente.get("rotulo", "") or "",
                         "clave": momento_clave(t["palabras"], fuente.get("palabra_clave", "")),
                         "clave_palabra": fuente.get("palabra_clave", "") or "",
                         "camara": estudio.encuadre(len(escenas)),
                         "grafico": grafico_valido(fuente.get("grafico")),
-                        "concepto": (fuente.get("concepto") or "").strip()[:40]})
+                        "concepto": (fuente.get("concepto") or "").strip()[:40],
+                        # Cambio de plano al empezar la escena (nunca en la primera; como mucho 3)
+                        "corte": bool(fuente.get("corte")) and len(escenas) > 0
+                                 and sum(1 for e in escenas if e.get("corte")) < cortes_max,
+                        "aparte": aparte,
+                        "plano": plano if plano in PLANOS else "general",
+                        # zoom: se entra al objeto (por dentro, microscópico); viaje: se va de lado
+                        "transicion": "zoom" if aparte and plano in ("microscopico", "por_dentro", "detalle") else "viaje",
+                        **({"fondo_css": amb["fondo_css"], "ambiente": amb["ambiente"], "suelo": amb["suelo"]} if amb else {}),
+                        # Montaje: tomas cortas dentro de la escena (ritmo medido en Reels virales)
+                        "tomas": montaje.poner_en_tiempo(fuente, t["palabras"], t["duracion"], cfg)})
     return {
         "motor": cfg["produccion"].get("motor", "2d"),
         "audio": tiempos_variante["audio"],
@@ -155,6 +238,13 @@ def grafico_valido(g):
 def preparar_motor(cfg: dict, trabajo) -> None:
     """Comprueba que el 3D se dibuja en esta máquina; si no, sigue en 2D y avisa."""
     p = cfg["produccion"]
+    if p.get("motor") == "lienzo":
+        try:
+            import playwright.sync_api  # noqa: F401  (el lienzo se graba con Chrome sin pantalla)
+            return
+        except ImportError:
+            telegram.aviso_seguro("Falta Playwright para el motor de lienzo; hago este video en 3D.")
+            p["motor"] = "3d"
     if p.get("motor", "2d") == "3d":
         estudio.MOTOR["actual"] = "3d"
         estudio.limpiar_escenas_viejas()
@@ -215,11 +305,16 @@ def tomar_fotos(planes, rutas_plan, trabajo, guion, nombres_por_variante):
 
 
 def _revisar(cfg, claude, planes, rutas_plan, trabajo, guion, todos, codigos, dibujar_una, nota_min, notas):
+    reparar = cfg["claude"].get("reparar_con_claude", False)
     for ronda in range(cfg["claude"]["rondas_revision"] + 1):
         fotos, errores = tomar_fotos(planes, rutas_plan, trabajo, guion, None)
         for nombre, salida in errores.items():
-            print(f"{nombre} falla al renderizar; la reparo.")
-            estudio.reparar(claude, cfg, nombre, salida)
+            if reparar:
+                print(f"{nombre} falla al renderizar; la reparo.")
+                estudio.reparar(claude, cfg, nombre, salida)
+            else:  # ahorro: sin gastar Claude, la escena rota se cambia por la de respaldo
+                print(f"{nombre} falla al renderizar; uso la de respaldo.")
+                estudio.usar_respaldo(nombre)
         if errores:
             estudio.compilar(claude, cfg, todos)
             fotos, errores = tomar_fotos(planes, rutas_plan, trabajo, guion, None)
@@ -227,8 +322,8 @@ def _revisar(cfg, claude, planes, rutas_plan, trabajo, guion, todos, codigos, di
                 estudio.usar_respaldo(nombre)
             if errores:
                 estudio.compilar(claude, cfg, todos)
-        if not fotos:
-            break
+        if not fotos or not cfg["claude"].get("revisor", False):
+            break  # sin revisor: no se gasta Claude mirando fotos ni redibujando
         resultado = revisor.revisar(claude, cfg, guion, fotos)
         notas.clear()
         notas.update({k: v for k, v in resultado.get("escenas", {}).items() if k in todos})
@@ -249,16 +344,39 @@ def _revisar(cfg, claude, planes, rutas_plan, trabajo, guion, todos, codigos, di
 
 def producir():
     cfg = cargar_config()
+    from . import aprendizaje
+    aprendizaje.BANDIDO["activo"] = bool((cfg["produccion"].get("bandido") or {}).get("activo", True))
+    aprendizaje.EXPLORAR["nuevas"] = float((cfg.get("formulas") or {}).get("probar_nuevas", 0.5))
+    render.OPCIONES["volumen_dos_pasadas"] = bool(cfg["produccion"].get("volumen_dos_pasadas", True))
+    from . import autocontrol
+    autocontrol.RITMO.update(cfg["produccion"].get("control_ritmo") or {})
+    try:  # ritmo real de los Reels virales del nicho (se mide una vez por semana)
+        from . import ritmo_viral
+        ritmo_viral.aplicar(cfg)
+    except Exception as e:  # noqa: BLE001
+        print("Ritmo viral no disponible:", str(e)[:200])
     try:  # elegir la voz escuchando (una vez por página; no frena el video si falla)
         from . import voces
         voces.ofrecer_si_toca(cfg)
     except Exception as e:  # noqa: BLE001
         print("No se pudieron ofrecer las voces:", e)
     claude = Claude()
+    try:  # fórmulas ganadoras de otros creadores (se investigan una vez por semana)
+        from . import formulas
+        formulas.investigar(cfg, claude)
+    except Exception as e:  # noqa: BLE001
+        if type(e).__name__ == "LimiteDeSuscripcion":
+            raise
+        print("Fórmulas ganadoras no disponibles:", str(e)[:200])
     id_video = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
     trabajo = SALIDA / id_video
     trabajo.mkdir(parents=True, exist_ok=True)
     sfx.generar()
+    try:  # efectos grabados de Freesound (solo descarga la primera vez)
+        from . import sonidos_freesound
+        sonidos_freesound.preparar(cfg)
+    except Exception as e:  # noqa: BLE001
+        print("Sonidos reales no disponibles:", e)
     from .autocontrol import ESTADO_VIDEO
     ESTADO_VIDEO.update(cobertura_voz=None, respaldos=[])
     preparar_motor(cfg, trabajo)
@@ -323,6 +441,7 @@ def producir():
     else:
         guion = verificar_guion(claude, pulir_gancho(claude, cfg, escribir_guion(claude, cfg, tema, estilo)))
         guion["escenas"] = guion["escenas"][: cfg["produccion"]["escenas_max"]]
+        marcar_viajes(guion, cfg)
         if tema.get("serie"):
             n, total = tema["serie"]["parte"], tema["serie"]["total"]
             if f"parte {n}" not in guion["titulo"].lower():
@@ -338,115 +457,172 @@ def producir():
     except ValueError:
         cfg["produccion"]["velocidad_voz"] = "+18%"
         tiempos = narrar_guion(guion, cfg, trabajo / "voz", PUBLICO)
+    from . import reanudar as _reanudar
+    _reanudar.voz_lista()
     from .voz import AVISOS
     for aviso in AVISOS:
         telegram.aviso_seguro(aviso)
 
-    # 4. Estudio: una escena por llamada
-    n = len(guion["escenas"])
-    nombres_a = [f"Escena{i}" for i in range(n)]
-    hay_b = "B" in tiempos
-    nombres_b = ["EscenaB"] + nombres_a[1:] if hay_b else []
-    todos = nombres_a + (["EscenaB"] if hay_b else [])
+    # 4-6. Motor de lienzo: Claude escribe UN archivo con todo el video y se graba en Chrome
+    motor = cfg["produccion"].get("motor", "lienzo")
+    if motor == "lienzo":
+        from . import lienzo
+        notas, codigos = {}, {}
+        dibujar_una = None
 
-    def datos_escena(nombre):
-        if nombre == "EscenaB":
-            return guion["gancho_b"], tiempos["B"]["escenas"][0], 0
-        i = int(nombre.replace("Escena", ""))
-        return guion["escenas"][i], tiempos["A"]["escenas"][i], i
+        def compilar_seguro():
+            return None
 
-    estudio.limpiar_escenas_viejas()
+        def armar_planes():
+            pl = {"A": armar_plan(cfg, tiempos["A"], [f"Escena{i}" for i in range(len(guion["escenas"]))],
+                                  guion, estilo, "A")}
+            pl["A"]["duracion"] = tiempos["A"]["total"]
+            return pl, {}
 
-    # 4a. Mundo compartido: el lugar y el protagonista que evolucionan en todas las escenas
-    if cfg["produccion"].get("motor") == "3d" and cfg["produccion"].get("mundo_continuo", True):
-        from .claude import LimiteDeSuscripcion as _Limite
-        if avance["escenas"].get("Mundo"):
-            estudio.guardar_mundo(avance["escenas"]["Mundo"])
+        planes, rutas_plan = armar_planes()
+        if avance["escenas"].get("Lienzo"):
+            codigo_video = avance["escenas"]["Lienzo"]
         else:
-            for intento_mundo in range(2):
+            print("Escribiendo el video completo (motor de lienzo)")
+            def _borrador(c):  # si se acaba el límite a mitad de una corrección, no se pierde
+                avance["escenas"]["Lienzo_borrador"] = c
+            codigo_video = lienzo.hacer_codigo(claude, cfg, guion, planes["A"], estilo,
+                                               lienzo.datos_voz(tiempos["A"]),
+                                               guardado=avance["escenas"].get("Lienzo_borrador", ""),
+                                               al_escribir=_borrador)
+            avance["escenas"]["Lienzo"] = codigo_video
+            avance["escenas"].pop("Lienzo_borrador", None)
+
+        def renderizar_todo():
+            crudo = trabajo / "A_crudo.mp4"
+            lienzo.renderizar(codigo_video, tiempos["A"], trabajo, crudo)
+            final = trabajo / "A.mp4"
+            pista = render.elegir_musica(PUBLICO / "musica", len(memoria()))
+            render.preparar_para_facebook(crudo, final, pista, cfg["produccion"].get("volumen_musica", 0.16))
+            return [final]
+
+        videos = renderizar_todo()
+    else:
+        # 4. Estudio: una escena por llamada
+        n = len(guion["escenas"])
+        nombres_a = [f"Escena{i}" for i in range(n)]
+        hay_b = "B" in tiempos
+        nombres_b = ["EscenaB"] + nombres_a[1:] if hay_b else []
+        todos = nombres_a + (["EscenaB"] if hay_b else [])
+
+        def datos_escena(nombre):
+            if nombre == "EscenaB":
+                return guion["gancho_b"], tiempos["B"]["escenas"][0], 0
+            i = int(nombre.replace("Escena", ""))
+            return guion["escenas"][i], tiempos["A"]["escenas"][i], i
+
+        estudio.limpiar_escenas_viejas()
+
+        # 4a. Fondos propios de este video (cada lugar dibujado para su tema; nunca fondos fijos)
+        if cfg["produccion"].get("motor") == "3d":
+            if "Fondos" in avance["escenas"]:
+                estudio.guardar_fondos(avance["escenas"]["Fondos"])
+            else:
                 try:
-                    print("Dibujando el mundo compartido")
-                    avance["escenas"]["Mundo"] = estudio.dibujar_mundo(claude, cfg, guion, estilo)
-                    break
-                except _Limite:
-                    raise
-                except Exception as e:  # noqa: BLE001  (sin mundo, cada escena va por su cuenta)
-                    print(f"No se pudo dibujar el mundo compartido (intento {intento_mundo + 1}):", e)
-                    estudio.MUNDO.update(activo=False, codigo="")
-                    avance["escenas"].pop("Mundo", None)
+                    print("Dibujando los fondos de este video")
+                    avance["escenas"]["Fondos"] = estudio.dibujar_fondos(claude, cfg, guion, estilo)
+                except Exception as e:  # noqa: BLE001  (sin fondos propios se usan los de respaldo)
+                    from .claude import LimiteDeSuscripcion as _L
+                    if isinstance(e, _L):
+                        raise
+                    print("No se pudieron dibujar los fondos propios:", e)
+                    estudio.guardar_fondos("")
 
-    def dibujar_una(nombre, comentarios="", previo="", foto=None):
-        esc, t, i = datos_escena(nombre)
-        guardado = avance["escenas"].get(nombre)
-        if guardado and not comentarios:  # ya se dibujó antes de que se acabara el límite
-            (estudio.ESCENAS / f"{nombre}.tsx").write_text(guardado, encoding="utf-8")
-            return nombre, guardado
-        print("Dibujando", nombre)
-        codigo = estudio.dibujar(claude, cfg, nombre, esc, t, guion, i, estilo,
-                                 comentarios=comentarios, codigo_previo=previo, foto=foto)
-        avance["escenas"][nombre] = codigo
-        return nombre, codigo
+        # 4b. Mundo compartido: el lugar y el protagonista que evolucionan en todas las escenas
+        if cfg["produccion"].get("motor") == "3d" and cfg["produccion"].get("mundo_continuo", True):
+            from .claude import LimiteDeSuscripcion as _Limite
+            if avance["escenas"].get("Mundo"):
+                estudio.guardar_mundo(avance["escenas"]["Mundo"])
+            else:
+                for intento_mundo in range(2):
+                    try:
+                        print("Dibujando el mundo compartido")
+                        avance["escenas"]["Mundo"] = estudio.dibujar_mundo(claude, cfg, guion, estilo)
+                        break
+                    except _Limite:
+                        raise
+                    except Exception as e:  # noqa: BLE001  (sin mundo, cada escena va por su cuenta)
+                        print(f"No se pudo dibujar el mundo compartido (intento {intento_mundo + 1}):", e)
+                        estudio.MUNDO.update(activo=False, codigo="")
+                        avance["escenas"].pop("Mundo", None)
 
-    # Se dibujan varias escenas a la vez para ahorrar tiempo.
-    with ThreadPoolExecutor(max_workers=4) as hilos:
-        codigos = dict(hilos.map(dibujar_una, todos))
-    estudio.escribir_indice(todos)
-    estudio.compilar(claude, cfg, todos)
+        def dibujar_una(nombre, comentarios="", previo="", foto=None):
+            esc, t, i = datos_escena(nombre)
+            guardado = avance["escenas"].get(nombre)
+            if guardado and not comentarios:  # ya se dibujó antes de que se acabara el límite
+                (estudio.ESCENAS / f"{nombre}.tsx").write_text(guardado, encoding="utf-8")
+                return nombre, guardado
+            print("Dibujando", nombre)
+            codigo = estudio.dibujar(claude, cfg, nombre, esc, t, guion, i, estilo,
+                                     comentarios=comentarios, codigo_previo=previo, foto=foto)
+            avance["escenas"][nombre] = codigo
+            return nombre, codigo
 
-    def armar_planes():
-        pl = {"A": armar_plan(cfg, tiempos["A"], nombres_a, guion, estilo, "A")}
-        if hay_b and "B" in tiempos:
-            pl["B"] = armar_plan(cfg, tiempos["B"], nombres_b, guion, estilo, "B")
-        return pl, {v: render.guardar_plan(p, v) for v, p in pl.items()}
+        # Se dibujan varias escenas a la vez para ahorrar tiempo.
+        with ThreadPoolExecutor(max_workers=4) as hilos:
+            codigos = dict(hilos.map(dibujar_una, todos))
+        estudio.escribir_indice(todos)
+        estudio.compilar(claude, cfg, todos)
 
-    planes, rutas_plan = armar_planes()
+        def armar_planes():
+            pl = {"A": armar_plan(cfg, tiempos["A"], nombres_a, guion, estilo, "A")}
+            if hay_b and "B" in tiempos:
+                pl["B"] = armar_plan(cfg, tiempos["B"], nombres_b, guion, estilo, "B")
+            return pl, {v: render.guardar_plan(p, v) for v, p in pl.items()}
 
-    from .claude import LimiteDeSuscripcion
+        planes, rutas_plan = armar_planes()
 
-    def compilar_seguro():
-        """Compila; si ya no queda uso de Claude, cambia por respaldo las escenas que fallen."""
+        from .claude import LimiteDeSuscripcion
+
+        def compilar_seguro():
+            """Compila; si ya no queda uso de Claude, cambia por respaldo las escenas que fallen."""
+            try:
+                estudio.compilar(claude, cfg, todos)
+            except LimiteDeSuscripcion:
+                for _ in range(len(todos)):
+                    ok, salida = render.empaquetar()
+                    culpable = None if ok else render.escena_con_error(salida, estudio.con_mundo(todos))
+                    if ok or not culpable:
+                        return
+                    estudio.usar_respaldo(culpable)
+
+        # 5. Revisor: mira fotogramas reales y pide rehacer lo flojo
+        nota_min = cfg["claude"]["nota_minima"]
+        notas = {}
         try:
-            estudio.compilar(claude, cfg, todos)
+            _revisar(cfg, claude, planes, rutas_plan, trabajo, guion, todos, codigos, dibujar_una, nota_min, notas)
         except LimiteDeSuscripcion:
-            for _ in range(len(todos)):
-                ok, salida = render.empaquetar()
-                culpable = None if ok else render.escena_con_error(salida, estudio.con_mundo(todos))
-                if ok or not culpable:
-                    return
-                estudio.usar_respaldo(culpable)
+            telegram.aviso_seguro("Se acabó el límite de uso de Claude a mitad de la revisión; "
+                                  "termino el video con las escenas que ya están hechas.")
+            compilar_seguro()
 
-    # 5. Revisor: mira fotogramas reales y pide rehacer lo flojo
-    nota_min = cfg["claude"]["nota_minima"]
-    notas = {}
-    try:
-        _revisar(cfg, claude, planes, rutas_plan, trabajo, guion, todos, codigos, dibujar_una, nota_min, notas)
-    except LimiteDeSuscripcion:
-        telegram.aviso_seguro("Se acabó el límite de uso de Claude a mitad de la revisión; "
-                              "termino el video con las escenas que ya están hechas.")
-        compilar_seguro()
-
-    # 6. Render final
-    def renderizar_todo():
-      videos = []
-      for variante, ruta_plan in rutas_plan.items():
-          crudo = trabajo / f"{variante}_crudo.mp4"
-          ok, salida = render.renderizar(ruta_plan, crudo)
-          if not ok:
-              culpable = render.escena_con_error(salida, estudio.con_mundo(todos))
-              if not culpable:
-                  raise RuntimeError("Falló el render:\n" + salida[-2000:])
-              estudio.usar_respaldo(culpable)
-              estudio.compilar(claude, cfg, todos)
+        # 6. Render final
+        def renderizar_todo():
+          videos = []
+          for variante, ruta_plan in rutas_plan.items():
+              crudo = trabajo / f"{variante}_crudo.mp4"
               ok, salida = render.renderizar(ruta_plan, crudo)
               if not ok:
-                  raise RuntimeError("Falló el render:\n" + salida[-2000:])
-          final = trabajo / f"{variante}.mp4"
-          pista = render.elegir_musica(PUBLICO / "musica", len(memoria()))
-          render.preparar_para_facebook(crudo, final, pista, cfg["produccion"].get("volumen_musica", 0.16))
-          videos.append(final)
-      return videos
+                  culpable = render.escena_con_error(salida, estudio.con_mundo(todos))
+                  if not culpable:
+                      raise RuntimeError("Falló el render:\n" + salida[-2000:])
+                  estudio.usar_respaldo(culpable)
+                  estudio.compilar(claude, cfg, todos)
+                  ok, salida = render.renderizar(ruta_plan, crudo)
+                  if not ok:
+                      raise RuntimeError("Falló el render:\n" + salida[-2000:])
+              final = trabajo / f"{variante}.mp4"
+              pista = render.elegir_musica(PUBLICO / "musica", len(memoria()))
+              render.preparar_para_facebook(crudo, final, pista, cfg["produccion"].get("volumen_musica", 0.16))
+              videos.append(final)
+          return videos
 
-    videos = renderizar_todo()
+        videos = renderizar_todo()
 
     # 6b. Control de calidad del video terminado: errores -> reglas para los próximos
     from . import autocontrol
@@ -455,7 +631,8 @@ def producir():
                 for k, e in enumerate(planes["A"]["escenas"])]
 
     control = autocontrol.revisar_video(claude, guion, videos[0], PUBLICO / tiempos["A"]["audio"],
-                                        tiempos["A"]["total"], trabajo, momentos=momentos_voz())
+                                        tiempos["A"]["total"], trabajo, momentos=momentos_voz(),
+                                        mirar=cfg["claude"].get("control_final", False))
     aprendidas = len(control["nuevas"])
 
     # 6c. Arreglo automático: si hay errores graves, se corrige solo, se vuelve a revisar y sigue
@@ -473,7 +650,7 @@ def producir():
         try:
             # Voz: se narra de nuevo (en el segundo intento, con la voz de respaldo)
             if any(g.get("area") == "voz" for g in graves):
-                if intento >= 1:
+                if intento >= 1 and not cfg["produccion"].get("solo_gemini", True):
                     cfg["produccion"]["voz_motor"] = "edge"
                 ESTADO_VIDEO["cobertura_voz"] = None
                 try:
@@ -484,7 +661,7 @@ def producir():
                 planes, rutas_plan = armar_planes()
                 hecho.append("rehice la voz")
             # Imagen: se rehacen las escenas donde se vio el error
-            visuales = [g for g in graves if g.get("area") != "voz"]
+            visuales = [g for g in graves if g.get("area") != "voz"] if dibujar_una else []
             if visuales:
                 por_escena = {}
                 escenas_a = planes["A"]["escenas"]
@@ -515,7 +692,8 @@ def producir():
             videos = renderizar_todo()
             control = autocontrol.revisar_video(claude, guion, videos[0], PUBLICO / tiempos["A"]["audio"],
                                                 tiempos["A"]["total"], trabajo, aprender=False,
-                                                momentos=momentos_voz())
+                                                momentos=momentos_voz(),
+                                                mirar=cfg["claude"].get("control_final", False))
         except LimiteDeSuscripcion:
             print("Se acabó el límite de Claude durante el arreglo.")
             break
@@ -562,6 +740,28 @@ def producir():
     }
     guardar_estado(est)
 
+    if MODO_PRUEBA:
+        # Video de prueba: llega a Telegram y no se publica ni se programa en ninguna página
+        e = estado()
+        e["pendientes"].pop(id_video, None)
+        guardar_estado(e)
+        reanudar.terminar()
+        nota = f" · nota {nota_media}" if isinstance(nota_media, (int, float)) else ""
+        idioma = cfg["canal"].get("idioma", "")
+        telegram.video(videos[0], f"VIDEO DE PRUEBA (no se publica){nota}\n«{guion['titulo']}»"
+                       + (f"\nIdioma: {idioma}" if idioma else ""))
+        from . import gemelo
+        if gemelo.ajustes(cfg) and motor == "lienzo":
+            try:
+                g = gemelo.hacer(claude, cfg, guion, codigo_video, {"id": id_video}, trabajo, None, None,
+                                 publicar_video=False)
+                telegram.video(g["video"], f"VERSIÓN EN EL OTRO IDIOMA ({g['etiqueta']}), de prueba: «{g['titulo']}»")
+            except Exception as e:  # noqa: BLE001
+                if type(e).__name__ == "LimiteDeSuscripcion":
+                    raise
+                telegram.aviso_seguro(f"La versión en el otro idioma de la prueba falló: {str(e)[:400]}")
+        return
+
     # Un video roto (escenas vacías, nota muy baja) no se publica nunca: se descarta y se hace otro.
     piso = cfg["claude"].get("nota_para_descartar", 4)
     if not cfg["aprobacion"]["activa"] and isinstance(nota_media, (int, float)) and nota_media < piso:
@@ -602,6 +802,17 @@ def producir():
         # El horario que le tocaba a esta producción (según cuándo empezó). Si ya pasó (por ejemplo,
         # porque se esperó a que se renovara el límite de Claude), se publica en el momento.
         cuando = horarios.proximo(cfg, reanudar.inicio())
+        # Versión gemela en otro idioma: decide qué idioma sale primero (se alterna)
+        from . import gemelo
+        plan_gemelo = None
+        if gemelo.ajustes(cfg) and motor == "lienzo":
+            try:
+                plan_gemelo = gemelo.planear(cfg, cuando, reanudar.inicio())
+                cuando = plan_gemelo["cuando"]
+            except Exception as e:  # noqa: BLE001
+                print("No se pudo planear la versión gemela:", e)
+                plan_gemelo = None
+        info_gemelo = {**estado()["pendientes"][id_video], "id": id_video}
         if cuando <= datetime.now(timezone.utc) + timedelta(minutes=12):
             cuando = None
         try:
@@ -625,17 +836,28 @@ def producir():
             aviso = f"Publicado ya (su horario ya había pasado): «{guion['titulo']}»"
         else:
             aviso = f"Publicado ya (Facebook no aceptó programarlo): «{guion['titulo']}»"
-        nota = f"\nNota del revisor: {nota_media}" + (f" · {revisor.ULTIMO_COMENTARIO}" if revisor.ULTIMO_COMENTARIO else "")
+        nota = ((f"\nNota del revisor: {nota_media}" if nota_media is not None else "")
+                + (f" · {revisor.ULTIMO_COMENTARIO}" if revisor.ULTIMO_COMENTARIO else ""))
         telegram.video(videos[0], aviso)
         telegram.mensaje(aviso + nota + "\nSi no te gusta, puedes cancelarlo:",
                          [[{"text": "Cancelar publicación", "callback_data": f"borrar:{video_fb}"}]])
+        if plan_gemelo:
+            pagina_g = gemelo.ajustes(cfg)["pagina"]
+            try:
+                print(f"Haciendo la versión gemela para la página {pagina_g}")
+                gemelo.hacer(claude, cfg, guion, codigo_video, info_gemelo, trabajo, cuando,
+                             plan_gemelo["cuando_gemelo"])
+            except Exception as e:  # noqa: BLE001
+                traceback.print_exc()
+                telegram.aviso_seguro(f"No pude hacer la versión gemela para {pagina_g}: {str(e)[:300]}. "
+                                      "El video original sí quedó publicado.")
         return
 
     reanudar.terminar()
     subir_pendiente(id_video, videos, guion["titulo"])
     cambios = guion.get("verificacion", {}).get("cambios", [])
     resumen = (f"Nuevo video: «{guion['titulo']}»\nTema: {tema['tema']}\n"
-               f"Nota del revisor: {nota_media}\n"
+               + (f"Nota del revisor: {nota_media}\n" if nota_media is not None else "")
                + (f"Opinión del revisor: {revisor.ULTIMO_COMENTARIO}\n" if revisor.ULTIMO_COMENTARIO else "")
                + 
                f"Verificación de datos: {guion.get('verificacion', {}).get('confianza', 'sin dato')}"
@@ -752,7 +974,7 @@ def _lista_turnos(cfg: dict) -> list[tuple[str, str]]:
         turnos = [{"hora": h, "canal": config.PRINCIPAL} for h in horas]
     disponibles = set(config.canales())
     lista = [(t["hora"], t.get("canal", config.PRINCIPAL)) for t in turnos]
-    lista = [(h, c) for h, c in lista if c in disponibles and config.canal_listo(c)]
+    lista = [(h, c) for h, c in lista if c in disponibles and config.canal_listo(c) and config.produce_propios(c)]
     return lista or [(t["hora"], config.PRINCIPAL) for t in turnos]
 
 
@@ -859,7 +1081,7 @@ def _esperar_trabajo(esperar, arranque: float, tope: float, necesita: float, cfg
     if medias:
         return medias
     maximo = int(cfg["produccion"].get("cola_maxima", 5))
-    paginas = [c for c in config.canales() if config.canal_listo(c)]
+    paginas = [c for c in config.canales() if config.canal_listo(c) and config.produce_propios(c)] or [config.PRINCIPAL]
     ahora = datetime.now(timezone.utc)
     colas = {c: _cola(c, ahora) for c in paginas}
     canal = min(paginas, key=lambda c: (len(colas[c]), paginas.index(c)))
@@ -916,6 +1138,33 @@ def _esperar_renovacion(esperar, arranque: float, tope: float, necesita: float) 
     return False
 
 
+MODO_PRUEBA = os.environ.get("MODO_PRUEBA", "").strip() == "1"
+
+
+def ejecutar_prueba():
+    """Un solo video de la página pedida (o la principal), directo a Telegram, sin publicar.
+    No toca la cadena de turnos ni lanza otras tareas."""
+    global INICIO
+    from .claude import LimiteDeSuscripcion
+    pedida = os.environ.get("PAGINA_PRUEBA", "").strip()
+    canal = pedida if pedida in config.canales() else config.PRINCIPAL
+    if pedida and pedida != canal:
+        telegram.aviso_seguro(f"No conozco la página «{pedida}»; hago la prueba con la principal. "
+                              f"Páginas: {', '.join(config.canales())}")
+    config.usar_canal(canal)
+    print(f"Video de prueba · página {canal}")
+    telegram.aviso_seguro(f"Empecé un video de prueba ({canal}). Te llega aquí cuando esté; no se publica.")
+    INICIO = time.monotonic()
+    try:
+        producir()
+    except LimiteDeSuscripcion:
+        telegram.aviso_seguro("Se acabó el límite de Claude antes de terminar la prueba. Lánzala de nuevo "
+                              "cuando se renueve.")
+    except Exception as e:  # noqa: BLE001
+        telegram.aviso_seguro(f"La prueba falló: {str(e)[:500]}")
+        raise
+
+
 def ejecutar(esperar=time.sleep):
     """El bot trabaja solo, siempre, en cadena, para todas sus páginas:
     1. Si el límite de Claude está agotado, espera a que se renueve.
@@ -928,7 +1177,16 @@ def ejecutar(esperar=time.sleep):
     from .claude import LimiteDeSuscripcion
     from . import reanudar
     from .memoria import cadena, guardar_cadena
+    try:  # una página que cambió de nicho empieza con datos limpios
+        config.migrar_nicho()
+    except Exception as e:  # noqa: BLE001
+        print("No pude revisar los cambios de nicho:", e)
     cfg = cargar_config(config.PRINCIPAL)
+    if MODO_PRUEBA:
+        return ejecutar_prueba()
+    if cfg["produccion"].get("pausado"):
+        print("El bot está en pausa (produccion.pausado: true): no hago videos en los turnos.")
+        return
     arranque = time.monotonic()
     # Lo que dura como máximo la tarea de GitHub (lo fija bot.yml; 175 si es el bot.yml viejo de 180 min)
     tope = float(os.environ.get("MINUTOS_TAREA", "175"))
@@ -952,6 +1210,19 @@ def ejecutar(esperar=time.sleep):
         INICIO = time.monotonic()  # el tiempo para terminar el video cuenta desde ahora
         try:
             producir()
+        except VozPendiente as e:
+            # Nunca se publica con otra voz: el video espera y se vuelve a intentar con Gemini
+            cuando, fallos = reanudar.guardar_por_voz()
+            hora = cuando.astimezone(timezone(timedelta(hours=-4))).strftime("%I:%M %p").lstrip("0")
+            c = cadena()
+            if fallos == 1 or fallos % 4 == 0 or not reanudar.EN_CURSO.exists():
+                telegram.aviso_seguro(
+                    f"La voz de Gemini no salió ({str(e)[:200]}). No publico con otra voz: "
+                    + ("guardé el video y " if reanudar.EN_CURSO.exists() else "descarté ese guion y ")
+                    + f"vuelvo a intentarlo a las {hora} (hora de RD).")
+            if vuelta == 4 or not _esperar_renovacion(esperar, arranque, tope, necesita):
+                return
+            continue
         except LimiteDeSuscripcion as e:
             cuando = reanudar.guardar_por_limite(str(e))
             hora = cuando.astimezone(timezone(timedelta(hours=-4))).strftime("%I:%M %p").lstrip("0")

@@ -1,0 +1,170 @@
+# PÁGINA PRINCIPAL: "¿Qué pasaría si…?" en español (nicho 1, investigación de diciembre de 2026).
+# Lo que no está aquí se toma de config.yaml. Usa los secretos META_PAGE_ID y META_PAGE_TOKEN.
+# Su versión en inglés sale en la página canales/whatif.yaml (al día siguiente, alternando).
+#
+# Por qué este nicho: las búsquedas de "what if animation" pasan de 240 000 al mes y subieron varios
+# cientos por ciento a finales de 2026; el canal "Qué pasaría si – What If Español" tiene más de
+# 3 millones de suscriptores; el formato en segunda persona provoca comentarios ("¿qué harías tú?").
+
+canal:
+  etiqueta: "Qué Pasaría Si (ES)"
+  nicho_id: "que-pasaria-si"
+  formato: "explicativo"
+  rol: "escenarios «¿qué pasaría si…?» en segunda persona: supervivencia, ciencia y situaciones imposibles explicadas con datos reales"
+  nicho: "¿Qué pasaría si…? en segunda persona: supervivencia, ciencia y situaciones imposibles, con datos reales"
+  nombre: "¿Qué pasaría si…?"
+  idioma: "español latino neutro, cercano y con energía, hablándole de tú al espectador"
+  publico: "jóvenes y adultos de 16 a 45 años en Latinoamérica y los hispanos de Estados Unidos y España"
+  ejemplo_tema: >-
+    "¿qué pasaría si te quedaras atrapado en la Luna con 1 hora de oxígeno?" en vez de "datos de la Luna"
+  subtemas:
+    - "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)"
+    - "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)"
+    - "tú con un cambio imposible (del tamaño de una hormiga, sin gravedad, en otra época)"
+    - "el mundo sin algo cotidiano (sin internet, sin electricidad, sin fricción) durante un tiempo"
+    - "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)"
+    - "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)"
+    - "animales y naturaleza vistos desde tu lugar (si tuvieras la fuerza de una hormiga, la vista de un águila)"
+  prohibidos:
+    - "consejos médicos, dosis o tratamientos"
+    - "política partidista"
+    - "religión"
+    - "salud: lo que es bueno o malo para el cuerpo, comida y bacterias, dietas, enfermedades, riesgos"
+    - "dinero: precios, ofertas, compras, inflación, intereses, inversiones, bolsa, criptomonedas"
+    - "muertes mostradas, sangre, heridas, violencia contra personas o animales, gore"
+    - "tragedias reales con víctimas"
+  tendencias:
+    activo: false   # escenarios atemporales: no dependen de lo que está en tendencia hoy
+  referencias:
+    busquedas: ["qué pasaría si shorts", "qué harías si shorts animación", "sobrevivirías shorts", "y si de repente shorts"]
+  receta:
+    - "Gancho de UNA línea en segunda persona y sin introducción: «¿Qué pasaría si mañana despertaras en la Luna con una hora de oxígeno?»."
+    - "Las reglas en una frase: qué tienes, qué te falta y cuánto tienes que aguantar."
+    - "Escala la tensión en 3 a 6 golpes: primero la necesidad, luego la amenaza, luego el giro."
+    - "Momentos de elección: dos opciones dichas en voz alta y en pantalla, con una pausa corta («¿Sales o te quedas?»)."
+    - "El desenlace se apoya en un dato REAL verificado (física, biología de animales, historia), nunca inventado."
+    - "Cierra con una pregunta directa para los comentarios («¿Tú qué habrías elegido?»)."
+  guia:
+    emocion_objetivo: 'tensión y curiosidad de «¿y yo qué haría?», con el alivio de entender qué pasaría de verdad'
+    temas_virales:
+    - supervivencia con un límite claro (tiempo, oxígeno, agua, temperatura)
+    - catástrofes del planeta o del espacio explicadas con física real
+    - cambios imposibles en ti (tamaño, fuerza, época) con consecuencias sorprendentes
+    - el mundo sin algo cotidiano durante un tiempo concreto
+    temas_flojos:
+    - escenarios sin reglas ni límite (no hay tensión)
+    - especulación sin un solo dato real
+    - listas de 'qué pasaría si' sin una historia
+    gancho:
+    - la primera frase es la pregunta en segunda persona con un detalle concreto (lugar, tiempo, número)
+    - en el primer segundo ya estás en la situación (el personaje «tú» en el lugar)
+    - nada de presentación ni «hoy veremos»
+    retencion:
+    - 'cuenta atrás visible (oxígeno, tiempo, temperatura) que baja durante el video'
+    - 'cada golpe empeora la situación: necesidad, amenaza, giro'
+    - 'las elecciones se muestran como dos tarjetas grandes; el espectador elige antes de que se diga'
+    - 'el dato real del final es el pago: lo que de verdad pasaría'
+    ritmo: 'rápido y con tensión: un cambio visual cada 1,5 a 2,5 segundos, frases cortas, pausa breve en cada elección'
+    evitar:
+    - mostrar muertes, sangre o heridas (si algo sale mal, se dice y se corta a negro o al dato)
+    - datos inventados o exagerados
+    - finales sin respuesta
+    estilos_por_tema:
+      supervivencia: el personaje «tú» en el lugar extremo, con un indicador grande (oxígeno, agua, frío) que baja
+      planeta: la Tierra o el cielo en corte o desde el espacio, con flechas de fuerzas y un mapa real
+      escala: el personaje junto a objetos conocidos para mostrar el tamaño; zoom que cambia de escala
+      eleccion: dos tarjetas grandes lado a lado con la opción A y la B; la elegida se ilumina
+  pesos_virales:
+    curiosidad: 3
+    emocion: 3
+    compartir: 2
+    utilidad: 0
+    universal: 2
+    visual: 3
+    verificable: 2
+    probado: 4
+
+produccion:
+  palabras_por_segundo: 2.7
+  duracion_min: 40
+  duracion_max: 65
+  escenas_min: 12
+  escenas_max: 18
+  voz: "es-MX-JorgeNeural"   # voz de respaldo (Edge)
+  velocidad_voz: "+6%"
+  voz_marca:
+    activa: true
+    nombre: "Narrador Qué Pasaría Si"
+    genero: "male"
+    tono: "medium"
+    idioma: "es-419"
+    acento: "Latin American neutral Spanish, no strong regional accent"
+    persona: "Energetic storyteller in his late twenties who talks directly to the viewer"
+    contexto: "Narration for short viral 'what if' videos told in second person"
+    elegir_escuchando: false
+    descripcion: >
+      An energetic, clear and confident male narrator in his late twenties speaking neutral Latin
+      American Spanish, talking directly to the viewer ("tú"). Gripping and slightly urgent, like
+      narrating a survival challenge as it happens, with a natural smile in the calm moments.
+      Medium pitch, crisp diction, quick pace in tense moments and a short pause before each
+      choice and before the final reveal. Never shouting, never theatrical.
+  estilo_voz_gemini: >
+    Narra como un creador viral de videos «¿qué pasaría si…?» en español latinoamericano neutro,
+    hablándole de tú al espectador: con energía y tensión, como si la situación estuviera pasando
+    ahora. Haz una pausa breve antes de cada elección y antes del dato final. Lee exactamente este
+    texto, sin añadir ni quitar palabras:
+
+estilo:
+  acabado: "dibujo"
+  descripcion_3d: >
+    Estilo de marca de la página: animación 2D ilustrada y vibrante, con contorno negro y sombreado
+    de caricatura, como los mejores «what if» animados. El protagonista es «TÚ»: una figura 2D simple
+    y expresiva sin rasgos realistas, siempre del mismo color fuerte (naranja), grande en pantalla.
+    El lugar cambia con cada escenario (la Luna, una isla, el fondo del mar, una ciudad sin luz) y
+    se dibuja rico y detallado. Indicadores grandes (oxígeno, tiempo, temperatura) que bajan, mapas
+    reales, flechas de fuerzas, escalas con objetos conocidos. Las elecciones son dos tarjetas grandes.
+    Cámara cercana y en movimiento, cortes rápidos. Sin emojis, sin sangre ni heridas.
+  escenarios:
+    cielo:    {fondo: "#1F3B73", suelo: "#2F6B3A", foco: "#FFF1C9", tinta: "#FFFFFF",
+               degradado: "linear-gradient(180deg, #13244D 0%, #1F3B73 45%, #3E6FB0 85%, #7FB2E5 100%)"}
+    exterior: {fondo: "#F2E6CF", suelo: "#C9A66B", foco: "#FFF6DD", tinta: "#1B1B1F",
+               degradado: "linear-gradient(180deg, #8FD3F4 0%, #C7ECFA 55%, #F2E6CF 100%)"}
+    interior: {fondo: "#22252E", suelo: "#33363F", foco: "#FFE3A8", tinta: "#F4F1EA",
+               degradado: "radial-gradient(ellipse 70% 55% at 50% 35%, #3B3F4C 0%, #22252E 60%, #121318 100%)"}
+    estudio:  {fondo: "#1A1C24", suelo: "#262934", foco: "#FFE3A8", tinta: "#F4F1EA"}
+  guia_escenas: >
+    Esta página cuenta escenarios «¿QUÉ PASARÍA SI…?» en segunda persona. El protagonista es «TÚ»:
+    una figura 2D sin rasgos realistas (Persona2D) siempre en naranja (acentos[0]), grande y expresiva.
+    Lo que está en juego se ve con indicadores grandes que bajan (oxígeno, tiempo, temperatura, agua).
+    Las elecciones son DOS tarjetas grandes lado a lado (A y B) y la elegida se ilumina. Si el escenario
+    ocurre en un lugar real, usa el mapa real (mapa) o la Tierra desde el espacio. Los datos reales van
+    en carteles grandes. Nada de sangre, heridas ni muertes mostradas: si algo sale mal, corte a negro
+    o al dato.
+  paletas_3d:
+    marca: ["#14161D", "#F4F1EA", "#FF7A1A", "#8C93A6", "#3FC1FF", "#FFD23F", "#1E2029"]
+
+ganchos:
+  tipos:
+    - "pregunta en segunda persona con límite («¿Qué pasaría si tuvieras 60 segundos para salir de aquí?»)"
+    - "despiertas en un lugar imposible («Despiertas y estás en la Luna. Tienes una hora de oxígeno»)"
+    - "cambio imposible en ti («Mañana amaneces del tamaño de una hormiga»)"
+    - "el mundo cambia de golpe («La Tierra deja de girar. Durante un segundo»)"
+    - "elige ya («Dos puertas. Una te salva. Tienes 10 segundos»)"
+    - "reto de supervivencia con número («Sobrevive 7 días en esta isla con solo 3 objetos»)"
+  estructuras:
+    - "SOBREVIVE: tú en un lugar extremo con un límite claro; reglas, tres golpes que empeoran todo, dos elecciones dichas en voz alta y el desenlace con un dato real; cierra preguntando qué habrías elegido"
+    - "EL PLANETA CAMBIA: algo imposible le pasa a la Tierra o al cielo; qué notas en el primer segundo, en la primera hora y al día siguiente, cada paso con física real, y el giro final"
+    - "TÚ, PERO DISTINTO: un cambio imposible en ti (tamaño, fuerza, época); lo bueno, lo malo y lo que nadie piensa, con escalas y objetos conocidos"
+    - "UN DÍA SIN: el mundo pierde algo cotidiano durante un tiempo concreto; hora a hora qué deja de funcionar y el dato real que lo explica"
+    - "ELIGE: dos opciones extremas lado a lado; cada una se juega hasta el final con datos reales y el espectador decide en los comentarios"
+
+publicacion:
+  horarios: ["19:00"]   # 17:00 en México, 18:00 en Colombia: hora de pantalla larga
+  hashtags: ["#quepasariasi", "#curiosidades", "#ciencia", "#sabiasque"]
+
+gemelo:
+  activo: true
+  pagina: "whatif"
+  orden: "alternar"
+  variar: true
+  giro_color: 14

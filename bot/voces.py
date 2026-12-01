@@ -16,6 +16,8 @@ from . import config, telegram
 
 FRASE = ("¿Sabías que tu pan se pone duro por culpa del agua, y no del aire? Parece raro, lo sé. "
          "Pero mira lo que pasa por dentro… y al final te vas a reír de lo simple que era.")
+FRASE_EN = ("Did you know your bread goes hard because of water, not air? Sounds strange, I know. "
+            "But look at what happens inside… and by the end you'll laugh at how simple it was.")
 
 # Indicaciones para que suene a persona y no a locutora
 _HUMANA = ("Sounds like a real person talking to a friend, not an announcer or a voice assistant: "
@@ -80,7 +82,9 @@ def _decir(cfg: dict, voz: dict, destino: Path) -> Path:
     """Dice la frase de prueba con una voz concreta y la guarda como WAV."""
     from .voz_gemini import URL, _clave
     p = cfg["produccion"]
-    cuerpo = {"contents": [{"parts": [{"text": FRASE}]}],
+    frase = (cfg["produccion"].get("frase_prueba_voz")
+             or (FRASE_EN if config.codigo_idioma(cfg) == "en" else FRASE))
+    cuerpo = {"contents": [{"parts": [{"text": frase}]}],
               "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": voz}}}
     ultimo = ""
     for modelo in p.get("modelos_voz_gemini", ["gemini-2.5-flash-preview-tts"]):

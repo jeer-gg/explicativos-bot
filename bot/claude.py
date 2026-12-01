@@ -179,7 +179,7 @@ def extraer_json(texto: str) -> dict:
 
 
 def extraer_codigo(texto: str) -> str:
-    bloque = re.search(r"```(?:tsx|typescript|ts|jsx)?\s*\n(.*?)```", texto, re.S)
+    bloque = re.search(r"```(?:tsx|typescript|ts|jsx|javascript|js)?\s*\n(.*?)```", texto, re.S)
     return (bloque.group(1) if bloque else texto).strip() + "\n"
 
 

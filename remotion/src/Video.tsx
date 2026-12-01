@@ -6,6 +6,7 @@ import {fuente} from './fuente';
 import {ANCHO, ALTO, EscenaRespaldo, Palabra, Paleta} from './lib';
 import {ESCENAS} from './escenas';
 import {Subtitulos} from './Subtitulos';
+import type {Toma} from './Insertos';
 
 const {fontFamily} = fuente;
 
@@ -18,6 +19,14 @@ export type EscenaPlan = {
   clave?: number | null; // segundo (dentro de la escena) de la palabra clave
   clave_palabra?: string;
   camara?: string;
+  corte?: boolean; // la escena empieza con un cambio de plano (corte seco con un destello)
+  aparte?: boolean; // viaje de explicación: otro lugar o escala, la cámara llega sin cortar
+  plano?: string; // general | detalle | por_dentro | microscopico | comparacion | historia | ...
+  transicion?: 'viaje' | 'zoom'; // cómo llega la cámara a un viaje (de lado o entrando al objeto)
+  fondo_css?: string; // fondo propio del ambiente de esta escena
+  ambiente?: string;
+  suelo?: boolean; // false: el ambiente no tiene suelo (espacio, micro, cuerpo, océano)
+  tomas?: Toma[]; // montaje: tomas cortas dentro de la escena (inicio en segundos, relativo a la escena)
   grafico?: Grafico | null;
   concepto?: string; // frase de 1 a 4 palabras que se dice en la voz y aparece grande arriba
 };

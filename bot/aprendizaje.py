@@ -49,22 +49,95 @@ def con_datos(minimo_horas: int = 20) -> list:
     return salida
 
 
+BANDIDO = {"activo": True}
+EXPLORAR = {"nuevas": 0.5}  # cuánto se prueban las opciones sin datos frente a una normal (config)  # producir.py lo apaga si config dice produccion.bandido.activo: false
+
+
+def _items_gemela() -> list:
+    """Videos con datos de la página gemela (la versión en el otro idioma del mismo video). Cuentan
+    para aprender qué fórmula y qué gancho rinden: es el mismo video, otro público."""
+    try:
+        from . import config, gemelo
+        g = gemelo.ajustes(config.cargar_config())
+        if not g:
+            return []
+        with gemelo.en_pagina(g["pagina"]):
+            return con_datos()
+    except Exception as e:  # noqa: BLE001
+        print("Aprendizaje: no pude leer la página gemela:", str(e)[:120])
+        return []
+
+
+def observaciones(campo: str) -> list[tuple[str, float]]:
+    """(opción, rendimiento) de cada video con datos, de esta página y de su gemela. El rendimiento
+    se mide contra lo normal de SU página (1.0 = un video promedio de esa página), así se pueden
+    juntar páginas de distinto tamaño."""
+    salida = []
+    for items in (con_datos(), _items_gemela()):
+        if len(items) < 3:
+            continue
+        mediana = statistics.median(vistas(m) for m in items) or 1
+        general = statistics.mean(puntaje(m, mediana) for m in items) or 1
+        for m in items:
+            clave = str(m.get(campo, "")).split(":")[0].strip()
+            if clave:
+                salida.append((clave, puntaje(m, mediana) / general))
+    return salida
+
+
+def rendimiento_por(campo: str) -> dict:
+    """{opción: {"videos": n, "veces": rendimiento medio}} con los datos de las dos páginas."""
+    grupos: dict = {}
+    for clave, r in observaciones(campo):
+        grupos.setdefault(clave, []).append(r)
+    return {k: {"videos": len(v), "veces": round(statistics.mean(v), 2)} for k, v in grupos.items()}
+
+
+def _pesos_bandido(opciones: list[str], campo: str, obs: list):
+    """Thompson Sampling con MABWiser: cada opción es un "brazo"; un video cuenta como acierto si
+    rindió más que el promedio de su página. Las opciones con pocos datos siguen saliendo (el
+    algoritmo explora), y las que aciertan seguido salen cada vez más."""
+    from mabwiser.mab import MAB, LearningPolicy
+    claves = [o.split(":")[0].strip() for o in opciones]
+    brazos = list(dict.fromkeys(claves))
+    decisiones = [c for c, _ in obs if c in brazos]
+    premios = [1 if r >= 1.0 else 0 for c, r in obs if c in brazos]
+    if len(decisiones) < 3:
+        return None
+    mab = MAB(arms=brazos, learning_policy=LearningPolicy.ThompsonSampling())
+    mab.fit(decisions=decisiones, rewards=premios)
+    esperado = mab.predict_expectations()
+    if isinstance(esperado, list):
+        esperado = esperado[0]
+    # Del muestreo sale una probabilidad de acierto por opción; se pasa a pesos de 0.2 a 3. Las
+    # opciones que aún no tienen videos se siguen probando, pero menos que las que ya ganan.
+    con_videos = set(decisiones)
+    return [max(0.2, min(3.0, 2 * float(esperado.get(c, 0.5)))) * (1.0 if c in con_videos else EXPLORAR["nuevas"])
+            for c in claves]
+
+
 def pesos(opciones: list[str], campo: str, minimo_por_opcion: int = 2) -> list[float]:
-    """Peso de cada opción según su rendimiento medio. Las que tienen pocos datos quedan en 1
-    (neutras) y ninguna baja de 0.35, para seguir explorando."""
-    items = con_datos()
-    if len(items) < 6:
+    """Peso de cada opción según su rendimiento (en esta página y en su gemela). Las que tienen
+    pocos datos quedan en 1 (neutras) y ninguna baja de 0.35, para seguir explorando. Con MABWiser
+    instalado se usa Thompson Sampling; si falla, el cálculo de siempre."""
+    obs = observaciones(campo)
+    if len(obs) < 6:
         return [1.0] * len(opciones)
-    mediana = statistics.median(vistas(m) for m in items) or 1
-    general = statistics.mean(puntaje(m, mediana) for m in items) or 1
+    if BANDIDO.get("activo"):
+        try:
+            r = _pesos_bandido(opciones, campo, obs)
+            if r:
+                return r
+        except Exception as e:  # noqa: BLE001
+            print("MABWiser no disponible o falló; uso los pesos de siempre:", e)
     resultado = []
     for o in opciones:
-        clave = o.split(":")[0]
-        propios = [puntaje(m, mediana) for m in items if str(m.get(campo, "")).split(":")[0] == clave]
+        clave = o.split(":")[0].strip()
+        propios = [r for c, r in obs if c == clave]
         if len(propios) < minimo_por_opcion:
             resultado.append(1.0)
         else:
-            resultado.append(max(0.35, min(3.0, statistics.mean(propios) / general)))
+            resultado.append(max(0.35, min(3.0, statistics.mean(propios))))
     return resultado
 
 
@@ -130,7 +203,10 @@ Devuelve JSON: {{"lecciones": ["..."], "resumen": "2 frases para el dueño de la
                          "lecciones": [str(x) for x in res.get("lecciones", [])][:8]})
     try:
         from . import telegram
+        from . import formulas
+        ranking = formulas.informe(cfg)
         telegram.aviso_seguro("Lo que el bot aprendió esta semana:\n" + res.get("resumen", "") + "\n\n"
-                              + "\n".join(f"- {x}" for x in res.get("lecciones", [])[:8]))
+                              + "\n".join(f"- {x}" for x in res.get("lecciones", [])[:8])
+                              + (f"\n\n{ranking}" if ranking else ""))
     except Exception:  # noqa: BLE001
         pass

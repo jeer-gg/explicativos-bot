@@ -22,6 +22,8 @@ canal:
     - "experimentos científicos extraños que de verdad se hicieron"
     - "secretos y enigmas de la historia que se descubrieron mucho después"
     - "curiosidades extremas de la naturaleza y el espacio"
+  referencias:
+    busquedas: ["historia real increíble shorts", "misterio sin resolver shorts", "la historia que nadie te contó shorts"]
   tendencias:
     activo: false   # las historias no dependen de lo que está en tendencia hoy
 
@@ -76,6 +78,12 @@ canal:
     visual: 2
     verificable: 3
 produccion:
+  montaje:
+    activo: true
+    toma_min: 2.0
+    toma_max: 4.5
+    toma_objetivo: 3.2
+  cortes_maximos: 4          # historias: un solo plano o cortes (lugar, época, recuerdo) si la historia lo pide
   palabras_por_segundo: 2.4   # ritmo de la voz en esta página
   duracion_min: 45
   duracion_max: 80

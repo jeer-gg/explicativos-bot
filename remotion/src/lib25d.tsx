@@ -19,6 +19,20 @@
 // - <Recorte dibujo="nombre" ancho alto posicion opciones={{pose, nivel, fuerza, color}} frame fps /> (genérico)
 // - <Sombra posicion={[x,0,z]} radio={1} /> sombra suave en el suelo debajo de cada cosa apoyada.
 // - <Habitacion /> pared con luz de ventana y piso de madera (para escenas de interior).
+// - <Personaje expresion="feliz|serio|sorprendido|triste|enojado|pensativo|asustado|aburrido|picaro"
+//     pose="parado|camina|senala|saluda|celular|brazos_cruzados|piensa|manos_cadera" pelo="puntas|corto|largo|cola|rizado|mono|calvo|gorra"
+//     colorPelo piel ropa pantalon accesorio="lentes|barba|bigote|casco|sombrero" habla={true mientras habla}
+//     mira={-1..1} alto={1.7} posicion={[x,0,z]} espejo? frame fps />
+//     personaje de caricatura CON CARA (cabeza grande, ojos y cejas que actúan). Los pies en posicion.
+//     Usa SIEMPRE los rasgos del REPARTO del video (mismo peinado y colores en todas las escenas) y
+//     cambia la expresión según la emoción de la toma. Ponle <Sombra> debajo.
+// - <Decorado tema="id de uno de los FONDOS de este video (te los digo en el pedido)"
+//     ancho={10} alto={7} posicion={[0,0,0]} frame fps />  el FONDO de un lugar en 3 capas (lejos, medio y
+//     partículas lentas con parallax). Va detrás de la acción (ocupa de z=-4 a z=-1.2). Úsalo en cada
+//     viaje de explicación y siempre que el lugar necesite sentirse real.
+// - <Lupa punto={[x,y,z]} posicion={[x,y,z]} radio={0.6} aparece={0..1} color? frame fps>detalle ampliado</Lupa>
+//     círculo de aumento con línea hasta el punto que amplía; los hijos se dibujan dentro del círculo
+//     (centrados en 0,0 y más pequeños que el radio).
 //
 // 3D (sombreado de caricatura con contorno, listas y bien formadas):
 // - <Inodoro corte={0..1 quita el frente del tanque} tapa={0..1 levanta la tapa} nivel={0..1} fuga={0..1}
@@ -36,6 +50,8 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {COLORES_BASE, Colores, DIBUJOS, NombreDibujo, Opc} from './dibujos2d';
 import {ASPECTO, Mat, Pieza, V3} from './lib3d';
+import {SIN_SUELO, TEMAS_DECORADO, TemaDecorado, decoradoLejos, decoradoMedio, decoradoParticulas} from './decorados2d';
+import {FONDOS} from './escenas/Fondos';
 
 /** Lo fija el video según la página: colores del 2D, contorno y colores de la habitación. */
 export const ESTILO25D: {colores: Colores; contorno: boolean; pared: string; piso: string; luz: string} = {
@@ -460,3 +476,132 @@ export const Cajon: React.FC<{abierto?: number; color?: string; ancho?: number; 
     </group>
   );
 };
+
+
+// ---------- fondos de lugar y lupa ----------
+const useLienzo = (ancho: number, alto: number, resolucion: number) =>
+  useMemo(() => {
+    const c = document.createElement('canvas');
+    c.width = resolucion;
+    c.height = Math.round((resolucion * alto) / ancho);
+    const textura = new THREE.CanvasTexture(c);
+    textura.colorSpace = THREE.SRGBColorSpace;
+    textura.anisotropy = 4;
+    return {c, textura, pintado: ''};
+  }, [ancho, alto, resolucion]);
+
+/** El fondo de un lugar: tres capas a distinta profundidad para que la cámara sienta el espacio. */
+export const Decorado: React.FC<{tema: TemaDecorado | string; ancho?: number; alto?: number; posicion?: V3; frame: number; fps: number; opacidad?: number}> = ({
+  tema, ancho = 10, alto = 7, posicion = [0, 0, 0], frame, fps, opacidad = 1,
+}) => {
+  // Primero el fondo dibujado para ESTE video; si no existe o falla, uno de respaldo
+  const propio = (FONDOS as any)?.[tema as string];
+  const t = (TEMAS_DECORADO.includes(tema as TemaDecorado) ? tema : 'laboratorio') as TemaDecorado;
+  const capa = (nombre: 'lejos' | 'medio', x: CanvasRenderingContext2D, w: number, h: number) => {
+    try {
+      if (propio && typeof propio[nombre] === 'function') return propio[nombre](x, w, h, ASPECTO.colorContorno, ESTILO25D.contorno);
+    } catch (e) {
+      x.clearRect(0, 0, w, h);
+    }
+    (nombre === 'lejos' ? decoradoLejos : decoradoMedio)(x, w, h, t, ASPECTO.colorContorno, ESTILO25D.contorno);
+  };
+  const vida = (x: CanvasRenderingContext2D, w: number, h: number, seg: number) => {
+    try {
+      if (propio && typeof propio.particulas === 'function') return propio.particulas(x, w, h, seg);
+    } catch (e) {
+      x.clearRect(0, 0, w, h);
+      return;
+    }
+    decoradoParticulas(x, w, h, t, seg);
+  };
+  const lejos = useLienzo(ancho * 1.25, alto * 1.25, 1024);
+  const medio = useLienzo(ancho, alto * 0.55, 1024);
+  const part = useLienzo(ancho, alto, 512);
+  const clave = `${tema}|${ESTILO25D.contorno}|${ASPECTO.colorContorno}`;
+  if (lejos.pintado !== clave) {
+    const x = lejos.c.getContext('2d');
+    if (x) capa('lejos', x, lejos.c.width, lejos.c.height);
+    lejos.textura.needsUpdate = true;
+    lejos.pintado = clave;
+  }
+  if (medio.pintado !== clave) {
+    const x = medio.c.getContext('2d');
+    if (x) {
+      x.clearRect(0, 0, medio.c.width, medio.c.height);
+      capa('medio', x, medio.c.width, medio.c.height);
+    }
+    medio.textura.needsUpdate = true;
+    medio.pintado = clave;
+  }
+  const xp = part.c.getContext('2d');
+  if (xp) {
+    vida(xp, part.c.width, part.c.height, frame / fps);
+    part.textura.needsUpdate = true;
+  }
+  const sinSuelo = propio ? propio.suelo === false : SIN_SUELO.includes(t);
+  const base = sinSuelo ? alto * 0.5 - 1.2 : alto * 0.5 - 0.6;
+  return (
+    <group position={posicion}>
+      <mesh position={[0, base, -4]} renderOrder={-3}>
+        <planeGeometry args={[ancho * 1.25, alto * 1.25]} />
+        <meshBasicMaterial map={lejos.textura} toneMapped={false} transparent={opacidad < 1} opacity={opacidad} depthWrite={false} fog={false} />
+      </mesh>
+      <mesh position={[0, sinSuelo ? base - alto * 0.2 : alto * 0.55 * 0.5 - 0.15, -2.4]} renderOrder={-2}>
+        <planeGeometry args={[ancho, alto * 0.55]} />
+        <meshBasicMaterial map={medio.textura} toneMapped={false} transparent alphaTest={0.03} opacity={opacidad} depthWrite={false} fog={false} />
+      </mesh>
+      <mesh position={[0, base, -1.2]} renderOrder={-1}>
+        <planeGeometry args={[ancho, alto]} />
+        <meshBasicMaterial map={part.textura} toneMapped={false} transparent opacity={opacidad} depthWrite={false} fog={false} />
+      </mesh>
+    </group>
+  );
+};
+
+/** Círculo de aumento: enseña un detalle sin salir del plano. */
+export const Lupa: React.FC<{punto: V3; posicion: V3; radio?: number; aparece?: number; color?: string; fondo?: string; frame: number; fps: number; children?: React.ReactNode}> = ({
+  punto, posicion, radio = 0.6, aparece = 1, color, fondo, children,
+}) => {
+  const k = Math.max(0, Math.min(1, aparece));
+  if (k <= 0.001) return null;
+  const aro = color || ASPECTO.colorContorno;
+  const dx = punto[0] - posicion[0], dy = punto[1] - posicion[1], dz = punto[2] - posicion[2];
+  const largo = Math.hypot(dx, dy, dz) || 1;
+  const borde: V3 = [posicion[0] + (dx / largo) * radio, posicion[1] + (dy / largo) * radio, posicion[2] + (dz / largo) * radio];
+  const medio: V3 = [(borde[0] + punto[0]) / 2, (borde[1] + punto[1]) / 2, (borde[2] + punto[2]) / 2];
+  const tramo = Math.hypot(punto[0] - borde[0], punto[1] - borde[1], punto[2] - borde[2]) * k;
+  const dir = new THREE.Vector3(punto[0] - borde[0], punto[1] - borde[1], punto[2] - borde[2]).normalize();
+  const giro = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir));
+  return (
+    <group>
+      <mesh position={medio} rotation={giro} scale={[1, k, 1]}>
+        <cylinderGeometry args={[0.015, 0.015, Math.max(0.001, tramo / Math.max(k, 0.001)), 8]} />
+        <meshBasicMaterial color={aro} />
+      </mesh>
+      <mesh position={punto}>
+        <sphereGeometry args={[0.045 * k, 12, 12]} />
+        <meshBasicMaterial color={aro} />
+      </mesh>
+      <group position={posicion} scale={k}>
+        <mesh renderOrder={5}>
+          <circleGeometry args={[radio, 48]} />
+          <meshBasicMaterial color={fondo || ESTILO25D.colores.claro || '#FFFFFF'} toneMapped={false} />
+        </mesh>
+        <mesh renderOrder={6}>
+          <torusGeometry args={[radio, radio * 0.07, 12, 64]} />
+          <Mat color={aro} />
+        </mesh>
+        <group position={[0, 0, 0.05]}>{children}</group>
+      </group>
+    </group>
+  );
+};
+
+/** Personaje de caricatura con cara y expresiones (los rasgos vienen del reparto del video). */
+export const Personaje: React.FC<Comun & {expresion?: string; pose?: string; pelo?: string; colorPelo?: string; piel?: string; ropa?: string;
+  pantalon?: string; accesorio?: string; habla?: boolean; mira?: number; alto?: number; espejo?: boolean; nombre?: string}> = ({
+  alto = 1.7, posicion = [0, 0, 0], expresion, pose, pelo, colorPelo, piel, ropa, pantalon, accesorio, habla, mira, ...r
+}) => (
+  <Recorte dibujo="personaje" ancho={alto * 0.62} alto={alto} posicion={[posicion[0], posicion[1] + alto / 2, posicion[2]]} resolucion={640}
+    opciones={{pose, expresion, pelo, colorPelo, piel, ropa, pantalon, accesorio, habla, mira} as any} {...r} />
+);

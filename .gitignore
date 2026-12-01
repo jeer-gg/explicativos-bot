@@ -6,3 +6,4 @@ remotion/plan_*.json
 remotion/public/voz_*.wav
 remotion/public/sfx/
 remotion/src/escenas/Escena*.tsx
+vendor/

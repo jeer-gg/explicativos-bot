@@ -1,9 +1,24 @@
 """Guion con investigación y verificación de datos."""
 import json
 
-from . import aprendizaje
+from . import aprendizaje, habilidades
 from .claude import Claude
 from .equipo import profesional
+
+
+from pathlib import Path as _Path
+
+MANUAL_GUION = (_Path(__file__).parent / "prompts" / "manual_guion.md")
+
+
+def manual_guion(cfg: dict | None = None) -> str:
+    if not MANUAL_GUION.exists():
+        return ""
+    texto = MANUAL_GUION.read_text(encoding="utf-8").strip()
+    m = ((cfg or {}).get("produccion") or {}).get("montaje") or {}
+    for clave, defecto in (("toma_min", 1.2), ("toma_max", 4.0), ("toma_objetivo", 2.5)):
+        texto = texto.replace("{" + clave + "}", f"{float(m.get(clave, defecto)):g}".replace(".", ","))
+    return texto + "\n\n"
 
 
 def _reglas_guion() -> str:
@@ -40,10 +55,16 @@ SERIE NUEVA: este video es la PARTE 1 de una historia en 2 o 3 partes.
     return ""
 
 
-REGLAS_MUNDO_EXPLICATIVO = """- UN SOLO MUNDO QUE EVOLUCIONA (así son los Reels 3D con millones de vistas): todo el video pasa
-  en el mismo lugar con el mismo protagonista (un objeto, una máquina, un sistema), y cada
-  escena le cambia UNA cosa: se agrega una pieza, se llena, se abre, falla, se arregla. Nada de
-  saltar a otro lugar u otro objeto. En cada escena escribe en "mundo" cómo queda al terminarla.
+REGLAS_MUNDO_EXPLICATIVO = """- UN MUNDO PRINCIPAL QUE EVOLUCIONA (así son los Reels 3D con millones de vistas): el video gira
+  alrededor de un lugar y un protagonista (un objeto, una máquina, un sistema), y cada escena en
+  ese mundo le cambia UNA cosa: se agrega una pieza, se llena, se abre, falla, se arregla.
+  En cada escena escribe en "mundo" cómo queda al terminarla.
+  · VIAJES DE EXPLICACIÓN: de 1 a 3 escenas pueden salir del mundo principal hacia otro lugar o
+    escala (por dentro, microscópico, la historia real, una comparación, una línea de tiempo) y
+    luego se vuelve. La cámara VIAJA hasta allá sin cortar (sigue siendo un solo plano continuo),
+    así el fondo cambia y el video se siente más grande. En esas escenas pon "lugar" con un nombre
+    corto del sitio (por ejemplo "dentro_del_pan"); en las del mundo principal, "lugar": "mundo".
+    Nunca en la primera escena, y la última vuelve al mundo principal (para el bucle).
   · Empieza muchas veces por la versión más simple o rota del objeto («ya tienes un avión: una
     tabla y un palo») y cada frase le agrega la pieza que resuelve el siguiente problema.
   · Muestra qué pasa SIN la pieza (se cae, se desborda, no sube, se rompe) justo antes de
@@ -75,9 +96,14 @@ REGLAS_MUNDO_HISTORIA = """- HECHOS REALES: la historia pasó de verdad (fechas,
   tensión («la puerta se abre… y no hay nadie»), sin exagerar lo que pasó.
 - UN SOLO ESCENARIO QUE EVOLUCIONA: toda la historia pasa en un escenario de teatro en miniatura
   (el lugar que va con ESTA historia: un barco, un laboratorio, un pueblo, el espacio), con luz de
-  cine y un foco cálido sobre el protagonista, donde la escena va cambiando: entran y salen figuras, aparece
+  cine y un foco cálido sobre el protagonista, donde la escena va cambiando (si la historia salta de
+  lugar o de época, usa un corte con "corte": true): entran y salen figuras, aparece
   el objeto clave, cambia la luz. En cada escena escribe en "mundo" cómo queda el escenario al
   terminarla (quién está, qué objeto hay, qué cambió).
+- Además de los cortes, puedes usar VIAJES (sin corte: la cámara se desplaza) para mostrar la ciencia
+  o el detalle detrás de la historia ("lugar", "plano" y "ambiente" en esa escena, como en los
+  explicativos): el objeto por dentro, el mapa, la línea de tiempo. Pon en "datos_clave" el dato
+  científico o histórico que lo explica.
 """
 
 REGLAS_VISUAL_HISTORIA = """- Lo visual cuenta la historia como una obra de teatro en miniatura: figuras estilizadas tipo
@@ -111,6 +137,34 @@ def guia_del_nicho(cfg: dict) -> str:
     partes += [f"- {x}" for x in general]
     return "\n".join(partes) + "\n\n"
 
+
+def _ritmo(cfg: dict) -> str:
+    try:
+        from .ritmo_viral import bloque
+        return bloque(cfg)
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _regla_planos(cfg: dict) -> str:
+    """Montaje por tomas (ritmo de Reel editado); sin montaje: un solo plano o cortes si la historia lo pide."""
+    m = cfg["produccion"].get("montaje") or {}
+    if m.get("activo", True):
+        return ("- Montaje por TOMAS cortas dentro de cada escena (lee el punto 12 del manual): la imagen cambia "
+                f"de toma cada {m.get('toma_min', 1.2)} a {m.get('toma_max', 4.0)} segundos, cada una con su tipo, "
+                "encuadre y luz. El lugar y los personajes son siempre los mismos; lo que cambia es desde dónde "
+                "se mira y qué se muestra de cerca. Pon \"corte\": true solo cuando la historia cambia de lugar o época."
+                + ("\n- " + _ritmo(cfg) if _ritmo(cfg) else ""))
+    maximo = int(cfg["produccion"].get("cortes_maximos", 0) or 0)
+    if maximo <= 0:
+        return ("- Un solo plano continuo SIEMPRE: la cámara se mueve dentro del mismo mundo de principio "
+                "a fin, sin cortes. Pon \"corte\": false en todas las escenas.")
+    return ("- Planos: decide según la historia. Si se cuenta mejor en un solo lugar que evoluciona, todo "
+            "en un solo plano continuo (\"corte\": false en todas). Si la historia cambia de lugar o de "
+            "época, salta a un recuerdo o necesita mostrar un detalle de cerca, marca \"corte\": true en "
+            f"la escena que empieza con el nuevo plano. Nunca en la primera escena y como mucho {maximo} "
+            "cortes; cada corte debe ayudar a seguir la historia o a crear suspenso, no por adornar.")
+
 def escribir_guion(claude: Claude, cfg: dict, tema: dict, estilo: dict) -> dict:
     p = cfg["produccion"]
     canal = cfg["canal"]
@@ -140,12 +194,17 @@ def escribir_guion(claude: Claude, cfg: dict, tema: dict, estilo: dict) -> dict:
                      "las prohibiciones ni la verdad de los datos):\n"
                      + "".join(f"- {x.strip()}\n" for x in receta) + "\n") if receta else ""
     bloque_guia = guia_del_nicho(cfg)
+    bloque_skills = habilidades.bloque(cfg, "guion")
+    regla_planos = _regla_planos(cfg)
     usuario = f"""Tema: {tema['tema']}
 Ángulo: {tema['angulo']}{(chr(10) + "Gancho propuesto por el director (úsalo o mejóralo, sin perder la idea): «" + tema['gancho'] + "»") if tema.get('gancho') else ""}{(chr(10) + "Tendencia del momento que lo inspira: " + tema['tendencia'] + " (menciónala en la primera frase para enganchar, sin inventar detalles: verifica con la búsqueda web)") if tema.get('tendencia') else ""}
 Tipo de gancho: {estilo['tipo_gancho']}
 Formato ganador: {estilo['estructura']}
 {_bloque_serie(tema, estilo)}{aprendizaje.texto_lecciones()}{_reglas_guion()}
-{bloque_receta}{bloque_guia}Reglas:
+{bloque_skills}{bloque_receta}{bloque_guia}{manual_guion(cfg)}Reglas:
+- IDIOMA: todo lo que se oye, se ve o se publica (voz, portada, rótulos, conceptos, título,
+  descripción, hashtags, pregunta para comentarios y la palabra "PARTE" de las series) va en
+  {canal['idioma']}. Las instrucciones de este mensaje están en español; el video no.
 - La voz arranca en el segundo 0: la primera frase ES el gancho, de 6 a 12 palabras.
 - Entre {palabras_min} y {palabras_max} palabras en total, en {p['escenas_min']} a {p['escenas_max']} escenas.
 - En "visual" pide UNA acción principal por escena, con el mundo que ya existe y como mucho
@@ -195,7 +254,8 @@ Formato ganador: {estilo['estructura']}
   una X roja), {{"tipo": "contador", "valor": 1839, "etiqueta": "año"}}. Usa solo datos verificados.
 {"- Incluye la versión B del gancho: otra primera escena con un tipo de gancho distinto." if p.get("ab_gancho") else ""}
 - Define una dirección de arte común: el mismo protagonista y el mismo mundo visual en todas
-  las escenas, para que el video se sienta como un solo plano continuo.
+  las escenas.
+{regla_planos}
 
 Devuelve JSON:
 {{
@@ -203,26 +263,39 @@ Devuelve JSON:
  "descripcion": "descripción de 1 a 2 frases que invite a ver",
  "portada": "TÍTULO DE 3 A 6 PALABRAS",
  "pregunta_comentarios": "pregunta corta para el texto de la publicación que invite a comentar (por ejemplo, ¿tú también lo hacías?)",
- "hashtags": ["3 a 5 hashtags específicos del tema, en español, sin genéricos"],
+ "hashtags": ["3 a 5 hashtags específicos del tema, en el idioma del video, sin genéricos"],
+ "historia_ancla": {{"quien": "persona real o «tú»", "cuando": "año o momento", "donde": "lugar", "que_paso": "en una frase", "fuente": "url"}},
+ "datos_clave": [{{"dato": "el dato científico exacto", "escala_humana": "la comparación que lo hace sentir", "fuente": "url de la institución o el estudio"}}],
  "escenas": [
    {{"voz": "texto narrado", "visual": "descripción detallada de la ilustración y su animación",
      "rotulo": "0 a 3 palabras o vacío", "palabra_clave": "palabra de la voz donde ocurre el momento visual principal",
-     "concepto": "1 a 4 palabras dichas tal cual en la voz", "mundo": "cómo queda el mundo al terminar esta escena (qué piezas hay, en qué estado)",
+     "concepto": "1 a 4 palabras dichas tal cual en la voz", "mundo": "cómo queda el mundo al terminar esta escena (qué piezas hay, en qué estado)", "corte": false,
+     "tono_voz": "in English, how this scene is acted (e.g. leaning in, intrigued, slightly slower)",
+     "lugar": "mundo | nombre_corto del sitio de un viaje de explicación",
+     "plano": "general | detalle | por_dentro | microscopico | comparacion | historia | linea_tiempo | diagrama | antes_despues",
+     "ambiente": "solo si el lugar no es el mundo: el id de uno de tus \"fondos\"",
      "grafico": null,
+     "tomas": [{{"desde": "palabra exacta de la voz donde empieza (la primera toma empieza con la escena)", "tipo": "lugar | personaje | reaccion | detalle | accion | documento | pantalla | mapa | calendario | reloj | contador",
+                "encuadre": "general | medio | cerca | detalle | picado | contrapicado | lateral", "luz": "normal | calida | fria | noche | peligro | dorada | misterio",
+                "ve": "qué se ve en esta toma", "inserto": {{"solo en documento/pantalla/mapa/calendario/reloj/contador": "sus datos"}},
+                "ficha": {{"titulo": "Hiroo Onoda", "sub": "nació en 1922"}}, "sello": "", "3d": false}}],
      "datos": [{{"afirmacion": "...", "fuente": "url o referencia"}}]}}
  ],
+ "fondos": [{{"id": "id_corto_sin_espacios", "descripcion": "el lugar exacto de ESTE video, con época, detalles y luz (lo dibuja el ilustrador; nada genérico)", "cielo": ["#hex de arriba", "#hex de abajo"], "suelo": true, "luz": "cálida de atardecer | fría | noche con faroles | ..."}}],
+ "personajes": [{{"nombre": "nombre", "rol": "protagonista | otro", "pelo": "puntas | corto | largo | cola | rizado | mono | calvo | gorra", "colorPelo": "#hex", "piel": "#hex", "ropa": "#hex (de la paleta)", "pantalon": "#hex", "accesorio": "ninguno | lentes | barba | bigote | casco | sombrero"}}],
+ "objeto_recurrente": "el objeto que se repite y crece en todo el video",
 {' "gancho_b": {"voz": "...", "visual": "...", "rotulo": "...", "palabra_clave": "...", "tipo": "..."},' if p.get("ab_gancho") else ""}
  "direccion_arte": {{
    "protagonista": "aspecto exacto del personaje o objeto que guía el video (forma, colores, ropa, rasgos) para dibujarlo igual en todas las escenas",
    "secundarios": "otros personajes u objetos que se repiten, con su aspecto",
-   "ambiente": "el único lugar donde pasa todo el video (si es grande, como maqueta en corte)",
+   "ambiente": "el lugar principal del video (si es grande, como maqueta en corte); los viajes de explicación van en cada escena",
    "escenario": "cielo | exterior | interior | oscuro | estudio (el que mejor va con ESTE tema; cielo: cosas que vuelan o al aire libre con pasto; exterior: fachada, azotea, calle, de día; interior: dentro de un cuarto, la cocina, el baño, una oficina; oscuro: el cuerpo, la mente, sistemas por dentro, la noche o el suspenso; estudio: objetos pequeños sobre un fondo limpio). Los colores los pone la página: tú solo eliges el lugar",
    "partes": "las piezas del protagonista que se agregan, cambian o se señalan, con su aspecto",
    "metafora": "la metáfora visual central que explica el tema",
    "tono_visual": "uno de: {", ".join(_estilos(cfg).keys()) or "libre"} (el tratamiento visual que mejor va con ESTE tema{(": " + tema['tono_visual']) if tema.get('tono_visual') else ""})"
  }}
 }}"""
-    guion = claude.json(system, usuario, max_tokens=6000, web=True)
+    guion = claude.json(system, usuario, max_tokens=12000, web=True)
     # El tono visual elegido viaja con su descripción a cada escena (va en la dirección de arte).
     arte = guion.get("direccion_arte")
     estilos = _estilos(cfg)
@@ -239,14 +312,14 @@ def pulir_gancho(claude: Claude, cfg: dict, guion: dict) -> dict:
     El primer segundo decide si la gente se detiene: se juzga la imagen inicial (que también
     es la miniatura), el título de portada y la primera frase que se oye.
     """
-    system = (profesional("editor_ganchos") + "Eres editor de Reels virales en español. Sabes que el 70 % de la gente decide en el "
+    system = (profesional("editor_ganchos") + f"Eres editor de Reels virales en {cfg['canal']['idioma']}. Sabes que el 70 % de la gente decide en el "
               "primer segundo si se queda. Juzgas ganchos con frialdad, por lo que hace detenerse "
               "a alguien que está haciendo scroll con el sonido apagado o encendido.")
     usuario = f"""Guion actual (JSON):
 {json.dumps(guion, ensure_ascii=False)}
 
 {aprendizaje.texto_lecciones()}
-Escribe 6 arranques alternativos para la PRIMERA escena (distintos entre sí: negación de lo
+{habilidades.bloque(cfg, "gancho")}Escribe 6 arranques alternativos para la PRIMERA escena (distintos entre sí: negación de lo
 obvio, advertencia directa, número imposible, pregunta que duele, imagen absurda, error común).
 Cada uno con: "voz" (primera frase, 6 a 12 palabras, que encaje con la escena 2 del guion),
 "portada" (3 a 6 palabras en mayúsculas, dice lo mismo que la voz), "visual" (qué se VE en el
@@ -289,24 +362,36 @@ def verificar_guion(claude: Claude, guion: dict) -> dict:
     system = (
         profesional("verificador") + "Eres verificador de datos. Revisas guiones de divulgación antes de publicarse. "
         "Compruebas cada afirmación con fuentes confiables y corriges lo exagerado o falso, "
-        "manteniendo el mismo tono, ritmo y longitud aproximada."
+        "manteniendo el mismo idioma, tono, ritmo y longitud aproximada."
     )
     usuario = (
+        "MÉTODO (el de Loki, github.com/Libr-AI/OpenFactVerification), en 5 etapas y sin saltarte ninguna:\n"
+        "1) Separa: divide la voz de cada escena en afirmaciones sueltas, una idea comprobable por línea.\n"
+        "2) Filtra: marca cuáles se pueden comprobar (datos, fechas, cifras, nombres, mecanismos). "
+        "Las opiniones, chistes y frases de transición no se verifican.\n"
+        "3) Busca: para cada afirmación comprobable, piensa la búsqueda que la confirmaría o la "
+        "desmentiría y hazla con la búsqueda web.\n"
+        "4) Evidencia: quédate con fuentes confiables (científicas, oficiales, enciclopedias, medios serios).\n"
+        "5) Juzga cada una: cierta, exagerada, falsa o sin confirmar. Las cifras deben coincidir con la fuente.\n"
         "Revisa este guion. Si una afirmación es falsa, dudosa o exagerada, reescribe esa parte "
-        "de la voz para que sea correcta. No cambies lo que ya es correcto. Devuelve el guion "
+        "de la voz para que sea correcta. Comprueba en especial la historia ancla (nombre, año y lugar) y "
+        "cada dato de \"datos_clave\" con su fuente; si una historia no se puede confirmar, cámbiala por "
+        "una verdadera o dila como leyenda. No cambies lo que ya es correcto. Devuelve el guion "
         "completo con la misma estructura JSON, añadiendo el campo \"verificacion\": "
-        "{\"cambios\": [\"...\"], \"confianza\": \"alta|media|baja\"}.\n\n"
+        "{\"cambios\": [\"...\"], \"afirmaciones\": [{\"texto\": \"...\", \"veredicto\": "
+        "\"cierta|exagerada|falsa|sin confirmar\", \"fuente\": \"...\"}], \"confianza\": \"alta|media|baja\"}.\n\n"
         + json.dumps(guion, ensure_ascii=False, indent=1)
     )
-    revisado = claude.json(system, usuario, max_tokens=7000, web=True)
+    revisado = claude.json(system, usuario, max_tokens=10000, web=True)
     if not revisado.get("escenas") or len(revisado["escenas"]) != len(guion["escenas"]):
         return guion
     # Conserva lo que el verificador no debía tocar.
-    for clave in ("titulo", "descripcion", "portada", "pregunta_comentarios", "hashtags", "serie", "gancho_b", "direccion_arte"):
+    for clave in ("titulo", "descripcion", "portada", "pregunta_comentarios", "hashtags", "serie", "gancho_b",
+                  "direccion_arte", "historia_ancla", "datos_clave", "personajes", "objeto_recurrente"):
         if not revisado.get(clave) and guion.get(clave):
             revisado[clave] = guion[clave]
     for nueva, vieja in zip(revisado["escenas"], guion["escenas"]):
-        for clave in ("grafico", "concepto", "mundo"):
+        for clave in ("grafico", "concepto", "mundo", "tono_voz", "lugar", "plano", "ambiente", "tomas"):
             if vieja.get(clave) and not nueva.get(clave):
                 nueva[clave] = vieja[clave]
     return revisado

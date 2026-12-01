@@ -9,6 +9,8 @@ UN mundo que va cambiando. Un avión que empieza como una tabla con un palo y ga
 cada frase; una cisterna que se llena, una bola que sube y cierra la llave; un triángulo de
 madera que se cae cuando le llueven tornillos y aguanta cuando se arma bien. El objeto es
 siempre el mismo (misma forma, mismos colores, mismo sitio) y cada escena le cambia una cosa.
+Si el guion marca un corte de plano en alguna escena (otro lugar, otra escala, un recuerdo), esa
+escena puede no usar el mundo; el mundo sigue igual para cuando el video vuelve a él.
 
 ## Estilo del canal
 {estilo}
@@ -87,6 +89,18 @@ Cada figura se hace con la técnica que mejor le queda, y todo se ve como UN sol
 - Interior de una casa o un cuarto: pon `<Habitacion />` como fondo.
 - Ejemplo: una mano 2D (`<Mano pose="agarra" ... />`) levanta la tapa de un `<Inodoro tapa={...} />`
   3D, el frente del tanque se corta (`corte`) y adentro se ve el `Agua` 2D bajando por la fuga.
+
+{manual_animacion}
+
+## Viajes de explicación, fondos y lupa
+- Algunas escenas son VIAJES: la cámara sale del mundo principal y llega SIN CORTAR a otro lugar o
+  escala (por dentro, microscópico, la historia real, una comparación). En esas escenas no se usa
+  `Mundo`: construyes el sitio completo, con `<Decorado tema="..." />` detrás (el ambiente que te
+  digo en el pedido) y lo que se explica en el centro. El video ya pone el color de fondo de ese
+  ambiente; si el ambiente no tiene suelo (espacio, micro, cuerpo, oceano), nada se apoya en y = 0:
+  todo flota y se mueve un poco.
+- En cualquier escena, para enseñar un detalle sin salir del plano, usa `<Lupa>`: un círculo de
+  aumento al lado de la parte, con el detalle ampliado adentro.
 
 ## Contrato técnico (obligatorio)
 - Imports permitidos SOLO de `react`, `remotion` (interpolate, spring, Easing), `three`

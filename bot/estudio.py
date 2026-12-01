@@ -81,7 +81,8 @@ def _system(cfg: dict, nombre: str) -> str:
     ejemplo = (ESCENAS / ("Ejemplo25D.tsx" if tres else "Ejemplo.tsx")).read_text(encoding="utf-8")
     estilo = cfg["estilo"]["descripcion_3d" if tres else "descripcion"].strip()
     from .autocontrol import texto_reglas
-    extra = texto_reglas("escenas")
+    from .habilidades import bloque_remotion
+    extra = texto_reglas("escenas") + bloque_remotion(cfg)
     guia = (cfg.get("estilo") or {}).get("guia_escenas", "").strip()
     if guia:
         extra = "\n## Guía de esta página\n" + guia + "\n" + extra
@@ -134,7 +135,23 @@ def _vecinas(guion: dict, indice: int) -> str:
     """Lo de antes y lo de después, para que la escena continúe la anterior y prepare la siguiente."""
     escenas = guion["escenas"]
     texto = ""
-    if indice > 0:
+    if escenas[indice].get("aparte"):
+        e = escenas[indice]
+        texto += (f"\nESTA ESCENA ES UN VIAJE DE EXPLICACIÓN: la cámara viaja SIN CORTAR desde el mundo "
+                  f"principal hasta un lugar nuevo «{e.get('lugar', '')}» (plano: {e.get('plano', 'general')}, "
+                  f"ambiente: {e.get('ambiente', 'libre')}). Constrúyelo completo tú: el `Decorado` del ambiente "
+                  "detrás, lo que se explica en el centro, grande y claro desde el primer fotograma, y uno o dos "
+                  "elementos cerca que enmarquen. Mantén la paleta, el contorno y los colores del protagonista. "
+                  f"Justo antes, en el mundo principal, se vio: {escenas[indice - 1].get('visual', '')}.")
+    elif indice > 0 and escenas[indice - 1].get("aparte"):
+        texto += ("\nLa cámara VUELVE al mundo principal desde un viaje de explicación: arranca con el mundo "
+                  "completo y aplica enseguida lo que se acaba de explicar.")
+    elif indice > 0 and escenas[indice].get("corte"):
+        texto += (f"\nESTA ESCENA EMPIEZA CON UN CORTE (cambio de plano): antes se vio "
+                  f"{escenas[indice - 1].get('visual', '')}, pero tu escena NO tiene que continuar esa imagen. "
+                  "Muestra el nuevo plano (otro lugar, otra escala, un detalle o un recuerdo) con la misma "
+                  "paleta, el mismo estilo y el mismo protagonista, armado y claro desde el primer fotograma.")
+    elif indice > 0:
         texto += f"\nJusto antes se vio: {escenas[indice - 1].get('visual', '')} (continúa desde ahí: mismos objetos, mismo lugar)."
     if indice < len(escenas) - 1:
         texto += f"\nJusto después se verá: {escenas[indice + 1].get('visual', '')} (deja todo listo para eso)."
@@ -147,6 +164,13 @@ def _paso_mundo(guion: dict, indice: int) -> str:
     escenas = guion["escenas"]
     antes = escenas[indice - 1].get("mundo", "") if indice > 0 else "el estado inicial del mundo"
     despues = escenas[indice].get("mundo", "")
+    if escenas[indice].get("aparte"):
+        return (f"\nPASO = {indice}. Esta escena NO usa <Mundo>: pasa en otro lugar o escala (viaje de "
+                f"explicación). Al volver, el mundo principal sigue así: {despues or antes}")
+    if indice > 0 and escenas[indice].get("corte"):
+        return (f"\nPASO = {indice}. Esta escena es un CORTE: si muestra otro lugar u otra escala, no uses "
+                f"<Mundo> (dibuja el nuevo plano tú mismo); si es un detalle del mismo mundo, usa "
+                f"<Mundo paso={{{indice}}} ... /> con la cámara muy cerca. Al volver, el mundo sigue así: {despues}")
     return (f"\nPASO = {indice} (usa <Mundo paso={{{indice}}} ... />)."
             f"\nAl empezar, el mundo está así: {antes}"
             f"\nAl terminar tu escena debe quedar así (igual que <Mundo paso={{{indice + 1}}} />): {despues}")
@@ -179,7 +203,9 @@ def dibujar_mundo(claude: Claude, cfg: dict, guion: dict, estilo: dict) -> str:
     estilo_txt = cfg["estilo"]["descripcion_3d"].strip() + (("\n\nGuía de esta página:\n" + guia) if guia else "")
     system = profesional("director_arte") + (prompt("mundo3d.md").replace("{estilo}", estilo_txt)
               .replace("{lib}", lib).replace("{ejemplo}", ejemplo))
-    texto = claude.texto(system, _pedido_mundo(guion, estilo), modelo=claude.modelo_escenas, max_tokens=14000)
+    from .habilidades import bloque_remotion
+    system += bloque_remotion(cfg)
+    texto = claude.texto(system, _pedido_mundo(guion, estilo) + reparto(guion) + fondos_txt(guion), modelo=claude.modelo_escenas, max_tokens=14000)
     codigo = extraer_codigo(texto)
     guardar_mundo(codigo)
     return codigo
@@ -190,9 +216,48 @@ def guardar_mundo(codigo: str) -> None:
     MUNDO.update(activo=True, codigo=codigo)
 
 
+def reparto(guion: dict) -> str:
+    """Los personajes fijos del video (mismos rasgos en todas las escenas) y el objeto que se repite."""
+    gente = [p for p in (guion.get("personajes") or []) if isinstance(p, dict) and p.get("nombre")][:4]
+    texto = ""
+    if gente:
+        lineas = []
+        for g in gente:
+            props = {k: g[k] for k in ("pelo", "colorPelo", "piel", "ropa", "pantalon", "accesorio")
+                     if g.get(k) and g.get(k) != "ninguno"}
+            lineas.append(f"- {g['nombre']} ({g.get('rol', '')}): <Personaje " +
+                          " ".join(f'{k}="{v}"' for k, v in props.items()) + " expresion=... pose=... />")
+        texto += ("\nREPARTO (usa SIEMPRE estos rasgos exactos con <Personaje>; solo cambian la expresión, la "
+                  "pose y si habla):\n" + "\n".join(lineas))
+    if guion.get("objeto_recurrente"):
+        texto += (f"\nOBJETO QUE SE REPITE en todo el video: {guion['objeto_recurrente']}. Dibújalo siempre igual "
+                  "(misma forma y colores) y bien visible cuando la voz lo nombra.")
+    return texto
+
+
+def _tomas_txt(escena: dict, tiempos: dict, cfg: dict) -> str:
+    from . import montaje
+    tomas = montaje.poner_en_tiempo(escena, tiempos.get("palabras") or [], float(tiempos.get("duracion") or 0), cfg)
+    if not tomas:
+        return ""
+    lineas = []
+    for k, t in enumerate(tomas):
+        if t["tipo"] in montaje.TIPOS_INSERTO:
+            lineas.append(f"- toma {k} desde {t['inicio']:.1f} s: INSERTO {t['tipo']} (lo dibuja el video a pantalla "
+                          "completa; tu escena no se ve, sigue igual por debajo)")
+        else:
+            lineas.append(f"- toma {k} desde {t['inicio']:.1f} s: {t['tipo']}, encuadre {t['encuadre']}, luz {t['luz']}"
+                          + (f" — se ve: {t['ve']}" if t.get("ve") else ""))
+    return ("\nMONTAJE DE ESTA ESCENA: el video corta la cámara en cada toma (cerca, medio, general, desde otro "
+            "lado). Tu escena recibe la prop `toma` ({indice, tipo, encuadre, ve} o null). Arma la escena para que "
+            "lo importante quede en el centro (0, 0.6 a 1.2, 0), a la altura de los ojos de los personajes, y "
+            "cambia lo que pide cada toma justo cuando empieza (la expresión del que reacciona, el objeto que "
+            "aparece). Cada toma tiene que tener algo que se mueva desde su primer fotograma.\n" + "\n".join(lineas))
+
+
 def dibujar(claude: Claude, cfg: dict, nombre: str, escena: dict, tiempos: dict, guion: dict,
             indice: int, estilo: dict, comentarios: str = "", codigo_previo: str = "", foto=None) -> str:
-    pedido = _pedido(escena, tiempos, guion, indice, estilo)
+    pedido = _pedido(escena, tiempos, guion, indice, estilo) + reparto(guion) + fondos_txt(guion) + _tomas_txt(escena, tiempos, cfg)
     if comentarios:
         pedido += (f"\n\nEsta es una versión anterior de la escena:\n```tsx\n{codigo_previo}\n```\n"
                    f"Problemas detectados que debes corregir: {comentarios}\n"
@@ -271,9 +336,94 @@ def escribir_indice(nombres: list[str]):
 _REPAROS: dict = {}
 
 
+FONDOS_VACIO = ("// Fondos de ESTE video (los dibuja Claude en cada video). Vacío = fondos de respaldo.\n"
+                "export const FONDOS: {[id: string]: any} = {};\n")
+
+
+def fondos_del_guion(guion: dict) -> list[dict]:
+    """Los lugares que el guion pide dibujar para este video (id, descripción, colores, suelo)."""
+    import re as _re
+    vistos, lista = set(), []
+    for f in guion.get("fondos") or []:
+        if not isinstance(f, dict):
+            continue
+        fid = _re.sub(r"[^a-z0-9_]", "_", str(f.get("id") or "").strip().lower())[:30].strip("_")
+        if not fid or fid in vistos or not str(f.get("descripcion") or "").strip():
+            continue
+        vistos.add(fid)
+        lista.append({"id": fid, "descripcion": str(f["descripcion"])[:400],
+                      "cielo": [c for c in (f.get("cielo") or []) if isinstance(c, str) and c.startswith("#")][:2],
+                      "suelo": f.get("suelo") is not False, "luz": str(f.get("luz") or "")[:80]})
+    return lista[:5]
+
+
+def _valido_js(codigo: str) -> str:
+    """Comprueba con node que el archivo de fondos no rompe la compilación. Devuelve el error o ''."""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        ruta = Path(d) / "fondos.mjs"
+        prueba = ("\nconst _g = () => ({addColorStop() {}});\n"
+                  "const _x = new Proxy({}, {get: (t, k) => (k === 'createLinearGradient' || k === 'createRadialGradient' "
+                  "|| k === 'createPattern') ? _g : () => {}, set: () => true});\n"
+                  "if (!Object.keys(FONDOS).length) throw new Error('sin fondos');\n"
+                  "for (const k of Object.keys(FONDOS)) {\n"
+                  "  for (const n of ['lejos', 'medio', 'particulas']) if (typeof FONDOS[k][n] !== 'function') throw new Error(k + ' sin ' + n);\n"
+                  "  FONDOS[k].lejos(_x, 1024, 820, '#222222', true); FONDOS[k].medio(_x, 1024, 450, '#222222', true);\n"
+                  "  for (const s of [0, 1.7, 9.3]) FONDOS[k].particulas(_x, 512, 360, s);\n}\n")
+        ruta.write_text(codigo + prueba, encoding="utf-8")
+        r = subprocess.run(["node", str(ruta)], capture_output=True, text=True, timeout=30)
+        return "" if r.returncode == 0 else (r.stderr or r.stdout)[-1500:]
+
+
+def dibujar_fondos(claude: Claude, cfg: dict, guion: dict, estilo: dict) -> str:
+    """Claude dibuja los fondos propios de este video (uno por lugar). Si fallan, quedan los de respaldo."""
+    lista = fondos_del_guion(guion)
+    destino = ESCENAS / "Fondos.ts"
+    if not lista:
+        destino.write_text(FONDOS_VACIO, encoding="utf-8")
+        return ""
+    ejemplo = (REMOTION / "src" / "decorados2d.ts").read_text(encoding="utf-8")
+    system = profesional("director_arte") + prompt("fondos.md").replace("{ejemplo}", ejemplo[:14000])
+    colores = estilo.get("colores") or {}
+    pedido = (f"Video: {guion.get('titulo', '')}\nPaleta de la página: {json.dumps(colores, ensure_ascii=False)}\n"
+              f"Estilo de la página: {cfg['estilo'].get('descripcion_3d', '').strip()[:600]}\n\nFondos a dibujar:\n" +
+              "\n".join(f"- id «{f['id']}»: {f['descripcion']}" + (f" Luz: {f['luz']}." if f['luz'] else "") +
+                        ("" if f["suelo"] else " (sin suelo: todo flota)") for f in lista))
+    codigo, error = "", ""
+    for intento in range(2):
+        extra = (f"\n\nTu versión anterior falló así:\n{error}\nCorrígela." if error else "")
+        texto = claude.texto(system, pedido + extra, modelo=claude.modelo_escenas, max_tokens=14000)
+        codigo = extraer_codigo(texto)
+        error = _valido_js(codigo)
+        if not error:
+            break
+    if error:
+        print("Los fondos propios fallaron; se usan los de respaldo:", error[:300])
+        destino.write_text(FONDOS_VACIO, encoding="utf-8")
+        return ""
+    # cada fondo guarda si tiene suelo
+    codigo += "\n" + "".join(f"if (FONDOS['{f['id']}']) FONDOS['{f['id']}'].suelo = {str(f['suelo']).lower()};\n" for f in lista)
+    destino.write_text("// @ts-nocheck\n" + codigo, encoding="utf-8")
+    return codigo
+
+
+def guardar_fondos(codigo: str) -> None:
+    (ESCENAS / "Fondos.ts").write_text(("// @ts-nocheck\n" + codigo) if codigo else FONDOS_VACIO, encoding="utf-8")
+
+
+def fondos_txt(guion: dict) -> str:
+    lista = fondos_del_guion(guion)
+    if not lista:
+        return ""
+    return ("\nFONDOS DIBUJADOS PARA ESTE VIDEO (úsalos con <Decorado tema=\"id\" />): " +
+            "; ".join(f"«{f['id']}» = {f['descripcion'][:120]}" for f in lista))
+
+
 def limpiar_escenas_viejas():
     _REPAROS.clear()
     MUNDO.update(activo=False, codigo="")
+    (ESCENAS / "Fondos.ts").write_text(FONDOS_VACIO, encoding="utf-8")
     for f in ESCENAS.glob("*.tsx"):
         if f.name not in ("Ejemplo.tsx", "Ejemplo3D.tsx", "Ejemplo25D.tsx"):
             f.unlink()
@@ -291,7 +441,10 @@ def compilar(claude: Claude, cfg: dict, nombres: list[str], intentos: int = 3) -
         if not culpable:
             raise RuntimeError("Error de compilación fuera de las escenas:\n" + salida[-2000:])
         _REPAROS[culpable] = _REPAROS.get(culpable, 0) + 1
-        if _REPAROS[culpable] <= intentos:
+        # Ahorro: sin reparar con Claude, la escena que no compila va directo a la de respaldo
+        # (los fondos y el mundo sí se intentan reparar una vez: sin ellos se cae todo el video)
+        limite = intentos if cfg["claude"].get("reparar_con_claude", False) else (1 if culpable == "Mundo" else 0)
+        if _REPAROS[culpable] <= limite:
             reparar(claude, cfg, culpable, salida)
         else:
             print(f"La escena {culpable} no compila; uso la escena de respaldo.")
