@@ -17,6 +17,14 @@
       "ejemplo": "solo se entiende el 50 % del guion en el audio"
     },
     {
+      "regla": "Ninguna toma empieza ni termina en negro: siempre hay dibujo en pantalla.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-01T18:54:59+00:00",
+      "clave": "dibujo empieza negro ninguna pantalla siempre termina",
+      "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
       "regla": "Si la narración del gancho nombra un objeto o metáfora concreta (camión, caja, etc.), la escena debe mostrarlo de forma clara y completa en el primer fotograma, sin cortarlo por el borde.",
       "area": "escenas",
       "veces": 1,
@@ -231,14 +239,6 @@
       "ultima": "2026-11-23T04:55:28+00:00",
       "clave": "aparecer deben escena exactamente fotograma guion momento mostrar objetos plano primer segundo sentido sueltos",
       "ejemplo": "Fotograma 2: la voz dice que muchos piensan que se calientan por tener más potencia, pero la imagen muestra una fogata con madera y el subtítulo «LA FOGATA». No hay nada de potencia ni de luces de Navidad. Dos troncos verdes flotan sueltos en primer plano."
-    },
-    {
-      "regla": "En las escenas de resumen, los objetos deben ser grandes, claramente separados y ordenados, y mostrar de forma legible lo que se resume. No debe haber elementos pequeños y confusos.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-11-23T04:55:28+00:00",
-      "clave": "claramente confusos deben elementos escenas forma grandes haber legible mostrar objetos ordenados pequeños resume resumen separados",
-      "ejemplo": "Fotograma 8: la voz hace el cierre con fogata, luz y un foco que quemaba. La escena muestra un montón de objetos pequeños sobre un tablón (fogata, vela, foco) con una mesa vacía arriba, y la composición es confusa. Los objetos son diminutos y el foco apenas se distingue."
     }
   ]
 }

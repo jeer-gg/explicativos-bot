@@ -1,0 +1,275 @@
+{
+  "fecha": "2026-12-01T18:33:05+00:00",
+  "temas": [
+    {
+      "tema": "¿Qué pasaría si la Luna desapareciera de un día para otro?",
+      "gancho": "Mañana despiertas y la Luna ya no está. ¿Qué cambia?",
+      "dato_sorpresa": "La Luna estabiliza la inclinación de la Tierra y causa las mareas más fuertes. Además se aleja unos 3,8 cm al año.",
+      "fuente": "https://science.nasa.gov/moon/facts/",
+      "evidencia": "Misma familia que «Tierra succionada por un agujero negro» (7,4 M vistas). Es el escenario de «el planeta cambia». Es una pregunta muy repetida en las búsquedas de «what if».",
+      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Qué sentirías si la Tierra se detuviera en seco estando tú en el ecuador",
+      "gancho": "Ahora mismo viajas a 1.670 km/h y no lo notas.",
+      "dato_sorpresa": "En el ecuador la superficie gira a unos 1.670 km/h (≈465 m/s). Si frenara de golpe, el aire, el agua y todo lo suelto seguirían a esa velocidad.",
+      "fuente": "https://www.space.com/what-would-happen-if-earth-stopped-spinning",
+      "evidencia": "Space.com, LiveScience, Discover y Astronomy tienen artículos sobre esta pregunta. Es una de las consultas «what if» más clásicas.",
+      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Si el Sol se apagara de golpe, ¿cuánto tardarías en enterarte?",
+      "gancho": "El Sol se apaga y durante 8 minutos nadie lo sabe.",
+      "dato_sorpresa": "La luz tarda unos 8 min 20 s en llegar. La gravedad también viaja a la velocidad de la luz, así que la Tierra seguiría su órbita esos 8 minutos.",
+      "fuente": "https://science.nasa.gov/sun/facts/",
+      "evidencia": "Escenario cósmico en 2.ª persona, como los de agujeros negros (3,0 M y 7,4 M vistas). Tiene un dato contraintuitivo claro.",
+      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si el Sol se convirtiera en un agujero negro de la misma masa?",
+      "gancho": "Si el Sol fuera un agujero negro, la Tierra seguiría girando igual.",
+      "dato_sorpresa": "Con su masa, el Sol sería un agujero negro de solo unos 3 km de radio. La gravedad a la distancia de la Tierra no cambiaría; lo que cambiaría es la luz.",
+      "fuente": "https://science.nasa.gov/universe/black-holes/",
+      "evidencia": "Misma pregunta de fondo que «agujero negro pasa cerca de la Tierra» (3,0 M vistas) y «Tierra succionada» (7,4 M). Desmiente un mito popular.",
+      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Cruzar el horizonte de eventos de Sagitario A*, el agujero negro de nuestra galaxia",
+      "gancho": "Cruzarías el punto sin retorno y no sentirías nada especial.",
+      "dato_sorpresa": "Sagitario A* tiene unos 4,3 millones de masas solares y su horizonte mide más de 12 millones de km de radio. En uno así las fuerzas de marea en el horizonte serían mucho menores que en uno pequeño.",
+      "fuente": "https://www.eso.org/public/news/eso2203/",
+      "evidencia": "Variante de escala del tema que más rindió: agujero negro y Tierra (7,4 M y 3,0 M vistas). Se apoya en la imagen real de 2022.",
+      "subtema": "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El agujero más profundo que hemos hecho: ¿cuánto del camino al centro de la Tierra llegamos?",
+      "gancho": "Cavamos 12 km y apenas rascamos la superficie.",
+      "dato_sorpresa": "El pozo superprofundo de Kola llegó a 12.262 m. El centro de la Tierra está a unos 6.371 km, así que solo se recorrió cerca del 0,2 %.",
+      "fuente": "https://www.britannica.com/place/Kola-Superdeep-Borehole",
+      "evidencia": "Se conecta con «¿Qué pasaría si excaváramos un agujero que atraviese la Tierra?» (1,0 M vistas), pero con otro ángulo: un caso real y su escala.",
+      "subtema": "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Aterrizas en Titán: ¿podrías volar con alas pegadas a los brazos?",
+      "gancho": "En Titán podrías volar aleteando como un pájaro.",
+      "dato_sorpresa": "Titán tiene una atmósfera con presión en superficie de unos 1,45 bar (45 % más que la Tierra) y gravedad de solo 14 % de la terrestre. Los científicos han dicho que un humano con alas podría propulsarse aleteando.",
+      "fuente": "https://science.nasa.gov/saturn/moons/titan/",
+      "evidencia": "Familia de «nadar en el lago de Titán por 5 segundos» (1,3 M vistas). Mismo mundo, otra pregunta.",
+      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Un día en la Estación Espacial: ¿cuántos amaneceres ves?",
+      "gancho": "En la estación espacial, un día dura solo 90 minutos.",
+      "dato_sorpresa": "La ISS orbita la Tierra cada ~92 minutos, a unos 28.000 km/h. Los astronautas ven unos 16 amaneceres y atardeceres cada día.",
+      "fuente": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+      "evidencia": "Subtema «un día en otro lugar extremo». Dato verificable y visual, apto para Shorts.",
+      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Un día de diciembre en el Polo Sur: el Sol no se pone",
+      "gancho": "Imagina un día de 24 horas donde el Sol no se oculta jamás.",
+      "dato_sorpresa": "Cerca del solsticio de diciembre, el Polo Sur tiene Sol de medianoche: más de 24 horas de luz durante unos meses, de septiembre a marzo.",
+      "fuente": "https://www.nsf.gov/geosciences/opp/support/southp.jsp",
+      "evidencia": "Se une a «Antártida derretida» (1,5 M vistas), del mismo lugar. Fecha de solsticio en el hemisferio sur.",
+      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
+      "fecha_clave": "2026-12-21"
+    },
+    {
+      "tema": "Un día en la antigua Roma durante las Saturnales",
+      "gancho": "En Roma, durante una semana, los esclavos mandaban en la mesa.",
+      "dato_sorpresa": "Las Saturnales se celebraban hacia el 17 de diciembre y se extendieron varios días. Se intercambiaban roles y regalos, y se suspendían los negocios.",
+      "fuente": "https://www.britannica.com/topic/Saturnalia-Roman-festival",
+      "evidencia": "Subtema «un día en la antigua Roma». Tiene fecha estacional y es muy visual. No toca temas prohibidos.",
+      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
+      "fecha_clave": "2026-12-17"
+    },
+    {
+      "tema": "Si tuvieras la fuerza de una hormiga",
+      "gancho": "Una hormiga carga 50 veces su peso. Tú, ¿qué cargarías?",
+      "dato_sorpresa": "Un estudio de la Universidad Estatal de Ohio (2014) midió que el cuello de una hormiga de los campos soporta unas 5.000 veces su peso corporal.",
+      "fuente": "https://news.osu.edu/ants-strength-neck-joint/",
+      "evidencia": "Subtema «animales vistos desde tu lugar». Hormiga y escala son un clásico de «¿y si fueras…?». El caso es concreto.",
+      "subtema": "animales y naturaleza vistos desde tu lugar (si tuvieras la fuerza de una hormiga, la vista de un águila)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Si tuvieras la vista de un águila: ¿qué verías desde un rascacielos?",
+      "gancho": "Un águila ve un conejo desde más de 3 km.",
+      "dato_sorpresa": "Las águilas tienen una agudeza visual de 4 a 5 veces la humana, y una fóvea muy densa en fotorreceptores.",
+      "fuente": "https://www.britannica.com/animal/eagle-bird",
+      "evidencia": "Pregunta recurrente en «animales con superpoderes». Caso con una cifra fácil de visualizar.",
+      "subtema": "animales y naturaleza vistos desde tu lugar (si tuvieras la fuerza de una hormiga, la vista de un águila)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Si pudieras saltar como una pulga",
+      "gancho": "Si saltaras como una pulga, pasarías un edificio de 50 pisos.",
+      "dato_sorpresa": "Una pulga salta unas 100 veces la longitud de su cuerpo, y acelera con una pieza de proteína elástica (resilina). A escala humana, serían unos 150 m.",
+      "fuente": "https://www.britannica.com/animal/flea",
+      "evidencia": "Variante del juego de escala animal-humano. Se entiende en 3 segundos y se ilustra bien.",
+      "subtema": "animales y naturaleza vistos desde tu lugar (si tuvieras la fuerza de una hormiga, la vista de un águila)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Si vieras como un camarón mantis: ¿cuántos colores existen?",
+      "gancho": "Tú ves 3 colores base. Este animal, 12 o más.",
+      "dato_sorpresa": "El camarón mantis tiene entre 12 y 16 tipos de fotorreceptores, frente a 3 de los humanos. Algunos pueden ver luz polarizada.",
+      "fuente": "https://www.britannica.com/animal/mantis-shrimp",
+      "evidencia": "Subtema de animales vistos desde tu lugar. Dato muy compartible sobre percepción.",
+      "subtema": "animales y naturaleza vistos desde tu lugar (si tuvieras la fuerza de una hormiga, la vista de un águila)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Si pudieras tener un rayo en tu mano",
+      "gancho": "Un rayo es más caliente que la superficie del Sol.",
+      "dato_sorpresa": "El canal de un rayo llega a unos 30.000 °C, cinco veces más que la superficie del Sol (~5.500 °C). Lleva del orden de mil millones de julios.",
+      "fuente": "https://www.weather.gov/safety/lightning-science-overview",
+      "evidencia": "Está en la lista de subtemas del nicho («un rayo en tu mano»). Es un clásico de escalas extremas.",
+      "subtema": "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El mundo sin fricción durante 10 segundos",
+      "gancho": "Sin fricción, tus zapatos y tus nudos se deshacen al instante.",
+      "dato_sorpresa": "Los tornillos, los nudos y el agarre de los neumáticos dependen de la fricción. Sin ella, nada se sostendría junto, y caminar sería imposible.",
+      "fuente": "https://www.livescience.com/37073-what-is-friction.html",
+      "evidencia": "Está en la lista de subtemas («sin fricción»). Es una pregunta frecuente en foros de física.",
+      "subtema": "el mundo sin algo cotidiano (sin internet, sin electricidad, sin fricción) durante un tiempo",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El mundo sin internet: ¿por dónde viaja de verdad?",
+      "gancho": "Casi todo internet cruza el océano por cables bajo el mar.",
+      "dato_sorpresa": "Alrededor del 99 % del tráfico de datos intercontinentales va por cables submarinos de fibra óptica, no por satélite. Hay unos 500 en el mundo.",
+      "fuente": "https://www.submarinecablemap.com/",
+      "evidencia": "Es un «sin internet» con un dato inesperado. Enfoque en el objeto, no en dinero.",
+      "subtema": "el mundo sin algo cotidiano (sin internet, sin electricidad, sin fricción) durante un tiempo",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El mundo sin GPS durante un día",
+      "gancho": "Sin corrección relativista, tu GPS fallaría 10 km al día.",
+      "dato_sorpresa": "Los relojes de los satélites GPS adelantan unos 38 microsegundos al día por la relatividad. Sin corregirlos, el error sería de unos 10 km diarios.",
+      "fuente": "https://www.gps.gov/systems/gps/performance/accuracy/",
+      "evidencia": "Mezcla «sin algo cotidiano» con física extrema. Se apoya en Einstein, un tema de alto interés.",
+      "subtema": "el mundo sin algo cotidiano (sin internet, sin electricidad, sin fricción) durante un tiempo",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Te quedas sin gravedad: ¿cuánto creces?",
+      "gancho": "En el espacio, te despiertas hasta 3 cm más alto.",
+      "dato_sorpresa": "Sin gravedad, la columna se estira y los astronautas crecen hasta un 3 % de su estatura. Al volver a la Tierra, recuperan su altura.",
+      "fuente": "https://www.nasa.gov/humans-in-space/",
+      "evidencia": "«Tú con un cambio imposible: sin gravedad» está en el nicho. El dato sobre la altura se puede contar sin consejo médico.",
+      "subtema": "tú con un cambio imposible (del tamaño de una hormiga, sin gravedad, en otra época)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Un día en la Luna: cuánto dura de verdad",
+      "gancho": "En la Luna, un solo día dura casi un mes terrestre.",
+      "dato_sorpresa": "Un día lunar (de amanecer a amanecer) dura unos 29,5 días terrestres. El último alunizaje tripulado fue Apolo 17, en diciembre de 1972.",
+      "fuente": "https://science.nasa.gov/moon/facts/",
+      "evidencia": "Se une al aniversario de Apolo 17. Cada escenario lunar tiene alta curiosidad.",
+      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
+      "fecha_clave": "2026-12-19"
+    },
+    {
+      "tema": "Desde la Luna, la Tierra no se mueve en el cielo",
+      "gancho": "Desde la Luna, la Tierra se queda quieta en el cielo.",
+      "dato_sorpresa": "La Luna siempre muestra la misma cara, así que desde ese lado la Tierra queda fija. Apolo 17 tomó la foto «Blue Marble» el 7 de diciembre de 1972.",
+      "fuente": "https://www.nasa.gov/image-article/blue-marble/",
+      "evidencia": "Subtema «tú en otro lugar». Aniversario de la foto más reproducida de la historia.",
+      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
+      "fecha_clave": "2026-12-07"
+    },
+    {
+      "tema": "Qué vería un astronauta en Navidad de 1968: el primer amanecer terrestre visto desde la Luna",
+      "gancho": "Tres humanos vieron la Tierra salir sobre la Luna por primera vez.",
+      "dato_sorpresa": "Apolo 8 orbitó la Luna el 24 de diciembre de 1968. La foto «Earthrise» la tomó Bill Anders, que no estaba planeada.",
+      "fuente": "https://www.nasa.gov/image-article/apollo-8-earthrise/",
+      "evidencia": "Aniversario con historia visual. Aprovecha un contenido espacial sin tragedias.",
+      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
+      "fecha_clave": "2026-12-24"
+    },
+    {
+      "tema": "Un minuto en Venus: ¿cuánto resistió la sonda que sí aterrizó?",
+      "gancho": "En Venus, el metal se derrite; una sonda duró 127 minutos.",
+      "dato_sorpresa": "Venus tiene unos 465 °C y 92 veces la presión terrestre. Venera 13 (1982) transmitió 127 minutos desde la superficie.",
+      "fuente": "https://science.nasa.gov/venus/venus-facts/",
+      "evidencia": "Escenario extremo en otro mundo; enfoque en la sonda, no en víctimas. Familia de «lago de Titán» (1,3 M vistas).",
+      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Si vieras un atardecer en Marte",
+      "gancho": "En Marte, el atardecer es azul, no rojo.",
+      "dato_sorpresa": "El polvo marciano dispersa la luz azul hacia el Sol, por eso el cielo alrededor del Sol poniente se ve azul. Lo captó el rover Spirit.",
+      "fuente": "https://science.nasa.gov/resource/sunset-on-mars/",
+      "evidencia": "Dato visual y opuesto a lo esperado. «Un día en otro lugar» da buen gancho.",
+      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Bajar al punto más profundo del océano: la Fosa de las Marianas",
+      "gancho": "Bajas 10.935 metros y el agua te aplasta con 1.000 atmósferas.",
+      "dato_sorpresa": "En 2019, Victor Vescovo llegó a 10.928 m en el Challenger Deep. La presión supera 1.000 atmósferas, y allí se han visto peces y anfípodos.",
+      "fuente": "https://oceanexplorer.noaa.gov/facts/deepest-part.html",
+      "evidencia": "Tema de «océano» en subtema de supervivencia, con un caso real. Familia de «excavar un agujero» (1,0 M vistas) en vertical.",
+      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Perdido en el mar sin instrumentos: cómo navegaban los polinesios",
+      "gancho": "Cruzaron 4.000 km de océano sin brújula ni mapa.",
+      "dato_sorpresa": "En 1976, la canoa Hōkūle‘a navegó de Hawái a Tahití (~4.000 km) usando solo estrellas, olas y aves, con el navegante Mau Piailug.",
+      "fuente": "https://www.hokulea.com/",
+      "evidencia": "Subtema «isla/océano» en segunda persona. Es un caso real y sin tragedia.",
+      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "El Sahara fue verde: ¿qué pasaría si volviera a serlo?",
+      "gancho": "Hace 6.000 años, el Sahara estaba lleno de lagos y pastizales.",
+      "dato_sorpresa": "El Sahara se vuelve verde cada ~21.000 años por la inclinación del eje terrestre. El último periodo verde terminó hace unos 5.000 años.",
+      "fuente": "https://earthobservatory.nasa.gov/images/145332/the-green-sahara",
+      "evidencia": "Se une a «Antártida derretida» (1,5 M vistas): cambio geográfico enorme. Dato desconocido para la mayoría.",
+      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Lanzar agua hirviendo al aire a −40 °C",
+      "gancho": "A −40 °C, el agua hirviendo se vuelve nieve al instante.",
+      "dato_sorpresa": "El agua caliente se vaporiza y se congela en pequeñas partículas en el aire frío y seco. El récord de frío fue −89,2 °C en Vostok, Antártida (1983).",
+      "fuente": "https://wmo.int/media/news/wmo-recognizes-new-record-low-temperature",
+      "evidencia": "Subtema «frío». Es un experimento viral conocido, con física clara. Atrae a quienes ven «Antártida».",
+      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Caminas por la Amazonía: los ríos que vuelan sobre ti",
+      "gancho": "Sobre la selva amazónica fluye un río invisible en el cielo.",
+      "dato_sorpresa": "Los árboles de la Amazonía liberan alrededor de 20.000 millones de toneladas de agua al día por transpiración, más de lo que el río Amazonas lleva al mar en algunas estimaciones.",
+      "fuente": "https://earthobservatory.nasa.gov/features/Amazon",
+      "evidencia": "Subtema «selva». Dato de escala fácil de visualizar, relevante para Latinoamérica.",
+      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Las Gemínidas: la lluvia de estrellas que viene de un asteroide",
+      "gancho": "Esta lluvia de estrellas no viene de un cometa, sino de una roca.",
+      "dato_sorpresa": "Las Gemínidas provienen del asteroide 3200 Faetón y alcanzan su máximo la noche del 13 al 14 de diciembre, con hasta 150 meteoros por hora.",
+      "fuente": "https://astronomia.ign.es/geminidas",
+      "evidencia": "Encontré varias guías 2026 en español sobre las Gemínidas. Es fecha clave del mes, con gran interés estacional.",
+      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
+      "fecha_clave": "2026-12-13"
+    }
+  ]
+}
