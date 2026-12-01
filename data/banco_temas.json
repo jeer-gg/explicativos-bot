@@ -252,7 +252,8 @@
       "fuente": "https://wmo.int/media/news/wmo-recognizes-new-record-low-temperature",
       "evidencia": "Subtema «frío». Es un experimento viral conocido, con física clara. Atrae a quienes ven «Antártida».",
       "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
-      "fecha_clave": ""
+      "fecha_clave": "",
+      "usado": true
     },
     {
       "tema": "Caminas por la Amazonía: los ríos que vuelan sobre ti",
