@@ -44,7 +44,7 @@ produccion:
     and before the final fact. Read exactly this text, without adding or removing words:
 
 publicacion:
-  horarios: ["13:00"]   # hora de RD: mediodía en Nueva York
+  horarios: ["13:00", "20:00"]   # hora de RD: mediodía y 7 p. m. en Nueva York (2 al día)
   hashtags: ["#whatif", "#survival", "#science", "#didyouknow"]
 
 gemelo:

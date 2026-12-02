@@ -490,9 +490,16 @@ print("== Automático ==")
 from datetime import datetime, timezone as tz  # noqa: E402
 from bot import horarios  # noqa: E402
 from bot.config import cargar_config  # noqa: E402
-(REPO / "config.yaml").write_text(_cfg)
+(REPO / "config.yaml").write_text(_cfg.replace("variacion_minutos: 25", "variacion_minutos: 0"))
 cfg_auto = cargar_config()
 assert cfg_auto["aprobacion"]["activa"] is False
+# Variación diaria: siempre dentro de ±25 min del horario, igual para el mismo día, distinta entre días
+_v = dict(cfg_auto, publicacion=dict(cfg_auto["publicacion"], variacion_minutos=25))
+_a = horarios.proximo(_v, datetime(2026, 11, 23, 14, 0, tzinfo=tz.utc))
+assert _a == horarios.proximo(_v, datetime(2026, 11, 23, 14, 5, tzinfo=tz.utc))
+assert abs((_a.hour * 60 + _a.minute) - 13 * 60) <= 25, _a
+_dias = {horarios.proximo(_v, datetime(2026, 11, d, 14, 0, tzinfo=tz.utc)).minute for d in range(10, 20)}
+assert len(_dias) > 1, "la hora debe variar de un día a otro"
 # 14:00 UTC = 10:00 a. m. en Santo Domingo: el siguiente horario libre es la 1:00 p. m.
 h = horarios.proximo(cfg_auto, datetime(2026, 11, 23, 14, 0, tzinfo=tz.utc))
 assert (h.hour, h.minute) == (13, 0), h
@@ -1043,7 +1050,7 @@ assert estado()["telegram_offset"] == 901, "el chat de Telegram es uno solo"
 print("== Producción continua ==")
 (REPO / "config.yaml").write_text((REPO / "config.yaml").read_text()
                                   .replace('modo_cadena: "turnos"', 'modo_cadena: "continuo"')
-                                  .replace("cola_maxima: 5", "cola_maxima: 2"))
+                                  .replace("cola_maxima: 5", "cola_maxima: 2").replace("cola_maxima: 4", "cola_maxima: 2"))
 cfg_c = prod.cargar_config("explicativos")
 assert cfg_c["produccion"]["modo_cadena"] == "continuo" and cfg_c["publicacion"]["horarios"] == ["09:00", "13:00", "20:00"]
 futuro = lambda horas: (_dt.now(_tz.utc) + _td(hours=horas)).isoformat(timespec="seconds")  # noqa: E731
@@ -1397,7 +1404,7 @@ _config.usar_canal(_config.PRINCIPAL)
 assert _config.canales() == ["explicativos", "curiosidades", "darkfacts", "whatif"], _config.canales()
 _c1 = _cargar_real("explicativos")
 assert _c1["canal"]["nicho_id"] == "que-pasaria-si" and _c1["gemelo"]["pagina"] == "whatif"
-assert _c1["canal"]["etiqueta"] == "Qué Pasaría Si (ES)" and _c1["publicacion"]["horarios"] == ["19:00"]
+assert _c1["canal"]["etiqueta"] == "Qué Pasaría Si (ES)" and _c1["publicacion"]["horarios"] == ["14:00", "21:00"]
 assert any("sangre" in x for x in _c1["canal"]["prohibidos"]) and _c1["ganchos"]["estructuras"][0].startswith("SOBREVIVE")
 _c2 = _cargar_real("curiosidades")
 assert _c2["canal"]["nicho_id"] == "curiosidades-oscuras" and _c2["gemelo"]["pagina"] == "darkfacts"

@@ -205,7 +205,7 @@ produccion:
   # programados en Facebook para el siguiente horario libre de esa página. Descansa cuando todas
   # las páginas tienen ya esta cantidad de videos programados por delante.
   modo_cadena: "continuo"     # "continuo" o "turnos" (horas fijas de abajo)
-  cola_maxima: 2              # videos programados por delante, por página (con 1 al día: 2 días; así salen frescos)
+  cola_maxima: 4              # videos programados por delante, por página (con 2 al día: 2 días; así salen frescos)
   # Solo si modo_cadena es "turnos": horas fijas de producción (hora de RD).
   turnos:
     - {hora: "03:17", canal: "explicativos"}
@@ -384,6 +384,8 @@ publicacion:
   # hay uso de Claude, y quedan programados en Facebook. Para 2 al día, agrega otra hora a su lista.
   horarios: ["20:00"]   # tarde-noche (18:00 en México, 19:00 en Colombia): videos para ver con calma
   zona_horaria: "America/Santo_Domingo"
+  # Cada horario cambia de minuto cada día (hasta 25 min antes o después) para no publicar como un reloj
+  variacion_minutos: 25
   hashtags: ["#ciencia", "#curiosidades", "#aprende", "#explicacion"]
 
 claude:

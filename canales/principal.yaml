@@ -202,7 +202,7 @@ ganchos:
     - "ELIGE: dos opciones extremas lado a lado; cada una se juega hasta el final con datos reales y el espectador decide en los comentarios"
 
 publicacion:
-  horarios: ["19:00"]   # 17:00 en México, 18:00 en Colombia: hora de pantalla larga
+  horarios: ["14:00", "21:00"]   # hora de RD = 12:00 y 19:00 en México, 13:00 y 20:00 en Colombia (almuerzo y noche)
   hashtags: ["#quepasariasi", "#curiosidades", "#ciencia", "#sabiasque"]
 
 gemelo:
