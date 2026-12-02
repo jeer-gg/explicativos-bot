@@ -43,28 +43,21 @@ def en_pagina(canal: str):
 # ---------- orden de publicación ----------
 
 def planear(cfg: dict, cuando: datetime | None, inicio: datetime) -> dict:
-    """Decide qué idioma sale primero y a qué hora sale cada versión.
+    """Decide a qué hora sale cada versión. Las dos salen el MISMO día: la propia en su horario y la
+    gemela en el primer horario libre de su página después de que esté lista (si ese día ya no le
+    queda horario, en el primero del día siguiente).
 
     Devuelve {"primero_gemelo": bool, "cuando": hora de la página propia, "cuando_gemelo": hora o None}.
-    "cuando_gemelo" None = se calcula después de publicar la propia (un día después)."""
+    "cuando_gemelo" None = se calcula cuando la versión gemela esté lista."""
     from . import horarios
-    from .memoria import estado, guardar_estado
     g = ajustes(cfg)
     if not config.canal_listo(g["pagina"]):
         raise RuntimeError(f"la página gemela «{g['pagina']}» no tiene sus secretos de Facebook")
-    est = estado()
-    n = int(est.get("gemelo_turno", 0))
-    est["gemelo_turno"] = n + 1
-    guardar_estado(est)
-    orden = g.get("orden", "alternar")
-    primero_gemelo = (orden == "alternar" and n % 2 == 1) or orden == "gemelo_primero"
-    if not primero_gemelo:
+    if g.get("orden") != "gemelo_primero":
         return {"primero_gemelo": False, "cuando": cuando, "cuando_gemelo": None}
     with en_pagina(g["pagina"]) as cfg2:
         t_gemelo = horarios.proximo(cfg2, inicio)
-    # La propia sale al día siguiente de la gemela, en su horario
-    propia = horarios.proximo(cfg, _dia_siguiente(cfg, t_gemelo))
-    return {"primero_gemelo": True, "cuando": propia, "cuando_gemelo": t_gemelo}
+    return {"primero_gemelo": True, "cuando": cuando, "cuando_gemelo": t_gemelo}
 
 
 def _dia_siguiente(cfg: dict, momento: datetime) -> datetime:
@@ -75,10 +68,15 @@ def _dia_siguiente(cfg: dict, momento: datetime) -> datetime:
 
 
 def hora_segunda(cfg2: dict, primera: datetime | None) -> datetime:
-    """La segunda versión sale al día siguiente de la primera, en el primer horario libre de su página."""
+    """La versión gemela sale el MISMO día que la original: el primer horario libre de su página en
+    ese día (antes o después de la original). Si ese día ya no le queda horario libre, el siguiente."""
     from . import horarios
-    base = primera or datetime.now(timezone.utc)
-    return horarios.proximo(cfg2, _dia_siguiente(cfg2, base))
+    from .horarios import _zona
+    ahora = datetime.now(timezone.utc)
+    if not primera or primera <= ahora:
+        return horarios.proximo(cfg2, ahora)
+    dia = primera.astimezone(_zona(cfg2)).replace(hour=0, minute=0, second=0, microsecond=0)
+    return horarios.proximo(cfg2, max(ahora, dia.astimezone(timezone.utc)))
 
 
 # ---------- traducción del guion ----------
@@ -319,7 +317,8 @@ def variar_colores(codigo: str, grados: float = 14.0) -> str:
 # ---------- la versión completa ----------
 
 def hacer(claude, cfg: dict, guion: dict, codigo: str, info: dict, trabajo: Path, primera: datetime | None,
-          cuando_gemelo: datetime | None, publicar_video: bool = True) -> dict:
+          cuando_gemelo: datetime | None, publicar_video: bool = True, guardado: dict | None = None,
+          al_traducir=None) -> dict:
     """Crea la versión gemela, la publica (o programa) en la otra página y devuelve un resumen.
     publicar_video=False (videos de prueba): solo la hace y devuelve la ruta, sin publicar nada."""
     from . import lienzo, render, telegram
@@ -332,12 +331,20 @@ def hacer(claude, cfg: dict, guion: dict, codigo: str, info: dict, trabajo: Path
     carpeta.mkdir(parents=True, exist_ok=True)
     with en_pagina(pagina) as cfg2:
         etiqueta = cfg2["canal"].get("etiqueta", pagina)
-        guion2 = traducir_guion(claude, guion, cfg, cfg2, variar)
+        guardado = guardado or {}
+        # Lo que ya tradujo Claude en un intento anterior no se repite: solo se rehace la voz (Gemini)
+        guion2 = guardado.get("guion2") or traducir_guion(claude, guion, cfg, cfg2, variar)
+        if al_traducir and not guardado.get("guion2"):
+            al_traducir({"guion2": guion2})
         (carpeta / "guion.json").write_text(json.dumps(guion2, ensure_ascii=False, indent=1), encoding="utf-8")
         tiempos2 = narrar_guion(guion2, cfg2, carpeta / "voz", PUBLICO)
-        codigo2 = traducir_codigo(claude, codigo, guion, guion2, cfg2)
-        if variar:
-            codigo2 = variar_colores(codigo2, float(g.get("giro_color", 14)))
+        codigo2 = guardado.get("codigo2")
+        if not codigo2:
+            codigo2 = traducir_codigo(claude, codigo, guion, guion2, cfg2)
+            if variar:
+                codigo2 = variar_colores(codigo2, float(g.get("giro_color", 14)))
+            if al_traducir:
+                al_traducir({"codigo2": codigo2})
         datos = lienzo.datos_voz(tiempos2["A"])
         error = lienzo.probar(datos, codigo2)
         if error and variar:  # si el cambio de colores rompió algo, sin él
@@ -380,3 +387,117 @@ def hacer(claude, cfg: dict, guion: dict, codigo: str, info: dict, trabajo: Path
         telegram.mensaje(aviso + "\nSi no te gusta, puedes cancelarla:",
                          [[{"text": "Cancelar publicación", "callback_data": f"borrar:{video_fb}"}]])
     return {"pagina": pagina, "titulo": guion2["titulo"], "cuando": cuando, "video_fb": video_fb}
+
+
+# ---------- cola de versiones gemelas ----------
+# Si la traducción no sale (se acabó Claude, falló la voz de Gemini, se cortó la tarea...), la
+# versión gemela NO se pierde: queda en esta cola y se hace en la próxima producción, antes que
+# cualquier video nuevo, hasta que salga.
+
+COLA = "gemelos_pendientes.json"
+MAX_INTENTOS = 12
+
+
+def _ruta_cola() -> Path:
+    return config.DATOS_PRINCIPAL / COLA
+
+
+def cola() -> list[dict]:
+    try:
+        return json.loads(_ruta_cola().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+
+
+def _guardar_cola(items: list[dict]):
+    _ruta_cola().parent.mkdir(parents=True, exist_ok=True)
+    _ruta_cola().write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def encolar(cfg: dict, guion: dict, codigo: str, info: dict, cuando: datetime | None = None):
+    """Apunta la versión gemela de un video ya publicado (con todo lo necesario para hacerla luego).
+    cuando = la hora de la original (la gemela sale ese mismo día)."""
+    items = [x for x in cola() if x.get("id") != info["id"]]
+    items.append({"id": info["id"], "canal": config.CANAL, "pagina": ajustes(cfg)["pagina"],
+                  "cuando_original": cuando.isoformat() if cuando else None,
+                  "guion": guion, "codigo": codigo, "info": info, "intentos": 0,
+                  "creado": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    _guardar_cola(items)
+
+
+def _quitar(id_video: str):
+    _guardar_cola([x for x in cola() if x.get("id") != id_video])
+
+
+def procesar_cola(claude, solo: str | None = None, maximo: int = 1) -> int:
+    """Hace las versiones gemelas pendientes (la más vieja primero). Devuelve cuántas salieron.
+    Si se acabó Claude, lanza LimiteDeSuscripcion (la gemela sigue en la cola); si falla la voz u
+    otra cosa, la deja en la cola para el próximo intento."""
+    from . import telegram
+    from .claude import LimiteDeSuscripcion
+    from .config import SALIDA
+    hechas = 0
+    for item in list(cola()):
+        if hechas >= maximo:
+            break
+        if solo and item["id"] != solo:
+            continue
+        actual = config.CANAL
+        try:
+            config.usar_canal(item["canal"])
+            cfg = config.cargar_config(item["canal"])
+            if not ajustes(cfg):
+                _quitar(item["id"])
+                continue
+            trabajo = SALIDA / f"gemelo-{item['id']}"
+            trabajo.mkdir(parents=True, exist_ok=True)
+            print(f"Haciendo la versión gemela de «{item['guion'].get('titulo', '')}» para {item['pagina']}"
+                  + (f" (intento {item['intentos'] + 1})" if item["intentos"] else ""))
+            original = datetime.fromisoformat(item["cuando_original"]) if item.get("cuando_original") else None
+            hacer(claude, cfg, item["guion"], item["codigo"], item["info"], trabajo, original, None,
+                  guardado=item.get("traducido"),
+                  al_traducir=lambda partes, i=item["id"]: _guardar_traduccion(i, partes))
+            _quitar(item["id"])
+            hechas += 1
+        except LimiteDeSuscripcion:
+            raise  # no cuenta como intento: se hace cuando se renueve el límite
+        except Exception as e:  # noqa: BLE001  (voz de Gemini, render, Facebook...): sigue en la cola
+            motivo = str(e)[:250] or type(e).__name__
+            print("La versión gemela no salió:", motivo)
+            if not _sumar_intento(item, motivo):
+                telegram.aviso_seguro(f"Después de {MAX_INTENTOS} intentos no pude hacer la versión para "
+                                      f"{item['pagina']} de «{item['guion'].get('titulo', '')}»: {motivo}. "
+                                      "La saqué de la cola.")
+            break  # lo más probable es que la siguiente falle por lo mismo: se reintenta luego
+        finally:
+            config.usar_canal(actual)
+    return hechas
+
+
+def _guardar_traduccion(id_video: str, partes: dict):
+    """Guarda en la cola lo que ya tradujo Claude, para que un reintento solo rehaga la voz."""
+    items = cola()
+    for x in items:
+        if x["id"] == id_video:
+            x.setdefault("traducido", {}).update(partes)
+    _guardar_cola(items)
+
+
+def _sumar_intento(item: dict, motivo: str, avisar: bool = True) -> bool:
+    """Cuenta un intento fallido. False si ya se agotaron los intentos (y la quita de la cola)."""
+    from . import telegram
+    items = cola()
+    for x in items:
+        if x["id"] == item["id"]:
+            x["intentos"] = int(x.get("intentos", 0)) + 1
+            x["ultimo_error"] = motivo
+            if x["intentos"] >= MAX_INTENTOS:
+                _guardar_cola([y for y in items if y["id"] != item["id"]])
+                return False
+            _guardar_cola(items)
+            if avisar and x["intentos"] == 1:
+                telegram.aviso_seguro(f"La versión para {x['pagina']} de «{x['guion'].get('titulo', '')}» no salió "
+                                      f"({motivo}). No se pierde: queda en cola y la hago en la próxima producción, "
+                                      "antes que cualquier video nuevo.")
+            return True
+    return True

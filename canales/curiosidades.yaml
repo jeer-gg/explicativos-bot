@@ -205,6 +205,6 @@ publicacion:
 gemelo:
   activo: true
   pagina: "darkfacts"
-  orden: "alternar"
+  orden: "mismo_dia"
   variar: true
   giro_color: 14
