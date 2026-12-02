@@ -501,6 +501,40 @@ def _pausa_tras(texto: str) -> float:
     return PAUSA_ENTRE_PARTES
 
 
+def _frases(texto: str) -> list[str]:
+    """Parte un texto en frases (sin perder ninguna palabra)."""
+    trozos = [t.strip() for t in re.split(r"(?<=[.!?…])\s+", texto.strip()) if t.strip()]
+    return trozos or [texto.strip()]
+
+
+def _grabar_flexible(trozos: list[tuple[str, str]], cfg: dict, carpeta: Path, etiqueta: str) -> list:
+    """Graba un grupo de escenas. Si la voz no logra decir el grupo entero, lo graba escena por
+    escena y, si una escena tampoco sale, frase por frase: los trozos cortos casi siempre salen.
+    Devuelve [(ruta, palabras_oidas, cobertura, texto)] en orden."""
+    texto = " ".join(t for t, _ in trozos)
+    try:
+        ruta, oidas, cob = _grabar_parte(texto, cfg, carpeta, etiqueta, partes=trozos)
+        return [(ruta, oidas, cob, texto)]
+    except RuntimeError as e:
+        if "no dijo" not in str(e):
+            raise
+        if len(trozos) > 1:
+            print(f"La parte {etiqueta} no salió entera: la grabo escena por escena")
+            salida = []
+            for k, trozo in enumerate(trozos):
+                salida += _grabar_flexible([trozo], cfg, carpeta, f"{etiqueta}e{k + 1}")
+            return salida
+        frases = _frases(texto)
+        if len(frases) > 1:
+            print(f"La escena {etiqueta} no salió entera: la grabo frase por frase")
+            direccion = trozos[0][1]
+            salida = []
+            for k, frase in enumerate(frases):
+                salida += _grabar_flexible([(frase, direccion)], cfg, carpeta, f"{etiqueta}f{k + 1}")
+            return salida
+        raise
+
+
 def _narrar_por_partes(textos: list[str], tokens: list[str], escena_de: list[int], cfg: dict,
                        carpeta: Path, nombre: str, tonos: list[str] | None = None):
     """Graba el guion por partes y las une. Devuelve (wav, tiempos de cada palabra, cobertura)."""
@@ -510,12 +544,12 @@ def _narrar_por_partes(textos: list[str], tokens: list[str], escena_de: list[int
     t0 = AIRE_INICIAL
     tiempos: list = []
     coberturas = []
+    tonos = tonos or []
+    segmentos = []
     for n, grupo in enumerate(_partes(textos)):
-        texto = " ".join(textos[i].strip() for i in grupo)
-        tonos = tonos or []
-        partes = [(textos[i].strip(), direccion_de_voz(cfg, tonos[i] if i < len(tonos) else ""))
-                  for i in grupo]
-        ruta, oidas, cob = _grabar_parte(texto, cfg, carpeta, f"{nombre}{n + 1}", partes=partes)
+        trozos = [(textos[i].strip(), direccion_de_voz(cfg, tonos[i] if i < len(tonos) else "")) for i in grupo]
+        segmentos += _grabar_flexible(trozos, cfg, carpeta, f"{nombre}{n + 1}")
+    for ruta, oidas, cob, texto in segmentos:
         coberturas.append(cob)
         pcm = _leer_pcm(ruta, tasa)
         locales = alinear_forzado(ruta, texto.split(), cfg) or alinear(texto.split(), oidas)
