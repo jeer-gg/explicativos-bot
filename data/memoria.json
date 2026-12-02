@@ -17,7 +17,12 @@
     "nota_revisor": null,
     "duracion": 75.7,
     "video_fb": "1135198212617674",
-    "metricas": {}
+    "metricas": {
+      "blue_reels_play_count": 215,
+      "fb_reels_total_plays": 234,
+      "post_video_avg_time_watched": 10428,
+      "post_video_followers": 1
+    }
   },
   {
     "id": "20261202-1657",
