@@ -419,3 +419,9 @@ guia_general:
   - "Abrir una pregunta al principio y no cerrarla hasta el final; a la mitad, reabrir la curiosidad con un giro."
   - "Una sola idea por video, contada como historia (inicio, conflicto, revelación), nunca como lista."
   - "El final paga lo prometido en el gancho y conecta con la primera imagen."
+
+# Puntuación de viralidad de cada video (0 a 100), sin gastar Claude. Llega a Telegram con cada video.
+viralidad:
+  activo: true
+  calibrar: true      # con las vistas reales ajusta el peso de cada parte y dice cuánto acierta
+  # pesos: {tema: 30, gancho: 20, ritmo: 20, duracion: 10, formula: 10, calidad: 10}

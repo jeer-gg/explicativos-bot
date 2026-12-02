@@ -86,44 +86,26 @@ canal:
 
 produccion:
   palabras_por_segundo: 2.7
-  duracion_min: 40
-  duracion_max: 65
-  escenas_min: 12
-  escenas_max: 18
-  voz: "es-MX-JorgeNeural"   # voz de respaldo (Edge)
-  velocidad_voz: "+6%"
-  voz_marca:
-    activa: true
-    nombre: "Narrador Qué Pasaría Si"
-    genero: "male"
-    tono: "medium"
-    idioma: "es-419"
-    acento: "Latin American neutral Spanish, no strong regional accent"
-    persona: "Energetic storyteller in his late twenties who talks directly to the viewer"
-    contexto: "Narration for short viral 'what if' videos told in second person"
-    elegir_escuchando: false
-    descripcion: >
-      An energetic, clear and confident male narrator in his late twenties speaking neutral Latin
-      American Spanish, talking directly to the viewer ("tú"). Gripping and slightly urgent, like
-      narrating a survival challenge as it happens, with a natural smile in the calm moments.
-      Medium pitch, crisp diction, quick pace in tense moments and a short pause before each
-      choice and before the final reveal. Never shouting, never theatrical.
-  estilo_voz_gemini: >
-    Narra como un creador viral de videos «¿qué pasaría si…?» en español latinoamericano neutro,
-    hablándole de tú al espectador: con energía y tensión, como si la situación estuviera pasando
-    ahora. Haz una pausa breve antes de cada elección y antes del dato final. Lee exactamente este
-    texto, sin añadir ni quitar palabras:
+  cine3d:
+    activo: true
+    guia: >
+      Cielo preferido: atardecer o noche (o espacio si el escenario lo pide). El protagonista «TÚ» es
+      personaje2d({pelo: 'corto', colorPelo: '#2B1B12', ropa: '#FF7A1A', pantalon: '#2C3E66'}) en TODOS
+      los videos (la camiseta naranja '#FF7A1A' es la marca de la página); los demás personajes, 2D con
+      otros colores. Cada escenario es un mundo 3D propio: la Luna con terreno 'luna' y la Tierra al
+      fondo, una isla con terreno 'playa' y agua, una ciudad con la biblioteca de ciudad, el espacio con
+      planetas. Muchos primeros planos de la cara de «TÚ» reaccionando.
 
 estilo:
-  acabado: "dibujo"
+  acabado: "cine3d"
   descripcion_3d: >
-    Estilo de marca de la página: animación 2D ilustrada y vibrante, con contorno negro y sombreado
-    de caricatura, como los mejores «what if» animados. El protagonista es «TÚ»: una figura 2D simple
-    y expresiva sin rasgos realistas, siempre del mismo color fuerte (naranja), grande en pantalla.
-    El lugar cambia con cada escenario (la Luna, una isla, el fondo del mar, una ciudad sin luz) y
-    se dibuja rico y detallado. Indicadores grandes (oxígeno, tiempo, temperatura) que bajan, mapas
-    reales, flechas de fuerzas, escalas con objetos conocidos. Las elecciones son dos tarjetas grandes.
-    Cámara cercana y en movimiento, cortes rápidos. Sin emojis, sin sangre ni heridas.
+    Estilo de marca de la página: animación 3D de cine como los virales de "¿qué pasaría si…?":
+    mundos 3D reales con luz de atardecer o noche, niebla suave, luces que brillan, fondo desenfocado
+    y cámara cercana que se mueve (tomas bajas, seguimientos, órbitas). El protagonista es «TÚ»: el
+    personaje 2D de caricatura con camiseta naranja dentro del mundo 3D. El lugar cambia con cada escenario (la Luna,
+    una isla, el fondo del mar, una ciudad sin luz) y es un mundo 3D con modelos detallados. Indicadores
+    y cifras en cápsulas; las elecciones como dos objetos o caminos en la escena. Sin emojis, sin
+    sangre ni heridas.
   escenarios:
     cielo:    {fondo: "#1F3B73", suelo: "#2F6B3A", foco: "#FFF1C9", tinta: "#FFFFFF",
                degradado: "linear-gradient(180deg, #13244D 0%, #1F3B73 45%, #3E6FB0 85%, #7FB2E5 100%)"}
@@ -133,13 +115,11 @@ estilo:
                degradado: "radial-gradient(ellipse 70% 55% at 50% 35%, #3B3F4C 0%, #22252E 60%, #121318 100%)"}
     estudio:  {fondo: "#1A1C24", suelo: "#262934", foco: "#FFE3A8", tinta: "#F4F1EA"}
   guia_escenas: >
-    Esta página cuenta escenarios «¿QUÉ PASARÍA SI…?» en segunda persona. El protagonista es «TÚ»:
-    una figura 2D sin rasgos realistas (Persona2D) siempre en naranja (acentos[0]), grande y expresiva.
-    Lo que está en juego se ve con indicadores grandes que bajan (oxígeno, tiempo, temperatura, agua).
-    Las elecciones son DOS tarjetas grandes lado a lado (A y B) y la elegida se ilumina. Si el escenario
-    ocurre en un lugar real, usa el mapa real (mapa) o la Tierra desde el espacio. Los datos reales van
-    en carteles grandes. Nada de sangre, heridas ni muertes mostradas: si algo sale mal, corte a negro
-    o al dato.
+    Esta página cuenta escenarios «¿QUÉ PASARÍA SI…?» en segunda persona, en 3D de cine. El protagonista
+    es «TÚ» (personaje 2D de caricatura con camiseta naranja), cerca de cámara y actuando con la cara. Lo
+    que está en juego se ve en la escena (el oxígeno, el agua, el frío, la distancia) y la cifra clave
+    en una cápsula. Si el escenario ocurre en un lugar real, ese lugar en 3D (la Tierra desde el
+    espacio, la Luna, el océano). Nada de sangre, heridas ni muertes mostradas.
   paletas_3d:
     marca: ["#14161D", "#F4F1EA", "#FF7A1A", "#8C93A6", "#3FC1FF", "#FFD23F", "#1E2029"]
 

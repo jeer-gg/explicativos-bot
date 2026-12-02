@@ -717,6 +717,17 @@ def producir():
     # 7. Guardar como pendiente y pedir aprobación
     notas_num = [float(v.get("nota", 0)) for v in notas.values() if v.get("nota") is not None]
     nota_media = round(sum(notas_num) / len(notas_num), 1) if notas_num else None
+    viral, texto_viral = None, ""
+    if (cfg.get("viralidad") or {}).get("activo", True):
+        try:
+            from . import viralidad
+            viralidad.calibrar(cfg)
+            viral = viralidad.puntuar(cfg, tema, guion, estilo, videos[0], tiempos["A"]["total"],
+                                      nota_media, len(control.get("graves") or []))
+            print("Potencial viral:", viral["total"], viral["partes"])
+            texto_viral = "\n\n" + viralidad.texto(viral)
+        except Exception as e:  # noqa: BLE001
+            print("No se pudo puntuar la viralidad:", e)
     est = estado()
     est["pendientes"][id_video] = {
         "titulo": guion["titulo"],
@@ -736,6 +747,7 @@ def producir():
         "tipo_gancho_b": guion.get("gancho_b", {}).get("tipo", ""),
         "ganchos": {"A": guion["escenas"][0]["voz"], "B": guion.get("gancho_b", {}).get("voz", "")},
         "nota_media": nota_media,
+        "viralidad": viral,
         "creado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     guardar_estado(est)
@@ -750,6 +762,8 @@ def producir():
         idioma = cfg["canal"].get("idioma", "")
         telegram.video(videos[0], f"VIDEO DE PRUEBA (no se publica){nota}\n«{guion['titulo']}»"
                        + (f"\nIdioma: {idioma}" if idioma else ""))
+        if texto_viral:
+            telegram.aviso_seguro(texto_viral.strip())
         from . import gemelo
         if gemelo.ajustes(cfg) and motor == "lienzo":
             try:
@@ -839,7 +853,7 @@ def producir():
         nota = ((f"\nNota del revisor: {nota_media}" if nota_media is not None else "")
                 + (f" · {revisor.ULTIMO_COMENTARIO}" if revisor.ULTIMO_COMENTARIO else ""))
         telegram.video(videos[0], aviso)
-        telegram.mensaje(aviso + nota + "\nSi no te gusta, puedes cancelarlo:",
+        telegram.mensaje(aviso + nota + texto_viral + "\n\nSi no te gusta, puedes cancelarlo:",
                          [[{"text": "Cancelar publicación", "callback_data": f"borrar:{video_fb}"}]])
         if plan_gemelo:
             pagina_g = gemelo.ajustes(cfg)["pagina"]
@@ -870,7 +884,7 @@ def producir():
                  "callback_data": f"pub:{id_video}:{v.stem}"} for v in videos],
                [{"text": "Rehacer otro", "callback_data": f"rehacer:{id_video}"},
                 {"text": "Descartar", "callback_data": f"descartar:{id_video}"}]]
-    telegram.mensaje(resumen, botones)
+    telegram.mensaje(resumen + texto_viral, botones)
 
     # Liberar espacio: los videos ya están guardados como release
     shutil.rmtree(trabajo / "voz", ignore_errors=True)

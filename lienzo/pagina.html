@@ -5,7 +5,13 @@
 @font-face{font-family:"Inter Display";font-weight:800;src:url(fuentes/InterDisplay-ExtraBold.otf)}
 @font-face{font-family:"Inter Display";font-weight:900;src:url(fuentes/InterDisplay-Black.otf)}
 body{margin:0;background:#000}
-</style></head>
+</style>
+<!-- three.js y postprocessing para el modo cine 3D (cine.js); si no están instalados, no se usan -->
+<script type="importmap">
+{"imports":{"three":"./npm/node_modules/three/build/three.module.js",
+"three/addons/":"./npm/node_modules/three/examples/jsm/",
+"postprocessing":"./npm/node_modules/postprocessing/build/index.js"}}
+</script></head>
 <body><canvas id="c" width="1080" height="1920"></canvas>
 <script type="module">
 // El bot pone los datos de la voz en datos.json y el video del día en video.js

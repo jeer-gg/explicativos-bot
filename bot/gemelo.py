@@ -219,6 +219,9 @@ def _es_texto(s: str) -> bool:
     # íconos ('ph:rocket-fill') y países de los mapas reales ('Spain') no se traducen
     if re.fullmatch(r"[a-z0-9-]+:[a-z0-9-]+", s) or s in _paises():
         return False
+    # modelos 3D de la biblioteca ('car-kit/truck') y nombres de animación ('walk', 'Run')
+    if re.fullmatch(r"[a-z0-9._-]+/[A-Za-z0-9._ -]+", s):
+        return False
     if _NO_TEXTO.match(s):
         # una sola palabra en minúsculas suele ser una clave interna ('medio', 'suave'), salvo en
         # mayúsculas o con acentos/ñ, que son textos de pantalla

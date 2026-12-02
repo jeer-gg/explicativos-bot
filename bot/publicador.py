@@ -56,6 +56,7 @@ def publicar(id_video: str, variante: str, ruta: Path, cuando: datetime | None =
         "tipo_gancho": info["tipo_gancho"] if variante == "A" else info.get("tipo_gancho_b", ""),
         "gancho": info["ganchos"].get(variante, ""),
         "nota_revisor": info.get("nota_media"),
+        "viralidad": info.get("viralidad"),
         "duracion": info.get("duracion"),
         "video_fb": video_fb,
         "metricas": {},

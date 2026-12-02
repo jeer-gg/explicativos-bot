@@ -137,6 +137,8 @@ Cada paso usa una herramienta hecha para eso. Si alguna falla o no se instala, e
 | Temblor orgánico | [simplex-noise](https://github.com/jwagner/simplex-noise.js) | Sacudida de cámara, cosas que respiran y líneas vivas de dibujo animado | `produccion.extras_lienzo` |
 | Efectos de sonido | [Freesound](https://freesound.org/docs/api/) | Whoosh y golpes grabados (CC0) en cada corte; se bajan una vez a `data/sfx-freesound` | `produccion.sonidos_reales` + secreto `FREESOUND_API_KEY` |
 | Fórmulas ganadoras | [yt-dlp](https://github.com/yt-dlp/yt-dlp) (subtítulos) + Claude | Cada semana estudia los videos que más rindieron a otros creadores y usa solo las fórmulas repetidas en varios videos y creadores | `formulas` |
+| Modo cine 3D | [three.js](https://github.com/mrdoob/three.js) + [postprocessing](https://github.com/pmndrs/postprocessing) + modelos CC0 de [Kenney](https://kenney.nl) | Escenas 3D reales con luz de cine, niebla, brillo y desenfoque de fondo; biblioteca de modelos en `lienzo/modelos` | `produccion.cine3d` en cada página |
+| Puntuación de viralidad (`bot/viralidad.py`) | Nota 0–100 de cada video (tema, gancho, ritmo, duración, fórmula, calidad) que se calibra sola con las vistas reales |
 | Voz (realce) | [resemble-enhance](https://github.com/resemble-ai/resemble-enhance) | Reconstruye los agudos que Gemini no entrega: de 24 a 44,1 kHz | `produccion.acabado_voz.realce` |
 | Voz (acabado) | [pedalboard](https://github.com/spotify/pedalboard) | Cadena de locutor: graves, ecualización, compresión, sala leve y limitador | `produccion.acabado_voz` |
 | Tendencias | [trendspyg](https://github.com/flack0x/trendspyg) | Lo que se busca hoy en Google, por país, para el investigador | `canal.tendencias.google` |

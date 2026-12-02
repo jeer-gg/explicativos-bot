@@ -87,6 +87,13 @@ canal:
 
 produccion:
   palabras_por_segundo: 2.5
+  cine3d:
+    activo: true
+    guia: >
+      Cielo preferido: 'noche' o 'interior' (o 'tormenta'), niebla 0,03 a 0,05, pocas luces y un foco
+      cálido (bombilla con luz: true) sobre el objeto principal. Colores del detalle inquietante:
+      '#E0352B'. Cámara lenta y cercana: entra hacia el objeto, lo rodea y termina en un primer plano
+      del detalle. Las personas, si aparecen, son personajes 2D (personaje2d) en segundo plano.
   duracion_min: 30
   duracion_max: 55
   escenas_min: 10
@@ -113,13 +120,13 @@ produccion:
     cada revelación. Lee exactamente este texto, sin añadir ni quitar palabras:
 
 estilo:
-  acabado: "dibujo"
+  acabado: "cine3d"
   descripcion_3d: >
-    Estilo de marca de la página: animación ilustrada de cine oscuro, con contornos negros finos y
-    sombreado de caricatura. Objetos y lugares reales grandes y detallados, como maquetas, con luz
-    baja, niebla y un foco cálido que señala lo importante; acentos en rojo para el detalle
-    inquietante. Personas como figuras 2D sin rasgos ni caras. Cámara que entra despacio y cortes
-    con tensión. Cada fotograma lleno y bonito. Sin emojis, sin sangre ni nada morboso.
+    Estilo de marca de la página: animación 3D de cine oscuro. Objetos y lugares reales como modelos
+    3D detallados, de noche o en interiores con luz baja, niebla y un foco cálido que señala lo
+    importante; el detalle inquietante brilla en rojo. Cámara que entra despacio, órbitas lentas
+    alrededor del objeto y primeros planos con el fondo desenfocado. Las personas son personajes 2D
+    de caricatura dentro del mundo 3D. Cada fotograma lleno y bonito. Sin emojis, sin sangre ni nada morboso.
   escenarios:
     cielo:    {fondo: "#141A2B", suelo: "#1E2A22", foco: "#FFE0B0", tinta: "#F2EFE9",
                degradado: "linear-gradient(180deg, #090D18 0%, #141A2B 45%, #2A3550 85%, #3E3A52 100%)"}
@@ -129,10 +136,10 @@ estilo:
                degradado: "radial-gradient(ellipse 70% 55% at 45% 35%, #3E2E22 0%, #1A1613 60%, #0A0807 100%)"}
     estudio:  {fondo: "#121318", suelo: "#1D1E25", foco: "#FFE0B0", tinta: "#F2EFE9"}
   guia_escenas: >
-    Esta página cuenta CURIOSIDADES OSCURAS reales. El protagonista es el objeto o el lugar: grande,
-    detallado y fiel a la realidad, iluminado por un foco cálido sobre fondo oscuro. El detalle
-    inquietante se señala en rojo (acentos[0]) con una flecha o un círculo. Las personas son figuras
-    2D sin cara. Datos, fechas y nombres en carteles grandes. Nada de sangre, heridas ni morbo.
+    Esta página cuenta CURIOSIDADES OSCURAS reales en 3D de cine. El protagonista es el objeto o el
+    lugar: un modelo 3D grande, nítido y bien iluminado por un foco cálido sobre un fondo oscuro con
+    niebla. El detalle inquietante se señala con una luz roja (bombilla o linea3d roja). Datos, fechas
+    y nombres en cápsulas cortas. Nada de sangre, heridas ni morbo.
   paletas_3d:
     marca: ["#101116", "#F2EFE9", "#E0352B", "#8A8D99", "#F0B44C", "#5A7BD9", "#1A1B22"]
 

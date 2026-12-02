@@ -197,10 +197,36 @@ def bloque_extras(cfg: dict) -> str:
     return "\n".join(partes) + "\n"
 
 
+def cine_disponible() -> bool:
+    """El modo cine 3D necesita three.js y postprocessing (npm) y la biblioteca de modelos."""
+    base = CARPETA / "npm" / "node_modules"
+    return (base / "three" / "build" / "three.module.js").exists() and \
+        (base / "postprocessing" / "build" / "index.js").exists() and (CARPETA / "modelos" / "catalogo.json").exists()
+
+
+def modo_cine(cfg: dict) -> bool:
+    pedido_cine = bool(((cfg.get("produccion") or {}).get("cine3d") or {}).get("activo"))
+    if pedido_cine and not cine_disponible():
+        print("Modo cine 3D pedido pero three.js o la biblioteca de modelos no están; hago el video en 2D")
+    return pedido_cine and cine_disponible()
+
+
+def _system_cine(cfg: dict) -> str:
+    from .modelos3d import resumen_para_claude
+    c = (cfg.get("produccion") or {}).get("cine3d") or {}
+    texto = prompt("cine.md").replace("{catalogo}", resumen_para_claude() or "(vacía: construye con THREE)") \
+        .replace("{ejemplo}", (CARPETA / "ejemplos" / "cine.js").read_text(encoding="utf-8"))
+    if c.get("guia"):
+        texto += "\n## Estilo de ESTA página\n" + str(c["guia"]).strip() + "\n"
+    return profesional("director_arte") + texto
+
+
 def escribir(claude: Claude, cfg: dict, guion: dict, plan: dict, estilo: dict, error: str = "",
              previo: str = "") -> str:
-    system = profesional("director_arte") + prompt("lienzo.md").replace("{ejemplo}", _ejemplo(cfg))
-    extra = bloque_extras(cfg)
+    cine = modo_cine(cfg)
+    system = _system_cine(cfg) if cine else \
+        profesional("director_arte") + prompt("lienzo.md").replace("{ejemplo}", _ejemplo(cfg))
+    extra = "" if cine else bloque_extras(cfg)
     if extra:
         system = system.replace("\n## Partes 3D", extra + "\n## Partes 3D", 1) if "\n## Partes 3D" in system \
             else system + extra
@@ -212,6 +238,7 @@ def escribir(claude: Claude, cfg: dict, guion: dict, plan: dict, estilo: dict, e
     codigo = extraer_codigo(salida)
     # siempre importa del motor del estudio
     codigo = re.sub(r"from\s+['\"]\.?/?extras(\.js)?['\"]", "from './extras.js'", codigo)
+    codigo = re.sub(r"from\s+['\"]\.?/?cine(\.js)?['\"]", "from './cine.js'", codigo)
     return re.sub(r"from\s+['\"]\.?/?engine(\.js)?['\"]", "from './engine.js'", codigo)
 
 

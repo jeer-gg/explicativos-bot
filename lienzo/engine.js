@@ -121,6 +121,7 @@ export function subtitulos(g, palabras, t, estilo) {
   if (!actual) return;
   const frase = palabras.filter((p) => p.frase === actual.frase);
   const i = frase.indexOf(actual);
+  if (estilo && estilo.modo === 'cine') return subtitulosCine(g, frase, i, actual, t, estilo);
   const ini = Math.floor(i / 6) * 6;
   const ventana = frase.slice(ini, ini + 6);
   g.save();
@@ -167,6 +168,37 @@ export function subtitulos(g, palabras, t, estilo) {
       g.restore();
       x += p.ancho + ESP;
     });
+  });
+  g.restore();
+}
+
+// Subtítulos de cine (como los virales 3D): 2 o 3 palabras a la vez arriba, sin franja; la palabra
+// que se está diciendo en blanco y negrita, las demás en gris claro.
+function subtitulosCine(g, frase, i, actual, t, estilo) {
+  const n = estilo.palabras || 3;
+  const ini = Math.floor(i / n) * n;
+  const ventana = frase.slice(ini, ini + n);
+  const aparece = Math.min(1, (t - ventana[0].t) / 0.12);
+  g.save();
+  g.textBaseline = 'middle';
+  g.textAlign = 'left';
+  const ESP = 16;
+  const medidas = ventana.map((p) => {
+    g.font = `${p.t === actual.t ? 900 : 700} 50px ${FUENTE}`;
+    return g.measureText(p.w).width;
+  });
+  const total = medidas.reduce((a, b) => a + b, 0) + ESP * (ventana.length - 1);
+  let x = W / 2 - total / 2;
+  const y = (estilo.y || 205) - (1 - aparece) * 14;
+  g.globalAlpha = aparece;
+  g.shadowColor = 'rgba(0,0,0,.6)';
+  g.shadowBlur = 14;
+  ventana.forEach((p, k) => {
+    const esta = p.t === actual.t;
+    g.font = `${esta ? 900 : 700} 50px ${FUENTE}`;
+    g.fillStyle = esta ? (estilo.resalte || '#FFFFFF') : 'rgba(228,230,240,.72)';
+    g.fillText(p.w, x, y);
+    x += medidas[k] + ESP;
   });
   g.restore();
 }
