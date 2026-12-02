@@ -208,6 +208,6 @@ publicacion:
 gemelo:
   activo: true
   pagina: "whatif"
-  orden: "alternar"
+  orden: "mismo_dia"
   variar: true
   giro_color: 14

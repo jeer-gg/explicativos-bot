@@ -371,8 +371,9 @@ series:
 gemelo:
   activo: false
   pagina: ""
-  orden: "alternar"          # "alternar" (un video sale primero aquí y el siguiente primero allá),
-                             # "propia_primero" o "gemelo_primero". La segunda sale al día siguiente.
+  orden: "mismo_dia"         # las dos versiones salen el mismo día: la propia en su horario y la gemela
+                             # en el primer horario libre de su página. Si la traducción falla, queda en
+                             # cola y se hace en la próxima producción, antes que cualquier video nuevo.
   variar: true               # la versión gemela lleva otro gancho, otra portada y colores un poco distintos
   giro_color: 14             # cuánto cambian los colores (grados de tono)
 

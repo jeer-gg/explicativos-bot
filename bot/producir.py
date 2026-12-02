@@ -361,6 +361,15 @@ def producir():
     except Exception as e:  # noqa: BLE001
         print("No se pudieron ofrecer las voces:", e)
     claude = Claude()
+    # Antes que un video nuevo: las versiones gemelas (traducciones) que quedaron pendientes
+    try:
+        from . import gemelo as _gemelo
+        if _gemelo.cola():
+            _gemelo.procesar_cola(claude)
+    except Exception as e:  # noqa: BLE001
+        if type(e).__name__ == "LimiteDeSuscripcion":
+            raise
+        print("Versiones gemelas pendientes: siguen en cola:", str(e)[:200])
     try:  # fórmulas ganadoras de otros creadores (se investigan una vez por semana)
         from . import formulas
         formulas.investigar(cfg, claude)
@@ -862,15 +871,12 @@ def producir():
         telegram.mensaje(aviso + nota + texto_viral + "\n\nSi no te gusta, puedes cancelarlo:",
                          [[{"text": "Cancelar publicación", "callback_data": f"borrar:{video_fb}"}]])
         if plan_gemelo:
-            pagina_g = gemelo.ajustes(cfg)["pagina"]
+            # Primero se apunta en la cola (así no se pierde aunque falle), y se hace ya mismo
+            gemelo.encolar(cfg, guion, codigo_video, info_gemelo, cuando)
             try:
-                print(f"Haciendo la versión gemela para la página {pagina_g}")
-                gemelo.hacer(claude, cfg, guion, codigo_video, info_gemelo, trabajo, cuando,
-                             plan_gemelo["cuando_gemelo"])
-            except Exception as e:  # noqa: BLE001
-                traceback.print_exc()
-                telegram.aviso_seguro(f"No pude hacer la versión gemela para {pagina_g}: {str(e)[:300]}. "
-                                      "El video original sí quedó publicado.")
+                gemelo.procesar_cola(claude, solo=id_video)
+            except Exception as e:  # noqa: BLE001  (límite de Claude...): queda en la cola
+                print("La versión gemela queda en cola:", str(e)[:200])
         return
 
     reanudar.terminar()
@@ -1235,11 +1241,12 @@ def ejecutar(esperar=time.sleep):
             cuando, fallos = reanudar.guardar_por_voz()
             hora = cuando.astimezone(timezone(timedelta(hours=-4))).strftime("%I:%M %p").lstrip("0")
             c = cadena()
-            if fallos == 1 or fallos % 4 == 0 or not reanudar.EN_CURSO.exists():
+            if fallos in (1, 4) or fallos % 8 == 0:
                 telegram.aviso_seguro(
-                    f"La voz de Gemini no salió ({str(e)[:200]}). No publico con otra voz: "
-                    + ("guardé el video y " if reanudar.EN_CURSO.exists() else "descarté ese guion y ")
-                    + f"vuelvo a intentarlo a las {hora} (hora de RD).")
+                    f"La voz de Gemini no salió ({str(e)[:200]}). No publico con otra voz: guardé el guion "
+                    f"y todo lo que ya hizo Claude, y a las {hora} (hora de RD) repito solo la voz."
+                    + (f" Van {fallos} intentos: si es el cupo gratis de Gemini, se libera al día siguiente."
+                       if fallos >= 4 else ""))
             if vuelta == 4 or not _esperar_renovacion(esperar, arranque, tope, necesita):
                 return
             continue

@@ -85,20 +85,17 @@ def guardar_por_limite(mensaje: str) -> datetime:
 
 
 ESPERAS_VOZ = [20, 40, 60, 120, 180]  # minutos entre intentos de la voz de Gemini (va creciendo)
-MAX_FALLOS_VOZ = 8  # con el mismo guion; después se escribe otro guion (siempre con voz de Gemini)
 
 
 def guardar_por_voz() -> tuple[datetime, int]:
-    """La voz de Gemini falló: se guarda el video a medias y se apunta cuándo volver a intentarlo."""
+    """La voz de Gemini falló: se guarda el video a medias (con su guion y todo lo que hizo Claude) y
+    se apunta cuándo volver a intentar SOLO la voz. El guion nunca se descarta por culpa de la voz:
+    lo de Claude no se repite."""
     if AVANCE.get("tema"):
         _guardar(EN_CURSO, {k: v for k, v in AVANCE.items() if k != "reanudado"})
     c = cadena()
     fallos = int(c.get("fallos_voz", 0)) + 1
     c["fallos_voz"] = fallos
-    if fallos >= MAX_FALLOS_VOZ:
-        # Con este guion no sale: se descarta y la próxima vez se escribe otro
-        terminar()
-        c["fallos_voz"] = 0
     espera = ESPERAS_VOZ[min(fallos, len(ESPERAS_VOZ)) - 1]
     cuando = datetime.now(timezone.utc) + timedelta(minutes=espera)
     c["reintentar_desde"] = cuando.isoformat(timespec="seconds")
