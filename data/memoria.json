@@ -18,5 +18,45 @@
     "duracion": 75.7,
     "video_fb": "1135198212617674",
     "metricas": {}
+  },
+  {
+    "id": "20261202-1657",
+    "fecha": "2026-12-02",
+    "publicado_en": "2026-12-02T18:00:36+00:00",
+    "programado": false,
+    "titulo": "¿Luna o Júpiter? Elige tu peso",
+    "tema": "¿Qué prefieres: pesar 6 veces menos en la Luna o 2,5 veces más en Júpiter?",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "física y escalas llevadas al extremo",
+    "nicho_origen": "espacio-extremo",
+    "estructura": "MINI HISTORIA ANIMADA CON GIRO: fórmula probada en 6 videos de 6 creadores (mediana 1.4 M vistas). GANCHO: Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).. PASOS: Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible. CIERRE: Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.. VISUAL: Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.. POR QUÉ FUNCIONA: La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «The Spider and The Butterfly - Animated Short» (102.8 M); «What If The Other Half Got Snapped? | Alternate Endgame Animated Short» (6.4 M); «Why You Should NEVER Take a Break / Funny animated short film» (2.0 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "cambio imposible en ti («Mañana amaneces del tamaño de una hormiga»)",
+    "gancho": "Tus setenta kilos pueden ser doce o ciento ochenta.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 78,
+      "partes": {
+        "tema": 9.8,
+        "gancho": 6.0,
+        "ritmo": 7.5,
+        "duracion": 5.1,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion",
+        "gancho"
+      ],
+      "motivos": {
+        "gancho": "no habla al espectador ni hace pregunta, la imagen no cambia hasta el segundo 4.6",
+        "ritmo": "4.6 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "duracion": 63.21,
+    "video_fb": "2238365043559909",
+    "metricas": {}
   }
 ]
