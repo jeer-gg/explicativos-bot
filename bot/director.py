@@ -3,7 +3,7 @@ import random
 from datetime import datetime, timedelta, timezone
 
 from .claude import Claude
-from . import aprendizaje, referencias
+from . import aprendizaje, hermanos, referencias
 from .memoria import guardar_recuento, memoria, recuento, resumen_para_director
 from .equipo import profesional
 
@@ -247,13 +247,13 @@ INVESTIGA con la búsqueda web (varias búsquedas, en español y en inglés):
 3) Aniversarios y fechas de los próximos 30 días que den para una historia o explicación del nicho,
    y descubrimientos o noticias recientes del nicho que la gente aún no conoce.
 
-{referencias.bloque(cfg, 30)}Subtemas del nicho: {"; ".join(canal['subtemas'])}
+{referencias.bloque(cfg, 30)}{hermanos.bloque(cfg)}Subtemas del nicho: {"; ".join(canal['subtemas'])}
 Prohibido: {", ".join(canal['prohibidos'])}
 {REGLAS_TENDENCIAS}
 Ya publicados (no repitas ni hagas variantes cercanas): {"; ".join(usados) or "ninguno"}
 
 Devuelve 30 temas CONCRETOS (un caso, un objeto, una persona, un experimento; nunca «5 curiosidades de...»),
-repartidos entre los subtemas, cada uno con:
+repartidos entre los subtemas{" y entre los nichos hermanos (unos 12 del nicho de la página y el resto de los hermanos, ya convertidos al formato de la página)" if hermanos.lista(cfg) else ""}, cada uno con:
 - "tema": la pregunta o el caso en una frase
 - "gancho": la frase de apertura (máximo 12 palabras, se entiende en 3 segundos)
 - "dato_sorpresa": el dato exacto que hace decir «no puede ser»
@@ -261,10 +261,11 @@ repartidos entre los subtemas, cada uno con:
 - "evidencia": por qué creemos que funcionará (videos parecidos con muchas vistas, pregunta muy repetida...);
   si sale de la lista de temas que ya funcionaron, nombra ese video y sus vistas
 - "subtema": uno de los subtemas
+- "nicho": id del nicho de donde sale (el de la página o uno de los hermanos)
 - "fecha_clave": "AAAA-MM-DD" si es un aniversario o fecha en los próximos 30 días, si no ""
 
 JSON: {{"temas": [{{"tema": "...", "gancho": "...", "dato_sorpresa": "...", "fuente": "...", "evidencia": "...",
-"subtema": "...", "fecha_clave": ""}}]}}"""
+"subtema": "...", "nicho": "...", "fecha_clave": ""}}]}}"""
     try:
         nuevos = claude.json(system, usuario, max_tokens=9000, web=True)
     except Exception as e:  # noqa: BLE001
@@ -287,11 +288,13 @@ def pilar_del_turno(cfg: dict) -> str:
     return random.choices(opciones, weights=pesos)[0]
 
 
-def _opciones_banco(datos: dict, pilar: str, cfg: dict, n: int = 12) -> list:
+def _opciones_banco(datos: dict, pilar: str, cfg: dict, n: int = 12, nicho: str = "") -> list:
     hoy = datetime.now(timezone.utc).date()
 
     def prioridad(t):
         p = 0.0
+        if nicho and t.get("nicho") == nicho:
+            p += 3
         if t.get("subtema") == pilar:
             p += 2
         try:
@@ -424,13 +427,14 @@ def elegir_tema(claude: Claude, cfg: dict, estilo: dict) -> dict:
     datos_tendencias = recuento_del_dia(claude, cfg) if estilo.get("tendencia") else {}
     bloque = _bloque_tendencias(datos_tendencias) if datos_tendencias else ""
     pilar = pilar_del_turno(cfg)
+    nicho = hermanos.del_turno(cfg) if hermanos.lista(cfg) else ""
     bloque_banco = ""
     if not bloque and cfg["produccion"].get("banco_temas", True):
-        opciones = _opciones_banco(banco_de_temas(claude, cfg), pilar, cfg)
+        opciones = _opciones_banco(banco_de_temas(claude, cfg), pilar, cfg, nicho=nicho)
         if opciones:
             bloque_banco = ("TEMAS INVESTIGADOS PARA ESTE NICHO (con evidencia de que este tipo de tema funciona; "
                             "toma de aquí al menos 4 de tus candidatos, puedes afinarlos):\n" + "".join(
-                                f"- {t['tema']} | gancho: {t.get('gancho', '')} | dato: {t.get('dato_sorpresa', '')} | "
+                                f"- {('[' + t['nicho'] + '] ') if t.get('nicho') else ''}{t['tema']} | gancho: {t.get('gancho', '')} | dato: {t.get('dato_sorpresa', '')} | "
                                 f"fuente: {t.get('fuente', '')} | por qué: {t.get('evidencia', '')}"
                                 + (f" | fecha clave: {t['fecha_clave']}" if t.get("fecha_clave") else "") + "\n"
                                 for t in opciones))
@@ -452,7 +456,7 @@ Videos publicados y su rendimiento (usa esto para aprender qué funciona):
 Temas ya usados (no los repitas ni hagas variantes cercanas):
 {"; ".join(usados[-150:]) or "ninguno"}
 
-{bloque}{bloque_banco}{referencias.bloque(cfg)}
+{bloque}{bloque_banco}{referencias.bloque(cfg)}{hermanos.bloque(cfg, nicho)}
 Subtema preferido para este video (para que haya variedad; úsalo salvo que haya algo mucho mejor): {pilar}
 Para este video ya se sorteó:
 - Tipo de gancho: {estilo['tipo_gancho']}
@@ -482,6 +486,7 @@ Devuelve JSON:
   "fuente": "url que lo confirma", "tono_visual": "uno de: {", ".join((guia.get('estilos_por_tema') or {}).keys()) or "libre"}",
   "puntos": {{"curiosidad": 1, "emocion": 1, "compartir": 1, "utilidad": 1, "universal": 1, "visual": 1, "verificable": 1, "probado": 1}},
   "inspirado_en": "título del video que ya funcionó en el que se apoya, o vacío",
+  "nicho_origen": "id del nicho de donde sale o vacío",
   "por_que": "..."}}]}}"""
     # Con lista de tendencias no hace falta buscar en internet otra vez (ahorra uso de Claude).
     datos = claude.json(system, usuario, max_tokens=5000, web=not (bloque or bloque_banco))
@@ -489,6 +494,11 @@ Devuelve JSON:
     if len(candidatos) >= 2 and cfg["produccion"].get("jurado_temas", True):
         datos["_jurado"] = jurado(claude, cfg, candidatos)
     elegido = mejor_candidato(datos, canal)
+    if hermanos.lista(cfg):
+        validos = hermanos.opciones(cfg)
+        if elegido.get("nicho_origen") not in validos:
+            elegido["nicho_origen"] = hermanos.nombre_principal(cfg)
+        print("Nicho del tema:", elegido["nicho_origen"], "(sorteado:", nicho + ")")
     if bloque_banco:
         marcar_usado(elegido.get("tema", ""))
     if bloque and elegido.get("pregunta_origen"):

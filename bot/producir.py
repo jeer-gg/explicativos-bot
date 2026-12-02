@@ -741,6 +741,7 @@ def producir():
                   if tema.get("serie") else ({"titulo": guion["serie"].get("titulo", ""), "parte": 1,
                                               "total": guion["serie"].get("total", 2)} if guion.get("serie") else None)),
         "subtema": tema.get("subtema", ""),
+        "nicho_origen": tema.get("nicho_origen", ""),
         "estructura": estilo["estructura"],
         "paleta": estilo["paleta"],
         "tipo_gancho": estilo["tipo_gancho"],

@@ -51,19 +51,27 @@ export default armar({
     '¿Y si la Tierra se frenara en seco? Ahora mismo giras a mil seiscientos setenta kilómetros por hora.',
     'Si el planeta se detiene, tú no. Todo lo que no está atado sale disparado hacia el este.',
   ],
-  subtitulos: { modo: 'cine', palabras: 3 },
+  subtitulos: { modo: 'viral', palabras: 2, resalte: '#FFB020' },
   tomas: [
-    { // toma baja: el camión viene hacia la cámara con los faros encendidos
+    { // GANCHO: el primer segundo es el momento más fuerte del video (todo ya está saliendo
+      // disparado y TÚ en primer plano, asustado); la explicación viene después.
       t: 0,
       dibujar: (g, t, tl, p) => {
-        polvo.visible = false;
-        camion.rotation.y = Math.PI;
-        camion.position.set(-0.18, 0, -7 + 6.2 * salida(p));
-        camion2.position.set(0.18, 0, -12 + 3 * p);
-        moto.position.set(0.2, 0, 30);
-        tu.position.set(0, 0, 40); vecina.position.set(0, 0, 40);
-        viaje(cam, [0.3, 0.18, 0.95], [0.28, 0.16, 0.8], [-0.15, 0.14, -3], [-0.15, 0.16, -3], p);
-        pintar3d(g, calle, cam, { foco: cam.position.distanceTo(camion.position) });
+        const v = 0.35 + 0.4 * p;
+        camion.rotation.set(-v * 0.9, 0.4, v * 0.7);
+        camion.position.set(0.32, 0.05 + v * 0.45, -1.4 - v * 2.5);
+        camion2.rotation.set(v * 0.8, Math.PI + v * 2.2, 0);
+        camion2.position.set(-0.34, 0.04 + v * 0.35, -1.9 - v * 2);
+        moto.rotation.set(0, 0, v * 2.4);
+        moto.position.set(-0.12, 0.1 + v * 0.5, -1.1 - v * 2.2);
+        tu.position.set(0.05, 0.05 + v * 0.15, 0);
+        tu.pose({ expresion: 'asustado', pose: 'parado', habla: true }, tl);
+        vecina.position.set(0, 0, 40);
+        polvo.visible = true;
+        polvo.mover(1 + tl * 3);
+        viaje(cam, [0.1, 0.2, 1.35], [0.06, 0.2, 0.9], [0, 0.32, -1.5], [0, 0.34, -1.5], p);
+        temblor(cam, t, 0.025);
+        pintar3d(g, calle, cam, { foco: cam.position.distanceTo(tu.position) });
       },
     },
     { // plano alto: la ciudad entera girando con el planeta; la cifra en su cápsula

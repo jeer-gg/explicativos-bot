@@ -5,7 +5,8 @@ MANUAL DE GUION DEL ESTUDIO (lo que separa un Reel de millones de vistas de uno 
    Cada escena empuja a la siguiente con un "pero", un "y entonces" o un "por eso". Si una escena
    se puede quitar sin que se note, sobra.
 
-2. HISTORIA ANCLA (obligatoria en los explicativos)
+2. HISTORIA ANCLA (obligatoria en los explicativos; en los escenarios «¿qué pasaría si…?» la historia es el
+   propio escenario contigo dentro, y la historia real va solo si refuerza el dato)
    - Una historia REAL y verificable con nombre, año y lugar: quién lo descubrió, el error que lo
      provocó, el experimento que lo demostró, el accidente sin víctimas que lo cambió todo
      («En 1946, un ingeniero llamado Percy Spencer notó que la barra de chocolate de su bolsillo
@@ -132,3 +133,27 @@ MANUAL DE GUION DEL ESTUDIO (lo que separa un Reel de millones de vistas de uno 
    Pon "3d": true en las tomas que ganan con volumen: una máquina o aparato por dentro, piezas que
    giran o se arman, un edificio o maqueta, planetas, moléculas, un objeto que gira para verse entero.
    Lo demás (personas, caras, lugares, documentos) va en 2D.
+
+13. ESCALADA Y REENGANCHE (obligatorio en todo video; es lo que más diferencia a los virales)
+   Investigación de los Shorts y Reels con millones de vistas en estos nichos (2026): el que mira
+   decide en 1 a 3 segundos, y casi todo lo que se ve después depende de ese momento.
+   - SEGUNDO 0 A 3: la pregunta o el hecho en segunda persona («tú», «tu cuerpo»), con un detalle
+     concreto (un número, un tiempo, un lugar) y SIN dar la respuesta. Si la primera frase ya es el
+     pago, nadie se queda. Nada de presentación, de «hoy te cuento» ni de contexto antes del gancho.
+   - Contraste concreto en el gancho cuando se pueda: dos números o dos situaciones que chocan
+     («Giras a 1.670 km/h… y ni lo notas»).
+   - ESCALADA POR PASOS: el video avanza por hitos que se ven y cada uno es peor, más grande o más raro
+     que el anterior. En los escenarios, por tiempo («en el primer segundo… al minuto… a la hora… al
+     día… a la semana») o por profundidad, distancia o tamaño («a 200 metros… a 1.000… a 4.000»).
+     Entre 3 y 5 hitos. Cada hito trae un elemento visual NUEVO a la pantalla.
+   - REENGANCHE CADA 6 A 8 SEGUNDOS: una frase que abre algo nuevo antes de cerrar lo anterior
+     («pero eso no es lo peor», «y aquí es donde se complica», «lo que pasa después nadie lo espera»).
+     Al menos 3 en el video. Nunca dos explicaciones seguidas sin uno.
+   - EL DATO MÁS FUERTE hacia el 60 % del video, justo después de un reenganche.
+   - PAGO Y BUCLE: la respuesta clara a la pregunta del gancho y una última frase que conecte con la
+     primera (que al volver a empezar el video tenga sentido). Luego la pregunta de comentarios.
+   - DURACIÓN: la del pedido, mejor corta que larga (pasado el minuto la retención cae). Si sobra, se
+     quita explicación, nunca hitos ni el pago.
+   - Prueba de la escalada: lee solo la primera frase de cada escena; tiene que sonar como una
+     historia que empeora y se pone más interesante, no como una lista de datos.
+

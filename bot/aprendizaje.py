@@ -170,7 +170,7 @@ def actualizar_lecciones(claude, cfg: dict, forzar: bool = False):
         r = retencion(m)
         filas.append({
             "titulo": m.get("titulo"), "tema": m.get("tema"), "subtema": m.get("subtema"),
-            "formato": str(m.get("estructura", "")).split(":")[0], "gancho_tipo": m.get("tipo_gancho"),
+            "formato": str(m.get("estructura", "")).split(":")[0], "nicho": m.get("nicho_origen", ""), "gancho_tipo": m.get("tipo_gancho"),
             "gancho": m.get("gancho"), "tendencia": m.get("tendencia") or "", "serie": bool(m.get("serie")),
             "duracion_s": m.get("duracion"), "hora": m.get("publicado_en"),
             "vistas": vistas(m), "veces_lo_normal": round(vistas(m) / mediana, 2),
@@ -205,6 +205,12 @@ Devuelve JSON: {{"lecciones": ["..."], "resumen": "2 frases para el dueño de la
         from . import telegram
         from . import formulas
         ranking = formulas.informe(cfg)
+        por_nicho = rendimiento_por("nicho_origen")
+        if len(por_nicho) > 1:
+            ranking = ("Rendimiento por nicho de origen del tema:\n" + "\n".join(
+                f"- {k}: {v['veces']}× lo normal ({v['videos']} videos)"
+                for k, v in sorted(por_nicho.items(), key=lambda x: -x[1]["veces"]))
+                + (f"\n\n{ranking}" if ranking else ""))
         telegram.aviso_seguro("Lo que el bot aprendió esta semana:\n" + res.get("resumen", "") + "\n\n"
                               + "\n".join(f"- {x}" for x in res.get("lecciones", [])[:8])
                               + (f"\n\n{ranking}" if ranking else ""))

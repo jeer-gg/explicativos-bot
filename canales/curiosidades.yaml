@@ -38,6 +38,40 @@ canal:
     activo: false
   referencias:
     busquedas: ["la verdad detrás de shorts", "por qué existe esto shorts", "datos oscuros shorts animación", "lo que nadie te dice de shorts"]
+  # Nichos hermanos (investigación de diciembre de 2026): de aquí también salen temas, siempre
+  # contados como una curiosidad oscura de un minuto. El bot aprende cuál rinde más y lo usa más.
+  nichos_hermanos:
+    - id: "misterios"
+      nombre: "Misterios sin resolver (sin víctimas)"
+      busquedas: ["unsolved mysteries shorts", "misterios sin resolver shorts", "unexplained mystery shorts"]
+      adaptar: >-
+        Un misterio real que la ciencia aún no explica (una señal, un objeto, un manuscrito, un sonido), sin
+        crímenes ni muertes como centro: lo que se sabe, lo raro y la teoría más aceptada; si no tiene
+        respuesta, se dice y se cierra con una pregunta para los comentarios.
+    - id: "lugares-prohibidos"
+      nombre: "Lugares prohibidos y abandonados"
+      busquedas: ["forbidden places shorts", "lugares prohibidos shorts", "abandoned places dark history shorts"]
+      adaptar: >-
+        Un lugar real al que no puedes entrar o que quedó abandonado: por qué está cerrado y el detalle
+        inquietante, mostrado como si entraras tú con la cámara.
+    - id: "oceano-profundo"
+      nombre: "Miedo al océano profundo"
+      busquedas: ["deep sea facts shorts", "datos del océano profundo shorts", "scariest things in the ocean shorts"]
+      adaptar: >-
+        Criaturas, lugares o fenómenos reales del fondo del mar contados bajando en profundidad (a 200 m, a
+        1000 m, a 4000 m…), cada nivel más oscuro y más raro.
+    - id: "espacio-inquietante"
+      nombre: "El espacio da miedo"
+      busquedas: ["creepy space facts shorts", "datos aterradores del espacio shorts", "scary space facts shorts"]
+      adaptar: >-
+        Un hecho real del espacio que inquieta (un sonido, un planeta, algo que se acerca), explicado con
+        datos y una escala que se entienda.
+    - id: "origen-oscuro"
+      nombre: "Origen oscuro de cosas cotidianas"
+      busquedas: ["dark origin of shorts", "el oscuro origen de shorts", "dark history of everyday things shorts"]
+      adaptar: >-
+        Algo que todos usan y su origen inesperado u oscuro, verificado, contado como detective: lo que crees,
+        la pista, la verdad.
   receta:
     - "UNA sola pregunta por video, dicha en la primera frase como un hecho que inquieta («Las filas 13 de los aviones no existen. Y no es por mala suerte»)."
     - "En los primeros 2 segundos ya se ve el objeto o lugar del que se habla, grande y con luz de suspenso."
@@ -116,8 +150,10 @@ produccion:
       clear diction, steady pace with short dramatic pauses before each reveal. Never theatrical.
   estilo_voz_gemini: >
     Narra como un creador viral de curiosidades oscuras en español latinoamericano neutro: calmado,
-    seguro y con un punto de inquietud, como quien revela un secreto de noche. Pausa breve antes de
-    cada revelación. Lee exactamente este texto, sin añadir ni quitar palabras:
+    seguro y con un punto de inquietud, como quien revela un secreto de noche. La primera frase
+    baja y directa, como algo que no deberías saber. Pausa breve antes de cada revelación, la voz
+    un poco más baja y lenta justo antes del detalle más oscuro, y un remate firme al final. Lee
+    exactamente este texto, sin añadir ni quitar palabras:
 
 estilo:
   acabado: "cine3d"

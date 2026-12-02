@@ -37,6 +37,42 @@ canal:
     activo: false   # escenarios atemporales: no dependen de lo que está en tendencia hoy
   referencias:
     busquedas: ["qué pasaría si shorts", "qué harías si shorts animación", "sobrevivirías shorts", "y si de repente shorts"]
+  # Nichos hermanos (investigación de diciembre de 2026): de aquí también salen temas, siempre
+  # convertidos a «¿Qué pasaría si…?» en segunda persona. El bot aprende cuál rinde más y lo usa más.
+  nichos_hermanos:
+    - id: "cuerpo-extremo"
+      nombre: "¿Qué le pasa a tu cuerpo si…? (en situaciones extremas)"
+      busquedas: ["what happens to your body if shorts", "qué le pasa a tu cuerpo si shorts", "what happens if you never sleep shorts"]
+      adaptar: >-
+        «¿Qué pasaría si te quedaras sin dormir 11 días?», «¿Qué pasaría si salieras al espacio sin traje?»:
+        tu cuerpo en una situación física extrema (espacio, frío, profundidad, altura, gravedad, días sin
+        dormir), contado con escalada por tiempo (al minuto, a la hora, al día, a la semana) y cada paso peor.
+        Nunca consejos de salud, comida, dietas, enfermedades ni dosis: es física y supervivencia.
+    - id: "sobrevivirias"
+      nombre: "¿Podrías sobrevivir…?"
+      busquedas: ["could you survive shorts", "podrías sobrevivir shorts", "how long could you survive shorts"]
+      adaptar: >-
+        «¿Qué pasaría si te soltaran en la fosa de las Marianas?»: un lugar o momento extremo con un límite
+        claro (aire, frío, tiempo) y una cuenta atrás; el final responde si sobrevivirías y por qué, con datos reales.
+    - id: "historia-alternativa"
+      nombre: "Historia alternativa y otras épocas"
+      busquedas: ["what if you were raised by shorts", "what if you lived in ancient shorts", "y si vivieras en la antigua shorts"]
+      adaptar: >-
+        «¿Qué pasaría si despertaras como soldado espartano?», «¿Y si los dinosaurios no se hubieran
+        extinguido?»: tú metido en otra época o la historia cambiada, con detalles reales de esa época
+        (comida, reglas, peligros) y sin violencia mostrada.
+    - id: "escalas"
+      nombre: "Escalas y cambios imposibles del planeta"
+      busquedas: ["what if earth was shorts", "y si la tierra fuera shorts", "what if the moon disappeared shorts"]
+      adaptar: >-
+        «¿Qué pasaría si la Luna estuviera a la distancia de la Estación Espacial?»: algo enorme cambia de
+        tamaño, distancia o velocidad, y se muestra el efecto en tu día a día paso a paso, con física real.
+    - id: "espacio-extremo"
+      nombre: "Espacio extremo"
+      busquedas: ["what happens if you fall into a black hole shorts", "qué pasaría si el sol shorts", "what if you fell on jupiter shorts"]
+      adaptar: >-
+        «¿Qué pasaría si cayeras en Júpiter?»: tú frente a un fenómeno del espacio, segundo a segundo, con lo
+        que la ciencia sabe de verdad y una escala que el espectador entiende.
   receta:
     - "Gancho de UNA línea en segunda persona y sin introducción: «¿Qué pasaría si mañana despertaras en la Luna con una hora de oxígeno?»."
     - "Las reglas en una frase: qué tienes, qué te falta y cuánto tienes que aguantar."
@@ -85,6 +121,17 @@ canal:
     probado: 4
 
 produccion:
+  # Los virales de este nicho rinden mejor entre 35 y 60 s; pasado el minuto la retención cae.
+  duracion_min: 35
+  duracion_max: 58
+  # Actuación de la voz (misma voz de marca): tensión que sube, como los narradores de «what if» virales.
+  estilo_voz_gemini: >
+    Narra como el narrador de un video viral de «¿qué pasaría si…?» en español latinoamericano neutro,
+    hablándole de tú al que escucha. La primera frase con urgencia y asombro, como si ya estuviera
+    pasando. Ritmo ágil que se acelera a medida que la situación empeora, con contrastes: baja la voz
+    y haz una pausa corta antes de cada giro («pero lo peor…»), y sube la intensidad en los datos
+    fuertes. Remata la respuesta final con calma y seguridad. Nunca gritar ni sonar a anuncio. Lee
+    exactamente este texto, sin añadir ni quitar palabras:
   palabras_por_segundo: 2.7
   cine3d:
     activo: true

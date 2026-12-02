@@ -197,7 +197,11 @@ def investigar(cfg: dict, forzar: bool = False) -> dict:
             veces = v["vistas"] / mediana
             if veces >= minimo:
                 videos.append({**v, "veces": round(veces, 1), "fuente": "canal", "referencia": nombres.get(c, c)})
-    for q in a.get("busquedas") or []:
+    from . import hermanos
+    principal = hermanos.nombre_principal(cfg)
+    for v in videos:
+        v["nicho"] = principal
+    for q, nicho in [(q, principal) for q in (a.get("busquedas") or [])] + hermanos.busquedas(cfg):
         try:
             lista = _extraer(f"ytsearch{int(a.get('por_busqueda', 25))}:{q}", int(a.get("por_busqueda", 25)))
         except Exception as e:  # noqa: BLE001
@@ -205,8 +209,9 @@ def investigar(cfg: dict, forzar: bool = False) -> dict:
             print(f"yt-dlp no pudo buscar «{q}»: {(str(e).strip().splitlines() or ['?'])[0][:160]}")
             continue
         minimas = int(a.get("vistas_minimas", 500000))
-        videos += [{**v, "veces": None, "fuente": "busqueda", "referencia": q} for v in lista
-                   if v["vistas"] >= minimas and es_del_idioma(v["titulo"], config.codigo_idioma(cfg))]
+        videos += [{**v, "veces": None, "fuente": "busqueda", "referencia": q, "nicho": nicho} for v in lista
+                   # los nichos hermanos valen en cualquier idioma: lo que se aprende es el TIPO de tema
+                   if v["vistas"] >= minimas and (nicho != principal or es_del_idioma(v["titulo"], config.codigo_idioma(cfg)))]
     vistos, unicos = set(), []
     for v in videos:
         clave = v["titulo"].lower()[:80]
@@ -221,7 +226,17 @@ def investigar(cfg: dict, forzar: bool = False) -> dict:
         print("Referencias de YouTube: no llegaron datos nuevos" + (f" ({fallos} fallo(s))" if fallos else "")
               + ("; uso las de la última vez" if previo.get("videos") else ""))
         return previo
-    datos = {"fecha": hoy, "videos": unicos[: int(a.get("maximo", 40))],
+    # Cada nicho hermano guarda sus mejores videos aunque tenga menos vistas que el principal
+    maximo = int(a.get("maximo", 40))
+    por_nicho = int(a.get("por_nicho_hermano", 6))
+    elegidos = []
+    for nicho in dict.fromkeys(v.get("nicho") for v in unicos):
+        if nicho != principal:
+            elegidos += [v for v in unicos if v.get("nicho") == nicho][:por_nicho]
+    resto = [v for v in unicos if v not in elegidos]
+    elegidos = resto[: max(0, maximo - len(elegidos))] + elegidos
+    elegidos.sort(key=lambda v: ((v["veces"] or 0) * 1e9 + v["vistas"]), reverse=True)
+    datos = {"fecha": hoy, "videos": elegidos,
              "canales_auto": auto or previo.get("canales_auto", []),
              "fecha_canales": (datetime.now(timezone.utc).isoformat(timespec="seconds") if (auto and leidos)
                                else previo.get("fecha_canales"))}
@@ -247,7 +262,8 @@ def bloque(cfg: dict, n: int = 20) -> str:
     lineas = []
     for v in videos[:n]:
         extra = f", {v['veces']}× lo normal de su canal" if v.get("veces") else ""
-        lineas.append(f"- «{v['titulo']}» ({_vistas(v['vistas'])} vistas{extra}; {v.get('canal') or v.get('referencia', '')})")
+        nicho = f"[nicho: {v['nicho']}] " if v.get("nicho") else ""
+        lineas.append(f"- {nicho}«{v['titulo']}» ({_vistas(v['vistas'])} vistas{extra}; {v.get('canal') or v.get('referencia', '')})")
     return ("TEMAS QUE YA FUNCIONARON EN ESTE NICHO (datos reales de YouTube Shorts de hoy; los que dicen "
             "«× lo normal» rindieron muchas veces más que el resto de su propio canal, la mejor señal de que "
             "el TEMA engancha):\n" + "\n".join(lineas) + "\n"

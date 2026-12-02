@@ -405,7 +405,8 @@ export function linea3d(puntosLista, { color = '#ffb43a', grosor = 0.06, fuerza 
  * rasgos = los de pj (pelo, colorPelo, piel, ropa, pantalon, accesorio, expresion, pose, habla, mira).
  * ana.espejo = true lo voltea. alto en metros (0,4 a 0,5 junto a la biblioteca de ciudad).
  */
-export function personaje2d(rasgos = {}, { alto = 0.45, contorno = '#1B1B1F', sombra = true } = {}) {
+export function personaje2d(rasgos = {}, { alto = 0.45, contorno = '#1B1B1F', sombra = true, borde = 'negro' } = {}) {
+  // borde: 'negro' (caricatura con contorno), 'ninguno' (plano, sin líneas), 'sticker' (recorte con borde blanco)
   const lienzo = document.createElement('canvas');
   lienzo.width = 558; lienzo.height = 900;
   const ctx = lienzo.getContext('2d');
@@ -428,7 +429,16 @@ export function personaje2d(rasgos = {}, { alto = 0.45, contorno = '#1B1B1F', so
   grupo.plano = plano;
   grupo.pose = (cambios = {}, t = 0) => {
     ctx.clearRect(0, 0, 558, 900);
-    personaje(ctx, 558, 900, { t, c: { piel: base.piel || '#E8B68E', ropa: '#2F4F9E', contorno }, contorno: true, ...base, ...cambios });
+    const o = { t, c: { piel: base.piel || '#E8B68E', ropa: '#2F4F9E', contorno }, contorno: borde !== 'ninguno', ...base, ...cambios };
+    if (borde === 'sticker') {
+      const tmp = document.createElement('canvas'); tmp.width = 558; tmp.height = 900;
+      const t2 = tmp.getContext('2d');
+      t2.translate(279, 450); t2.scale(0.9, 0.9); t2.translate(-279, -450);
+      personaje(t2, 558, 900, o);
+      for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2; ctx.drawImage(tmp, Math.cos(a) * 14, Math.sin(a) * 14); }
+      ctx.globalCompositeOperation = 'source-in'; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 558, 900);
+      ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(tmp, 0, 0);
+    } else personaje(ctx, 558, 900, o);
     tex.needsUpdate = true;
     plano.scale.x = grupo.espejo ? -1 : 1;
     return grupo;
@@ -436,6 +446,82 @@ export function personaje2d(rasgos = {}, { alto = 0.45, contorno = '#1B1B1F', so
   grupo.rasgos = (nuevos) => { base = { ...base, ...nuevos }; return grupo; };
   grupo.pose({}, 0);
   return grupo;
+}
+
+// ---------------------------------------------------------------- muñeco 3D estilo juguete
+let rampaToon = null;
+function matToon(color) {
+  if (!rampaToon) {
+    rampaToon = new THREE.DataTexture(new Uint8Array([90, 90, 90, 255, 175, 175, 175, 255, 255, 255, 255, 255]), 3, 1);
+    rampaToon.minFilter = rampaToon.magFilter = THREE.NearestFilter; rampaToon.needsUpdate = true;
+  }
+  return new THREE.MeshToonMaterial({ color, gradientMap: rampaToon, emissive: new THREE.Color(color).multiplyScalar(0.22) });
+}
+/** Personaje 3D de caricatura (cabeza grande, cuerpo de juguete) hecho con formas. estilo: 'toon'
+ * (luces en bloques, con contorno negro) o 'suave' (plástico brillante, sin contorno). */
+export function muneco3d(rasgos = {}, { alto = 0.45, estilo = 'toon' } = {}) {
+  const r = { piel: '#E8B68E', ropa: '#2F4F9E', pantalon: '#2C3E66', colorPelo: '#2B1B12', pelo: 'corto', ...rasgos };
+  const mat = (c) => (estilo === 'toon' ? matToon(c) : new THREE.MeshStandardMaterial({ color: c, roughness: 0.45, emissive: new THREE.Color(c).multiplyScalar(0.18) }));
+  const g = new THREE.Group(), cuerpo = new THREE.Group();
+  const add = (geo, color, x, y, z, padre = cuerpo) => {
+    const m = new THREE.Mesh(geo, mat(color)); m.position.set(x, y, z); m.castShadow = true; padre.add(m);
+    if (estilo === 'toon') {
+      const borde = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x15151a, side: THREE.BackSide }));
+      borde.scale.setScalar(1.06); m.add(borde);
+    }
+    return m;
+  };
+  // proporciones sobre 1 de alto; luego se escala
+  const piernas = [-0.07, 0.07].map((x) => add(new THREE.CapsuleGeometry(0.045, 0.12, 6, 12), r.pantalon, x, 0.1, 0));
+  piernas.forEach((p) => add(new THREE.SphereGeometry(0.055, 14, 10), '#22222a', 0, -0.09, 0.02, p).scale.set(1, 0.6, 1.4));
+  const torso = add(new THREE.CapsuleGeometry(0.12, 0.12, 8, 16), r.ropa, 0, 0.33, 0);
+  torso.scale.set(1, 1, 0.8);
+  const brazos = [-1, 1].map((l) => {
+    const pivote = new THREE.Group(); pivote.position.set(l * 0.15, 0.42, 0); cuerpo.add(pivote);
+    add(new THREE.CapsuleGeometry(0.035, 0.13, 6, 10), r.ropa, 0, -0.08, 0, pivote);
+    add(new THREE.SphereGeometry(0.04, 12, 10), r.piel, 0, -0.18, 0, pivote);
+    pivote.rotation.z = l * 0.12; return pivote;
+  });
+  const cabeza = new THREE.Group(); cabeza.position.y = 0.68; cuerpo.add(cabeza);
+  add(new THREE.SphereGeometry(0.2, 32, 24), r.piel, 0, 0, 0, cabeza).scale.set(1, 0.95, 0.92);
+  [-1, 1].forEach((l) => add(new THREE.SphereGeometry(0.04, 12, 10), r.piel, l * 0.195, -0.01, 0, cabeza));
+  const pelo = add(new THREE.SphereGeometry(0.212, 32, 16, 0, Math.PI * 2, 0, Math.PI * (r.pelo === 'largo' ? 0.62 : 0.45)),
+    r.colorPelo, 0, 0.035, -0.02, cabeza);
+  pelo.rotation.x = -0.2;
+  if (r.pelo === 'largo') add(new THREE.CapsuleGeometry(0.17, 0.16, 8, 16), r.colorPelo, 0, -0.1, -0.07, cabeza).scale.set(1.1, 1, 0.55);
+  const ojos = [-1, 1].map((l) => {
+    const blanco = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), new THREE.MeshBasicMaterial({ color: '#d9d9d9' }));
+    blanco.position.set(l * 0.07, 0.02, 0.165); blanco.scale.set(1, 1.15, 0.5); cabeza.add(blanco);
+    const nina = new THREE.Mesh(new THREE.SphereGeometry(0.026, 14, 10), new THREE.MeshBasicMaterial({ color: '#15151a' }));
+    nina.position.set(0, 0, 0.03); blanco.add(nina);
+    const brillo = new THREE.Mesh(new THREE.SphereGeometry(0.008, 8, 6), new THREE.MeshBasicMaterial({ color: '#cfcfcf' }));
+    brillo.position.set(0.01, 0.012, 0.025); nina.add(brillo);
+    return blanco;
+  });
+  const boca = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.008, 6, 16, Math.PI), new THREE.MeshBasicMaterial({ color: '#5a1f1f' }));
+  boca.position.set(0, -0.08, 0.18); boca.rotation.z = Math.PI; cabeza.add(boca);
+  g.add(cuerpo); g.scale.setScalar(alto / 0.9);
+  const s = new THREE.Mesh(new THREE.CircleGeometry(0.2, 24),
+    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false }));
+  s.rotation.x = -Math.PI / 2; s.position.y = 0.004; s.scale.set(1, 0.6, 1); g.add(s);
+  g.pose = ({ expresion = 'feliz', pose = 'parado', habla = false } = {}, t = 0) => {
+    cuerpo.position.y = Math.abs(Math.sin(t * (pose === 'camina' ? 8 : 2))) * (pose === 'camina' ? 0.03 : 0.008);
+    const abre = habla ? 0.5 + 0.5 * Math.abs(Math.sin(t * 13)) : 0;
+    const sorpresa = expresion === 'sorprendido' || expresion === 'asustado';
+    boca.rotation.z = expresion === 'triste' || expresion === 'asustado' ? 0 : Math.PI;
+    boca.scale.set(sorpresa ? 0.7 : 1, 0.6 + abre * 0.6 + (sorpresa ? 0.6 : 0), 1);
+    ojos.forEach((o) => o.scale.set(1, sorpresa ? 1.4 : 1.15, 0.5));
+    cabeza.rotation.z = Math.sin(t * 1.7) * 0.05;
+    brazos.forEach((b, i) => {
+      const l = i ? 1 : -1;
+      b.rotation.x = pose === 'camina' ? Math.sin(t * 8 + i * Math.PI) * 0.6 : 0;
+      b.rotation.z = l * (pose === 'senala' && i ? 1.5 : sorpresa ? 0.9 : 0.12);
+    });
+    piernas.forEach((p, i) => { p.rotation.x = pose === 'camina' ? Math.sin(t * 8 + i * Math.PI) * 0.5 : 0; });
+    return g;
+  };
+  g.pose({}, 0);
+  return g;
 }
 
 // ---------------------------------------------------------------- cámara de cine
@@ -500,7 +586,7 @@ export function pintar3d(g, mundo, cam, { foco: distFoco = null, rango = null, d
 }
 
 /** Etiqueta de cifra como en los virales: número grande en una cápsula oscura (x, y en 720 × 1280). */
-export function cifra(g, valor, unidad = '', tl = 1, { x = W / 2, y = H * 0.62, color = '#FFC23A' } = {}) {
+export function cifra(g, valor, unidad = '', tl = 1, { x = W / 2, y = H * 0.4, color = '#FFC23A' } = {}) {
   const s = 0.85 + 0.15 * suave(tl / 0.25);
   g.save();
   g.globalAlpha = suave(tl / 0.18);

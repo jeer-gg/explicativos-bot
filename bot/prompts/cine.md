@@ -20,14 +20,30 @@ virales que tienen millones de vistas. Los lugares y objetos son 3D; las persona
   Actúan: reaccionan con la cara (sorprendido, asustado, feliz), señalan, caminan, hablan. Los
   primeros planos de la cara del personaje (cámara a 0,5 o 0,7 m de él) son de las tomas más fuertes.
 - Las cifras clave van en una cápsula (cifra) o como objeto 3D en la escena, nunca como texto largo.
-  Los subtítulos los pone el motor arriba (2 o 3 palabras); no pongas nada importante en el 25 %
-  de arriba ni en el 15 % de abajo.
+  Los subtítulos los pone el motor: palabras ENORMES en el centro-abajo de la pantalla (entre el 55 %
+  y el 72 % de alto). Encuadra para que la cara del personaje y el objeto héroe queden ARRIBA de esa
+  franja (en el 15 % a 55 % de alto) y no pongas cifras ni nada importante en ella ni en el 12 % de abajo.
+
+## Enganche: lo que separa un video de millones de vistas de uno flojo
+- Primer segundo = la imagen más fuerte del video. La toma 1 NO es un plano de presentación: ya estamos
+  dentro de la situación, en el momento más tenso o más raro (la Tierra frenando, tú flotando sin
+  traje, el objeto inquietante en primer plano), con la cámara moviéndose rápido hacia el héroe. Lo que
+  se explica después puede ir hacia atrás.
+- Cada toma es PEOR, más grande o más rara que la anterior (escalada). Si el guion avanza por tiempo
+  («al minuto», «a la hora», «al día»), cada salto se ve: cambia la luz, la escena se rompe más, el
+  personaje reacciona más fuerte.
+- Algo cambia en pantalla cada 1 a 2 segundos dentro de cada toma: un objeto entra, la cámara gira o
+  se acerca de golpe, una luz se apaga, el personaje cambia de cara. Nada de 3 segundos iguales.
+- En las frases de giro («pero lo peor…», «y entonces…») la toma corta con 'flash' o 'latigo' y la
+  cámara cambia de lado: el ojo siente que empieza algo nuevo.
+- La toma final responde la pregunta del gancho con la imagen más clara del video y vuelve al mismo
+  lugar o encuadre de la toma 1, para que el video se sienta redondo y den ganas de verlo otra vez.
 - Coherente con la realidad: escalas, formas y física creíbles. Si el modelo exacto no existe en la
   biblioteca, usa el más parecido o constrúyelo con formas de three.js (THREE está exportado), con
   materiales MeshStandardMaterial y buen color; nunca un cubo gris de relleno.
 
 ## El motor (desde './engine.js')
-- export default armar({frases, subtitulos: {modo: 'cine', palabras: 3}, tomas: [...]});
+- export default armar({frases, subtitulos: {modo: 'viral', palabras: 2, resalte: '<color de la página>'}, tomas: [...]});
   frases = la voz de cada escena, tal cual (las paso yo).
   Cada toma: {desde: 'palabra de la voz donde corta' (la primera lleva t: 0), dibujar: (g, t, tl, p) => {...},
   transicion?: 'zoom' | 'latigo' | 'flash' | 'corte', ficha?: ['Título', 'subtítulo'], sello?: 'TEXTO'}.

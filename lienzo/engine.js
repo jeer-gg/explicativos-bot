@@ -121,7 +121,9 @@ export function subtitulos(g, palabras, t, estilo) {
   if (!actual) return;
   const frase = palabras.filter((p) => p.frase === actual.frase);
   const i = frase.indexOf(actual);
-  if (estilo && estilo.modo === 'cine') return subtitulosCine(g, frase, i, actual, t, estilo);
+  // 'viral' (y 'cine'): grandes, con borde, en el centro. Sin modo: la franja clásica de arriba.
+  const modo = (estilo && estilo.modo) || 'clasico';
+  if (modo === 'viral' || modo === 'cine') return subtitulosViral(g, frase, i, actual, t, estilo || {});
   const ini = Math.floor(i / 6) * 6;
   const ventana = frase.slice(ini, ini + 6);
   g.save();
@@ -164,6 +166,61 @@ export function subtitulos(g, palabras, t, estilo) {
       g.lineJoin = 'round';
       g.strokeText(p.w, 0, 0);
       g.fillStyle = esta ? (estilo?.resalte || '#FFD23F') : dicha ? '#FFFFFF' : 'rgba(255,255,255,0.5)';
+      g.fillText(p.w, 0, 0);
+      g.restore();
+      x += p.ancho + ESP;
+    });
+  });
+  g.restore();
+}
+
+// Subtítulos virales (como los Reels de millones de vistas): 1 a 3 palabras ENORMES en blanco con
+// borde negro grueso, en el centro de la pantalla; la palabra que se dice salta y se pinta de color,
+// y los números siempre van de color. Se leen sin sonido y llevan el ojo al centro.
+function subtitulosViral(g, frase, i, actual, t, estilo) {
+  const n = estilo.palabras || 2;
+  const ini = Math.floor(i / n) * n;
+  const ventana = frase.slice(ini, ini + n);
+  const resalte = estilo.resalte || '#FFD23F';
+  const TAM = estilo.tamano || 74;
+  const ESP = 18;
+  g.save();
+  g.textBaseline = 'middle';
+  g.textAlign = 'center';
+  g.lineJoin = 'round';
+  g.font = `900 ${TAM}px ${FUENTE}`;
+  // en líneas si no caben (máximo 640 de ancho)
+  const lineas = [[]];
+  let ancho = 0;
+  ventana.forEach((p) => {
+    const w = g.measureText(p.w).width;
+    if (ancho + w > 640 && lineas[lineas.length - 1].length) { lineas.push([]); ancho = 0; }
+    lineas[lineas.length - 1].push({ ...p, ancho: w });
+    ancho += w + ESP;
+  });
+  const y0 = (estilo.y || 800) - (lineas.length - 1) * TAM * 0.55;
+  const entra = Math.min(1, (t - ventana[0].t) / 0.1);
+  lineas.forEach((l, k) => {
+    const total = l.reduce((s, p) => s + p.ancho, 0) + ESP * (l.length - 1);
+    let x = W / 2 - total / 2;
+    const y = y0 + k * TAM * 1.1;
+    l.forEach((p) => {
+      const esta = p.t === actual.t;
+      const dicha = p.t <= t + 0.02;
+      const salto = esta ? 1 + 0.2 * Math.max(0, 1 - (t - p.t) / 0.14) : 1;
+      const num = /\d/.test(p.w);
+      g.save();
+      g.translate(x + p.ancho / 2, y);
+      g.scale(salto * (0.85 + 0.15 * entra), salto * (0.85 + 0.15 * entra));
+      g.globalAlpha = dicha ? 1 : 0.55;
+      g.lineWidth = TAM * 0.2;
+      g.strokeStyle = '#000000';
+      g.shadowColor = 'rgba(0,0,0,.55)';
+      g.shadowBlur = 10;
+      g.shadowOffsetY = 4;
+      g.strokeText(p.w, 0, 0);
+      g.shadowColor = 'transparent';
+      g.fillStyle = esta || num ? resalte : '#FFFFFF';
       g.fillText(p.w, 0, 0);
       g.restore();
       x += p.ancho + ESP;

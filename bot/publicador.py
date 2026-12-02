@@ -50,6 +50,7 @@ def publicar(id_video: str, variante: str, ruta: Path, cuando: datetime | None =
         "tendencia": info.get("tendencia", ""),
         "serie": info.get("serie"),
         "subtema": info["subtema"],
+        "nicho_origen": info.get("nicho_origen", ""),
         "estructura": info["estructura"],
         "paleta": info["paleta"],
         "variante": variante,

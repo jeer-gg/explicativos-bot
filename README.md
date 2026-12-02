@@ -139,6 +139,8 @@ Cada paso usa una herramienta hecha para eso. Si alguna falla o no se instala, e
 | Fórmulas ganadoras | [yt-dlp](https://github.com/yt-dlp/yt-dlp) (subtítulos) + Claude | Cada semana estudia los videos que más rindieron a otros creadores y usa solo las fórmulas repetidas en varios videos y creadores | `formulas` |
 | Modo cine 3D | [three.js](https://github.com/mrdoob/three.js) + [postprocessing](https://github.com/pmndrs/postprocessing) + modelos CC0 de [Kenney](https://kenney.nl) | Escenas 3D reales con luz de cine, niebla, brillo y desenfoque de fondo; biblioteca de modelos en `lienzo/modelos` | `produccion.cine3d` en cada página |
 | Puntuación de viralidad (`bot/viralidad.py`) | Nota 0–100 de cada video (tema, gancho, ritmo, duración, fórmula, calidad) que se calibra sola con las vistas reales |
+| Nichos hermanos (`bot/hermanos.py`) | Cada página también saca temas de nichos parecidos que ya funcionan (configurados en `canal.nichos_hermanos`), convertidos a su formato; aprende cuál rinde más |
+| Enganche viral | Subtítulos grandes en el centro, primera toma con el momento más fuerte, escalada por pasos y reenganche cada 6 a 8 s en el guion, voz con más tensión |
 | Voz (realce) | [resemble-enhance](https://github.com/resemble-ai/resemble-enhance) | Reconstruye los agudos que Gemini no entrega: de 24 a 44,1 kHz | `produccion.acabado_voz.realce` |
 | Voz (acabado) | [pedalboard](https://github.com/spotify/pedalboard) | Cadena de locutor: graves, ecualización, compresión, sala leve y limitador | `produccion.acabado_voz` |
 | Tendencias | [trendspyg](https://github.com/flack0x/trendspyg) | Lo que se busca hoy en Google, por país, para el investigador | `canal.tendencias.google` |
