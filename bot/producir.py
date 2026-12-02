@@ -396,9 +396,11 @@ def producir():
     preparar_motor(cfg, trabajo)
     from . import reanudar
     avance = reanudar.empezar()
-    if avance.get("reanudado"):
-        telegram.aviso_seguro("Se renovó el límite de Claude: sigo con el video que quedó a medias"
-                              + (f" («{avance['guion']['titulo']}»)." if avance.get("guion") else "."))
+    if avance.get("reanudado") and not avance.get("avisado_reanudar"):
+        avance["avisado_reanudar"] = True  # un solo aviso por video, aunque se reanude varias veces
+        telegram.aviso_seguro("Sigo con el video que quedó a medias"
+                              + (f" («{avance['guion']['titulo']}»)" if avance.get("guion") else "")
+                              + ": lo que ya estaba hecho no se repite.")
 
     try:
         estadisticas.actualizar()
