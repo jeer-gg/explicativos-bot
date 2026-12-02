@@ -237,7 +237,7 @@ jobs:
           META_PAGE_TOKEN_DARKFACTS: ${{ secrets.META_PAGE_TOKEN_DARKFACTS }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          pip install -q requests pyyaml
+          pip install -q requests pyyaml yt-dlp
           python -m bot.aprobaciones
       - name: Guardar memoria
         if: always() && steps.listo.outputs.si == '1'
