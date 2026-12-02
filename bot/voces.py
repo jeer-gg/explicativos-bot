@@ -173,5 +173,6 @@ def elegir(canal: str, n: int) -> str:
         return "Esa voz ya no está disponible"
     guardar = {k: v for k, v in opcion.items() if k in ("id", "descripcion", "prebuilt", "nombre")}
     guardar["elegida"] = True
+    guardar["genero"] = str(config.cargar_config(canal)["produccion"].get("voz_marca", {}).get("genero", "female"))
     _ruta_voz().write_text(json.dumps(guardar, ensure_ascii=False, indent=1), encoding="utf-8")
     return f"Listo: los próximos videos usarán la voz {n} ({opcion['nombre']})"

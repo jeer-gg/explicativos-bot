@@ -134,6 +134,11 @@ produccion:
   escenas_max: 15
   voz: "es-MX-JorgeNeural"
   velocidad_voz: "+4%"
+  voz_gemini: "Charon"             # voz fija de reserva de Gemini (hombre, narrador)
+  actuacion_voz: >
+    A calm, deep-voiced man revealing a secret at night. Low and steady, never rushed, a short silence
+    before each reveal, slightly slower and quieter right before the darkest detail, then a firm,
+    confident final line. Calmly authoritative, never theatrical or spooky.
   voz_marca:
     activa: true
     nombre: "Narrador Curiosidades Oscuras"

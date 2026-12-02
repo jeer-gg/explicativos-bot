@@ -21,6 +21,11 @@ canal:
 
 produccion:
   voz: "en-US-GuyNeural"     # voz de respaldo (Edge)
+  voz_gemini: "Fenrir"       # voz fija de reserva de Gemini (hombre, enérgica)
+  actuacion_voz: >
+    A young man telling a friend a wild "what if" as if it were happening right now. Urgent and
+    gripping at the start, speeding up as things get worse, dropping his voice and pausing briefly
+    before every twist, hitting the key number of each sentence, then calm and sure for the final answer.
   voz_marca:
     activa: true
     nombre: "What If narrator"
