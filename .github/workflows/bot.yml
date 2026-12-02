@@ -139,7 +139,7 @@ jobs:
         # Opcional: si falla, el modo 3D sigue sin efectos.
         working-directory: remotion
         run: npm install --no-save --no-audit --no-fund @react-three/postprocessing postprocessing || echo "Sin efectos 3D"
-      - name: Extras del motor de lienzo (GSAP, Rapier, íconos, mapas, filtros, trazos y temblor)
+      - name: Extras del motor de lienzo (GSAP, Rapier, íconos, mapas, filtros, trazos, temblor y 3D)
         # Opcional: si falla, el lienzo dibuja como antes.
         run: |
           mkdir -p lienzo/npm
@@ -151,8 +151,17 @@ jobs:
             @iconify-json/ph @iconify-json/tabler @iconify-json/mdi @iconify-json/healthicons \
             @iconify-json/icon-park-outline @iconify-json/flat-color-icons \
             world-atlas d3-geo d3-array topojson-client pixi.js@8 pixi-filters@6 \
-            perfect-freehand perfect-arrows simplex-noise \
+            perfect-freehand perfect-arrows simplex-noise three postprocessing \
             || echo "Sin íconos, mapas ni filtros; el lienzo dibuja como antes"
+      - name: Recuperar la biblioteca de modelos 3D
+        uses: actions/cache@v4
+        with:
+          path: lienzo/modelos
+          key: modelos3d-v1-${{ github.run_id }}
+          restore-keys: modelos3d-v1-
+      - name: Biblioteca de modelos 3D para el modo cine (Kenney, CC0)
+        # Solo descarga lo que falte; si falla, los videos se hacen en 2D como antes.
+        run: python -m bot.modelos3d || echo "Sin biblioteca de modelos 3D"
       - name: Producir
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
