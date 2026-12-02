@@ -25,13 +25,17 @@ canal:
     - "fenómenos de la naturaleza y del espacio que dan escalofrío (explicados)"
     - "trucos y mecanismos escondidos en lugares públicos (aeropuertos, hoteles, ascensores, metros)"
     - "historias reales extrañas con final inesperado, sin víctimas"
+    - "casos criminales históricos (de hace más de 50 años) contados como caso de detective o misterio"
   prohibidos:
     - "consejos médicos, dosis, tratamientos o procedimientos médicos"
     - "política partidista"
     - "religión"
     - "salud: lo que es bueno o malo para el cuerpo, comida y bacterias, dietas, enfermedades, riesgos"
     - "dinero: precios, ofertas, compras, inflación, intereses, inversiones, bolsa, criptomonedas"
-    - "crímenes, muertes, tragedias o desastres con víctimas como centro de la historia"
+    - "crímenes, muertes o tragedias de los últimos 50 años (solo se cuentan casos históricos más antiguos)"
+    - "niños o menores como víctimas, en cualquier época"
+    - "contar un crimen con detalle morboso: cómo sufrió la víctima, cómo se cometió paso a paso o el arma en primer plano"
+    - "hacer del criminal un héroe o algo admirable"
     - "sangre, heridas, gore o imágenes morbosas"
     - "ficción o leyendas urbanas contadas como si fueran hechos"
   tendencias:
@@ -66,6 +70,14 @@ canal:
       adaptar: >-
         Un hecho real del espacio que inquieta (un sonido, un planeta, algo que se acerca), explicado con
         datos y una escala que se entienda.
+    - id: "casos-historicos"
+      nombre: "Casos criminales históricos (más de 50 años)"
+      busquedas: ["historical true crime shorts", "casos históricos sin resolver shorts", "famous historical mystery case shorts"]
+      adaptar: >-
+        Un caso real de hace más de 50 años contado como caso de detective: la pista rara, cómo se
+        investigó con lo que había en esa época y el giro o la teoría que lo resolvió (o por qué sigue
+        abierto). Nada de sangre, armas en primer plano ni sufrimiento de la víctima: se muestran los
+        lugares, los objetos y las pistas. Nunca con niños como víctimas.
     - id: "origen-oscuro"
       nombre: "Origen oscuro de cosas cotidianas"
       busquedas: ["dark origin of shorts", "el oscuro origen de shorts", "dark history of everyday things shorts"]
@@ -90,7 +102,8 @@ canal:
     temas_flojos:
     - listas («5 datos oscuros») sin una pregunta central
     - leyendas sin ninguna base real
-    - temas que solo se pueden contar con víctimas o morbo
+    - temas que solo se pueden contar con morbo
+    - crímenes sin misterio ni giro (un caso histórico entra solo si tiene enigma, pista o final inesperado)
     gancho:
     - la primera frase es una afirmación inquietante y concreta, no una pregunta genérica
     - el objeto o lugar se ve grande desde el primer cuadro, con luz baja y un foco
