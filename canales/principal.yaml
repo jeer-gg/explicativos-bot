@@ -124,14 +124,30 @@ produccion:
   # Los virales de este nicho rinden mejor entre 35 y 60 s; pasado el minuto la retención cae.
   duracion_min: 35
   duracion_max: 58
-  # Actuación de la voz (misma voz de marca): tensión que sube, como los narradores de «what if» virales.
-  estilo_voz_gemini: >
-    Narra como el narrador de un video viral de «¿qué pasaría si…?» en español latinoamericano neutro,
-    hablándole de tú al que escucha. La primera frase con urgencia y asombro, como si ya estuviera
-    pasando. Ritmo ágil que se acelera a medida que la situación empeora, con contrastes: baja la voz
-    y haz una pausa corta antes de cada giro («pero lo peor…»), y sube la intensidad en los datos
-    fuertes. Remata la respuesta final con calma y seguridad. Nunca gritar ni sonar a anuncio. Lee
-    exactamente este texto, sin añadir ni quitar palabras:
+  # VOZ (investigación de diciembre de 2026): en los «¿qué pasaría si…?» virales manda un narrador
+  # hombre joven, con energía y urgencia, que le habla de tú al espectador como si ya estuviera pasando.
+  voz: "es-US-AlonsoNeural"        # voz de respaldo (Edge)
+  voz_gemini: "Puck"               # voz fija de reserva de Gemini (hombre, enérgica)
+  voz_marca:
+    activa: true
+    nombre: "Narrador Qué Pasaría Si"
+    genero: "male"
+    tono: "medium"
+    idioma: "es-419"
+    acento: "Latin American neutral Spanish, no strong regional accent"
+    persona: "Energetic what-if storyteller in his late twenties"
+    contexto: "Narration for short viral 'what if' videos told in second person"
+    elegir_escuchando: false
+    descripcion: >
+      An energetic, clear and confident young Latin American man in his late twenties speaking
+      neutral Latin American Spanish, talking directly to the viewer ("tú"). Gripping and slightly
+      urgent, like narrating a survival challenge as it happens. Medium pitch, crisp diction, warm
+      and close, quicker in tense moments and a short pause before each twist and the final answer.
+      Sounds like a real person, never an announcer, never shouting.
+  actuacion_voz: >
+    A young man telling a friend a wild "what if" as if it were happening right now. Urgent and
+    gripping at the start, speeding up as things get worse, dropping his voice and pausing briefly
+    before every twist, hitting the key number of each sentence, then calm and sure for the final answer.
   palabras_por_segundo: 2.7
   cine3d:
     activo: true

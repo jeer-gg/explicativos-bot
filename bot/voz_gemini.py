@@ -30,6 +30,33 @@ def _normal(s: str) -> str:
 from .config import DATOS as _DATOS
 
 VOZ = _DATOS / "voz.json"  # cada página tiene su propia voz
+
+# Voces fijas de Gemini por género (para que la de reserva nunca sea de otro género que la página)
+VOCES_HOMBRE = {"Puck", "Charon", "Fenrir", "Orus", "Enceladus", "Iapetus", "Umbriel", "Algieba", "Algenib",
+                "Rasalgethi", "Alnilam", "Schedar", "Achird", "Zubenelgenubi", "Sadachbia", "Sadaltager"}
+VOCES_MUJER = {"Zephyr", "Kore", "Leda", "Aoede", "Callirrhoe", "Autonoe", "Despina", "Erinome", "Laomedeia",
+               "Achernar", "Gacrux", "Pulcherrima", "Vindemiatrix", "Sulafat"}
+
+
+def _genero(cfg: dict) -> str:
+    return str(cfg["produccion"].get("voz_marca", {}).get("genero", "female")).lower()
+
+
+def voz_de_reserva(cfg: dict) -> str:
+    """La voz fija de Gemini si la de marca no está: siempre del mismo género que la página."""
+    nombre = cfg["produccion"].get("voz_gemini", "")
+    if _genero(cfg) == "male":
+        return nombre if nombre in VOCES_HOMBRE else "Charon"
+    return nombre if nombre in VOCES_MUJER else "Laomedeia"
+
+
+def _mismo_genero(guardada: dict, cfg: dict) -> bool:
+    """Una voz guardada de otro género (por ejemplo, la que se eligió cuando la página era de
+    narradora) ya no vale: se diseña la nueva."""
+    g = guardada.get("genero")
+    if not g and guardada.get("prebuilt"):
+        g = "male" if guardada["prebuilt"] in VOCES_HOMBRE else "female"
+    return (g or "female") == _genero(cfg)
 URL_VOCES = "https://generativelanguage.googleapis.com/v1beta/voices"
 
 
@@ -46,6 +73,9 @@ def voz_de_marca(cfg: dict) -> str | None:
         return None
     descripcion = d.get("descripcion", "").strip()
     guardada = json.loads(VOZ.read_text(encoding="utf-8")) if VOZ.exists() else {}
+    if guardada and not _mismo_genero(guardada, cfg):
+        print("La voz guardada es de otro género que la página: diseño la nueva voz de marca")
+        guardada = {}
     if guardada.get("elegida"):  # la eligió el dueño escuchando: no se cambia aunque cambie la descripción
         return guardada.get("id")
     if guardada.get("id") and guardada.get("descripcion") == descripcion:
@@ -65,7 +95,8 @@ def voz_de_marca(cfg: dict) -> str | None:
         print("No se pudo diseñar la voz de marca:", e, getattr(locals().get("r"), "text", "")[:300])
         return None
     VOZ.parent.mkdir(parents=True, exist_ok=True)
-    VOZ.write_text(json.dumps({"id": voz_id, "descripcion": descripcion}, ensure_ascii=False, indent=1),
+    VOZ.write_text(json.dumps({"id": voz_id, "descripcion": descripcion, "genero": _genero(cfg)},
+                              ensure_ascii=False, indent=1),
                    encoding="utf-8")
     try:  # que el dueño la escuche
         muestra = (voz.get("sample_audio") or voz.get("sampleAudio") or {}).get("data")
@@ -115,11 +146,11 @@ def sintetizar(texto: str, cfg: dict, destino: Path, partes: list | None = None)
     indicacion = p.get("estilo_voz_gemini", "").strip() if p.get("notas_de_voz") else ""
     voz_id = voz_de_marca(cfg)
     elegida = json.loads(VOZ.read_text(encoding="utf-8")) if VOZ.exists() else {}
-    if elegida.get("elegida") and elegida.get("prebuilt"):  # el dueño eligió una voz de Gemini
+    if elegida.get("elegida") and elegida.get("prebuilt") and _mismo_genero(elegida, cfg):  # la eligió el dueño
         voz = {"prebuiltVoiceConfig": {"voiceName": elegida["prebuilt"]}}
     else:
         voz = ({"voice": voz_id} if voz_id
-               else {"prebuiltVoiceConfig": {"voiceName": p.get("voz_gemini", "Laomedeia")}})
+               else {"prebuiltVoiceConfig": {"voiceName": voz_de_reserva(cfg)}})
     # Formato recomendado para Gemini TTS: notas de dirección + transcripción. Solo se lee la
     # transcripción (antes, al ir todo junto, a veces leía las instrucciones en voz alta).
     prompt = (f"### NOTAS DEL DIRECTOR (no se leen en voz alta)\n{indicacion}\n\n"

@@ -21,6 +21,11 @@ canal:
 
 produccion:
   voz: "en-US-ChristopherNeural"   # voz de respaldo (Edge)
+  voz_gemini: "Algenib"            # voz fija de reserva de Gemini (hombre, grave)
+  actuacion_voz: >
+    A calm, deep-voiced man revealing a secret at night. Low and steady, never rushed, a short silence
+    before each reveal, slightly slower and quieter right before the darkest detail, then a firm,
+    confident final line. Calmly authoritative, never theatrical or spooky.
   voz_marca:
     activa: true
     nombre: "Dark Facts narrator"
