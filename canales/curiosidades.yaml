@@ -199,7 +199,7 @@ ganchos:
     - "EL MECANISMO ESCONDIDO: algo en un lugar público que vigila, protege o engaña sin que lo notes; se muestra, se entra en corte y se revela cómo funciona"
 
 publicacion:
-  horarios: ["21:00"]   # noche en todo el continente: lo inquietante rinde de noche
+  horarios: ["15:00", "22:30"]   # hora de RD = 13:00 y 20:30 en México, 14:00 y 21:30 en Colombia (lo oscuro rinde de noche)
   hashtags: ["#curiosidades", "#sabiasque", "#datososcuros", "#misterio"]
 
 gemelo:

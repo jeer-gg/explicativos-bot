@@ -44,7 +44,7 @@ produccion:
     text, without adding or removing words:
 
 publicacion:
-  horarios: ["14:00"]   # hora de RD: 13:00 en Nueva York
+  horarios: ["13:30", "22:00"]   # hora de RD = 12:30 y 21:00 en Nueva York (lo oscuro rinde de noche)
   hashtags: ["#darkfacts", "#didyouknow", "#creepy", "#facts"]
 
 gemelo:
