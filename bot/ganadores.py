@@ -60,12 +60,46 @@ def fuerza(v: dict) -> float:
     return float(v.get("vistas") or 0) * (1 + min(veces, 10) / 5)
 
 
+def _peso_facebook(cfg: dict) -> tuple[float, dict]:
+    """Cuánto se fía el bot de lo que ya midió en tus páginas de Facebook (0 a 1, crece con los
+    videos medidos) y el rendimiento de cada nicho de origen ahí (veces lo normal)."""
+    try:
+        from . import aprendizaje
+        por_nicho = aprendizaje.rendimiento_por("nicho_origen")
+        medidos = sum(v["videos"] for v in por_nicho.values())
+    except Exception:  # noqa: BLE001
+        return 0.0, {}
+    completo = float(_ajustes(cfg).get("videos_para_confiar", 30))
+    return min(1.0, medidos / completo), {k: v["veces"] for k, v in por_nicho.items() if v["videos"] >= 2}
+
+
 def ranking(cfg: dict) -> list[dict]:
-    """Los videos ganadores aún no hechos, del que más funcionó al que menos."""
+    """Los videos ganadores aún no hechos, del que más funcionó al que menos.
+
+    - Primero los que mandaste tú por Telegram (Facebook antes que Instagram, TikTok o YouTube).
+    - Después los de la investigación, ajustados por cómo rinde su nicho en TUS páginas de Facebook:
+      con pocos videos medidos casi no cambia nada; con unos 30 manda lo que ya funcionó en Facebook.
+    """
     from .referencias import investigar
     hechos = usados()
-    videos = [v for v in ((investigar(cfg) or {}).get("videos") or []) if v.get("titulo") and _clave(v) not in hechos]
-    return sorted(videos, key=fuerza, reverse=True)
+    tuyos = []
+    try:
+        from . import virales
+        tuyos = [v for v in virales.como_referencias() if _clave(v) not in hechos]
+    except Exception as e:  # noqa: BLE001
+        print("Virales enviados no disponibles:", e)
+    from .virales import PESO_PLATAFORMA
+    tuyos.sort(key=lambda v: (PESO_PLATAFORMA.get(v.get("plataforma"), 1.0), v.get("vistas") or 0), reverse=True)
+    confianza, por_nicho = _peso_facebook(cfg)
+
+    def ajustada(v):
+        rinde = min(3.0, max(0.3, float(por_nicho.get(v.get("nicho"), 1.0))))
+        return fuerza(v) * rinde ** confianza
+
+    claves_tuyas = {_clave(v) for v in tuyos}
+    videos = [v for v in ((investigar(cfg) or {}).get("videos") or [])
+              if v.get("titulo") and _clave(v) not in hechos and _clave(v) not in claves_tuyas]
+    return tuyos + sorted(videos, key=ajustada, reverse=True)
 
 
 def opciones(cfg: dict) -> list[dict]:
@@ -77,7 +111,16 @@ def bloque(cfg: dict, lista: list[dict]) -> str:
         return ""
     canal = cfg["canal"]
     filas = []
+    from .virales import NOMBRE_PLATAFORMA
     for i, v in enumerate(lista, 1):
+        if v.get("manual"):
+            vistas = (f"{v['vistas']:,}".replace(",", ".") + " vistas, ") if v.get("vistas") else ""
+            fila = (f"{i}. «{v['titulo']}» ({vistas}viral de {NOMBRE_PLATAFORMA.get(v.get('plataforma'), 'web')} "
+                    "elegido por el dueño: MÁXIMA prioridad)")
+            if v.get("transcripcion"):
+                fila += f"\n   Lo que dice ese video (para entender el tema y el gancho, NO para copiar): {v['transcripcion'][:500]}"
+            filas.append(fila)
+            continue
         veces = f", {v['veces']}× lo normal de su canal" if v.get("veces") else ""
         nicho = f" [nicho: {v['nicho']}]" if v.get("nicho") else ""
         filas.append(f"{i}. «{v['titulo']}» ({v['vistas']:,} vistas{veces}){nicho}".replace(",", "."))

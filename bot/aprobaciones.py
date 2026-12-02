@@ -98,12 +98,25 @@ def _procesar(espera: int, caducar: bool):
         _avanzar_offset(up["update_id"])
         cb = up.get("callback_query")
         if not cb:
+            msj = up.get("message") or {}
+            if msj.get("text") and str((msj.get("chat") or {}).get("id")) == str(chat_autorizado):
+                from . import virales
+                try:
+                    virales.recibir(msj["text"])
+                except Exception as e:  # noqa: BLE001
+                    telegram.aviso_seguro(f"No pude guardar ese enlace: {str(e)[-300:]}")
             continue
         if str(cb.get("from", {}).get("id")) != str(chat_autorizado):
             telegram.responder_boton(cb["id"], "No autorizado")
             continue
         partes = cb.get("data", "").split(":")
         accion, id_video = partes[0], partes[1] if len(partes) > 1 else ""
+        if accion == "viral" and len(partes) == 3:
+            from . import virales
+            texto = virales.asignar(partes[1], partes[2])
+            telegram.responder_boton(cb["id"], texto[:190])
+            telegram.aviso_seguro(texto)
+            continue
         if accion == "voz" and len(partes) == 3:
             from . import voces
             try:

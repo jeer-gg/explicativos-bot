@@ -140,6 +140,7 @@ Cada paso usa una herramienta hecha para eso. Si alguna falla o no se instala, e
 | Modo cine 3D | [three.js](https://github.com/mrdoob/three.js) + [postprocessing](https://github.com/pmndrs/postprocessing) + modelos CC0 de [Kenney](https://kenney.nl) | Escenas 3D reales con luz de cine, niebla, brillo y desenfoque de fondo; biblioteca de modelos en `lienzo/modelos` | `produccion.cine3d` en cada página |
 | Puntuación de viralidad (`bot/viralidad.py`) | Nota 0–100 de cada video (tema, gancho, ritmo, duración, fórmula, calidad) que se calibra sola con las vistas reales |
 | Nichos hermanos (`bot/hermanos.py`) | Cada página también saca temas de nichos parecidos que ya funcionan (configurados en `canal.nichos_hermanos`), convertidos a su formato; aprende cuál rinde más |
+| Virales por Telegram (`bot/virales.py`) | Pegas el enlace de un viral de Facebook, Instagram, TikTok o YouTube; eliges la página con un botón y pasa a ser de los primeros temas ganadores (se transcribe para entender el tema) |
 | Temas ganadores (`bot/ganadores.py`) | Cada video es la versión propia del mismo tema de uno de los videos que más funcionaron (ranking por vistas); cada tema se usa una vez |
 | Enganche viral | Subtítulos grandes en el centro, primera toma con el momento más fuerte, escalada por pasos y reenganche cada 6 a 8 s en el guion, voz con más tensión |
 | Voz (realce) | [resemble-enhance](https://github.com/resemble-ai/resemble-enhance) | Reconstruye los agudos que Gemini no entrega: de 24 a 44,1 kHz | `produccion.acabado_voz.realce` |

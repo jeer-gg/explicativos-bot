@@ -368,6 +368,11 @@ def producir():
         if type(e).__name__ == "LimiteDeSuscripcion":
             raise
         print("Fórmulas ganadoras no disponibles:", str(e)[:200])
+    try:
+        from . import virales
+        virales.preparar(cfg)  # transcribe los virales que mandaste por Telegram
+    except Exception as e:  # noqa: BLE001
+        print("No pude preparar los virales enviados:", e)
     id_video = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
     trabajo = SALIDA / id_video
     trabajo.mkdir(parents=True, exist_ok=True)

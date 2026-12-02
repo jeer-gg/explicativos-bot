@@ -111,6 +111,10 @@ canal:
   temas_ganadores:
     activo: true
     opciones: 8          # los primeros del ranking que se le ofrecen a Claude en cada video
+    # Los videos que mandas por Telegram (enlace de Facebook, Instagram, TikTok o YouTube) van
+    # primero. Los de la investigación se ordenan también por cómo rinde su nicho en TUS páginas
+    # de Facebook: el peso de eso crece hasta mandar del todo con estos videos medidos.
+    videos_para_confiar: 30
   pesos_virales:
     curiosidad: 3
     probado: 4                   # parecido a temas que ya funcionaron (referencias)
