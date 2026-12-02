@@ -58,7 +58,7 @@ def audio(ruta, texto: str):
 def actualizaciones(offset: int, espera: int = 0) -> list:
     """espera > 0: Telegram mantiene la conexión abierta hasta que toques un botón (máx. espera s)."""
     r = requests.get(_url("getUpdates"), params={"offset": offset, "timeout": espera,
-                                                 "allowed_updates": json.dumps(["callback_query"])},
+                                                 "allowed_updates": json.dumps(["callback_query", "message"])},
                      timeout=espera + 30)
     r.raise_for_status()
     return r.json().get("result", [])
