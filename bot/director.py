@@ -3,7 +3,7 @@ import random
 from datetime import datetime, timedelta, timezone
 
 from .claude import Claude
-from . import aprendizaje, hermanos, referencias
+from . import aprendizaje, ganadores, hermanos, referencias
 from .memoria import guardar_recuento, memoria, recuento, resumen_para_director
 from .equipo import profesional
 
@@ -387,7 +387,7 @@ def puntaje_viral(candidato: dict, pesos: dict) -> float:
     return total
 
 
-def mejor_candidato(datos: dict, canal: dict) -> dict:
+def mejor_candidato(datos: dict, canal: dict, ganadores_lista: list | None = None) -> dict:
     """Elige el candidato con más potencial viral según los pesos del nicho. Los que no se pueden
     verificar (menos de 3) quedan fuera salvo que no haya otro."""
     candidatos = [c for c in (datos.get("candidatos") or []) if isinstance(c, dict) and c.get("tema")]
@@ -404,17 +404,31 @@ def mejor_candidato(datos: dict, canal: dict) -> dict:
         probados = [c for c in seguros if str(c.get("inspirado_en", "")).strip()
                     and float((c.get("puntos") or {}).get("probado", 0) or 0) >= 3]
         seguros = probados or seguros
+    # Temas ganadores: solo los que son el mismo tema de un video de la lista, y pesa más el que más funcionó
+    posicion = {}
+    if ganadores_lista:
+        from . import ganadores
+        for c in seguros:
+            i = ganadores.buscar(ganadores_lista, c.get("inspirado_en", ""))
+            if i is not None:
+                posicion[id(c)] = i
+        seguros = [c for c in seguros if id(c) in posicion] or seguros
     maximo = 5.0 * sum(float(pesos.get(c, 1)) for c in CRITERIOS_VIRALES) or 1.0
     votos = datos.get("_jurado") or {}
 
     def final(c):
         propio = puntaje_viral(c, pesos) / maximo * 10  # 0 a 10
         j = puntaje_jurado(votos, candidatos.index(c) + 1)
-        return propio if j is None else 0.4 * propio + 0.6 * j  # pesa más la mirada de afuera
+        nota = propio if j is None else 0.4 * propio + 0.6 * j  # pesa más la mirada de afuera
+        if id(c) in posicion:  # el que más funcionó suma hasta un 40 % más
+            nota *= 1 + 0.4 * (1 - posicion[id(c)] / max(1, len(ganadores_lista)))
+        return min(10.0, nota)
 
-    elegido = max(seguros, key=final)
-    elegido = dict(elegido)
-    elegido["puntaje_viral"] = round(final(elegido), 1)
+    mejor = max(seguros, key=final)
+    elegido = dict(mejor)
+    if id(mejor) in posicion:
+        elegido["_ganador"] = ganadores_lista[posicion[id(mejor)]]
+    elegido["puntaje_viral"] = round(final(mejor), 1)
     elegido.setdefault("angulo", "")
     elegido.setdefault("subtema", "")
     elegido.setdefault("tendencia", "")
@@ -439,6 +453,10 @@ def elegir_tema(claude: Claude, cfg: dict, estilo: dict) -> dict:
                                 + (f" | fecha clave: {t['fecha_clave']}" if t.get("fecha_clave") else "") + "\n"
                                 for t in opciones))
     usados = [m.get("tema", "") for m in memoria()]
+    lista_ganadores = ganadores.opciones(cfg) if ganadores.activo(cfg) else []
+    bloque_ganadores = ganadores.bloque(cfg, lista_ganadores)
+    if lista_ganadores:
+        bloque_banco = ""  # con temas ganadores, el banco no hace falta
     system = (
         profesional("director_creativo") + f"Eres el director creativo de una página de Facebook de {canal.get('rol', 'videos explicativos animados')} "
         f"en {canal['idioma']}. Público: {canal['publico']}. Tu trabajo es elegir el próximo "
@@ -456,7 +474,7 @@ Videos publicados y su rendimiento (usa esto para aprender qué funciona):
 Temas ya usados (no los repitas ni hagas variantes cercanas):
 {"; ".join(usados[-150:]) or "ninguno"}
 
-{bloque}{bloque_banco}{referencias.bloque(cfg)}{hermanos.bloque(cfg, nicho)}
+{bloque_ganadores}{bloque}{bloque_banco}{"" if lista_ganadores else referencias.bloque(cfg)}{hermanos.bloque(cfg, None if lista_ganadores else nicho)}
 Subtema preferido para este video (para que haya variedad; úsalo salvo que haya algo mucho mejor): {pilar}
 Para este video ya se sorteó:
 - Tipo de gancho: {estilo['tipo_gancho']}
@@ -489,11 +507,20 @@ Devuelve JSON:
   "nicho_origen": "id del nicho de donde sale o vacío",
   "por_que": "..."}}]}}"""
     # Con lista de tendencias no hace falta buscar en internet otra vez (ahorra uso de Claude).
-    datos = claude.json(system, usuario, max_tokens=5000, web=not (bloque or bloque_banco))
+    datos = claude.json(system, usuario, max_tokens=5000, web=not (bloque or bloque_banco or lista_ganadores))
     candidatos = [c for c in (datos.get("candidatos") or []) if isinstance(c, dict) and c.get("tema")]
     if len(candidatos) >= 2 and cfg["produccion"].get("jurado_temas", True):
         datos["_jurado"] = jurado(claude, cfg, candidatos)
-    elegido = mejor_candidato(datos, canal)
+    elegido = mejor_candidato(datos, canal, lista_ganadores)
+    ganador = elegido.pop("_ganador", None)
+    if ganador:
+        ganadores.marcar(ganador)
+        elegido["inspirado_en"] = ganador["titulo"]
+        if ganador.get("nicho"):
+            elegido["nicho_origen"] = ganador["nicho"]
+        print(f"Tema ganador: «{ganador['titulo']}» ({ganador['vistas']} vistas) → {elegido.get('tema')}")
+    elif lista_ganadores:
+        print("Ningún candidato coincidió con un tema ganador; sigue con el mejor candidato")
     if hermanos.lista(cfg):
         validos = hermanos.opciones(cfg)
         if elegido.get("nicho_origen") not in validos:

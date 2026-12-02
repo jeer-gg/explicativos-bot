@@ -105,6 +105,12 @@ canal:
   # true = si entre los temas candidatos hay alguno de la misma familia que un video que ya funcionó
   # a otros creadores, se elige solo entre esos.
   solo_temas_probados: true
+  # Temas ganadores: cada video es la versión propia del MISMO tema de uno de los videos que más
+  # funcionaron (ranking por vistas y por cuántas veces superó lo normal de su canal). Se copia el
+  # tema; el título, el guion, los datos y la animación son propios. Cada tema ganador se usa una vez.
+  temas_ganadores:
+    activo: true
+    opciones: 8          # los primeros del ranking que se le ofrecen a Claude en cada video
   pesos_virales:
     curiosidad: 3
     probado: 4                   # parecido a temas que ya funcionaron (referencias)
