@@ -1,9 +1,163 @@
 {
- "fecha": "2026-12-01",
+ "fecha": "2026-12-02",
  "videos": [
   {
+   "titulo": "¿Cuál te gusta más?",
+   "vistas": 119000000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/JvjklnFWM3Y",
+   "veces": 68.0,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
+   "titulo": "El Óvulo Picky",
+   "vistas": 51000000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/U74eVbTzWjE",
+   "veces": 29.1,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
+   "titulo": "Placenta y Bebé",
+   "vistas": 34000000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/1KtNPT9zph4",
+   "veces": 19.4,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
+   "titulo": "Cuando bebo café",
+   "vistas": 28000000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/Uh8pDjjPv30",
+   "veces": 16.0,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
+   "titulo": "Don Tierra",
+   "vistas": 25000000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/6y5xcuhC2VQ",
+   "veces": 14.3,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
+   "titulo": "Ayudaron a construir las pirámides?",
+   "vistas": 20000000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/Clshr_k8cGM",
+   "veces": 11.4,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
+   "titulo": "Caries",
+   "vistas": 15000000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/59XXJXdHOQY",
+   "veces": 8.6,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
+   "titulo": "Adicto a...",
+   "vistas": 15000000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/DShO2slCtUU",
+   "veces": 8.6,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
+   "titulo": "Ultraprocesado",
+   "vistas": 12000000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/IsMuEqyffBA",
+   "veces": 6.9,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
+   "titulo": "Son complicadas",
+   "vistas": 7600000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/jwiEgGmjXLs",
+   "veces": 4.3,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
+   "titulo": "Tenemos que correr 10 minutitos",
+   "vistas": 7500000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/B5zuRpGaw1A",
+   "veces": 4.3,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
+   "titulo": "It's hard to be a louse",
+   "vistas": 6800000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/zAt8WZPgtgI",
+   "veces": 3.9,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
+   "titulo": "Carne Roja",
+   "vistas": 5700000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/zr3Bo6Bzl1s",
+   "veces": 3.3,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
+   "titulo": "Dieta y Ejercicio VS Grasa",
+   "vistas": 5700000,
+   "canal_id": "",
+   "canal_url": "",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/shorts/w0jtKt-spH4",
+   "veces": 3.3,
+   "fuente": "canal",
+   "referencia": "CasiCreativo"
+  },
+  {
    "titulo": "¿Qué pasaría si la Tierra fuera succionada por un agujero negro?",
-   "vistas": 7411285,
+   "vistas": 7411414,
    "canal_id": "UC5BW1w7JyJW3r8rpR3BhqKA",
    "canal_url": "https://www.youtube.com/channel/UC5BW1w7JyJW3r8rpR3BhqKA",
    "canal": "Qué pasaría si - What If Español",
@@ -14,7 +168,7 @@
   },
   {
    "titulo": "¿Y si un agujero negro pasara cerca de la Tierra a la velocidad de la luz?",
-   "vistas": 2975901,
+   "vistas": 2976327,
    "canal_id": "UC5BW1w7JyJW3r8rpR3BhqKA",
    "canal_url": "https://www.youtube.com/channel/UC5BW1w7JyJW3r8rpR3BhqKA",
    "canal": "Qué pasaría si - What If Español",
@@ -24,8 +178,19 @@
    "referencia": "qué pasaría si shorts"
   },
   {
+   "titulo": "Soraya - De repente (LETRA)",
+   "vistas": 2852255,
+   "canal_id": "UCkrLzCtjzcu5WRIBy5olBaw",
+   "canal_url": "https://www.youtube.com/channel/UCkrLzCtjzcu5WRIBy5olBaw",
+   "canal": "boy sad",
+   "url": "https://www.youtube.com/watch?v=kIHxbMJnI90",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "y si de repente shorts"
+  },
+  {
    "titulo": "¿Qué pasaría si la Antártida se derritiera por completo?",
-   "vistas": 1450444,
+   "vistas": 1450608,
    "canal_id": "UC5BW1w7JyJW3r8rpR3BhqKA",
    "canal_url": "https://www.youtube.com/channel/UC5BW1w7JyJW3r8rpR3BhqKA",
    "canal": "Qué pasaría si - What If Español",
@@ -36,7 +201,7 @@
   },
   {
    "titulo": "¿Qué pasaría si nadaras en el lago de Titán por 5 segundos?",
-   "vistas": 1297461,
+   "vistas": 1297511,
    "canal_id": "UC5BW1w7JyJW3r8rpR3BhqKA",
    "canal_url": "https://www.youtube.com/channel/UC5BW1w7JyJW3r8rpR3BhqKA",
    "canal": "Qué pasaría si - What If Español",
@@ -47,7 +212,7 @@
   },
   {
    "titulo": "¿Qué pasaría si excaváramos un agujero que atraviese la Tierra? (Extendido)",
-   "vistas": 1031117,
+   "vistas": 1031121,
    "canal_id": "UC5BW1w7JyJW3r8rpR3BhqKA",
    "canal_url": "https://www.youtube.com/channel/UC5BW1w7JyJW3r8rpR3BhqKA",
    "canal": "Qué pasaría si - What If Español",
@@ -57,6 +222,12 @@
    "referencia": "qué pasaría si shorts"
   }
  ],
- "canales_auto": [],
- "fecha_canales": null
+ "canales_auto": [
+  {
+   "ref": "UCrueQugJZKCPQUpnAb1LxIg",
+   "nombre": "CasiCreativo",
+   "mediana": 1750000
+  }
+ ],
+ "fecha_canales": "2026-12-02T00:12:55+00:00"
 }
