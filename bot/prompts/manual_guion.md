@@ -37,8 +37,8 @@ MANUAL DE GUION DEL ESTUDIO (lo que separa un Reel de millones de vistas de uno 
      "el flotador"); los sinónimos confunden en video.
 
 5. VIAJES DE EXPLICACIÓN (lo que hace que el fondo cambie sin romper el plano continuo)
-   Planea 1 a 3 escenas que salen del mundo principal hacia otra escala o lugar y vuelven, con la
-   cámara viajando sin corte:
+   Planea 0 o 1 escena que sale del mundo principal hacia otra escala y vuelve, con la cámara viajando
+   sin corte, y solo si explica algo que no se puede ver de otra forma (el resto pasa en el decorado):
    - "microscopico": entrar al objeto hasta ver moléculas, células, cristales o electrones.
    - "por_dentro": el objeto abierto en corte, con lo que pasa adentro.
    - "comparacion": dos cosas lado a lado a escala (lo pequeño junto a algo conocido).
@@ -48,8 +48,8 @@ MANUAL DE GUION DEL ESTUDIO (lo que separa un Reel de millones de vistas de uno 
    - "antes_despues": la misma cosa en dos estados.
    Cada viaje tiene su "ambiente" (el id de uno de tus "fondos") y vuelve al mundo principal después.
 
-   FONDOS PROPIOS: en "fondos" describe de 1 a 4 lugares ÚNICOS de este video (el principal primero y
-   uno por cada viaje o cambio de lugar), con época, detalles reconocibles y la luz de su emoción
+   FONDOS PROPIOS: en "fondos" describe UN lugar único para todo el video (dos solo si la historia cambia
+   de lugar de verdad): el decorado donde vive el objeto del tema, con época, detalles reconocibles y la luz de su emoción
    («selva de bambú de la isla de Lubang en 1950, niebla baja, luz verde que se filtra»; «sala de un
    apartamento pequeño de noche, ventana con la ciudad iluminada, lámpara cálida»). Un ilustrador los
    dibuja para este video: nunca repitas un fondo genérico.
@@ -145,7 +145,8 @@ MANUAL DE GUION DEL ESTUDIO (lo que separa un Reel de millones de vistas de uno 
    - ESCALADA POR PASOS: el video avanza por hitos que se ven y cada uno es peor, más grande o más raro
      que el anterior. En los escenarios, por tiempo («en el primer segundo… al minuto… a la hora… al
      día… a la semana») o por profundidad, distancia o tamaño («a 200 metros… a 1.000… a 4.000»).
-     Entre 3 y 5 hitos. Cada hito trae un elemento visual NUEVO a la pantalla.
+     Entre 3 y 5 hitos. Cada hito trae un cambio visible NUEVO en el MISMO decorado (el objeto se mueve,
+     se rompe, se arma, cambia la luz), no un lugar ni un objeto suelto de afuera.
    - REENGANCHE CADA 6 A 8 SEGUNDOS: una frase que abre algo nuevo antes de cerrar lo anterior
      («pero eso no es lo peor», «y aquí es donde se complica», «lo que pasa después nadie lo espera»).
      Al menos 3 en el video. Nunca dos explicaciones seguidas sin uno.

@@ -51,7 +51,7 @@ export default armar({
     '¿Y si la Tierra se frenara en seco? Ahora mismo giras a mil seiscientos setenta kilómetros por hora.',
     'Si el planeta se detiene, tú no. Todo lo que no está atado sale disparado hacia el este.',
   ],
-  subtitulos: { modo: 'viral', palabras: 2, resalte: '#FFB020' },
+  subtitulos: { modo: 'cine', resalte: '#FFB020' },
   tomas: [
     { // GANCHO: el primer segundo es el momento más fuerte del video (todo ya está saliendo
       // disparado y TÚ en primer plano, asustado); la explicación viene después.

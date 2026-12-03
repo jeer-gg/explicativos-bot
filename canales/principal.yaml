@@ -155,9 +155,11 @@ produccion:
       Cielo preferido: atardecer o noche (o espacio si el escenario lo pide). El protagonista «TÚ» es
       personaje2d({pelo: 'corto', colorPelo: '#2B1B12', ropa: '#FF7A1A', pantalon: '#2C3E66'}) en TODOS
       los videos (la camiseta naranja '#FF7A1A' es la marca de la página); los demás personajes, 2D con
-      otros colores. Cada escenario es un mundo 3D propio: la Luna con terreno 'luna' y la Tierra al
-      fondo, una isla con terreno 'playa' y agua, una ciudad con la biblioteca de ciudad, el espacio con
-      planetas. Muchos primeros planos de la cara de «TÚ» reaccionando.
+      otros colores. Si «TÚ» va al espacio sigue siendo el mismo, con camiseta naranja y accesorio
+      'casco': nunca otro personaje. Cada video tiene UN escenario (la Luna con terreno 'luna' y la
+      Tierra al fondo, una isla con terreno 'playa' y agua, una ciudad con la biblioteca de ciudad, la
+      Tierra vista desde la órbita) y todo el video pasa ahí. Planos medios de «TÚ» reaccionando, con
+      la cabeza a no más de medio ancho de pantalla.
 
 estilo:
   acabado: "cine3d"

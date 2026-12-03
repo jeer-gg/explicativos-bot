@@ -355,11 +355,6 @@ def producir():
         ritmo_viral.aplicar(cfg)
     except Exception as e:  # noqa: BLE001
         print("Ritmo viral no disponible:", str(e)[:200])
-    try:  # elegir la voz escuchando (una vez por página; no frena el video si falla)
-        from . import voces
-        voces.ofrecer_si_toca(cfg)
-    except Exception as e:  # noqa: BLE001
-        print("No se pudieron ofrecer las voces:", e)
     claude = Claude()
     # Antes que un video nuevo: las versiones gemelas (traducciones) que quedaron pendientes
     try:
@@ -475,6 +470,11 @@ def producir():
         tiempos = narrar_guion(guion, cfg, trabajo / "voz", PUBLICO)
     from . import reanudar as _reanudar
     _reanudar.voz_lista()
+    try:  # elegir la voz escuchando (una vez por página; no frena el video si falla)
+        from . import voces
+        voces.ofrecer_si_toca(cfg)
+    except Exception as e:  # noqa: BLE001
+        print("No se pudieron ofrecer las voces:", e)
     from .voz import AVISOS
     for aviso in AVISOS:
         telegram.aviso_seguro(aviso)

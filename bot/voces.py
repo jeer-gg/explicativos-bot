@@ -65,15 +65,10 @@ def voz_elegida() -> dict | None:
 
 
 def _disenar(cfg: dict, c: dict) -> str | None:
-    from .voz_gemini import URL_VOCES
+    from .voz_gemini import URL_VOCES, cuerpo_diseno
     from .gemini_claves import post, ClavesNoDisponibles
     d = cfg["produccion"].get("voz_marca", {})
-    cuerpo = {"voice": {"type": "prompted", "display_name": c["nombre"][:40],
-                        "prompted": {"input": c["descripcion"], "language_code": d.get("idioma", "es-419"),
-                                     "gender": "female", "pitch": "medium",
-                                     "accent": d.get("acento", "Latin American neutral Spanish"),
-                                     "persona": c["nombre"], "context": d.get("contexto", "")}},
-              "store": True}
+    cuerpo = cuerpo_diseno(c["descripcion"], {**d, "genero": "female", "persona": c["nombre"]}, c["nombre"])
     r = post(URL_VOCES, json=cuerpo, timeout=180)
     r.raise_for_status()
     return r.json()["id"]
@@ -81,7 +76,7 @@ def _disenar(cfg: dict, c: dict) -> str | None:
 
 def _decir(cfg: dict, voz: dict, destino: Path) -> Path:
     """Dice la frase de prueba con una voz concreta y la guarda como WAV."""
-    from .voz_gemini import URL
+    from .voz_gemini import URL, _acepta_metadata
     from .gemini_claves import post, ClavesNoDisponibles
     p = cfg["produccion"]
     frase = (cfg["produccion"].get("frase_prueba_voz")
@@ -91,22 +86,40 @@ def _decir(cfg: dict, voz: dict, destino: Path) -> Path:
     ultimo = ""
     for modelo in p.get("modelos_voz_gemini", ["gemini-2.5-flash-preview-tts"]):
         try:
-            r = post(URL.format(modelo=modelo), json=cuerpo, timeout=300)
+            moderno = _acepta_metadata(modelo)
+            if moderno:
+                nombre = voz.get('voice') or voz['prebuiltVoiceConfig']['voiceName']
+                peticion = {'model': modelo, 'input': [{'type': 'user_input', 'content': [{'type': 'text', 'text': frase}]}],
+                            'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': [{'voice': nombre}]}, 'store': False}
+                r = post('https://generativelanguage.googleapis.com/v1beta/interactions', json=peticion, timeout=300)
+            else:
+                if voz.get('voice'):
+                    continue
+                r = post(URL.format(modelo=modelo), json=cuerpo, timeout=300)
         except ClavesNoDisponibles:
             ultimo = "ninguna clave disponible; ver diagnóstico"
             continue
         if r.status_code != 200:
             ultimo = f"HTTP {r.status_code}"
             continue
-        for parte in r.json()["candidates"][0]["content"]["parts"]:
+        respuesta = r.json()
+        if moderno:
+            partes = [{'inlineData': a} for paso in respuesta.get('steps', []) if paso.get('type') == 'model_output'
+                      for a in paso.get('content', []) if a.get('type') == 'audio'][-1:]
+        else:
+            partes = respuesta.get('candidates', [{}])[0].get('content', {}).get('parts', [])
+        for parte in partes:
             dato = parte.get("inlineData") or parte.get("inline_data")
             if dato:
                 pcm = base64.b64decode(dato["data"])
-                with wave.open(str(destino), "wb") as w:
-                    w.setnchannels(1)
-                    w.setsampwidth(2)
-                    w.setframerate(24000)
-                    w.writeframes(pcm)
+                if pcm[:4] == b"RIFF":
+                    destino.write_bytes(pcm)
+                else:
+                    with wave.open(str(destino), "wb") as w:
+                        w.setnchannels(1)
+                        w.setsampwidth(2)
+                        w.setframerate(24000)
+                        w.writeframes(pcm)
                 return destino
     raise RuntimeError(f"No se pudo generar la muestra: {ultimo}")
 
@@ -139,7 +152,10 @@ def ofrecer_si_toca(cfg: dict) -> bool:
         pass
     lista = ([{"nombre": "La voz actual", "tipo": "actual", "id": actual.get("id"), "voz": actual.get("prebuilt")}]
              if actual and (actual.get("id") or actual.get("prebuilt")) else []) + CANDIDATAS_MUJER
+    diseno_rechazado = False
     for c in lista:
+        if c["tipo"] == "diseñada" and diseno_rechazado:
+            continue
         try:
             if c["tipo"] == "diseñada":
                 voz_id = _disenar(cfg, c)
@@ -154,6 +170,8 @@ def ofrecer_si_toca(cfg: dict) -> bool:
             telegram.audio(muestra, f"Voz {n}: {c['nombre']}")
             opciones.append({"n": n, "nombre": c["nombre"], **guardar})
         except Exception as e:  # noqa: BLE001  (una voz que falla no impide ofrecer las demás)
+            if c["tipo"] == "diseñada" and isinstance(e, requests.HTTPError) and e.response is not None and e.response.status_code == 400:
+                diseno_rechazado = True
             print(f"No se pudo preparar la voz «{c['nombre']}»:", type(e).__name__)
     if not opciones:
         _ruta_candidatas().write_text(json.dumps({"intento_fallido": hoy}), encoding="utf-8")

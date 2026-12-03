@@ -6,6 +6,8 @@ con el texto del guion para saber cuándo empieza cada escena y cada palabra.
 """
 import base64
 import difflib
+import hashlib
+import shutil
 import json
 import os
 import re
@@ -59,6 +61,15 @@ def _mismo_genero(guardada: dict, cfg: dict) -> bool:
         g = "male" if guardada["prebuilt"] in VOCES_HOMBRE else "female"
     return (g or "female") == _genero(cfg)
 URL_VOCES = "https://generativelanguage.googleapis.com/v1beta/voices"
+_DISENO_FALLIDO = {}
+
+
+def cuerpo_diseno(descripcion, d, nombre):
+    detalles = [descripcion] + [str(d[k]) for k in ("tono", "acento", "persona", "contexto") if d.get(k)]
+    return {"voice": {"model": "gemini-3.8-flash-tts", "type": "prompted",
+                      "display_name": nombre[:40], "gender": d.get("genero", "female"),
+                      "language_code": d.get("idioma", "es-419"),
+                      "prompted": {"input": ". ".join(detalles)}}, "store": True}
 
 
 def voz_de_marca(cfg: dict) -> str | None:
@@ -77,18 +88,17 @@ def voz_de_marca(cfg: dict) -> str | None:
         return guardada.get("id")
     if guardada.get("id") and guardada.get("descripcion") == descripcion:
         return guardada["id"]
-    cuerpo = {"voice": {"type": "prompted", "display_name": d.get("nombre", "Voz del canal"),
-                        "prompted": {"input": descripcion, "language_code": d.get("idioma", "es-419"),
-                                     "gender": d.get("genero", "female"), "pitch": d.get("tono", "medium"),
-                                     "accent": d.get("acento", "Latin American neutral Spanish"),
-                                     "persona": d.get("persona", ""), "context": d.get("contexto", "")}},
-              "store": True}
+    marca = (str(VOZ), descripcion)
+    if _DISENO_FALLIDO.get(marca, 0) > time.monotonic():
+        return None
+    cuerpo = cuerpo_diseno(descripcion, d, d.get("nombre", "Voz del canal"))
     try:
         r = post(URL_VOCES, json=cuerpo, timeout=180)
         r.raise_for_status()
         voz = r.json()
         voz_id = voz["id"]
     except Exception as e:  # noqa: BLE001
+        _DISENO_FALLIDO[marca] = time.monotonic() + 3600
         print("No se pudo diseñar la voz de marca:", type(e).__name__)
         return None
     VOZ.parent.mkdir(parents=True, exist_ok=True)
@@ -160,51 +170,95 @@ def sintetizar(texto: str, cfg: dict, destino: Path, partes: list | None = None)
             "speechConfig": {"voiceConfig": voz},
         },
     }
+    # Caché por petición exacta e intento: conserva audio incluso si cambia el runner.
+    # No guarda claves ni respuestas de error. Se limita a siete días.
+    from . import config
+    cache = config.DATOS / "cache_voz"
+    cache.mkdir(parents=True, exist_ok=True)
+    for viejo in cache.glob("*.wav"):
+        if time.time() - viejo.stat().st_mtime > 7 * 86400:
+            viejo.unlink(missing_ok=True)
     errores = []
-    for modelo in p.get("modelos_voz_gemini", ["gemini-3.8-flash-tts"]):
-        if partes and _acepta_metadata(modelo):
-            cuerpo["contents"] = [{"parts": [{"text": t, "speech_metadata": {"style": d}} for t, d in partes]}]
-        else:  # modelos viejos: solo el texto (sin etiquetas que podrían leerse)
-            cuerpo["contents"] = [{"parts": [{"text": _sin_etiquetas(prompt) if partes else prompt}]}]
-        for intento in range(3):
+    modelos = p.get("modelos_voz_gemini", ["gemini-3.8-flash-tts"])
+    # Los modelos 3.8 usan el contrato REST de Interactions documentado por Google.
+    # Se conserva la voz elegida; no se sustituye por otra al cambiar de modelo.
+    for modelo in modelos:
+        moderno = _acepta_metadata(modelo)
+        if moderno:
+            nombre_voz = voz.get("voice") or voz["prebuiltVoiceConfig"]["voiceName"]
+            contenido = []
+            for t, d in (partes or [(texto, indicacion)]):
+                item = {"type": "text", "text": t}
+                if d and d.strip():
+                    item["annotations"] = [{"type": "speech_metadata", "style": d}]
+                contenido.append(item)
+            peticion = {"model": modelo, "input": [{"type": "user_input", "content": contenido}],
+                        "response_format": {"type": "audio"},
+                        "generation_config": {"speech_config": [{"voice": nombre_voz}]},
+                        "store": False}
+            url = "https://generativelanguage.googleapis.com/v1beta/interactions"
+        else:
+            if voz.get("voice"):
+                continue  # no enviar un identificador personalizado a modelos antiguos
+            peticion = {**cuerpo, "contents": [{"parts": [{"text": _sin_etiquetas(prompt) if partes else prompt}]}]}
+            url = URL.format(modelo=modelo)
+        huella = hashlib.sha256(json.dumps([modelo, peticion, destino.name], sort_keys=True,
+                                           ensure_ascii=False).encode()).hexdigest()
+        guardado = cache / (huella + ".wav")
+        def valido(ruta):
             try:
-                r = post(URL.format(modelo=modelo), json=cuerpo, timeout=300)
-            except ClavesNoDisponibles:
-                errores.append(f"{modelo}: ninguna clave disponible; ver diagnóstico en Actions o Telegram")
-                break
-            except requests.RequestException as e:
-                errores.append(f"{modelo}: error de conexión")
-                time.sleep(5)
-                continue
-            if r.status_code in (429, 500, 503) and intento < 2:
-                time.sleep(20 * (intento + 1))
-                continue
-            if r.status_code != 200:
-                if "API key not valid" in r.text or "API_KEY_INVALID" in r.text:
-                    raise RuntimeError("Google rechazó la clave GEMINI_API_KEY (no es válida). "
-                                       "Créala de nuevo en aistudio.google.com/apikey y vuelve a guardarla en GitHub.")
-                errores.append(f"{modelo}: HTTP {r.status_code}")
-                if r.status_code == 400 and "speech_metadata" in json.dumps(cuerpo["contents"]) and intento < 2:
-                    # no aceptó la dirección aparte: mismo modelo y MISMA voz, solo con el texto
-                    cuerpo["contents"] = [{"parts": [{"text": _sin_etiquetas(prompt)}]}]
-                    continue
-                # Nunca se cambia a otra voz (los videos de la página suenan siempre igual):
-                # se prueba el siguiente modelo con la misma voz.
-                break
-            partes = r.json()["candidates"][0]["content"]["parts"]
-            dato = next(x["inlineData"] for x in partes if "inlineData" in x)
-            tasa = int((re.search(r"rate=(\d+)", dato.get("mimeType", "")) or [0, 24000])[1])
-            crudo = base64.b64decode(dato["data"])
-            if crudo[:4] == b"RIFF":  # los modelos nuevos ya mandan el WAV con su cabecera
-                destino.write_bytes(crudo)
+                with wave.open(str(ruta), "rb") as w:
+                    n = w.getnframes()
+                    return n > 0 and len(w.readframes(n)) == n * w.getsampwidth() * w.getnchannels()
+            except (OSError, EOFError, wave.Error):
+                return False
+        if guardado.exists():
+            if valido(guardado):
+                shutil.copyfile(guardado, destino)
+                print("Voz recuperada de caché; sin solicitud a Gemini")
+                return destino
+            guardado.unlink(missing_ok=True)
+        try:
+            r = post(url, json=peticion, timeout=300)
+        except (ClavesNoDisponibles, requests.RequestException):
+            errores.append(f"{modelo}: no disponible; ver diagnóstico en Actions o Telegram")
+            continue
+        if r.status_code != 200:
+            errores.append(f"{modelo}: HTTP {r.status_code}")
+            continue
+        try:
+            respuesta = r.json()
+            if moderno:
+                audios = [a for paso in respuesta.get("steps", []) if paso.get("type") == "model_output"
+                          for a in paso.get("content", []) if a.get("type") == "audio"]
+                dato = audios[-1]
             else:
-                with wave.open(str(destino), "wb") as w:
-                    w.setnchannels(1)
-                    w.setsampwidth(2)
-                    w.setframerate(tasa)
-                    w.writeframes(crudo)
-            print(f"Voz generada con {modelo}")
-            return destino
+                respuesta_partes = respuesta["candidates"][0]["content"]["parts"]
+                dato = next(x["inlineData"] for x in respuesta_partes if "inlineData" in x)
+            mime = dato.get("mime_type", dato.get("mimeType", ""))
+            tasa = int((re.search(r"rate=(\d+)", mime) or [0, 24000])[1])
+            crudo = base64.b64decode(dato["data"], validate=True)
+            temporal = guardado.with_suffix(".tmp")
+            if crudo[:4] == b"RIFF":
+                temporal.write_bytes(crudo)
+            elif not moderno or "l16" in mime.lower():
+                if not crudo or len(crudo) % 2:
+                    raise ValueError("PCM inválido")
+                with wave.open(str(temporal), "wb") as w:
+                    w.setnchannels(1); w.setsampwidth(2); w.setframerate(tasa); w.writeframes(crudo)
+            else:
+                raise ValueError("Formato de audio inesperado")
+            if not valido(temporal):
+                raise ValueError("WAV incompleto")
+            temporal.replace(guardado)
+            shutil.copyfile(guardado, destino)
+        except (ValueError, TypeError, KeyError, IndexError, StopIteration, OSError, wave.Error):
+            guardado.with_suffix(".tmp").unlink(missing_ok=True)
+            errores.append(f"{modelo}: respuesta sin audio WAV válido")
+            continue
+        print(f"Voz generada con {modelo}")
+        return destino
+
     raise RuntimeError("; ".join(errores)[-800:])
 
 
@@ -407,10 +461,11 @@ def _cobertura_inicio(tokens: list[str], oidas: list[dict], n: int = 12) -> floa
 
 # ---------- Voz por partes ----------
 # Gemini con un texto largo de una sola vez a veces se corta a la mitad o mete silencios largos.
-# Por eso el guion se graba en partes cortas (2 o 3 escenas, ~35 palabras), se comprueba cada parte
+# Por eso el guion se graba en partes cortas (3 o 4 escenas, ~55 palabras), se comprueba cada parte
 # por separado (se repite solo la que falle) y luego se unen con pausas naturales. Misma voz y mismo
 # modelo en todas las partes.
-PALABRAS_POR_PARTE = 35
+BUENA_COBERTURA = 0.78  # Whisper casi nunca oye el 100 %: más arriba solo se queman intentos
+PALABRAS_POR_PARTE = 55  # partes más largas = menos peticiones a Gemini (si una no sale entera, se parte sola)
 # Acabado de estudio de radio: quita retumbe grave, comprime suave para que la voz esté siempre
 # presente, da un poco de brillo y nivela el volumen como en las plataformas (-16 LUFS).
 ACABADO_LOCUTOR = ("highpass=f=75,lowpass=f=15000,"
@@ -421,7 +476,7 @@ PAUSA_ENTRE_PARTES = 0.32  # segundos
 
 
 def _partes(textos: list[str]) -> list[list[int]]:
-    """Agrupa escenas seguidas en partes de ~35 palabras, sin partir nunca una escena."""
+    """Agrupa escenas seguidas en partes de ~55 palabras, sin partir nunca una escena."""
     grupos, actual, cuenta = [], [], 0
     for i, t in enumerate(textos):
         n = len(t.split())
@@ -460,7 +515,7 @@ def _recortar_bordes(origen: Path, destino: Path):
     _ffmpeg("-i", str(origen), "-af", filtro, "-ar", "24000", "-ac", "1", str(destino))
 
 
-def _grabar_parte(texto: str, cfg: dict, carpeta: Path, etiqueta: str, intentos: int = 4,
+def _grabar_parte(texto: str, cfg: dict, carpeta: Path, etiqueta: str, intentos: int = 3,
                   partes: list | None = None):
     """Graba una parte hasta que diga su texto. Devuelve (ruta, palabras_oidas, cobertura)."""
     tokens = texto.split()
@@ -482,7 +537,7 @@ def _grabar_parte(texto: str, cfg: dict, carpeta: Path, etiqueta: str, intentos:
         print(f"Voz parte {etiqueta}, intento {intento + 1}: {round(cob * 100)} % (comienzo {round(ini * 100)} %)")
         if ini >= 0.5 and (mejor is None or cob > mejor[2]):
             mejor = (limpio, oidas, cob)
-        if mejor and mejor[2] >= 0.85:
+        if mejor and mejor[2] >= BUENA_COBERTURA:  # ya se oye bien: no gastar otra petición
             break
     if mejor is None or mejor[2] < 0.65:
         hecho = f" (la parte dijo el {round(mejor[2] * 100)} %)" if mejor else ""

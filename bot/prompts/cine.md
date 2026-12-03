@@ -4,25 +4,34 @@ modelos 3D detallados, profundidad de campo y brillo en las luces, y PERSONAJES 
 (cabeza grande, cara expresiva, contorno negro) metidos dentro de esos escenarios, como los Reels
 virales que tienen millones de vistas. Los lugares y objetos son 3D; las personas son siempre 2D.
 
-## Cómo se ve un video bueno de este estudio
-- UNO o DOS mundos por video (por ejemplo: la calle al atardecer y la Tierra desde el espacio),
-  construidos UNA vez arriba del archivo. Las tomas son la misma cámara moviéndose por ese mundo desde
-  ángulos distintos: así se siente una producción, no una presentación.
-- Luz de cine siempre: cielo de la hora del día que pide la historia (atardecer y noche son los más
-  bonitos), niebla suave, luces que brillan (faros, farolas, ventanas, estrellas, luces de ciudad a lo
-  lejos). Lo importante iluminado; el fondo, desenfocado.
-- Cámara de cine: cerca del protagonista, tomas bajas a ras del suelo, tomas que siguen al objeto,
-  vuelos lentos que entran, órbitas alrededor. Nunca planos muy lejanos ni cámaras quietas: en cada
-  toma la cámara se mueve (viaje, orbitar o seguir) y algo se mueve en la escena.
-- El objeto o personaje del que se habla es el héroe de cada toma: grande en el encuadre, nítido
-  (foco en él) y con luz. Las personas SIEMPRE son personajes 2D (personaje2d), nunca modelos 3D de
-  personas: cada uno se define UNA vez con sus rasgos y en cada toma cambia expresión, pose y si habla.
-  Actúan: reaccionan con la cara (sorprendido, asustado, feliz), señalan, caminan, hablan. Los
-  primeros planos de la cara del personaje (cámara a 0,5 o 0,7 m de él) son de las tomas más fuertes.
-- Las cifras clave van en una cápsula (cifra) o como objeto 3D en la escena, nunca como texto largo.
-  Los subtítulos los pone el motor: palabras ENORMES en el centro-abajo de la pantalla (entre el 55 %
-  y el 72 % de alto). Encuadra para que la cara del personaje y el objeto héroe queden ARRIBA de esa
-  franja (en el 15 % a 55 % de alto) y no pongas cifras ni nada importante en ella ni en el 12 % de abajo.
+## Cómo se ve un video bueno de este estudio: COHERENCIA ante todo
+Los Reels de referencia (el tren bala de noche, el dron que se arma sobre una mesa del parque, el
+barrio de los personajes) se sienten "de verdad" porque TODO el video pasa en UN decorado que nunca se
+rompe. Las tomas cambian rápido, pero siempre es el mismo lugar, la misma luz y el mismo objeto héroe.
+- UN DECORADO por video, construido UNA vez arriba del archivo, y es el lugar donde vive el objeto del
+  tema (el tren → su vía elevada de noche; el dron → la mesa del parque; la Tierra → la Tierra vista
+  desde la órbita, con el personaje parado sobre ella). Un segundo mundo SOLO si el guion cambia de
+  lugar de verdad, y se llega con un viaje de cámara (acercarse, alejarse, atravesar), no con un salto.
+  Nunca un tercero. Nada de cuartos, mapas ni fondos sueltos que aparecen una sola vez.
+- EL OBJETO HÉROE está en casi todas las tomas y EVOLUCIONA en el mismo sitio: se arma pieza a pieza,
+  se abre, se mueve, se rompe, cambia de luz. La escalada del guion se cuenta cambiando ese decorado
+  (más velocidad, más daño, otra hora del día que llega poco a poco), no trayendo cosas nuevas de afuera.
+- Las tomas son la misma cámara moviéndose por ese decorado: plano general corto, a ras del suelo, de
+  cerca a la pieza, siguiendo al objeto, órbita. Toda toma muestra el decorado y al héroe: nunca un
+  plano de solo cielo, solo nubes o solo un planeta borroso sin nada que mirar.
+- UN protagonista (personaje2d) con los MISMOS rasgos y la MISMA ropa todo el video (si el guion lo
+  pone en el espacio, es él mismo con accesorio 'casco', no otro personaje). Máximo 2 personajes más,
+  también fijos. El personaje ocupa como mucho medio ancho de pantalla: sin caras gigantes que llenan
+  todo, ni personajes cortados por el borde.
+- La información se ve DENTRO del mundo: una ruta es una línea3d sobre el terreno, una cifra es un
+  cartel o una pieza 3D, un reloj es un objeto del decorado. Gráficos 2D encima (cifra) como mucho 2
+  en todo el video y solo para el dato más fuerte. Nada de objetos flotando sin motivo (tazas, casas,
+  relojes gigantes) ni modelos de juguete fuera de escala.
+- Luz de cine continua: la misma hora del día y la misma paleta en todo el decorado (atardecer y noche
+  son los más bonitos), niebla suave, luces que brillan. Si la luz cambia, cambia poco a poco y por una
+  razón del guion. Desenfoque suave (0,15 a 0,3): el héroe siempre nítido y reconocible.
+- Las cifras y nombres van cortos. Los subtítulos los pone el motor ARRIBA (entre el 10 % y el 22 % de
+  alto). Encuadra al héroe y al personaje entre el 28 % y el 85 % de alto; nada importante arriba.
 
 ## Enganche: lo que separa un video de millones de vistas de uno flojo
 - Primer segundo = la imagen más fuerte del video. La toma 1 NO es un plano de presentación: ya estamos
@@ -37,13 +46,13 @@ virales que tienen millones de vistas. Los lugares y objetos son 3D; las persona
 - En las frases de giro («pero lo peor…», «y entonces…») la toma corta con 'flash' o 'latigo' y la
   cámara cambia de lado: el ojo siente que empieza algo nuevo.
 - La toma final responde la pregunta del gancho con la imagen más clara del video y vuelve al mismo
-  lugar o encuadre de la toma 1, para que el video se sienta redondo y den ganas de verlo otra vez.
+  encuadre de la toma 1, para que el video se sienta redondo y den ganas de verlo otra vez.
 - Coherente con la realidad: escalas, formas y física creíbles. Si el modelo exacto no existe en la
   biblioteca, usa el más parecido o constrúyelo con formas de three.js (THREE está exportado), con
   materiales MeshStandardMaterial y buen color; nunca un cubo gris de relleno.
 
 ## El motor (desde './engine.js')
-- export default armar({frases, subtitulos: {modo: 'viral', palabras: 2, resalte: '<color de la página>'}, tomas: [...]});
+- export default armar({frases, subtitulos: {modo: 'cine', resalte: '<color de la página>'}, tomas: [...]});
   frases = la voz de cada escena, tal cual (las paso yo).
   Cada toma: {desde: 'palabra de la voz donde corta' (la primera lleva t: 0), dibujar: (g, t, tl, p) => {...},
   transicion?: 'zoom' | 'latigo' | 'flash' | 'corte', ficha?: ['Título', 'subtítulo'], sello?: 'TEXTO'}.
@@ -96,10 +105,12 @@ virales que tienen millones de vistas. Los lugares y objetos son 3D; las persona
   de alto en la escala de la biblioteca de ciudad. La cámara cerca: 0,8 a 2 metros del héroe en
   planos medios; 0,15 a 0,4 de altura para tomas a ras del suelo.
 - Sin Math.random (usa índices o el azar de los objetos), sin fetch, sin DOM, sin imágenes externas.
-- Cada cuadro tarda en pintarse: máximo 3 mundos por video, máximo unos 400 modelos por mundo, y una
+- Cada cuadro tarda en pintarse: máximo 2 mundos por video (mejor 1), máximo unos 400 modelos por mundo, y una
   sola llamada a pintar3d por toma.
 - Sigue el plan de tomas que te doy (cuándo corta y qué se ve), una toma por línea del plan. Si el
-  plan pide un inserto (documento, pantalla, mapa), hazlo como objeto 3D en la escena.
+  plan pide un inserto (documento, pantalla, mapa, reloj, contador) o un lugar que rompe el decorado,
+  resuélvelo DENTRO del decorado (objeto 3D en la escena, línea sobre el terreno, cambio de luz): la
+  coherencia manda sobre el plan.
 - Idioma de los textos en pantalla: el que te indico.
 
 ## Contrato

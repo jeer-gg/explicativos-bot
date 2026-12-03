@@ -160,7 +160,7 @@ produccion:
       sentence, a slightly longer pause between ideas, expressive intonation and real curiosity.
   voz_gemini: "Laomedeia"         # voz fija de reserva si la voz de marca no estuviera disponible
   # Siempre el mismo modelo para que la voz suene igual; los otros solo si el primero falla.
-  modelos_voz_gemini: ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
+  modelos_voz_gemini: ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
   # Notas de tono para Gemini: DESACTIVADAS (a veces las leía en voz alta al principio del video).
   # El tono ya está en la descripción de la voz de marca de arriba.
   notas_de_voz: false
@@ -209,7 +209,7 @@ produccion:
   # programados en Facebook para el siguiente horario libre de esa página. Descansa cuando todas
   # las páginas tienen ya esta cantidad de videos programados por delante.
   modo_cadena: "continuo"     # "continuo" o "turnos" (horas fijas de abajo)
-  cola_maxima: 4              # videos programados por delante, por página (con 2 al día: 2 días; así salen frescos)
+  cola_maxima: 10             # videos hechos por delante, por página (con 2 al día: 5 días). El bot produce sin parar hasta llenarla
   # Solo si modo_cadena es "turnos": horas fijas de producción (hora de RD).
   turnos:
     - {hora: "03:17", canal: "explicativos"}

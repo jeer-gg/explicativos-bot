@@ -121,9 +121,12 @@ export function subtitulos(g, palabras, t, estilo) {
   if (!actual) return;
   const frase = palabras.filter((p) => p.frase === actual.frase);
   const i = frase.indexOf(actual);
-  // 'viral' (y 'cine'): grandes, con borde, en el centro. Sin modo: la franja clásica de arriba.
+  // 'viral': grandes, con borde, en el centro. 'cine': igual de legibles pero ARRIBA y más chicos,
+  // como los Reels 3D de referencia, para que nunca tapen al personaje ni al objeto héroe.
+  // Sin modo: la franja clásica de arriba.
   const modo = (estilo && estilo.modo) || 'clasico';
-  if (modo === 'viral' || modo === 'cine') return subtitulosViral(g, frase, i, actual, t, estilo || {});
+  if (modo === 'cine') return subtitulosViral(g, frase, i, actual, t, { palabras: 3, tamano: 54, y: 205, ...(estilo || {}) });
+  if (modo === 'viral') return subtitulosViral(g, frase, i, actual, t, estilo || {});
   const ini = Math.floor(i / 6) * 6;
   const ventana = frase.slice(ini, ini + 6);
   g.save();
@@ -183,6 +186,7 @@ function subtitulosViral(g, frase, i, actual, t, estilo) {
   const ventana = frase.slice(ini, ini + n);
   const resalte = estilo.resalte || '#FFD23F';
   const TAM = estilo.tamano || 74;
+  const ANCHO = estilo.ancho || 640;
   const ESP = 18;
   g.save();
   g.textBaseline = 'middle';
@@ -194,7 +198,7 @@ function subtitulosViral(g, frase, i, actual, t, estilo) {
   let ancho = 0;
   ventana.forEach((p) => {
     const w = g.measureText(p.w).width;
-    if (ancho + w > 640 && lineas[lineas.length - 1].length) { lineas.push([]); ancho = 0; }
+    if (ancho + w > ANCHO && lineas[lineas.length - 1].length) { lineas.push([]); ancho = 0; }
     lineas[lineas.length - 1].push({ ...p, ancho: w });
     ancho += w + ESP;
   });

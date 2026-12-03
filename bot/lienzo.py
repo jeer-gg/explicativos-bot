@@ -239,6 +239,8 @@ def escribir(claude: Claude, cfg: dict, guion: dict, plan: dict, estilo: dict, e
     # siempre importa del motor del estudio
     codigo = re.sub(r"from\s+['\"]\.?/?extras(\.js)?['\"]", "from './extras.js'", codigo)
     codigo = re.sub(r"from\s+['\"]\.?/?cine(\.js)?['\"]", "from './cine.js'", codigo)
+    if cine:  # subtítulos arriba, como los Reels de referencia: nunca tapan al héroe
+        codigo = re.sub(r"modo:\s*['\"]viral['\"]", "modo: 'cine'", codigo)
     return re.sub(r"from\s+['\"]\.?/?engine(\.js)?['\"]", "from './engine.js'", codigo)
 
 

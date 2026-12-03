@@ -82,9 +82,9 @@ REGLAS_MUNDO_EXPLICATIVO = """- UN MUNDO PRINCIPAL QUE EVOLUCIONA (así son los 
   alrededor de un lugar y un protagonista (un objeto, una máquina, un sistema), y cada escena en
   ese mundo le cambia UNA cosa: se agrega una pieza, se llena, se abre, falla, se arregla.
   En cada escena escribe en "mundo" cómo queda al terminarla.
-  · VIAJES DE EXPLICACIÓN: de 1 a 3 escenas pueden salir del mundo principal hacia otro lugar o
-    escala (por dentro, microscópico, la historia real, una comparación, una línea de tiempo) y
-    luego se vuelve. La cámara VIAJA hasta allá sin cortar (sigue siendo un solo plano continuo),
+  · VIAJES DE EXPLICACIÓN: como mucho UNA escena puede salir del mundo principal hacia otra escala
+    (por dentro, microscópico) y solo si no se puede mostrar en el mismo decorado; luego se vuelve.
+    Lo demás (comparaciones, cifras, rutas, tiempos) se muestra DENTRO del mundo principal. La cámara VIAJA hasta allá sin cortar (sigue siendo un solo plano continuo),
     así el fondo cambia y el video se siente más grande. En esas escenas pon "lugar" con un nombre
     corto del sitio (por ejemplo "dentro_del_pan"); en las del mundo principal, "lugar": "mundo".
     Nunca en la primera escena, y la última vuelve al mundo principal (para el bucle).
@@ -276,8 +276,9 @@ Formato ganador: {estilo['estructura']}
   (2 a 4 barras), {{"tipo": "mitos", "items": ["hielo", "pasta", "mantequilla"]}} (se tachan con
   una X roja), {{"tipo": "contador", "valor": 1839, "etiqueta": "año"}}. Usa solo datos verificados.
 {"- Incluye la versión B del gancho: otra primera escena con un tipo de gancho distinto." if p.get("ab_gancho") else ""}
-- Define una dirección de arte común: el mismo protagonista y el mismo mundo visual en todas
-  las escenas.
+- Define una dirección de arte común: el mismo protagonista (mismos rasgos y misma ropa, aunque
+  cambie de lugar) y UN solo decorado en todas las escenas. Nada de objetos sueltos que aparecen
+  una vez y no tienen que ver con el lugar (una taza, una casa flotando, un reloj gigante).
 {regla_planos}
 
 Devuelve JSON:
