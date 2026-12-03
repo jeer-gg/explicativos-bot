@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-02",
+ "fecha": "2026-12-03",
  "videos": [
   {
    "titulo": "¿Cuál te gusta más?",
@@ -10,7 +10,8 @@
    "url": "https://www.youtube.com/shorts/JvjklnFWM3Y",
    "veces": 68.0,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
    "titulo": "El Óvulo Picky",
@@ -21,7 +22,8 @@
    "url": "https://www.youtube.com/shorts/U74eVbTzWjE",
    "veces": 29.1,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
    "titulo": "Placenta y Bebé",
@@ -32,7 +34,8 @@
    "url": "https://www.youtube.com/shorts/1KtNPT9zph4",
    "veces": 19.4,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
    "titulo": "Cuando bebo café",
@@ -43,7 +46,8 @@
    "url": "https://www.youtube.com/shorts/Uh8pDjjPv30",
    "veces": 16.0,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
    "titulo": "Don Tierra",
@@ -54,7 +58,8 @@
    "url": "https://www.youtube.com/shorts/6y5xcuhC2VQ",
    "veces": 14.3,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
    "titulo": "Ayudaron a construir las pirámides?",
@@ -65,7 +70,8 @@
    "url": "https://www.youtube.com/shorts/Clshr_k8cGM",
    "veces": 11.4,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
    "titulo": "Caries",
@@ -76,7 +82,8 @@
    "url": "https://www.youtube.com/shorts/59XXJXdHOQY",
    "veces": 8.6,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
    "titulo": "Adicto a...",
@@ -87,7 +94,8 @@
    "url": "https://www.youtube.com/shorts/DShO2slCtUU",
    "veces": 8.6,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
    "titulo": "Ultraprocesado",
@@ -98,7 +106,8 @@
    "url": "https://www.youtube.com/shorts/IsMuEqyffBA",
    "veces": 6.9,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
    "titulo": "Son complicadas",
@@ -109,7 +118,8 @@
    "url": "https://www.youtube.com/shorts/jwiEgGmjXLs",
    "veces": 4.3,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
    "titulo": "Tenemos que correr 10 minutitos",
@@ -120,7 +130,8 @@
    "url": "https://www.youtube.com/shorts/B5zuRpGaw1A",
    "veces": 4.3,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
    "titulo": "It's hard to be a louse",
@@ -131,7 +142,8 @@
    "url": "https://www.youtube.com/shorts/zAt8WZPgtgI",
    "veces": 3.9,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
    "titulo": "Carne Roja",
@@ -142,7 +154,8 @@
    "url": "https://www.youtube.com/shorts/zr3Bo6Bzl1s",
    "veces": 3.3,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
    "titulo": "Dieta y Ejercicio VS Grasa",
@@ -153,73 +166,320 @@
    "url": "https://www.youtube.com/shorts/w0jtKt-spH4",
    "veces": 3.3,
    "fuente": "canal",
-   "referencia": "CasiCreativo"
+   "referencia": "CasiCreativo",
+   "nicho": "que-pasaria-si"
   },
   {
-   "titulo": "¿Qué pasaría si la Tierra fuera succionada por un agujero negro?",
-   "vistas": 7411414,
+   "titulo": "Drive Around Earth In Lamborghini, Keep It!",
+   "vistas": 101556568,
+   "canal_id": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+   "canal_url": "https://www.youtube.com/channel/UCX6OQ3DkcsbYNE6H8uQQuVA",
+   "canal": "MrBeast",
+   "url": "https://www.youtube.com/watch?v=6C-xmYnZ_Rc",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "what if you lived in ancient shorts",
+   "nicho": "historia-alternativa"
+  },
+  {
+   "titulo": "Viviras Los terricolas",
+   "vistas": 66094311,
+   "canal_id": "UCFz9smTW9cjaUJOCxbW-MCg",
+   "canal_url": "https://www.youtube.com/channel/UCFz9smTW9cjaUJOCxbW-MCg",
+   "canal": "baladas",
+   "url": "https://www.youtube.com/watch?v=aF1rOY9dNdc",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "y si vivieras en la antigua shorts",
+   "nicho": "historia-alternativa"
+  },
+  {
+   "titulo": "Amor Eterno",
+   "vistas": 37813150,
+   "canal_id": "UCBgAZZ95M0pSBo69Qb6EuTQ",
+   "canal_url": "https://www.youtube.com/channel/UCBgAZZ95M0pSBo69Qb6EuTQ",
+   "canal": "Rocío Dúrcal",
+   "url": "https://www.youtube.com/watch?v=BzLFsD0Wi6I",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "y si vivieras en la antigua shorts",
+   "nicho": "historia-alternativa"
+  },
+  {
+   "titulo": "What If You Fall into a Black Hole?",
+   "vistas": 19353242,
+   "canal_id": "UCsXVk37bltHxD1rDPwtNM8Q",
+   "canal_url": "https://www.youtube.com/channel/UCsXVk37bltHxD1rDPwtNM8Q",
+   "canal": "Kurzgesagt – In a Nutshell",
+   "url": "https://www.youtube.com/watch?v=QqsLTNkzvaY",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "what happens if you fall into a black hole shorts",
+   "nicho": "espacio-extremo"
+  },
+  {
+   "titulo": "Pasé 100 horas puliendo una bola de tierra.",
+   "vistas": 18355294,
+   "canal_id": "UC8hiDnhwE7ieY1atgDE_yUg",
+   "canal_url": "https://www.youtube.com/channel/UC8hiDnhwE7ieY1atgDE_yUg",
+   "canal": "GONZOK",
+   "url": "https://www.youtube.com/watch?v=QE9fmFM6k8Q",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "y si la tierra fuera shorts",
+   "nicho": "escalas"
+  },
+  {
+   "titulo": "What would happen if you didn’t sleep? - Claudia Aguirre",
+   "vistas": 15068448,
+   "canal_id": "UCsooa4yRKGN_zEE8iknghZA",
+   "canal_url": "https://www.youtube.com/channel/UCsooa4yRKGN_zEE8iknghZA",
+   "canal": "TED-Ed",
+   "url": "https://www.youtube.com/watch?v=dqONk48l5vY",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "what happens if you never sleep shorts",
+   "nicho": "cuerpo-extremo"
+  },
+  {
+   "titulo": "What If You Fell Into a Black Hole and Time FROZE?",
+   "vistas": 13790809,
+   "canal_id": "UCphTF9wHwhCt-BzIq-s4V-g",
+   "canal_url": "https://www.youtube.com/channel/UCphTF9wHwhCt-BzIq-s4V-g",
+   "canal": "What If",
+   "url": "https://www.youtube.com/watch?v=lwe5KTdzSHg",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "what happens if you fall into a black hole shorts",
+   "nicho": "espacio-extremo"
+  },
+  {
+   "titulo": "What If You Stopped SLEEPING? | Dr Binocs Show | Peekaboo Kid",
+   "vistas": 12594593,
+   "canal_id": "UCxlJ45KjG4XVcQ_hd8j227A",
+   "canal_url": "https://www.youtube.com/channel/UCxlJ45KjG4XVcQ_hd8j227A",
+   "canal": "Peekaboo Kidz",
+   "url": "https://www.youtube.com/watch?v=4b5ljmLvRlU",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "what happens if you never sleep shorts",
+   "nicho": "cuerpo-extremo"
+  },
+  {
+   "titulo": "Recopilación de Sun Explodes de InsanePatient2",
+   "vistas": 11139787,
+   "canal_id": "UCfbinV974AESD75oA9lrjpg",
+   "canal_url": "https://www.youtube.com/channel/UCfbinV974AESD75oA9lrjpg",
+   "canal": "InsanePatient2",
+   "url": "https://www.youtube.com/watch?v=j4Xh14tCHmU",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "qué pasaría si el sol shorts",
+   "nicho": "espacio-extremo"
+  },
+  {
+   "titulo": "Falling Into Jupiter (Simulation)",
+   "vistas": 10969710,
+   "canal_id": "UCQvUwfWSuzKcGflbw5WUFCg",
+   "canal_url": "https://www.youtube.com/channel/UCQvUwfWSuzKcGflbw5WUFCg",
+   "canal": "Stargaze",
+   "url": "https://www.youtube.com/watch?v=fbn-tuYcScI",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "what if you fell on jupiter shorts",
+   "nicho": "espacio-extremo"
+  },
+  {
+   "titulo": "What if the moon went away?",
+   "vistas": 10153385,
+   "canal_id": "UCQF0f62JXnfFSxKDmN8SDUg",
+   "canal_url": "https://www.youtube.com/channel/UCQF0f62JXnfFSxKDmN8SDUg",
+   "canal": "SolarBalls",
+   "url": "https://www.youtube.com/watch?v=-IfGgcgvRJU",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "what if the moon disappeared shorts",
+   "nicho": "escalas"
+  },
+  {
+   "titulo": "What If You Stopped Sleeping?",
+   "vistas": 9909684,
+   "canal_id": "UCC552Sd-3nyi_tk2BudLUzA",
+   "canal_url": "https://www.youtube.com/channel/UCC552Sd-3nyi_tk2BudLUzA",
+   "canal": "AsapSCIENCE",
+   "url": "https://www.youtube.com/watch?v=nNhDkKAvxFk",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "what happens if you never sleep shorts",
+   "nicho": "cuerpo-extremo"
+  },
+  {
+   "titulo": "Tus Órganos Cuando Caminas 10,000 Pasos al Día | Casi Creativo",
+   "vistas": 9054427,
+   "canal_id": "UCrueQugJZKCPQUpnAb1LxIg",
+   "canal_url": "https://www.youtube.com/channel/UCrueQugJZKCPQUpnAb1LxIg",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/watch?v=lrMryTrBxVw",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "qué le pasa a tu cuerpo si shorts",
+   "nicho": "cuerpo-extremo"
+  },
+  {
+   "titulo": "Is Our Universe Inside a Black Hole?",
+   "vistas": 8995265,
+   "canal_id": "UCqoAEDirJPjEUFcF2FklnBA",
+   "canal_url": "https://www.youtube.com/channel/UCqoAEDirJPjEUFcF2FklnBA",
+   "canal": "StarTalk",
+   "url": "https://www.youtube.com/watch?v=vKeCr-MAyH4",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "what happens if you fall into a black hole shorts",
+   "nicho": "espacio-extremo"
+  },
+  {
+   "titulo": "WHAT IF Earth Were Sucked Into a Black Hole?",
+   "vistas": 8982324,
+   "canal_id": "UCphTF9wHwhCt-BzIq-s4V-g",
+   "canal_url": "https://www.youtube.com/channel/UCphTF9wHwhCt-BzIq-s4V-g",
+   "canal": "What If",
+   "url": "https://www.youtube.com/watch?v=KtoefCOBcgg",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "what happens if you fall into a black hole shorts",
+   "nicho": "espacio-extremo"
+  },
+  {
+   "titulo": "Puedo Convencerte de que la Tierra es Plana",
+   "vistas": 8425536,
+   "canal_id": "UCbdSYaPD-lr1kW27UJuk8Pw",
+   "canal_url": "https://www.youtube.com/channel/UCbdSYaPD-lr1kW27UJuk8Pw",
+   "canal": "QuantumFracture",
+   "url": "https://www.youtube.com/watch?v=YxELlBMP6W4",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "y si la tierra fuera shorts",
+   "nicho": "escalas"
+  },
+  {
+   "titulo": "Your body when you eat MSG",
+   "vistas": 7647337,
+   "canal_id": "UCrueQugJZKCPQUpnAb1LxIg",
+   "canal_url": "https://www.youtube.com/channel/UCrueQugJZKCPQUpnAb1LxIg",
+   "canal": "CasiCreativo",
+   "url": "https://www.youtube.com/watch?v=Fj5XNUXzujg",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "qué le pasa a tu cuerpo si shorts",
+   "nicho": "cuerpo-extremo"
+  },
+  {
+   "titulo": "What If You Stopped Sleeping and Started HALLUCINATING by Day 3?",
+   "vistas": 6216039,
+   "canal_id": "UCphTF9wHwhCt-BzIq-s4V-g",
+   "canal_url": "https://www.youtube.com/channel/UCphTF9wHwhCt-BzIq-s4V-g",
+   "canal": "What If",
+   "url": "https://www.youtube.com/watch?v=7Ss5vZyduWc",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "what happens if you never sleep shorts",
+   "nicho": "cuerpo-extremo"
+  },
+  {
+   "titulo": "What If the Earth Was Actually Flat? (Extended)",
+   "vistas": 5420328,
+   "canal_id": "UCphTF9wHwhCt-BzIq-s4V-g",
+   "canal_url": "https://www.youtube.com/channel/UCphTF9wHwhCt-BzIq-s4V-g",
+   "canal": "What If",
+   "url": "https://www.youtube.com/watch?v=ae4OigBcEiU",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "y si la tierra fuera shorts",
+   "nicho": "escalas"
+  },
+  {
+   "titulo": "Tierra Plana vs Tierra Esférica | La Batalla Definitiva",
+   "vistas": 4061363,
+   "canal_id": "UCbdSYaPD-lr1kW27UJuk8Pw",
+   "canal_url": "https://www.youtube.com/channel/UCbdSYaPD-lr1kW27UJuk8Pw",
+   "canal": "QuantumFracture",
+   "url": "https://www.youtube.com/watch?v=iVNt1NuU0hE",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "y si la tierra fuera shorts",
+   "nicho": "escalas"
+  },
+  {
+   "titulo": "What If The MOON Disappeared? | Space Video | Dr Binocs Show | Peekaboo Kidz",
+   "vistas": 4001783,
+   "canal_id": "UCxlJ45KjG4XVcQ_hd8j227A",
+   "canal_url": "https://www.youtube.com/channel/UCxlJ45KjG4XVcQ_hd8j227A",
+   "canal": "Peekaboo Kidz",
+   "url": "https://www.youtube.com/watch?v=JWPy9zhQLJw",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "what if the moon disappeared shorts",
+   "nicho": "escalas"
+  },
+  {
+   "titulo": "How Long Would You Last ALONE on a DESERT ISLAND?",
+   "vistas": 3425702,
+   "canal_id": "UC8P-Aw58BGOzZ-IhU6-aMgw",
+   "canal_url": "https://www.youtube.com/channel/UC8P-Aw58BGOzZ-IhU6-aMgw",
+   "canal": "¿Y si?",
+   "url": "https://www.youtube.com/watch?v=MbYgsBl2KEM",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "podrías sobrevivir shorts",
+   "nicho": "sobrevivirias"
+  },
+  {
+   "titulo": "¿Qué pasaría si vivieras en la Edad Media?",
+   "vistas": 2685259,
    "canal_id": "UC5BW1w7JyJW3r8rpR3BhqKA",
    "canal_url": "https://www.youtube.com/channel/UC5BW1w7JyJW3r8rpR3BhqKA",
    "canal": "Qué pasaría si - What If Español",
-   "url": "https://www.youtube.com/watch?v=VopI3kn49ok",
+   "url": "https://www.youtube.com/watch?v=1xoNItTBw1I",
    "veces": null,
    "fuente": "busqueda",
-   "referencia": "qué pasaría si shorts"
+   "referencia": "y si vivieras en la antigua shorts",
+   "nicho": "historia-alternativa"
   },
   {
-   "titulo": "¿Y si un agujero negro pasara cerca de la Tierra a la velocidad de la luz?",
-   "vistas": 2976327,
-   "canal_id": "UC5BW1w7JyJW3r8rpR3BhqKA",
-   "canal_url": "https://www.youtube.com/channel/UC5BW1w7JyJW3r8rpR3BhqKA",
-   "canal": "Qué pasaría si - What If Español",
-   "url": "https://www.youtube.com/watch?v=oMYrBrZFV7w",
+   "titulo": "Inside the Country Nobody is Allowed to Visit (hardest place we ever filmed)",
+   "vistas": 2634810,
+   "canal_id": "UCvK4bOhULCpmLabd2pDMtnA",
+   "canal_url": "https://www.youtube.com/channel/UCvK4bOhULCpmLabd2pDMtnA",
+   "canal": "Yes Theory",
+   "url": "https://www.youtube.com/watch?v=UQPVJVRFaqs",
    "veces": null,
    "fuente": "busqueda",
-   "referencia": "qué pasaría si shorts"
+   "referencia": "what if you lived in ancient shorts",
+   "nicho": "historia-alternativa"
   },
   {
-   "titulo": "Soraya - De repente (LETRA)",
-   "vistas": 2852255,
-   "canal_id": "UCkrLzCtjzcu5WRIBy5olBaw",
-   "canal_url": "https://www.youtube.com/channel/UCkrLzCtjzcu5WRIBy5olBaw",
-   "canal": "boy sad",
-   "url": "https://www.youtube.com/watch?v=kIHxbMJnI90",
+   "titulo": "What WOULD You SEE if You LIVED for ONE BILLION YEARS? (NO AI)",
+   "vistas": 1444413,
+   "canal_id": "UCNYU4P3bS1NESVrCYIwM3Eg",
+   "canal_url": "https://www.youtube.com/channel/UCNYU4P3bS1NESVrCYIwM3Eg",
+   "canal": "el baúl de los conocimientos inútiles",
+   "url": "https://www.youtube.com/watch?v=Y1z9EQhKVb4",
    "veces": null,
    "fuente": "busqueda",
-   "referencia": "y si de repente shorts"
+   "referencia": "y si vivieras en la antigua shorts",
+   "nicho": "historia-alternativa"
   },
   {
-   "titulo": "¿Qué pasaría si la Antártida se derritiera por completo?",
-   "vistas": 1450608,
-   "canal_id": "UC5BW1w7JyJW3r8rpR3BhqKA",
-   "canal_url": "https://www.youtube.com/channel/UC5BW1w7JyJW3r8rpR3BhqKA",
-   "canal": "Qué pasaría si - What If Español",
-   "url": "https://www.youtube.com/watch?v=OuktyOyrH5c",
+   "titulo": "The Classrooms: Horror Game! 🤫 LIVE #TheClassrooms #HorrorGame #shorts #vertical",
+   "vistas": 820725,
+   "canal_id": "UCeI3Y4IEPK6gs4bPZq9ct6Q",
+   "canal_url": "https://www.youtube.com/channel/UCeI3Y4IEPK6gs4bPZq9ct6Q",
+   "canal": "GG HORROR GAMERS ",
+   "url": "https://www.youtube.com/watch?v=8_v7xAY_yeg",
    "veces": null,
    "fuente": "busqueda",
-   "referencia": "qué pasaría si shorts"
-  },
-  {
-   "titulo": "¿Qué pasaría si nadaras en el lago de Titán por 5 segundos?",
-   "vistas": 1297511,
-   "canal_id": "UC5BW1w7JyJW3r8rpR3BhqKA",
-   "canal_url": "https://www.youtube.com/channel/UC5BW1w7JyJW3r8rpR3BhqKA",
-   "canal": "Qué pasaría si - What If Español",
-   "url": "https://www.youtube.com/watch?v=tCQjA44ozAg",
-   "veces": null,
-   "fuente": "busqueda",
-   "referencia": "qué pasaría si shorts"
-  },
-  {
-   "titulo": "¿Qué pasaría si excaváramos un agujero que atraviese la Tierra? (Extendido)",
-   "vistas": 1031121,
-   "canal_id": "UC5BW1w7JyJW3r8rpR3BhqKA",
-   "canal_url": "https://www.youtube.com/channel/UC5BW1w7JyJW3r8rpR3BhqKA",
-   "canal": "Qué pasaría si - What If Español",
-   "url": "https://www.youtube.com/watch?v=TXHjvOeK144",
-   "veces": null,
-   "fuente": "busqueda",
-   "referencia": "qué pasaría si shorts"
+   "referencia": "could you survive shorts",
+   "nicho": "sobrevivirias"
   }
  ],
  "canales_auto": [
