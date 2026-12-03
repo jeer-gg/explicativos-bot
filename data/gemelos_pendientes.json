@@ -1,1 +1,1240 @@
-[]
+[
+ {
+  "id": "20261203-1855",
+  "canal": "explicativos",
+  "pagina": "whatif",
+  "cuando_original": null,
+  "guion": {
+   "titulo": "11 horas en un búnker: ¿abres o esperas?",
+   "descripcion": "Estás sellado bajo tierra, alguien golpea la trampilla y el miedo te dice que abras. Lo que decide cuándo salir son dos números reales: el aire y la regla siete-diez.",
+   "portada": "¿ABRES LA TRAMPILLA?",
+   "pregunta_comentarios": "Llevas once horas y golpean la trampilla: ¿abres o esperas? Cuéntame por qué.",
+   "hashtags": [
+    "#reglasietediez",
+    "#bunker",
+    "#quepasariasi",
+    "#supervivencia",
+    "#radiacion"
+   ],
+   "historia_ancla": {
+    "quien": "tú",
+    "cuando": "hora once dentro del búnker",
+    "donde": "un búnker pequeño sellado bajo tierra",
+    "que_paso": "Estás sellado, el aire se gasta, alguien golpea la trampilla y tú decides con números, no con miedo. (Es un escenario hipotético, no un hecho histórico.)",
+    "fuente": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html"
+   },
+   "datos_clave": [
+    {
+     "dato": "Regla siete-diez: por cada multiplicación por siete del tiempo desde la detonación, la radiación del polvo radiactivo baja a una décima parte. A las siete horas queda cerca del diez por ciento de la tasa de la primera hora, a las cuarenta y nueve horas cerca del uno por ciento. Es una aproximación, no una ley exacta.",
+     "escala_humana": "Como una fila de diez personas que se va vaciando: cada vez que el tiempo se multiplica por siete, queda una sola.",
+     "fuente": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html"
+    },
+    {
+     "dato": "Una persona respira unos medio metro cúbico de aire por hora y exhala cerca de cuatro por ciento de dióxido de carbono. En un cuarto sellado de treinta metros cúbicos con cinco personas, el dióxido de carbono llega al límite de exposición laboral (0,5 %) en una hora y media.",
+     "escala_humana": "Treinta metros cúbicos es más o menos un cuarto grande, y cinco personas lo dejan viciado en lo que dura una película corta.",
+     "fuente": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd207_e.html"
+    },
+    {
+     "dato": "En refugios sellados, el límite suele ser el dióxido de carbono acumulado, no la falta de oxígeno: el dióxido de carbono puede llegar a niveles molestos o dañinos aunque el oxígeno todavía sea aceptable.",
+     "escala_humana": "El aire no se acaba: se ensucia primero.",
+     "fuente": "https://stacks.cdc.gov/view/cdc/140538/cdc_140538_DS1.pdf"
+    }
+   ],
+   "escenas": [
+    {
+     "voz": "Once horas encerrado. Golpean arriba. ¿Abres la trampilla?",
+     "visual": "Fotograma 0: tu cara en primer plano con sudor, mirando hacia arriba. Detrás de ti, la trampilla se hunde un poco hacia adentro con un golpe seco. En el primer segundo, otro golpe, y la lámpara se apaga y se enciende en rojo mientras tu mano sube hacia la rueda.",
+     "rotulo": "¿ABRES?",
+     "palabra_clave": "abres",
+     "concepto": "ABRES LA TRAMPILLA",
+     "mundo": "Búnker pequeño con lámpara, trampilla cerrada, tú sentado.",
+     "corte": false,
+     "tono_voz": "tense, low voice, right in the moment",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": {
+      "tipo": "contador",
+      "valor": 11,
+      "etiqueta": "horas"
+     },
+     "tomas": [
+      {
+       "desde": "Llevas",
+       "tipo": "lugar",
+       "encuadre": "general",
+       "luz": "peligro",
+       "ve": "Búnker de dos metros, lámpara que parpadea, tú sentado; sube un contador de horas hasta 11.",
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Alguien",
+       "tipo": "accion",
+       "encuadre": "contrapicado",
+       "luz": "peligro",
+       "ve": "La trampilla vibra con golpes y cae polvo del techo.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "Sellaste todo hace once horas. Una lámpara, una puerta y solo el aire que hay dentro.",
+     "visual": "Tú pasas la mano por la junta de la trampilla; una barra de aire llena de aire azul empieza a vaciarse despacio.",
+     "rotulo": "AIRE",
+     "palabra_clave": "aire",
+     "concepto": "SOLO ESTE AIRE",
+     "mundo": "Búnker con trampilla sellada y una barra de aire visible.",
+     "corte": false,
+     "tono_voz": "serious, setting the rules, steady",
+     "lugar": "mundo",
+     "plano": "detalle",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Sellaste",
+       "tipo": "detalle",
+       "encuadre": "detalle",
+       "luz": "fria",
+       "ve": "Tu mano cierra la junta de goma de la trampilla.",
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Una",
+       "tipo": "personaje",
+       "encuadre": "medio",
+       "luz": "normal",
+       "ve": "Tú miras la lámpara y la barra de aire a tu lado.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "Pero ojo. Lo primero que se acaba no es el oxígeno. Es el aire que ya respiraste.",
+     "visual": "Del pecho de tu figura sale una nube gris que se expande por el cuarto, mientras las burbujas azules de oxígeno siguen ahí.",
+     "rotulo": "NO ES OXÍGENO",
+     "palabra_clave": "oxígeno",
+     "concepto": "NO ES OXÍGENO",
+     "mundo": "Nube gris de dióxido de carbono creciendo dentro del búnker.",
+     "corte": false,
+     "tono_voz": "leaning in, revealing, slightly slower",
+     "lugar": "mundo",
+     "plano": "por_dentro",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Pero",
+       "tipo": "reaccion",
+       "encuadre": "cerca",
+       "luz": "misterio",
+       "ve": "Tu cara sorprendida mientras exhalas.",
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Es",
+       "tipo": "accion",
+       "encuadre": "general",
+       "luz": "misterio",
+       "ve": "Una nube gris sale de ti y llena el cuarto.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "En refugios sellados el límite suele ser el dióxido de carbono, no el oxígeno.",
+       "fuente": "https://stacks.cdc.gov/view/cdc/140538/cdc_140538_DS1.pdf"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "El aire que exhalas lleva cerca de cuatro por ciento de dióxido de carbono. Cinco personas en un cuarto sellado de treinta metros cúbicos llegan a su límite en hora y media.",
+     "visual": "Comparación: cinco siluetas en un cuarto transparente con medidor de gas que sube rápido, y a un lado tú, solo, con el medidor subiendo muy lento.",
+     "rotulo": "5 PERSONAS",
+     "palabra_clave": "cinco",
+     "concepto": "HORA Y MEDIA",
+     "mundo": "Búnker con un medidor de gas en la pared que marca poco.",
+     "corte": false,
+     "tono_voz": "matter-of-fact, quicker, informative",
+     "lugar": "comparacion_cuarto",
+     "plano": "comparacion",
+     "ambiente": "cuarto_comparacion",
+     "grafico": {
+      "tipo": "barras",
+      "items": [
+       {
+        "etiqueta": "cinco personas",
+        "valor": 90,
+        "unidad": "min"
+       }
+      ]
+     },
+     "tomas": [
+      {
+       "desde": "El",
+       "tipo": "detalle",
+       "encuadre": "detalle",
+       "luz": "normal",
+       "ve": "Un medidor de gas con aguja en 4 por ciento de exhalación.",
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Cinco",
+       "tipo": "accion",
+       "encuadre": "general",
+       "luz": "peligro",
+       "ve": "Cinco siluetas en un cuarto de treinta metros cúbicos; el medidor sube hasta la zona roja.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "Una persona exhala cerca de 4% de CO2; en un cuarto sellado de 30 m³ con cinco personas el CO2 llega al valor límite de exposición (0,5%) en una hora y media.",
+       "fuente": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd207_e.html"
+      }
+     ],
+     "aparte": true
+    },
+    {
+     "voz": "Tú estás solo, así que el reloj corre más lento. Pero corre. Y arriba, golpean otra vez.",
+     "visual": "El medidor sube un poquito. Tres golpes más fuertes sacuden la trampilla y tu lámpara se balancea.",
+     "rotulo": "OTRO GOLPE",
+     "palabra_clave": "golpean",
+     "concepto": "OTRO GOLPE",
+     "mundo": "Búnker con lámpara balanceándose y medidor un poco más arriba.",
+     "corte": false,
+     "tono_voz": "rising worry, faster",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Tú",
+       "tipo": "detalle",
+       "encuadre": "detalle",
+       "luz": "peligro",
+       "ve": "Aguja del medidor subiendo un poco.",
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Y",
+       "tipo": "accion",
+       "encuadre": "contrapicado",
+       "luz": "peligro",
+       "ve": "La trampilla se sacude y la lámpara se balancea.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "¿Abres o esperas?",
+     "visual": "Dos tarjetas grandes aparecen a los lados de tu cara dudando: ABRES a la izquierda, ESPERAS a la derecha. Una pausa corta, con tu mano flotando entre la rueda y tu pecho.",
+     "rotulo": "¿ABRES O ESPERAS?",
+     "palabra_clave": "esperas",
+     "concepto": "¿ABRES O ESPERAS?",
+     "mundo": "Búnker con dos tarjetas de elección sobre tu cabeza.",
+     "corte": false,
+     "tono_voz": "pause, whispered, putting the viewer on the spot",
+     "lugar": "mundo",
+     "plano": "medio",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "¿Abres",
+       "tipo": "reaccion",
+       "encuadre": "cerca",
+       "luz": "peligro",
+       "ve": "Tu cara con sudor; tu mano sobre la rueda de la trampilla.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "Afuera, el polvo radiactivo cae. Pero ese polvo se apaga solo con el tiempo.",
+     "visual": "Viaje a la superficie: un paisaje gris con polvo cayendo como ceniza; cada partícula brilla y se apaga poco a poco.",
+     "rotulo": "SE APAGA",
+     "palabra_clave": "apaga",
+     "concepto": "SE APAGA SOLO",
+     "mundo": "Búnker intacto; la cámara regresó de la superficie.",
+     "corte": true,
+     "tono_voz": "ominous but curious, slower",
+     "lugar": "superficie_gris",
+     "plano": "antes_despues",
+     "ambiente": "superficie_ceniza",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Afuera",
+       "tipo": "lugar",
+       "encuadre": "picado",
+       "luz": "misterio",
+       "ve": "Calle vacía con ceniza gris cayendo y partículas que brillan.",
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Pero",
+       "tipo": "detalle",
+       "encuadre": "detalle",
+       "luz": "fria",
+       "ve": "Partículas brillantes que se apagan una a una.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "Y lo hace con una regla aproximada: la siete-diez. Cada vez que multiplicas por siete el tiempo desde la explosión, la radiación baja diez veces.",
+     "visual": "Línea de tiempo en la pared del búnker con hitos que se encienden: 1 hora, 7 horas, 49 horas, cada uno con una flecha hacia abajo.",
+     "rotulo": "REGLA 7-10",
+     "palabra_clave": "siete-diez",
+     "concepto": "LA REGLA SIETE-DIEZ",
+     "mundo": "Línea de tiempo pintada en la pared del búnker.",
+     "corte": false,
+     "tono_voz": "excited teacher, clear and punchy",
+     "lugar": "mundo",
+     "plano": "linea_tiempo",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Y",
+       "tipo": "detalle",
+       "encuadre": "detalle",
+       "luz": "normal",
+       "ve": "Tu mano dibuja con tiza la regla en la pared.",
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Cada",
+       "tipo": "accion",
+       "encuadre": "general",
+       "luz": "normal",
+       "ve": "La línea de tiempo se enciende: x7 en el tiempo, y la radiación cae a la décima parte.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "Por cada aumento de siete veces en el tiempo tras la detonación, la tasa de radiación del fallout baja a una décima parte (aproximación).",
+       "fuente": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "A las siete horas queda una décima parte de la radiación de la primera hora. A las cuarenta y nueve, una centésima. Tú llevas once: bajó mucho. Pero todavía no es poco.",
+     "visual": "Un contador de radiación en tu mano baja de 100 a 10 a 1. En la línea de tiempo se ilumina el hito de las once horas marcado con un punto, entre el de 7 y el de 49.",
+     "rotulo": "7 H · 49 H",
+     "palabra_clave": "cuarenta",
+     "concepto": "CUARENTA Y NUEVE HORAS",
+     "mundo": "Línea de tiempo con tu marca en las once horas.",
+     "corte": false,
+     "tono_voz": "confident, building toward the reveal",
+     "lugar": "mundo",
+     "plano": "diagrama",
+     "ambiente": "",
+     "grafico": {
+      "tipo": "barras",
+      "items": [
+       {
+        "etiqueta": "1 hora",
+        "valor": 100,
+        "unidad": "%"
+       },
+       {
+        "etiqueta": "7 horas",
+        "valor": 10,
+        "unidad": "%"
+       },
+       {
+        "etiqueta": "49 horas",
+        "valor": 1,
+        "unidad": "%"
+       }
+      ]
+     },
+     "tomas": [
+      {
+       "desde": "A",
+       "tipo": "contador",
+       "encuadre": "detalle",
+       "luz": "normal",
+       "ve": "Contador que baja de 100 a 10 a 1.",
+       "inserto": {
+        "desde": 100,
+        "hasta": 1,
+        "etiqueta": "% radiación",
+        "icono": "punto"
+       },
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Tú",
+       "tipo": "personaje",
+       "encuadre": "medio",
+       "luz": "misterio",
+       "ve": "Tú señalas la marca de las once horas en la pared.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "A las 7 horas queda ~10% y a las 49 horas ~1% de la radiación a la 1 hora (regla 7-10, aproximada).",
+       "fuente": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Y aquí viene lo bueno: no sales por miedo. Sales cuando los números lo dicen.",
+     "visual": "Tú cruzas los brazos mirando el contador mientras el golpeteo suena de fondo; un sello grande CIERTO cae sobre la regla.",
+     "rotulo": "NÚMEROS, NO MIEDO",
+     "palabra_clave": "números",
+     "concepto": "NÚMEROS, NO MIEDO",
+     "mundo": "Búnker con el contador y la regla como reloj de decisión.",
+     "corte": false,
+     "tono_voz": "warm, smiling, relieved",
+     "lugar": "mundo",
+     "plano": "medio",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Y",
+       "tipo": "reaccion",
+       "encuadre": "cerca",
+       "luz": "calida",
+       "ve": "Tu cara se relaja; sonríes un poco.",
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Sales",
+       "tipo": "detalle",
+       "encuadre": "detalle",
+       "luz": "calida",
+       "ve": "El contador y la regla en la pared; cae el sello.",
+       "sello": "CIERTO",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "Esperas. Miras el contador. Giras la rueda... y alguien golpea la trampilla. ¿Tú habrías abierto a las once?",
+     "visual": "Pasa el tiempo en el reloj de la pared; tú giras por fin la rueda y la luz entra. Corte al inicio: tres golpes en la trampilla.",
+     "rotulo": "¿ABRIRÍAS?",
+     "palabra_clave": "golpea",
+     "concepto": "ALGUIEN GOLPEA",
+     "mundo": "Trampilla a punto de abrirse; el ciclo vuelve al inicio.",
+     "corte": false,
+     "tono_voz": "playful suspense, smiling, a beat of silence before the question",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Esperas",
+       "tipo": "reloj",
+       "encuadre": "detalle",
+       "luz": "normal",
+       "ve": "El reloj avanza de 11:00 a 49:00.",
+       "inserto": {
+        "desde": "11:00",
+        "hora": "49:00"
+       },
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "alguien",
+       "tipo": "accion",
+       "encuadre": "contrapicado",
+       "luz": "peligro",
+       "ve": "La trampilla vibra con tres golpes secos.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    }
+   ],
+   "fondos": [
+    {
+     "id": "bunker",
+     "descripcion": "Búnker de concreto de dos por dos metros, con un catre, una lámpara que parpadea, una rueda de trampilla en el techo y un medidor de gas en la pared, luz cálida mezclada con rojo de alerta",
+     "cielo": [
+      "#2a2a33",
+      "#15151b"
+     ],
+     "suelo": true,
+     "luz": "tenue cálida con parpadeos rojos"
+    },
+    {
+     "id": "cuarto_comparacion",
+     "descripcion": "Cuarto transparente de treinta metros cúbicos con cinco siluetas y un medidor de gas, estilo maqueta en corte, luz fría de laboratorio",
+     "cielo": [
+      "#1d2a3a",
+      "#0e1620"
+     ],
+     "suelo": true,
+     "luz": "fría"
+    },
+    {
+     "id": "superficie_ceniza",
+     "descripcion": "Calle vacía de una ciudad sin gente, cielo gris, ceniza cayendo, farolas apagadas, luz apagada y verdosa",
+     "cielo": [
+      "#555a55",
+      "#2c302d"
+     ],
+     "suelo": true,
+     "luz": "gris verdosa"
+    }
+   ],
+   "personajes": [
+    {
+     "nombre": "Tú",
+     "rol": "protagonista",
+     "pelo": "corto",
+     "colorPelo": "#3a2a20",
+     "piel": "#e0ac84",
+     "ropa": "#d9822b",
+     "pantalon": "#3b4a5a",
+     "accesorio": "ninguno"
+    }
+   ],
+   "objeto_recurrente": "La trampilla del búnker que golpean (al inicio, a mitad y al final)",
+   "direccion_arte": {
+    "protagonista": "Tú: persona de pelo corto castaño, sudadera naranja y pantalón azul grisáceo, ojos grandes y expresivos, siempre dentro del búnker.",
+    "secundarios": "Cinco siluetas grises en la escena de comparación; la trampilla metálica con rueda que vibra; un contador de radiación de mano amarillo.",
+    "ambiente": "Búnker diminuto de concreto, lámpara colgante, catre, medidor de gas en la pared, trampilla en el techo.",
+    "escenario": "oscuro",
+    "partes": "Lámpara que parpadea, medidor de gas con aguja, barra de aire azul que se vacía, contador de radiación, línea de tiempo con tiza en la pared (1 h, 7 h, 49 h).",
+    "metafora": "El aire y la radiación como dos relojes: uno que se llena de gas y otro que se apaga, y tú decides con los números en vez del miedo.",
+    "tono_visual": "supervivencia: el personaje «tú» en el lugar extremo, con un indicador grande (oxígeno, agua, frío) que baja"
+   },
+   "verificacion": {
+    "cambios": [
+     "Escena 4: el CO2 no «llena» el cuarto en hora y media; la fuente (NRCan/MIT) dice que alcanza el valor límite de exposición de 0,5 %. Voz y dato reescritos ('llegan a su límite'). Además, 'Cada respiración suelta' pasó a 'El aire que exhalas lleva', que es más exacto.",
+     "Escenas 7 y 8: se añadió que la regla es aproximada y que el tiempo cuenta desde la explosión. Las décimas y centésimas son relativas a la tasa de la primera hora, no a un valor absoluto.",
+     "datos_clave 3: se quitó el 'límite de uno por ciento', porque el PDF del CDC no se pudo leer para confirmarlo. Queda la idea general, que es correcta.",
+     "historia_ancla: se aclaró que es un escenario hipotético, no un hecho histórico.",
+     "Aviso de coherencia: en un búnker de 2×2 m (unos 8 m³ si el techo mide 2 m), una sola persona acumularía CO2 a niveles dañinos en unas 11 horas sin ventilación. Conviene que el visual no sugiera que el aire de 'tú' está bien sin ventilación. La voz no lo afirma, así que no la cambié.",
+     "La regla siete-diez parte de que las 11 horas se cuentan desde la detonación. El guion no lo aclara, pero la escena 2 dice 'sellaste hace once horas'. No lo toqué porque es un supuesto de la ficción."
+    ],
+    "afirmaciones": [
+     {
+      "texto": "Regla siete-diez: cada ×7 en el tiempo, la radiación baja a una décima parte (aproximación).",
+      "veredicto": "cierta",
+      "fuente": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html"
+     },
+     {
+      "texto": "A las 7 h queda ~10 % y a las 49 h ~1 % de la tasa de la primera hora.",
+      "veredicto": "cierta",
+      "fuente": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html"
+     },
+     {
+      "texto": "Una persona respira ~0,5 m³ de aire por hora y exhala ~4 % de CO2.",
+      "veredicto": "cierta",
+      "fuente": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd207_e.html"
+     },
+     {
+      "texto": "En un cuarto sellado de 30 m³ con cinco personas, el CO2 llega al límite (0,5 %) en una hora y media.",
+      "veredicto": "cierta",
+      "fuente": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd207_e.html"
+     },
+     {
+      "texto": "En el texto original, el CO2 'llena' el cuarto en hora y media.",
+      "veredicto": "exagerada",
+      "fuente": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd207_e.html"
+     },
+     {
+      "texto": "En refugios sellados el límite suele ser el CO2 y no el oxígeno.",
+      "veredicto": "cierta",
+      "fuente": "Física básica de la respiración; el PDF del CDC no se pudo leer de forma automática."
+     },
+     {
+      "texto": "El CO2 supera un límite del 1 % aunque el oxígeno aún sea aceptable.",
+      "veredicto": "sin confirmar",
+      "fuente": "https://stacks.cdc.gov/view/cdc/140538/cdc_140538_DS1.pdf (PDF ilegible)"
+     }
+    ],
+    "confianza": "media"
+   }
+  },
+  "codigo": "// «11 horas en un búnker: ¿abres o esperas?» — MODO CINE 3D\n// Tres mundos armados una sola vez: el búnker (casi todo el video), el cuarto de comparación (laboratorio frío)\n// y la superficie con ceniza. La trampilla que golpean aparece al inicio, a la mitad y al final.\nimport { armar, tramo, salida } from './engine.js';\nimport { escena, modelo, bombilla, linea3d, particulas, personaje2d, camara, viaje, orbitar,\n  temblor, pintar3d, cifra, THREE } from './cine.js';\n\nconst mat = (c, x = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, ...x });\nconst malla = (geo, c, x) => { const m = new THREE.Mesh(geo, mat(c, x)); m.castShadow = m.receiveShadow = true; return m; };\nconst caja = (w, h, d, c, x, y, z, e) => { const m = malla(new THREE.BoxGeometry(w, h, d), c, e); m.position.set(x, y, z); return m; };\nconst golpes = (tl, arr = []) => arr.reduce((s, a) => s + (tl > a ? Math.exp(-(tl - a) * 8) : 0), 0);\nconst V = new THREE.Vector3();\nconst dist = (cam, x, y, z) => cam.position.distanceTo(V.set(x, y, z));\n\n// Medidor de aguja (verde, amarillo y rojo); .valor(0..1) mueve la aguja\nfunction medidor(r) {\n  const g = new THREE.Group();\n  const aro = malla(new THREE.CylinderGeometry(r * 1.12, r * 1.12, r * 0.25, 40), '#8C93A6', { metalness: 0.6, roughness: 0.4 });\n  aro.rotation.x = Math.PI / 2; g.add(aro);\n  const cara = malla(new THREE.CircleGeometry(r, 40), '#F4F1EA'); cara.position.z = r * 0.13; g.add(cara);\n  for (const [a, b, c] of [[0, 0.55, '#3BB273'], [0.55, 0.8, '#FFD23F'], [0.8, 1, '#E8463A']]) {\n    const z = malla(new THREE.RingGeometry(r * 0.7, r * 0.92, 24, 1, Math.PI / 2 + 2.2 - b * 4.4, (b - a) * 4.4), c, { emissive: c, emissiveIntensity: 0.25 });\n    z.position.z = r * 0.135; g.add(z);\n  }\n  const piv = new THREE.Group(); piv.position.z = r * 0.15; g.add(piv);\n  const aguja = malla(new THREE.BoxGeometry(r * 0.06, r * 0.85, 0.004), '#1B1B1F');\n  aguja.geometry.translate(0, r * 0.4, 0); piv.add(aguja);\n  piv.add(malla(new THREE.CircleGeometry(r * 0.1, 16), '#1B1B1F'));\n  g.valor = v => { piv.rotation.z = 2.2 - 4.4 * Math.min(1, Math.max(0, v)); };\n  return g;\n}\n\n// ---------- mundo 1: el búnker de concreto (2 x 2 m a escala de la página) ----------\nconst bunker = escena({ cielo: { arriba: '#2a2a33', medio: '#1f1f27', horizonte: '#15151b' }, niebla: 0.02, suelo: '#3e3c39', sombras: true });\nconst conc = '#6b6863';\nbunker.add(caja(1.24, 0.84, 0.04, conc, 0, 0.42, -0.62), caja(0.04, 0.84, 1.24, conc, -0.62, 0.42, 0),\n  caja(0.04, 0.84, 1.24, conc, 0.62, 0.42, 0), caja(1.24, 0.04, 1.24, '#5e5b57', 0, 0.82, 0));\nfor (let i = 0; i < 3; i++) bunker.add(caja(1.2, 0.006, 0.006, '#4f4c48', 0, 0.2 + i * 0.25, -0.598));\nconst tubo = malla(new THREE.CylinderGeometry(0.018, 0.018, 1.2, 12), '#8C93A6', { metalness: 0.7, roughness: 0.4 });\ntubo.rotation.x = Math.PI / 2; tubo.position.set(0.5, 0.76, 0); bunker.add(tubo);\n// catre\nbunker.add(caja(0.28, 0.04, 0.75, '#4d5a4a', -0.42, 0.07, 0.05), caja(0.26, 0.04, 0.72, '#7b8a6a', -0.42, 0.11, 0.05),\n  caja(0.2, 0.04, 0.1, '#d9d4c7', -0.42, 0.15, -0.25));\nfor (const [x, z] of [[-0.54, -0.3], [-0.3, -0.3], [-0.54, 0.4], [-0.3, 0.4]]) bunker.add(caja(0.02, 0.06, 0.02, '#333', x, 0.03, z));\n// repisa con latas y agua\nbunker.add(caja(0.3, 0.015, 0.08, '#5a4632', 0.25, 0.3, -0.56));\nfor (let i = 0; i < 4; i++) {\n  const lata = malla(new THREE.CylinderGeometry(0.018, 0.018, 0.05, 12), i % 2 ? '#3FC1FF' : '#c9b48a', { metalness: 0.4 });\n  lata.position.set(0.14 + i * 0.07, 0.333, -0.56); bunker.add(lata);\n}\n// trampilla con rueda (el objeto que se repite)\nconst puerta = new THREE.Group(); bunker.add(puerta);\npuerta.add(malla(new THREE.CylinderGeometry(0.15, 0.15, 0.03, 40), '#5d6670', { metalness: 0.7, roughness: 0.35 }));\nfor (let i = 0; i < 10; i++) {\n  const b = malla(new THREE.SphereGeometry(0.008, 8, 8), '#8C93A6', { metalness: 0.8 });\n  b.position.set(Math.cos(i * 0.628) * 0.13, -0.016, Math.sin(i * 0.628) * 0.13); puerta.add(b);\n}\nconst rueda = new THREE.Group(); rueda.position.y = -0.05; puerta.add(rueda);\nconst toro = malla(new THREE.TorusGeometry(0.07, 0.009, 10, 32), '#C8492E', { metalness: 0.4, roughness: 0.5 });\ntoro.rotation.x = Math.PI / 2; rueda.add(toro);\nrueda.add(caja(0.14, 0.008, 0.01, '#C8492E', 0, 0, 0), caja(0.01, 0.008, 0.14, '#C8492E', 0, 0, 0));\nconst eje = malla(new THREE.CylinderGeometry(0.008, 0.008, 0.05, 8), '#8C93A6'); eje.position.y = 0.025; rueda.add(eje);\nconst junta = bunker.add(linea3d(Array.from({ length: 41 }, (_, i) => [0.15 + Math.cos(i * 0.157) * 0.162, 0.766, -0.1 + Math.sin(i * 0.157) * 0.162]), { color: '#3FC1FF', grosor: 0.006 }));\n// lámpara colgante que se balancea, luz roja de alerta, luz fría y la luz de afuera\nconst lampara = new THREE.Group(); lampara.position.set(-0.1, 0.8, 0.12); bunker.add(lampara);\nconst cordon = malla(new THREE.CylinderGeometry(0.003, 0.003, 0.18, 6), '#1B1B1F'); cordon.position.y = -0.09; lampara.add(cordon);\nconst pantalla = malla(new THREE.ConeGeometry(0.05, 0.04, 20, 1, true), '#3a3a3a', { side: THREE.DoubleSide }); pantalla.position.y = -0.19; lampara.add(pantalla);\nconst foco = bombilla('#FFC37A', 0.022, { luz: true, fuerza: 2.4 }); foco.position.y = -0.205; lampara.add(foco);\nconst rojo = bunker.add(bombilla('#FF2A2A', 0.02, { luz: true, fuerza: 2.2 })); rojo.position.set(0.42, 0.72, -0.57);\nbunker.add(caja(0.06, 0.04, 0.03, '#2b2b2b', 0.42, 0.75, -0.585));\nconst frio = bunker.add(bombilla('#3FC1FF', 0.008, { luz: true, fuerza: 1.6 })); frio.position.set(0.55, 0.78, 0.55);\nconst sol = bunker.add(bombilla('#FFF1C8', 0.012, { luz: true, fuerza: 3 })); sol.position.set(0.15, 0.7, -0.1);\nconst rayo = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.32, 0.76, 24, 1, true),\n  new THREE.MeshBasicMaterial({ color: '#FFE9A8', transparent: true, opacity: 0.25, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));\nrayo.position.set(0.15, 0.39, -0.1); bunker.add(rayo);\n// medidor de gas (pared derecha), barra de aire azul, reloj de pared\nconst gas = medidor(0.08); gas.position.set(0.585, 0.45, -0.25); gas.rotation.y = -Math.PI / 2; bunker.add(gas);\nconst tanque = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.42, 20), mat('#cfe9ff', { transparent: true, opacity: 0.18 }));\ntanque.position.set(0.47, 0.21, 0.28); bunker.add(tanque);\nconst aire = malla(new THREE.CylinderGeometry(0.038, 0.038, 0.4, 20), '#3FC1FF', { emissive: '#3FC1FF', emissiveIntensity: 1.2 });\naire.geometry.translate(0, 0.2, 0); aire.position.set(0.47, 0.01, 0.28); bunker.add(aire);\nconst reloj = new THREE.Group(); reloj.position.set(-0.3, 0.33, -0.596); bunker.add(reloj);\nreloj.add(malla(new THREE.CircleGeometry(0.07, 32), '#F4F1EA'), malla(new THREE.TorusGeometry(0.07, 0.007, 8, 32), '#1E2029'));\nconst manecilla = (l, w) => { const p = new THREE.Group(); p.position.z = 0.004; const m = malla(new THREE.BoxGeometry(w, l, 0.003), '#1B1B1F'); m.geometry.translate(0, l / 2, 0); p.add(m); reloj.add(p); return p; };\nconst minutero = manecilla(0.06, 0.006), horario = manecilla(0.04, 0.01);\n// línea de tiempo con tiza: 1 h, 7 h, 49 h (escala por potencias de 7) y la curva de la radiación\nconst X = u => -0.4 + 0.4 * u;\nconst ptsCurva = Array.from({ length: 32 }, (_, i) => { const u = (i / 31) * 2.1; return [X(u), 0.58 + 0.17 * Math.pow(10, -u), -0.578]; });\nconst curva = bunker.add(linea3d(ptsCurva, { color: '#F4F1EA', grosor: 0.006 }));\nconst ejeT = bunker.add(linea3d([[-0.46, 0.56, -0.578], [0.46, 0.56, -0.578]], { color: '#d8d3c6', grosor: 0.005 }));\nconst marcas = [0, 1, 2].map(u => { const b = bunker.add(bombilla('#FFD23F', 0.015, { fuerza: 2.4 })); b.position.set(X(u), 0.56, -0.574); return b; });\nconst flechas = [0, 1, 2].map(u => bunker.add(linea3d([[X(u) + 0.03, 0.75 - u * 0.06, -0.578], [X(u) + 0.03, 0.62 - u * 0.03, -0.578]], { color: '#FFD23F', grosor: 0.005 })));\nconst m11 = bunker.add(bombilla('#FF7A1A', 0.02, { fuerza: 3 })); m11.position.set(X(Math.log(11) / Math.log(7)), 0.56, -0.572);\n// contador de radiación amarillo\nconst contador = new THREE.Group(); bunker.add(contador);\ncontador.add(caja(0.06, 0.1, 0.03, '#FFD23F', 0, 0, 0), caja(0.045, 0.03, 0.004, '#7CFF9A', 0, 0.025, 0.016, { emissive: '#7CFF9A', emissiveIntensity: 1.4 }),\n  caja(0.012, 0.012, 0.006, '#1B1B1F', 0, -0.025, 0.016));\nconst antena = malla(new THREE.CylinderGeometry(0.004, 0.004, 0.06, 6), '#1B1B1F'); antena.position.set(0.022, 0.08, 0); contador.add(antena);\n// mano (para sellar la junta y dibujar con tiza), gota de sudor, nube de lo que exhalas, polvo y burbujas de oxígeno\nconst mano = new THREE.Group(); bunker.add(mano);\nmano.add(malla(new THREE.SphereGeometry(0.025, 14, 14), '#e0ac84'));\nconst manga = malla(new THREE.CylinderGeometry(0.022, 0.026, 0.12, 12), '#FF7A1A'); manga.position.set(0, -0.07, 0.03); manga.rotation.x = 0.4; mano.add(manga);\nconst gota = bunker.add(malla(new THREE.SphereGeometry(0.007, 10, 10), '#bfe8ff', { emissive: '#bfe8ff', emissiveIntensity: 0.6, roughness: 0.1 }));\nconst humo = bunker.add(new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), mat('#8C93A6', { transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide })));\nhumo.position.set(0, 0.28, 0.02);\nconst polvo = bunker.add(particulas({ tipo: 'polvo', n: 220, area: [0.4, 0.75, 0.4], centro: [0.15, 0.4, -0.1] }));\nconst burbujas = bunker.add(particulas({ tipo: 'burbujas', n: 70, area: [1.1, 0.7, 1.1], centro: [0, 0.38, 0] }));\nconst tu = bunker.add(personaje2d({ pelo: 'corto', colorPelo: '#2B1B12', piel: '#e0ac84', ropa: '#FF7A1A', pantalon: '#2C3E66' }, { alto: 0.5 }));\n\n// Pone TODO el búnker en su estado para la toma; se llama después de mover la cámara\nfunction B(cam, t, tl, o = {}) {\n  const k = golpes(tl, o.golpes) * (o.fuerza ?? 1);\n  puerta.position.set(0.15, 0.785 - 0.02 * k, -0.1);\n  puerta.rotation.set(0, 0, 0.06 * k * Math.sin(tl * 80));\n  rueda.rotation.y = o.rueda || 0;\n  junta.progreso(o.junta ?? 1);\n  lampara.rotation.z = (o.vaiven ?? 0.04) * Math.sin(tl * 2.3) + 0.25 * k * Math.sin(tl * 11);\n  const parp = o.parpadeo && Math.sin(tl * 21) + Math.sin(tl * 34 + 1) < -0.6;\n  foco.visible = !parp;\n  rojo.visible = !!o.rojo && Math.sin(tl * 7) > -0.25;\n  frio.visible = !!o.frio;\n  sol.visible = rayo.visible = (o.rayo || 0) > 0.01;\n  rayo.material.opacity = 0.3 * (o.rayo || 0);\n  polvo.visible = k > 0.08 || !!o.polvo; polvo.mover(t);\n  humo.visible = (o.humo || 0) > 0.01; humo.scale.setScalar(Math.max(0.01, o.humo || 0));\n  burbujas.visible = !!o.burbujas; burbujas.mover(t * 0.6);\n  aire.scale.y = o.aire ?? 0.8;\n  gas.valor(o.gas ?? 0.18);\n  curva.progreso(o.curva ?? 1); ejeT.progreso(o.curva === undefined ? 1 : Math.min(1, o.curva * 2));\n  marcas.forEach((m, i) => { const a = Math.min(1, Math.max(0, (o.marcas ?? 3) - i)); m.visible = a > 0; m.scale.setScalar(0.3 + 0.7 * a + 0.3 * Math.max(0, 1 - ((o.marcas ?? 3) - i)) * a); flechas[i].progreso(a); });\n  m11.visible = !!o.m11; m11.scale.setScalar(1 + 0.35 * Math.sin(tl * 6));\n  tu.visible = !o.sinTu;\n  tu.position.set(...(o.pos || [0, 0, 0]));\n  tu.pose({ expresion: o.cara || 'serio', pose: o.pose || 'parado', habla: !!o.habla, mira: o.mira ?? 0 }, tl);\n  contador.visible = !!o.contador;\n  if (o.contador === 'catre') { contador.position.set(-0.38, 0.18, 0.2); contador.rotation.set(-1.2, 0, 0.3); }\n  else { contador.position.set(tu.position.x + 0.1, 0.26 + 0.005 * Math.sin(tl * 3), tu.position.z + 0.08); contador.rotation.set(0, -0.2, 0); }\n  mano.visible = !!o.mano; if (o.mano) mano.position.set(...o.mano);\n  gota.visible = !!o.sudor && !o.sinTu;\n  gota.position.set(tu.position.x + 0.065, 0.47 - ((tl * 0.05) % 0.07), tu.position.z + 0.03);\n  if (k > 0.02) temblor(cam, t, 0.014 * k);\n  return k;\n}\n\n// ---------- mundo 2: el cuarto transparente de 30 m³ (laboratorio frío) ----------\nconst lab = escena({ cielo: { arriba: '#1d2a3a', medio: '#16212e', horizonte: '#0e1620' }, niebla: 0.03, suelo: '#1a2230' });\nlab.add(new THREE.GridHelper(10, 40, '#3FC1FF', '#24384d'));\nconst vidrio = (w, h, d, x) => {\n  const geo = new THREE.BoxGeometry(w, h, d);\n  const m = new THREE.Mesh(geo, mat('#9fd8ff', { transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide }));\n  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: '#3FC1FF' })));\n  m.position.set(x, h / 2, 0); lab.add(m); return m;\n};\nvidrio(1.6, 0.75, 1.0, 0); vidrio(0.7, 0.7, 0.7, -1.75);\nconst gasLab = lab.add(new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.73, 0.96), mat('#8C93A6', { transparent: true, opacity: 0.35, depthWrite: false })));\ngasLab.geometry.translate(0, 0.365, 0);\nconst siluetas = [0, 1, 2, 3, 4].map(i => lab.add(personaje2d({ pelo: ['corto', 'largo', 'calvo', 'rizado', 'cola'][i], colorPelo: '#5b616e',\n  piel: '#a7adba', ropa: '#6f7686', pantalon: '#4a5060' }, { alto: 0.42 })));\nconst medLab = medidor(0.22); medLab.position.set(1.15, 0.45, 0.2); lab.add(medLab);\nconst medTu = medidor(0.1); medTu.position.set(-1.25, 0.42, 0.25); lab.add(medTu);\nconst tuB = lab.add(personaje2d({ pelo: 'corto', colorPelo: '#2B1B12', piel: '#e0ac84', ropa: '#FF7A1A', pantalon: '#2C3E66' }, { alto: 0.42 }));\nconst luzLab = lab.add(bombilla('#bfe6ff', 0.03, { luz: true, fuerza: 2.2 })); luzLab.position.set(0, 1.2, 0.6);\nconst rojoLab = lab.add(bombilla('#ff3030', 0.03, { luz: true, fuerza: 2.6 })); rojoLab.position.set(1.15, 0.85, 0.2);\nfunction L(cam, tl, o) {\n  gasLab.scale.y = Math.max(0.01, o.gas * 0.9);\n  medLab.valor(o.gas); medTu.valor(0.05 + o.gas * 0.12);\n  rojoLab.visible = o.gas > 0.78 && Math.sin(tl * 8) > -0.3;\n  siluetas.forEach((s, i) => {\n    s.position.set(-0.56 + i * 0.28, 0, -0.12 + (i % 2) * 0.22);\n    s.pose({ expresion: o.gas > 0.7 ? 'asustado' : o.gas > 0.4 ? 'serio' : 'aburrido', pose: o.gas > 0.7 && i === 2 ? 'senala' : 'parado', mira: (i - 2) * 0.3 }, tl + i * 0.3);\n  });\n  tuB.position.set(-1.75, 0, 0); tuB.pose({ expresion: 'pensativo', pose: 'brazos_cruzados', mira: 0.5 }, tl);\n}\n\n// ---------- mundo 3: la superficie, calle vacía con ceniza ----------\nconst sup = escena({ cielo: { arriba: '#555a55', medio: '#454a45', horizonte: '#2c302d' }, niebla: 0.045, suelo: '#3a3d3a' });\nconst tipos = ['building-small-a', 'building-small-b', 'building-small-c', 'building-small-d', 'building-garage', 'grass-trees-tall'];\nfor (let i = -10; i <= 5; i++) {\n  const r = await modelo(i % 2 ? 'ciudad-basica/road-straight-lightposts' : 'ciudad-basica/road-straight', { color: '#7a7f78' });\n  r.position.set(0, 0, i); sup.add(r);\n  for (const lado of [-1, 1]) {\n    const acera = await modelo('ciudad-basica/pavement', { color: '#7a7f78' }); acera.position.set(lado, 0, i);\n    const ed = await modelo('ciudad-basica/' + tipos[(((i * 7 + lado * 3) % 6) + 6) % 6], { color: '#8a9088' });\n    ed.position.set(lado * 2, 0, i); ed.rotation.y = lado > 0 ? -Math.PI / 2 : Math.PI / 2;\n    sup.add(acera, ed);\n  }\n}\nconst camionetaVacia = sup.add(await modelo('carreras/vehicle-truck-yellow', { largo: 0.6, color: '#6b6f68' }));\ncamionetaVacia.position.set(-0.2, 0, -1.6); camionetaVacia.rotation.y = 0.3;\nconst ceniza = sup.add(particulas({ tipo: 'nieve', n: 900, area: [4, 2.4, 10], centro: [0, 1.1, -2] }));\nconst brasas = Array.from({ length: 16 }, (_, i) => {\n  const b = sup.add(bombilla('#B8FF5A', 0.014, { fuerza: 2.2 }));\n  b.base = [((i * 37) % 17) / 17 * 1.0 - 0.5, 0.12 + ((i * 53) % 13) / 13 * 0.5, -0.3 - ((i * 29) % 11) / 11 * 1.0];\n  return b;\n});\nfunction C(t, p, apagar) {\n  ceniza.mover(t);\n  brasas.forEach((b, i) => {\n    const [x, y, z] = b.base;\n    b.position.set(x + 0.03 * Math.sin(t + i), y - ((t * 0.04 + i * 0.05) % 0.12), z);\n    const s = apagar ? 1 - tramo(p, i * 0.045, i * 0.045 + 0.2) : 1;\n    b.visible = s > 0.02; b.scale.setScalar(Math.max(0.02, s));\n  });\n}\n\n// Tarjetas de la elección (ABRES / ESPERAS) arriba, sobre la cara\nfunction tarjeta(g, txt, lado, a, color) {\n  if (a <= 0) return;\n  const W = g.canvas?.width || 1080, H = g.canvas?.height || 1920, s = W / 1080, e = salida(Math.min(1, a));\n  const w = 380 * s, h = 140 * s, x = W / 2 + lado * W * 0.24 - w / 2, y = H * 0.17 + (1 - e) * 60 * s;\n  g.save(); g.globalAlpha = e;\n  g.fillStyle = color; g.strokeStyle = '#1B1B1F'; g.lineWidth = 8 * s;\n  g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, 34 * s); else g.rect(x, y, w, h); g.fill(); g.stroke();\n  g.fillStyle = '#14161D'; g.font = `900 ${74 * s}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';\n  g.fillText(txt, x + w / 2, y + h / 2 + 4 * s); g.restore();\n}\n\nconst cam = camara(38);\nconst P = (g, mundo, f, o = {}) => pintar3d(g, mundo, cam, { foco: f, desenfoque: 0.55, brillo: 1.35, ...o });\nconst contra = (g, t, tl, p, gl, fuerza) => { // contrapicado a la trampilla (inicio, mitad y final)\n  viaje(cam, [-0.06, 0.1, 0.42], [0.06, 0.1, 0.32], [0.15, 0.78, -0.1], [0.15, 0.75, -0.1], p);\n  B(cam, t, tl, { golpes: gl, fuerza, rojo: true, vaiven: 0.12, pos: [-0.2, 0, 0.05], cara: 'asustado', mira: 0.6, sudor: true, humo: 0 });\n  P(g, bunker, dist(cam, 0.15, 0.76, -0.1));\n};\n\nexport default armar({\n  frases: ['Once horas encerrado. Golpean arriba. ¿Abres la trampilla?', 'Sellaste todo hace once horas. Una lámpara, una puerta y solo el aire que hay dentro.', 'Pero ojo. Lo primero que se acaba no es el oxígeno. Es el aire que ya respiraste.', 'El aire que exhalas lleva cerca de cuatro por ciento de dióxido de carbono. Cinco personas en un cuarto sellado de treinta metros cúbicos llegan a su límite en hora y media.', 'Tú estás solo, así que el reloj corre más lento. Pero corre. Y arriba, golpean otra vez.', '¿Abres o esperas?', 'Afuera, el polvo radiactivo cae. Pero ese polvo se apaga solo con el tiempo.', 'Y lo hace con una regla aproximada: la siete-diez. Cada vez que multiplicas por siete el tiempo desde la explosión, la radiación baja diez veces.', 'A las siete horas queda una décima parte de la radiación de la primera hora. A las cuarenta y nueve, una centésima. Tú llevas once: bajó mucho. Pero todavía no es poco.', 'Y aquí viene lo bueno: no sales por miedo. Sales cuando los números lo dicen.', 'Esperas. Miras el contador. Giras la rueda... y alguien golpea la trampilla. ¿Tú habrías abierto a las once?'],\n  subtitulos: { modo: 'viral', palabras: 2, resalte: '#FF7A1A' },\n  tomas: [\n    { t: 0, dibujar: (g, t, tl, p) => { // GANCHO: tu cara sudando, golpe, la luz pasa a rojo y la cámara se abre al búnker\n      viaje(cam, [0.04, 0.4, 0.42], [0.34, 0.52, 1.05], [0, 0.42, 0], [0.05, 0.48, -0.2], salida(p));\n      B(cam, t, tl, { golpes: [0.2, 1.0], parpadeo: tl > 1, rojo: tl > 1, sudor: true, cara: 'asustado', pose: tl > 1.3 ? 'senala' : 'parado', mira: 0.4 });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n      cifra(g, String(Math.min(11, 1 + Math.floor(tl * 4.5))), 'horas encerrado', tl - 0.2);\n    } },\n    { desde: 'arriba.', transicion: 'corte', dibujar: (g, t, tl, p) => contra(g, t, tl, p, [0.15, 0.9, 1.7, 2.5], 1) },\n    { desde: 'Sellaste', transicion: 'zoom', dibujar: (g, t, tl, p) => { // tu mano sella la junta de goma\n      viaje(cam, [0.36, 0.6, 0.14], [0.27, 0.64, 0.06], [0.15, 0.77, -0.1], [0.15, 0.77, -0.12], salida(p));\n      const a = 0.6 + p * 5.2;\n      B(cam, t, tl, { junta: p, frio: true, sinTu: true, mano: [0.15 + Math.cos(a) * 0.16, 0.745, -0.1 + Math.sin(a) * 0.16] });\n      P(g, bunker, dist(cam, 0.15, 0.76, -0.1));\n    } },\n    { desde: 'Una', dibujar: (g, t, tl, p) => { // la lámpara, la puerta y la barra de aire\n      viaje(cam, [0.28, 0.42, 1.0], [0.12, 0.4, 0.82], [0.12, 0.4, 0], [0.15, 0.42, 0], p);\n      B(cam, t, tl, { aire: 1 - 0.06 * p, cara: 'pensativo', mira: -0.4, vaiven: 0.07 });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n    } },\n    { desde: 'solo', dibujar: (g, t, tl, p) => {\n      orbitar(cam, [0.2, 0.36, 0.08], 0.62, 0.06, 0.55 - p * 0.35);\n      B(cam, t, tl, { aire: 0.94 - 0.12 * p, cara: tl < 1 ? 'pensativo' : 'serio', mira: 0.6, parpadeo: p > 0.6 });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n    } },\n    { desde: 'Pero', transicion: 'latigo', dibujar: (g, t, tl, p) => { // exhalas: sale la primera nube gris\n      viaje(cam, [-0.22, 0.42, 0.46], [-0.13, 0.42, 0.42], [0, 0.42, 0], [0, 0.4, 0], salida(p));\n      B(cam, t, tl, { humo: 0.03 + 0.09 * p, burbujas: true, frio: true, cara: 'sorprendido', habla: true, mira: -0.3, aire: 0.82 });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n    } },\n    { desde: 'es', dibujar: (g, t, tl, p) => {\n      viaje(cam, [0.05, 0.52, 1.45], [0, 0.46, 1.15], [0, 0.36, -0.1], [0, 0.36, -0.1], p);\n      B(cam, t, tl, { humo: 0.12 + 0.35 * salida(p), burbujas: true, frio: true, cara: 'sorprendido', aire: 0.8 });\n      P(g, bunker, dist(cam, 0, 0.4, 0));\n    } },\n    { desde: 'ya', dibujar: (g, t, tl, p) => {\n      orbitar(cam, [0, 0.36, 0], 0.85, 0.06, -0.45 + p * 0.5);\n      B(cam, t, tl, { humo: 0.47 + 0.15 * p, burbujas: true, frio: true, cara: 'asustado', mira: 0.5, aire: 0.78 });\n      P(g, bunker, dist(cam, 0, 0.4, 0));\n    } },\n    { desde: 'El', transicion: 'corte', dibujar: (g, t, tl, p) => { // el medidor de gas: 4 % en lo que exhalas\n      viaje(cam, [0.3, 0.47, -0.12], [0.37, 0.46, -0.19], [0.585, 0.45, -0.25], [0.585, 0.45, -0.25], salida(p));\n      B(cam, t, tl, { gas: 0.4 * tramo(p, 0.1, 0.7), humo: 0.2, sinTu: true });\n      P(g, bunker, dist(cam, 0.585, 0.45, -0.25));\n      cifra(g, '4 %', 'CO₂ al exhalar', tl - 0.5);\n    } },\n    { desde: 'ciento', dibujar: (g, t, tl, p) => {\n      viaje(cam, [-0.02, 0.46, 0.62], [0.1, 0.45, 0.5], [0.3, 0.42, -0.2], [0.35, 0.44, -0.22], p);\n      B(cam, t, tl, { gas: 0.4, humo: 0.12 + 0.05 * Math.sin(tl * 2), pos: [0.12, 0, 0.05], cara: 'serio', habla: true, mira: 0.7 });\n      P(g, bunker, dist(cam, 0.3, 0.42, -0.1));\n      cifra(g, '4 %', 'de dióxido de carbono', tl - 0.2);\n    } },\n    { desde: 'Cinco', transicion: 'zoom', dibujar: (g, t, tl, p) => { // comparación: cinco personas, 30 m³\n      viaje(cam, [0.2, 1.3, 3.1], [0, 0.85, 2.2], [0, 0.3, 0], [0, 0.35, 0], salida(p));\n      L(cam, tl, { gas: 0.08 + 0.35 * p });\n      P(g, lab, dist(cam, 0, 0.35, 0));\n      cifra(g, '5', 'personas', tl - 0.4);\n    } },\n    { desde: 'treinta', dibujar: (g, t, tl, p) => {\n      orbitar(cam, [0, 0.35, 0], 1.7, 0.45, -0.5 + p * 0.45);\n      L(cam, tl, { gas: 0.43 + 0.32 * p });\n      P(g, lab, dist(cam, 0, 0.35, 0));\n      cifra(g, '30', 'metros cúbicos', tl - 0.3);\n    } },\n    { desde: 'en', dibujar: (g, t, tl, p) => {\n      viaje(cam, [0.62, 0.52, 1.05], [0.82, 0.5, 0.82], [1.0, 0.45, 0.1], [1.15, 0.45, 0.2], salida(p));\n      L(cam, tl, { gas: 0.75 + 0.25 * tramo(p, 0, 0.7) });\n      if (p > 0.6) temblor(cam, t, 0.006);\n      P(g, lab, dist(cam, 1.15, 0.45, 0.2));\n      cifra(g, '1,5', 'horas al límite', tl - 0.4);\n    } },\n    { desde: 'Tú', transicion: 'corte', dibujar: (g, t, tl, p) => { // tú solo: tu aguja sube apenas\n      viaje(cam, [0.36, 0.5, -0.15], [0.33, 0.46, -0.2], [0.585, 0.45, -0.25], [0.585, 0.45, -0.25], p);\n      B(cam, t, tl, { gas: 0.15 + 0.04 * p, sinTu: true, rojo: false, parpadeo: true });\n      P(g, bunker, dist(cam, 0.585, 0.45, -0.25));\n    } },\n    { desde: 'corre', dibujar: (g, t, tl, p) => {\n      viaje(cam, [-0.08, 0.45, 0.72], [0.05, 0.44, 0.6], [0.2, 0.42, -0.1], [0.25, 0.42, -0.15], p);\n      B(cam, t, tl, { gas: 0.19 + 0.06 * p, parpadeo: true, rojo: p > 0.5, pos: [0.08, 0, 0.05], cara: p < 0.5 ? 'serio' : 'pensativo', mira: 0.7 });\n      P(g, bunker, dist(cam, 0.08, 0.42, 0.05));\n    } },\n    { desde: 'Y', transicion: 'flash', dibujar: (g, t, tl, p) => contra(g, t, tl, p, [0.25, 0.8, 1.35], 1.5) },\n    { desde: '¿Abres', dibujar: (g, t, tl, p) => { // la decisión: dos tarjetas sobre tu cara\n      viaje(cam, [0.02, 0.38, 0.54], [0, 0.39, 0.44], [0, 0.39, 0], [0, 0.39, 0], p);\n      B(cam, t, tl, { rojo: true, sudor: true, cara: tl < 1 ? 'asustado' : 'pensativo', pose: 'senala', mira: Math.sin(tl * 3) * 0.6 });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n      tarjeta(g, 'ABRES', -1, tl * 3, '#FF7A1A');\n      tarjeta(g, 'ESPERAS', 1, (tl - 0.35) * 3, '#3FC1FF');\n    } },\n    { desde: 'Afuera,', transicion: 'latigo', ficha: ['Afuera', 'la superficie, hora 11'], dibujar: (g, t, tl, p) => {\n      viaje(cam, [0.6, 2.3, 3.0], [0.3, 1.1, 1.4], [0, 0.2, -1], [0, 0.25, -1.4], salida(p));\n      C(t, p, false);\n      P(g, sup, dist(cam, 0, 0.3, -0.8), { desenfoque: 0.4 });\n    } },\n    { desde: 'Pero', dibujar: (g, t, tl, p) => { // cada partícula brilla y se apaga\n      viaje(cam, [0.15, 0.32, 0.45], [0.05, 0.3, 0.25], [0, 0.32, -0.6], [-0.05, 0.3, -0.7], p);\n      C(t, p, true);\n      P(g, sup, dist(cam, 0, 0.32, -0.6), { brillo: 1.6 });\n    } },\n    { desde: 'Y', transicion: 'zoom', dibujar: (g, t, tl, p) => { // tu mano dibuja la regla con tiza\n      viaje(cam, [0.05, 0.64, -0.12], [-0.08, 0.63, -0.2], [-0.15, 0.62, -0.585], [-0.1, 0.62, -0.585], p);\n      const pr = 0.45 * p, pt = ptsCurva[Math.min(31, Math.floor(pr * 31))];\n      B(cam, t, tl, { curva: pr, marcas: 0, sinTu: true, mano: [pt[0] + 0.01, pt[1] - 0.025, -0.55] });\n      P(g, bunker, dist(cam, -0.15, 0.62, -0.585));\n      cifra(g, '7 · 10', 'la regla', tl - 0.6);\n    } },\n    { desde: 'la', dibujar: (g, t, tl, p) => {\n      viaje(cam, [0.28, 0.5, 0.42], [0.16, 0.5, 0.3], [0, 0.55, -0.58], [0, 0.57, -0.58], p);\n      const pr = 0.45 + 0.55 * p, pt = ptsCurva[Math.min(31, Math.floor(pr * 31))];\n      B(cam, t, tl, { curva: pr, marcas: 0, pos: [-0.25, 0, -0.3], pose: 'senala', cara: 'pensativo', mira: 0.6, mano: [pt[0], pt[1] - 0.025, -0.55] });\n      P(g, bunker, dist(cam, 0, 0.56, -0.58));\n    } },\n    { desde: 'Cada', dibujar: (g, t, tl, p) => { // se encienden 1 h, 7 h y 49 h\n      viaje(cam, [0, 0.6, 0.85], [0, 0.6, 0.62], [0, 0.6, -0.58], [0, 0.62, -0.58], p);\n      B(cam, t, tl, { marcas: tramo(p, 0.05, 0.9) * 3, pos: [-0.45, 0, -0.2], pose: 'senala', cara: 'sorprendido', mira: 0.8 });\n      P(g, bunker, dist(cam, 0, 0.6, -0.58));\n      cifra(g, '× 7', 'el tiempo', tl - 0.3);\n    } },\n    { desde: 'desde', dibujar: (g, t, tl, p) => {\n      viaje(cam, [-0.28, 0.6, 0.25], [0.26, 0.6, 0.22], [0, 0.63, -0.58], [0, 0.63, -0.58], p);\n      B(cam, t, tl, { marcas: 3, pos: [-0.45, 0, -0.2], pose: 'senala', cara: 'serio', mira: 0.8 });\n      P(g, bunker, dist(cam, 0, 0.62, -0.58));\n      cifra(g, '÷ 10', 'la radiación', tl - 0.3);\n    } },\n    { desde: 'diez', dibujar: (g, t, tl, p) => {\n      viaje(cam, [-0.22, 0.68, -0.28], [-0.12, 0.64, -0.36], [-0.25, 0.68, -0.585], [-0.05, 0.6, -0.585], salida(p));\n      B(cam, t, tl, { marcas: 3, sinTu: true });\n      P(g, bunker, dist(cam, -0.15, 0.64, -0.585));\n      cifra(g, '÷ 10', 'cada × 7', tl - 0.2);\n    } },\n    { desde: 'A', transicion: 'corte', dibujar: (g, t, tl, p) => { // el contador baja de 100 a 10 a 1\n      viaje(cam, [0.18, 0.32, 0.36], [0.13, 0.3, 0.28], [0.1, 0.26, 0.08], [0.1, 0.26, 0.08], p);\n      B(cam, t, tl, { contador: 'mano', pos: [0, 0, 0], cara: 'pensativo', mira: 0.5, marcas: 3 });\n      P(g, bunker, dist(cam, 0.1, 0.26, 0.08));\n      cifra(g, p < 0.35 ? '100' : p < 0.7 ? '10' : '1', '% radiación', tl - 0.1);\n    } },\n    { desde: 'de', dibujar: (g, t, tl, p) => {\n      viaje(cam, [-0.1, 0.4, 0.5], [-0.05, 0.4, 0.44], [0, 0.4, 0], [0, 0.4, 0], p);\n      B(cam, t, tl, { contador: 'mano', cara: 'sorprendido', habla: true, mira: 0.3, marcas: 3 });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n      cifra(g, '1/10', 'a las 7 horas', tl - 0.3);\n    } },\n    { desde: 'A', dibujar: (g, t, tl, p) => {\n      viaje(cam, [0.34, 0.5, 0.72], [0.22, 0.5, 0.6], [0, 0.5, -0.4], [0, 0.52, -0.45], p);\n      B(cam, t, tl, { contador: 'mano', pos: [-0.15, 0, -0.1], cara: 'feliz', mira: 0.6, marcas: 3 });\n      P(g, bunker, dist(cam, -0.15, 0.42, -0.1));\n      cifra(g, '1/100', 'a las 49 horas', tl - 0.3);\n    } },\n    { desde: 'Tú', dibujar: (g, t, tl, p) => { // la marca de las 11 horas, entre 7 y 49\n      viaje(cam, [0.28, 0.52, 0.12], [0.22, 0.54, 0.02], [0.09, 0.56, -0.585], [0.09, 0.56, -0.585], p);\n      B(cam, t, tl, { marcas: 3, m11: true, frio: true, pos: [-0.08, 0, -0.32], pose: 'senala', cara: 'serio', mira: 0.7 });\n      P(g, bunker, dist(cam, 0.09, 0.56, -0.585));\n      cifra(g, '11', 'horas', tl - 0.4);\n    } },\n    { desde: 'Pero', transicion: 'latigo', dibujar: (g, t, tl, p) => {\n      viaje(cam, [-0.34, 0.48, 0.42], [-0.26, 0.48, 0.32], [0.05, 0.5, -0.4], [0.05, 0.5, -0.4], p);\n      B(cam, t, tl, { marcas: 3, m11: true, frio: true, rojo: p > 0.4, pos: [-0.08, 0, -0.32], pose: 'senala', cara: p < 0.5 ? 'serio' : 'asustado', mira: 0.7 });\n      P(g, bunker, dist(cam, -0.08, 0.42, -0.32));\n    } },\n    { desde: 'Y', transicion: 'corte', dibujar: (g, t, tl, p) => { // te relajas: decides con los números\n      viaje(cam, [0.08, 0.41, 0.58], [0.03, 0.4, 0.46], [0, 0.4, 0], [0, 0.4, 0], salida(p));\n      B(cam, t, tl, { cara: tl < 0.6 ? 'serio' : 'feliz', mira: -0.2, marcas: 3, m11: true, contador: 'mano' });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n    } },\n    { desde: 'no', sello: 'CIERTO', dibujar: (g, t, tl, p) => {\n      viaje(cam, [0.18, 0.42, 0.25], [0.1, 0.44, 0.16], [0, 0.55, -0.585], [0, 0.56, -0.585], p);\n      B(cam, t, tl, { contador: 'mano', pos: [0.02, 0, 0.02], sinTu: true, marcas: 3, m11: true, golpes: [1.2], fuerza: 0.4 });\n      contador.position.set(0.12, 0.38, 0.06);\n      P(g, bunker, dist(cam, 0, 0.55, -0.585), { desenfoque: 0.35 });\n    } },\n    { desde: 'números', dibujar: (g, t, tl, p) => {\n      orbitar(cam, [-0.1, 0.4, -0.05], 0.85, 0.08, -0.35 + p * 0.3);\n      B(cam, t, tl, { contador: 'catre', pos: [-0.05, 0, -0.05], pose: 'brazos_cruzados', cara: 'picaro', mira: -0.5, marcas: 3, m11: true, golpes: [0.5, 1.3], fuerza: 0.5 });\n      P(g, bunker, dist(cam, -0.05, 0.42, -0.05));\n    } },\n    { desde: 'Esperas.', transicion: 'zoom', dibujar: (g, t, tl, p) => { // el reloj corre de 11:00 a 49:00\n      const h = 11 + 38 * tramo(p, 0.1, 0.9);\n      viaje(cam, [-0.24, 0.35, -0.3], [-0.28, 0.34, -0.36], [-0.3, 0.33, -0.596], [-0.3, 0.33, -0.596], p);\n      minutero.rotation.z = -h * Math.PI * 2; horario.rotation.z = -h / 12 * Math.PI * 2;\n      B(cam, t, tl, { sinTu: true, marcas: 3, m11: true });\n      P(g, bunker, dist(cam, -0.3, 0.33, -0.596));\n      cifra(g, Math.round(h) + ':00', 'horas encerrado', tl - 0.2);\n    } },\n    { desde: 'Giras', dibujar: (g, t, tl, p) => { // giras la rueda y se cuela la luz\n      viaje(cam, [0.12, 0.3, 0.42], [0.07, 0.32, 0.36], [0.05, 0.52, -0.05], [0.1, 0.58, -0.08], p);\n      B(cam, t, tl, { rueda: p * 5, rayo: tramo(p, 0.55, 1), pos: [0.05, 0, 0], pose: 'senala', cara: 'feliz', mira: 0.4, contador: 'catre' });\n      P(g, bunker, dist(cam, 0.05, 0.42, 0));\n    } },\n    { desde: 'y', transicion: 'flash', dibujar: (g, t, tl, p) => contra(g, t, tl, p, [0.2, 0.75, 1.3], 1.6) },\n    { desde: '¿Tú', dibujar: (g, t, tl, p) => { // vuelve al primer encuadre: tu cara y la trampilla detrás\n      viaje(cam, [0.34, 0.52, 1.05], [0.04, 0.4, 0.44], [0.05, 0.48, -0.2], [0, 0.42, 0], salida(p));\n      minutero.rotation.z = 0; horario.rotation.z = -11 / 12 * Math.PI * 2;\n      B(cam, t, tl, { golpes: [0.4, 1.4], rojo: true, sudor: true, cara: tl < 1.5 ? 'asustado' : 'pensativo', mira: 0.4, marcas: 3, m11: true });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n      cifra(g, '11', '¿abrías?', tl - 0.5);\n    } },\n  ],\n});\n",
+  "info": {
+   "titulo": "11 horas en un búnker: ¿abres o esperas?",
+   "descripcion": "Estás sellado bajo tierra, alguien golpea la trampilla y el miedo te dice que abras. Lo que decide cuándo salir son dos números reales: el aire y la regla siete-diez.\n\nLlevas once horas y golpean la trampilla: ¿abres o esperas? Cuéntame por qué.",
+   "hashtags": [
+    "#reglasietediez",
+    "#bunker",
+    "#quepasariasi",
+    "#supervivencia",
+    "#radiacion"
+   ],
+   "duracion": 87.52,
+   "tema": "¿Qué pasaría si estás 11 horas en un búnker sellado y solo tienes el aire que hay dentro?",
+   "tendencia": "",
+   "serie": null,
+   "subtema": "supervivencia extrema en segunda persona",
+   "nicho_origen": "sobrevivirias",
+   "estructura": "MINI HISTORIA ANIMADA CON GIRO: fórmula probada en 6 videos de 6 creadores (mediana 1.4 M vistas). GANCHO: Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).. PASOS: Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible. CIERRE: Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.. VISUAL: Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.. POR QUÉ FUNCIONA: La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «The Spider and The Butterfly - Animated Short» (102.8 M); «What If The Other Half Got Snapped? | Alternate Endgame Animated Short» (6.4 M); «Why You Should NEVER Take a Break / Funny animated short film» (2.0 M)",
+   "paleta": "marca",
+   "tipo_gancho": "el mundo cambia de golpe («La Tierra deja de girar. Durante un segundo»)",
+   "tipo_gancho_b": "",
+   "ganchos": {
+    "A": "Once horas encerrado. Golpean arriba. ¿Abres la trampilla?",
+    "B": ""
+   },
+   "nota_media": null,
+   "viralidad": {
+    "total": 74,
+    "partes": {
+     "tema": 8.6,
+     "gancho": 10.0,
+     "ritmo": 5.7,
+     "duracion": 0.0,
+     "formula": 10.0,
+     "calidad": 7.0
+    },
+    "flojas": [
+     "duracion",
+     "ritmo"
+    ],
+    "motivos": {
+     "ritmo": "4.5 cortes cada 10 s (los virales: 3.5), un plano de 8.6 s"
+    }
+   },
+   "creado": "2026-12-03T19:59:23+00:00",
+   "id": "20261203-1855"
+  },
+  "intentos": 0,
+  "creado": "2026-12-03T20:00:24+00:00",
+  "traducido": {
+   "guion2": {
+    "titulo": "11 Hours Sealed In a Bunker: Open Up or Wait?",
+    "descripcion": "You're sealed underground, someone pounds on the hatch, and fear screams at you to open it. What decides when you walk out is two real numbers: your air and the seven-ten rule.",
+    "portada": "WOULD YOU OPEN IT?",
+    "pregunta_comentarios": "You've been down there eleven hours and someone's pounding on the hatch. Do you open it or wait? Tell me why.",
+    "hashtags": [
+     "#sevententrule",
+     "#bunker",
+     "#whatwouldhappenif",
+     "#survival",
+     "#radiation"
+    ],
+    "historia_ancla": {
+     "quien": "tú",
+     "cuando": "hora once dentro del búnker",
+     "donde": "un búnker pequeño sellado bajo tierra",
+     "que_paso": "Estás sellado, el aire se gasta, alguien golpea la trampilla y tú decides con números, no con miedo. (Es un escenario hipotético, no un hecho histórico.)",
+     "fuente": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html"
+    },
+    "datos_clave": [
+     {
+      "dato": "Regla siete-diez: por cada multiplicación por siete del tiempo desde la detonación, la radiación del polvo radiactivo baja a una décima parte. A las siete horas queda cerca del diez por ciento de la tasa de la primera hora, a las cuarenta y nueve horas cerca del uno por ciento. Es una aproximación, no una ley exacta.",
+      "escala_humana": "Como una fila de diez personas que se va vaciando: cada vez que el tiempo se multiplica por siete, queda una sola.",
+      "fuente": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html"
+     },
+     {
+      "dato": "Una persona respira unos medio metro cúbico de aire por hora y exhala cerca de cuatro por ciento de dióxido de carbono. En un cuarto sellado de treinta metros cúbicos con cinco personas, el dióxido de carbono llega al límite de exposición laboral (0,5 %) en una hora y media.",
+      "escala_humana": "Treinta metros cúbicos es más o menos un cuarto grande, y cinco personas lo dejan viciado en lo que dura una película corta.",
+      "fuente": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd207_e.html"
+     },
+     {
+      "dato": "En refugios sellados, el límite suele ser el dióxido de carbono acumulado, no la falta de oxígeno: el dióxido de carbono puede llegar a niveles molestos o dañinos aunque el oxígeno todavía sea aceptable.",
+      "escala_humana": "El aire no se acaba: se ensucia primero.",
+      "fuente": "https://stacks.cdc.gov/view/cdc/140538/cdc_140538_DS1.pdf"
+     }
+    ],
+    "escenas": [
+     {
+      "voz": "Someone is pounding on your hatch. You've been sealed in for eleven hours. Do you open it?",
+      "visual": "Fotograma 0: tu cara en primer plano con sudor, mirando hacia arriba. Detrás de ti, la trampilla se hunde un poco hacia adentro con un golpe seco. En el primer segundo, otro golpe, y la lámpara se apaga y se enciende en rojo mientras tu mano sube hacia la rueda.",
+      "rotulo": "OPEN IT?",
+      "palabra_clave": "open",
+      "concepto": "OPEN THE HATCH",
+      "mundo": "Búnker pequeño con lámpara, trampilla cerrada, tú sentado.",
+      "corte": false,
+      "tono_voz": "tense, low voice, right in the moment",
+      "lugar": "mundo",
+      "plano": "general",
+      "ambiente": "",
+      "grafico": {
+       "tipo": "contador",
+       "valor": 11,
+       "etiqueta": "horas"
+      },
+      "tomas": [
+       {
+        "desde": "Llevas",
+        "tipo": "lugar",
+        "encuadre": "general",
+        "luz": "peligro",
+        "ve": "Búnker de dos metros, lámpara que parpadea, tú sentado; sube un contador de horas hasta 11.",
+        "sello": "",
+        "3d": false
+       },
+       {
+        "desde": "Alguien",
+        "tipo": "accion",
+        "encuadre": "contrapicado",
+        "luz": "peligro",
+        "ve": "La trampilla vibra con golpes y cae polvo del techo.",
+        "sello": "",
+        "3d": false
+       }
+      ],
+      "datos": [],
+      "aparte": false
+     },
+     {
+      "voz": "You sealed everything eleven hours ago. One lamp, one door, and only the air that's already inside.",
+      "visual": "Tú pasas la mano por la junta de la trampilla; una barra de aire llena de aire azul empieza a vaciarse despacio.",
+      "rotulo": "AIR",
+      "palabra_clave": "air",
+      "concepto": "ONLY THIS AIR",
+      "mundo": "Búnker con trampilla sellada y una barra de aire visible.",
+      "corte": false,
+      "tono_voz": "serious, setting the rules, steady",
+      "lugar": "mundo",
+      "plano": "detalle",
+      "ambiente": "",
+      "grafico": null,
+      "tomas": [
+       {
+        "desde": "Sellaste",
+        "tipo": "detalle",
+        "encuadre": "detalle",
+        "luz": "fria",
+        "ve": "Tu mano cierra la junta de goma de la trampilla.",
+        "sello": "",
+        "3d": false
+       },
+       {
+        "desde": "Una",
+        "tipo": "personaje",
+        "encuadre": "medio",
+        "luz": "normal",
+        "ve": "Tú miras la lámpara y la barra de aire a tu lado.",
+        "sello": "",
+        "3d": false
+       }
+      ],
+      "datos": [],
+      "aparte": false
+     },
+     {
+      "voz": "But here's the catch. The first thing you run out of isn't oxygen. It's air you've already breathed.",
+      "visual": "Del pecho de tu figura sale una nube gris que se expande por el cuarto, mientras las burbujas azules de oxígeno siguen ahí.",
+      "rotulo": "NOT OXYGEN",
+      "palabra_clave": "oxygen",
+      "concepto": "NOT OXYGEN",
+      "mundo": "Nube gris de dióxido de carbono creciendo dentro del búnker.",
+      "corte": false,
+      "tono_voz": "leaning in, revealing, slightly slower",
+      "lugar": "mundo",
+      "plano": "por_dentro",
+      "ambiente": "",
+      "grafico": null,
+      "tomas": [
+       {
+        "desde": "Pero",
+        "tipo": "reaccion",
+        "encuadre": "cerca",
+        "luz": "misterio",
+        "ve": "Tu cara sorprendida mientras exhalas.",
+        "sello": "",
+        "3d": false
+       },
+       {
+        "desde": "Es",
+        "tipo": "accion",
+        "encuadre": "general",
+        "luz": "misterio",
+        "ve": "Una nube gris sale de ti y llena el cuarto.",
+        "sello": "",
+        "3d": false
+       }
+      ],
+      "datos": [
+       {
+        "afirmacion": "En refugios sellados el límite suele ser el dióxido de carbono, no el oxígeno.",
+        "fuente": "https://stacks.cdc.gov/view/cdc/140538/cdc_140538_DS1.pdf"
+       }
+      ],
+      "aparte": false
+     },
+     {
+      "voz": "The air you breathe out carries about four percent carbon dioxide. Five people in a sealed room of about one thousand cubic feet hit their limit in an hour and a half.",
+      "visual": "Comparación: cinco siluetas en un cuarto transparente con medidor de gas que sube rápido, y a un lado tú, solo, con el medidor subiendo muy lento.",
+      "rotulo": "5 PEOPLE",
+      "palabra_clave": "five",
+      "concepto": "HOUR AND A HALF",
+      "mundo": "Búnker con un medidor de gas en la pared que marca poco.",
+      "corte": false,
+      "tono_voz": "matter-of-fact, quicker, informative",
+      "lugar": "comparacion_cuarto",
+      "plano": "comparacion",
+      "ambiente": "cuarto_comparacion",
+      "grafico": {
+       "tipo": "barras",
+       "items": [
+        {
+         "etiqueta": "cinco personas",
+         "valor": 90,
+         "unidad": "min"
+        }
+       ]
+      },
+      "tomas": [
+       {
+        "desde": "El",
+        "tipo": "detalle",
+        "encuadre": "detalle",
+        "luz": "normal",
+        "ve": "Un medidor de gas con aguja en 4 por ciento de exhalación.",
+        "sello": "",
+        "3d": false
+       },
+       {
+        "desde": "Cinco",
+        "tipo": "accion",
+        "encuadre": "general",
+        "luz": "peligro",
+        "ve": "Cinco siluetas en un cuarto de treinta metros cúbicos; el medidor sube hasta la zona roja.",
+        "sello": "",
+        "3d": false
+       }
+      ],
+      "datos": [
+       {
+        "afirmacion": "Una persona exhala cerca de 4% de CO2; en un cuarto sellado de 30 m³ con cinco personas el CO2 llega al valor límite de exposición (0,5%) en una hora y media.",
+        "fuente": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd207_e.html"
+       }
+      ],
+      "aparte": true
+     },
+     {
+      "voz": "You're alone, so your clock ticks slower. But it's still ticking. And up above, they pound again.",
+      "visual": "El medidor sube un poquito. Tres golpes más fuertes sacuden la trampilla y tu lámpara se balancea.",
+      "rotulo": "POUNDING AGAIN",
+      "palabra_clave": "pound",
+      "concepto": "POUNDING AGAIN",
+      "mundo": "Búnker con lámpara balanceándose y medidor un poco más arriba.",
+      "corte": false,
+      "tono_voz": "rising worry, faster",
+      "lugar": "mundo",
+      "plano": "general",
+      "ambiente": "",
+      "grafico": null,
+      "tomas": [
+       {
+        "desde": "Tú",
+        "tipo": "detalle",
+        "encuadre": "detalle",
+        "luz": "peligro",
+        "ve": "Aguja del medidor subiendo un poco.",
+        "sello": "",
+        "3d": false
+       },
+       {
+        "desde": "Y",
+        "tipo": "accion",
+        "encuadre": "contrapicado",
+        "luz": "peligro",
+        "ve": "La trampilla se sacude y la lámpara se balancea.",
+        "sello": "",
+        "3d": false
+       }
+      ],
+      "datos": [],
+      "aparte": false
+     },
+     {
+      "voz": "Open up, or wait?",
+      "visual": "Dos tarjetas grandes aparecen a los lados de tu cara dudando: ABRES a la izquierda, ESPERAS a la derecha. Una pausa corta, con tu mano flotando entre la rueda y tu pecho.",
+      "rotulo": "OPEN OR WAIT?",
+      "palabra_clave": "wait",
+      "concepto": "OPEN OR WAIT?",
+      "mundo": "Búnker con dos tarjetas de elección sobre tu cabeza.",
+      "corte": false,
+      "tono_voz": "pause, whispered, putting the viewer on the spot",
+      "lugar": "mundo",
+      "plano": "medio",
+      "ambiente": "",
+      "grafico": null,
+      "tomas": [
+       {
+        "desde": "¿Abres",
+        "tipo": "reaccion",
+        "encuadre": "cerca",
+        "luz": "peligro",
+        "ve": "Tu cara con sudor; tu mano sobre la rueda de la trampilla.",
+        "sello": "",
+        "3d": false
+       }
+      ],
+      "datos": [],
+      "aparte": false
+     },
+     {
+      "voz": "Outside, radioactive dust is falling. But that dust fades on its own over time.",
+      "visual": "Viaje a la superficie: un paisaje gris con polvo cayendo como ceniza; cada partícula brilla y se apaga poco a poco.",
+      "rotulo": "IT FADES",
+      "palabra_clave": "fades",
+      "concepto": "IT FADES ON ITS OWN",
+      "mundo": "Búnker intacto; la cámara regresó de la superficie.",
+      "corte": true,
+      "tono_voz": "ominous but curious, slower",
+      "lugar": "superficie_gris",
+      "plano": "antes_despues",
+      "ambiente": "superficie_ceniza",
+      "grafico": null,
+      "tomas": [
+       {
+        "desde": "Afuera",
+        "tipo": "lugar",
+        "encuadre": "picado",
+        "luz": "misterio",
+        "ve": "Calle vacía con ceniza gris cayendo y partículas que brillan.",
+        "sello": "",
+        "3d": false
+       },
+       {
+        "desde": "Pero",
+        "tipo": "detalle",
+        "encuadre": "detalle",
+        "luz": "fria",
+        "ve": "Partículas brillantes que se apagan una a una.",
+        "sello": "",
+        "3d": false
+       }
+      ],
+      "datos": [],
+      "aparte": false
+     },
+     {
+      "voz": "And it follows a rough rule of thumb: the seven-ten rule. Every time you multiply the time since the blast by seven, the radiation drops tenfold.",
+      "visual": "Línea de tiempo en la pared del búnker con hitos que se encienden: 1 hora, 7 horas, 49 horas, cada uno con una flecha hacia abajo.",
+      "rotulo": "7-10 RULE",
+      "palabra_clave": "seven-ten",
+      "concepto": "THE SEVEN-TEN RULE",
+      "mundo": "Línea de tiempo pintada en la pared del búnker.",
+      "corte": false,
+      "tono_voz": "excited teacher, clear and punchy",
+      "lugar": "mundo",
+      "plano": "linea_tiempo",
+      "ambiente": "",
+      "grafico": null,
+      "tomas": [
+       {
+        "desde": "Y",
+        "tipo": "detalle",
+        "encuadre": "detalle",
+        "luz": "normal",
+        "ve": "Tu mano dibuja con tiza la regla en la pared.",
+        "sello": "",
+        "3d": false
+       },
+       {
+        "desde": "Cada",
+        "tipo": "accion",
+        "encuadre": "general",
+        "luz": "normal",
+        "ve": "La línea de tiempo se enciende: x7 en el tiempo, y la radiación cae a la décima parte.",
+        "sello": "",
+        "3d": false
+       }
+      ],
+      "datos": [
+       {
+        "afirmacion": "Por cada aumento de siete veces en el tiempo tras la detonación, la tasa de radiación del fallout baja a una décima parte (aproximación).",
+        "fuente": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html"
+       }
+      ],
+      "aparte": false
+     },
+     {
+      "voz": "At seven hours, you're down to one tenth of the first-hour radiation. At forty-nine, one hundredth. You're at eleven: it's dropped a lot. But it's not low yet.",
+      "visual": "Un contador de radiación en tu mano baja de 100 a 10 a 1. En la línea de tiempo se ilumina el hito de las once horas marcado con un punto, entre el de 7 y el de 49.",
+      "rotulo": "7 H · 49 H",
+      "palabra_clave": "forty-nine",
+      "concepto": "FORTY-NINE HOURS",
+      "mundo": "Línea de tiempo con tu marca en las once horas.",
+      "corte": false,
+      "tono_voz": "confident, building toward the reveal",
+      "lugar": "mundo",
+      "plano": "diagrama",
+      "ambiente": "",
+      "grafico": {
+       "tipo": "barras",
+       "items": [
+        {
+         "etiqueta": "1 hora",
+         "valor": 100,
+         "unidad": "%"
+        },
+        {
+         "etiqueta": "7 horas",
+         "valor": 10,
+         "unidad": "%"
+        },
+        {
+         "etiqueta": "49 horas",
+         "valor": 1,
+         "unidad": "%"
+        }
+       ]
+      },
+      "tomas": [
+       {
+        "desde": "A",
+        "tipo": "contador",
+        "encuadre": "detalle",
+        "luz": "normal",
+        "ve": "Contador que baja de 100 a 10 a 1.",
+        "inserto": {
+         "desde": 100,
+         "hasta": 1,
+         "etiqueta": "% radiación",
+         "icono": "punto"
+        },
+        "sello": "",
+        "3d": false
+       },
+       {
+        "desde": "Tú",
+        "tipo": "personaje",
+        "encuadre": "medio",
+        "luz": "misterio",
+        "ve": "Tú señalas la marca de las once horas en la pared.",
+        "sello": "",
+        "3d": false
+       }
+      ],
+      "datos": [
+       {
+        "afirmacion": "A las 7 horas queda ~10% y a las 49 horas ~1% de la radiación a la 1 hora (regla 7-10, aproximada).",
+        "fuente": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html"
+       }
+      ],
+      "aparte": false
+     },
+     {
+      "voz": "And here's the key: you don't leave because you're scared. You leave when the numbers say so.",
+      "visual": "Tú cruzas los brazos mirando el contador mientras el golpeteo suena de fondo; un sello grande CIERTO cae sobre la regla.",
+      "rotulo": "NUMBERS, NOT FEAR",
+      "palabra_clave": "numbers",
+      "concepto": "NUMBERS, NOT FEAR",
+      "mundo": "Búnker con el contador y la regla como reloj de decisión.",
+      "corte": false,
+      "tono_voz": "warm, smiling, relieved",
+      "lugar": "mundo",
+      "plano": "medio",
+      "ambiente": "",
+      "grafico": null,
+      "tomas": [
+       {
+        "desde": "Y",
+        "tipo": "reaccion",
+        "encuadre": "cerca",
+        "luz": "calida",
+        "ve": "Tu cara se relaja; sonríes un poco.",
+        "sello": "",
+        "3d": false
+       },
+       {
+        "desde": "Sales",
+        "tipo": "detalle",
+        "encuadre": "detalle",
+        "luz": "calida",
+        "ve": "El contador y la regla en la pared; cae el sello.",
+        "sello": "CIERTO",
+        "3d": false
+       }
+      ],
+      "datos": [],
+      "aparte": false
+     },
+     {
+      "voz": "So you wait. Watch the counter. Turn the crank... and someone pounds on the hatch. Would you have opened it at eleven hours?",
+      "visual": "Pasa el tiempo en el reloj de la pared; tú giras por fin la rueda y la luz entra. Corte al inicio: tres golpes en la trampilla.",
+      "rotulo": "WOULD YOU OPEN?",
+      "palabra_clave": "pounds",
+      "concepto": "SOMEONE POUNDS",
+      "mundo": "Trampilla a punto de abrirse; el ciclo vuelve al inicio.",
+      "corte": false,
+      "tono_voz": "playful suspense, smiling, a beat of silence before the question",
+      "lugar": "mundo",
+      "plano": "general",
+      "ambiente": "",
+      "grafico": null,
+      "tomas": [
+       {
+        "desde": "Esperas",
+        "tipo": "reloj",
+        "encuadre": "detalle",
+        "luz": "normal",
+        "ve": "El reloj avanza de 11:00 a 49:00.",
+        "inserto": {
+         "desde": "11:00",
+         "hora": "49:00"
+        },
+        "sello": "",
+        "3d": false
+       },
+       {
+        "desde": "alguien",
+        "tipo": "accion",
+        "encuadre": "contrapicado",
+        "luz": "peligro",
+        "ve": "La trampilla vibra con tres golpes secos.",
+        "sello": "",
+        "3d": false
+       }
+      ],
+      "datos": [],
+      "aparte": false
+     }
+    ],
+    "fondos": [
+     {
+      "id": "bunker",
+      "descripcion": "Búnker de concreto de dos por dos metros, con un catre, una lámpara que parpadea, una rueda de trampilla en el techo y un medidor de gas en la pared, luz cálida mezclada con rojo de alerta",
+      "cielo": [
+       "#2a2a33",
+       "#15151b"
+      ],
+      "suelo": true,
+      "luz": "tenue cálida con parpadeos rojos"
+     },
+     {
+      "id": "cuarto_comparacion",
+      "descripcion": "Cuarto transparente de treinta metros cúbicos con cinco siluetas y un medidor de gas, estilo maqueta en corte, luz fría de laboratorio",
+      "cielo": [
+       "#1d2a3a",
+       "#0e1620"
+      ],
+      "suelo": true,
+      "luz": "fría"
+     },
+     {
+      "id": "superficie_ceniza",
+      "descripcion": "Calle vacía de una ciudad sin gente, cielo gris, ceniza cayendo, farolas apagadas, luz apagada y verdosa",
+      "cielo": [
+       "#555a55",
+       "#2c302d"
+      ],
+      "suelo": true,
+      "luz": "gris verdosa"
+     }
+    ],
+    "personajes": [
+     {
+      "nombre": "Tú",
+      "rol": "protagonista",
+      "pelo": "corto",
+      "colorPelo": "#3a2a20",
+      "piel": "#e0ac84",
+      "ropa": "#d9822b",
+      "pantalon": "#3b4a5a",
+      "accesorio": "ninguno"
+     }
+    ],
+    "objeto_recurrente": "La trampilla del búnker que golpean (al inicio, a mitad y al final)",
+    "direccion_arte": {
+     "protagonista": "Tú: persona de pelo corto castaño, sudadera naranja y pantalón azul grisáceo, ojos grandes y expresivos, siempre dentro del búnker.",
+     "secundarios": "Cinco siluetas grises en la escena de comparación; la trampilla metálica con rueda que vibra; un contador de radiación de mano amarillo.",
+     "ambiente": "Búnker diminuto de concreto, lámpara colgante, catre, medidor de gas en la pared, trampilla en el techo.",
+     "escenario": "oscuro",
+     "partes": "Lámpara que parpadea, medidor de gas con aguja, barra de aire azul que se vacía, contador de radiación, línea de tiempo con tiza en la pared (1 h, 7 h, 49 h).",
+     "metafora": "El aire y la radiación como dos relojes: uno que se llena de gas y otro que se apaga, y tú decides con los números en vez del miedo.",
+     "tono_visual": "supervivencia: el personaje «tú» en el lugar extremo, con un indicador grande (oxígeno, agua, frío) que baja"
+    },
+    "verificacion": {
+     "cambios": [
+      "Escena 4: el CO2 no «llena» el cuarto en hora y media; la fuente (NRCan/MIT) dice que alcanza el valor límite de exposición de 0,5 %. Voz y dato reescritos ('llegan a su límite'). Además, 'Cada respiración suelta' pasó a 'El aire que exhalas lleva', que es más exacto.",
+      "Escenas 7 y 8: se añadió que la regla es aproximada y que el tiempo cuenta desde la explosión. Las décimas y centésimas son relativas a la tasa de la primera hora, no a un valor absoluto.",
+      "datos_clave 3: se quitó el 'límite de uno por ciento', porque el PDF del CDC no se pudo leer para confirmarlo. Queda la idea general, que es correcta.",
+      "historia_ancla: se aclaró que es un escenario hipotético, no un hecho histórico.",
+      "Aviso de coherencia: en un búnker de 2×2 m (unos 8 m³ si el techo mide 2 m), una sola persona acumularía CO2 a niveles dañinos en unas 11 horas sin ventilación. Conviene que el visual no sugiera que el aire de 'tú' está bien sin ventilación. La voz no lo afirma, así que no la cambié.",
+      "La regla siete-diez parte de que las 11 horas se cuentan desde la detonación. El guion no lo aclara, pero la escena 2 dice 'sellaste hace once horas'. No lo toqué porque es un supuesto de la ficción."
+     ],
+     "afirmaciones": [
+      {
+       "texto": "Regla siete-diez: cada ×7 en el tiempo, la radiación baja a una décima parte (aproximación).",
+       "veredicto": "cierta",
+       "fuente": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html"
+      },
+      {
+       "texto": "A las 7 h queda ~10 % y a las 49 h ~1 % de la tasa de la primera hora.",
+       "veredicto": "cierta",
+       "fuente": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html"
+      },
+      {
+       "texto": "Una persona respira ~0,5 m³ de aire por hora y exhala ~4 % de CO2.",
+       "veredicto": "cierta",
+       "fuente": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd207_e.html"
+      },
+      {
+       "texto": "En un cuarto sellado de 30 m³ con cinco personas, el CO2 llega al límite (0,5 %) en una hora y media.",
+       "veredicto": "cierta",
+       "fuente": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd207_e.html"
+      },
+      {
+       "texto": "En el texto original, el CO2 'llena' el cuarto en hora y media.",
+       "veredicto": "exagerada",
+       "fuente": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd207_e.html"
+      },
+      {
+       "texto": "En refugios sellados el límite suele ser el CO2 y no el oxígeno.",
+       "veredicto": "cierta",
+       "fuente": "Física básica de la respiración; el PDF del CDC no se pudo leer de forma automática."
+      },
+      {
+       "texto": "El CO2 supera un límite del 1 % aunque el oxígeno aún sea aceptable.",
+       "veredicto": "sin confirmar",
+       "fuente": "https://stacks.cdc.gov/view/cdc/140538/cdc_140538_DS1.pdf (PDF ilegible)"
+      }
+     ],
+     "confianza": "media"
+    }
+   },
+   "codigo2": "// «11 horas en un búnker: ¿abres o esperas?» — MODO CINE 3D\n// Tres mundos armados una sola vez: el búnker (casi todo el video), el cuarto de comparación (laboratorio frío)\n// y la superficie con ceniza. La trampilla que golpean aparece al inicio, a la mitad y al final.\nimport { armar, tramo, salida } from './engine.js';\nimport { escena, modelo, bombilla, linea3d, particulas, personaje2d, camara, viaje, orbitar,\n  temblor, pintar3d, cifra, THREE } from './cine.js';\n\nconst mat = (c, x = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, ...x });\nconst malla = (geo, c, x) => { const m = new THREE.Mesh(geo, mat(c, x)); m.castShadow = m.receiveShadow = true; return m; };\nconst caja = (w, h, d, c, x, y, z, e) => { const m = malla(new THREE.BoxGeometry(w, h, d), c, e); m.position.set(x, y, z); return m; };\nconst golpes = (tl, arr = []) => arr.reduce((s, a) => s + (tl > a ? Math.exp(-(tl - a) * 8) : 0), 0);\nconst V = new THREE.Vector3();\nconst dist = (cam, x, y, z) => cam.position.distanceTo(V.set(x, y, z));\n\n// Medidor de aguja (verde, amarillo y rojo); .valor(0..1) mueve la aguja\nfunction medidor(r) {\n  const g = new THREE.Group();\n  const aro = malla(new THREE.CylinderGeometry(r * 1.12, r * 1.12, r * 0.25, 40), '#8C93A6', { metalness: 0.6, roughness: 0.4 });\n  aro.rotation.x = Math.PI / 2; g.add(aro);\n  const cara = malla(new THREE.CircleGeometry(r, 40), '#F4F1EA'); cara.position.z = r * 0.13; g.add(cara);\n  for (const [a, b, c] of [[0, 0.55, '#3BB28F'], [0.55, 0.8, '#FFFF3F'], [0.8, 1, '#E86F3A']]) {\n    const z = malla(new THREE.RingGeometry(r * 0.7, r * 0.92, 24, 1, Math.PI / 2 + 2.2 - b * 4.4, (b - a) * 4.4), c, { emissive: c, emissiveIntensity: 0.25 });\n    z.position.z = r * 0.135; g.add(z);\n  }\n  const piv = new THREE.Group(); piv.position.z = r * 0.15; g.add(piv);\n  const aguja = malla(new THREE.BoxGeometry(r * 0.06, r * 0.85, 0.004), '#1B1B1F');\n  aguja.geometry.translate(0, r * 0.4, 0); piv.add(aguja);\n  piv.add(malla(new THREE.CircleGeometry(r * 0.1, 16), '#1B1B1F'));\n  g.valor = v => { piv.rotation.z = 2.2 - 4.4 * Math.min(1, Math.max(0, v)); };\n  return g;\n}\n\n// ---------- mundo 1: el búnker de concreto (2 x 2 m a escala de la página) ----------\nconst bunker = escena({ cielo: { arriba: '#2a2a33', medio: '#1f1f27', horizonte: '#15151b' }, niebla: 0.02, suelo: '#3e3c39', sombras: true });\nconst conc = '#6b6863';\nbunker.add(caja(1.24, 0.84, 0.04, conc, 0, 0.42, -0.62), caja(0.04, 0.84, 1.24, conc, -0.62, 0.42, 0),\n  caja(0.04, 0.84, 1.24, conc, 0.62, 0.42, 0), caja(1.24, 0.04, 1.24, '#5e5b57', 0, 0.82, 0));\nfor (let i = 0; i < 3; i++) bunker.add(caja(1.2, 0.006, 0.006, '#4f4c48', 0, 0.2 + i * 0.25, -0.598));\nconst tubo = malla(new THREE.CylinderGeometry(0.018, 0.018, 1.2, 12), '#8C93A6', { metalness: 0.7, roughness: 0.4 });\ntubo.rotation.x = Math.PI / 2; tubo.position.set(0.5, 0.76, 0); bunker.add(tubo);\n// catre\nbunker.add(caja(0.28, 0.04, 0.75, '#4d5a4a', -0.42, 0.07, 0.05), caja(0.26, 0.04, 0.72, '#7b8a6a', -0.42, 0.11, 0.05),\n  caja(0.2, 0.04, 0.1, '#D9D8C7', -0.42, 0.15, -0.25));\nfor (const [x, z] of [[-0.54, -0.3], [-0.3, -0.3], [-0.54, 0.4], [-0.3, 0.4]]) bunker.add(caja(0.02, 0.06, 0.02, '#333', x, 0.03, z));\n// repisa con latas y agua\nbunker.add(caja(0.3, 0.015, 0.08, '#5A4F32', 0.25, 0.3, -0.56));\nfor (let i = 0; i < 4; i++) {\n  const lata = malla(new THREE.CylinderGeometry(0.018, 0.018, 0.05, 12), i % 2 ? '#3F94FF' : '#C9C38A', { metalness: 0.4 });\n  lata.position.set(0.14 + i * 0.07, 0.333, -0.56); bunker.add(lata);\n}\n// trampilla con rueda (el objeto que se repite)\nconst puerta = new THREE.Group(); bunker.add(puerta);\npuerta.add(malla(new THREE.CylinderGeometry(0.15, 0.15, 0.03, 40), '#5d6670', { metalness: 0.7, roughness: 0.35 }));\nfor (let i = 0; i < 10; i++) {\n  const b = malla(new THREE.SphereGeometry(0.008, 8, 8), '#8C93A6', { metalness: 0.8 });\n  b.position.set(Math.cos(i * 0.628) * 0.13, -0.016, Math.sin(i * 0.628) * 0.13); puerta.add(b);\n}\nconst rueda = new THREE.Group(); rueda.position.y = -0.05; puerta.add(rueda);\nconst toro = malla(new THREE.TorusGeometry(0.07, 0.009, 10, 32), '#C86D2E', { metalness: 0.4, roughness: 0.5 });\ntoro.rotation.x = Math.PI / 2; rueda.add(toro);\nrueda.add(caja(0.14, 0.008, 0.01, '#C86D2E', 0, 0, 0), caja(0.01, 0.008, 0.14, '#C86D2E', 0, 0, 0));\nconst eje = malla(new THREE.CylinderGeometry(0.008, 0.008, 0.05, 8), '#8C93A6'); eje.position.y = 0.025; rueda.add(eje);\nconst junta = bunker.add(linea3d(Array.from({ length: 41 }, (_, i) => [0.15 + Math.cos(i * 0.157) * 0.162, 0.766, -0.1 + Math.sin(i * 0.157) * 0.162]), { color: '#3F94FF', grosor: 0.006 }));\n// lámpara colgante que se balancea, luz roja de alerta, luz fría y la luz de afuera\nconst lampara = new THREE.Group(); lampara.position.set(-0.1, 0.8, 0.12); bunker.add(lampara);\nconst cordon = malla(new THREE.CylinderGeometry(0.003, 0.003, 0.18, 6), '#1B1B1F'); cordon.position.y = -0.09; lampara.add(cordon);\nconst pantalla = malla(new THREE.ConeGeometry(0.05, 0.04, 20, 1, true), '#3a3a3a', { side: THREE.DoubleSide }); pantalla.position.y = -0.19; lampara.add(pantalla);\nconst foco = bombilla('#FFE27A', 0.022, { luz: true, fuerza: 2.4 }); foco.position.y = -0.205; lampara.add(foco);\nconst rojo = bunker.add(bombilla('#FF5C2A', 0.02, { luz: true, fuerza: 2.2 })); rojo.position.set(0.42, 0.72, -0.57);\nbunker.add(caja(0.06, 0.04, 0.03, '#2b2b2b', 0.42, 0.75, -0.585));\nconst frio = bunker.add(bombilla('#3F94FF', 0.008, { luz: true, fuerza: 1.6 })); frio.position.set(0.55, 0.78, 0.55);\nconst sol = bunker.add(bombilla('#FFFEC8', 0.012, { luz: true, fuerza: 3 })); sol.position.set(0.15, 0.7, -0.1);\nconst rayo = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.32, 0.76, 24, 1, true),\n  new THREE.MeshBasicMaterial({ color: '#FFFDA8', transparent: true, opacity: 0.25, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));\nrayo.position.set(0.15, 0.39, -0.1); bunker.add(rayo);\n// medidor de gas (pared derecha), barra de aire azul, reloj de pared\nconst gas = medidor(0.08); gas.position.set(0.585, 0.45, -0.25); gas.rotation.y = -Math.PI / 2; bunker.add(gas);\nconst tanque = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.42, 20), mat('#CFDEFF', { transparent: true, opacity: 0.18 }));\ntanque.position.set(0.47, 0.21, 0.28); bunker.add(tanque);\nconst aire = malla(new THREE.CylinderGeometry(0.038, 0.038, 0.4, 20), '#3F94FF', { emissive: '#3F94FF', emissiveIntensity: 1.2 });\naire.geometry.translate(0, 0.2, 0); aire.position.set(0.47, 0.01, 0.28); bunker.add(aire);\nconst reloj = new THREE.Group(); reloj.position.set(-0.3, 0.33, -0.596); bunker.add(reloj);\nreloj.add(malla(new THREE.CircleGeometry(0.07, 32), '#F4F1EA'), malla(new THREE.TorusGeometry(0.07, 0.007, 8, 32), '#1E2029'));\nconst manecilla = (l, w) => { const p = new THREE.Group(); p.position.z = 0.004; const m = malla(new THREE.BoxGeometry(w, l, 0.003), '#1B1B1F'); m.geometry.translate(0, l / 2, 0); p.add(m); reloj.add(p); return p; };\nconst minutero = manecilla(0.06, 0.006), horario = manecilla(0.04, 0.01);\n// línea de tiempo con tiza: 1 h, 7 h, 49 h (escala por potencias de 7) y la curva de la radiación\nconst X = u => -0.4 + 0.4 * u;\nconst ptsCurva = Array.from({ length: 32 }, (_, i) => { const u = (i / 31) * 2.1; return [X(u), 0.58 + 0.17 * Math.pow(10, -u), -0.578]; });\nconst curva = bunker.add(linea3d(ptsCurva, { color: '#F4F1EA', grosor: 0.006 }));\nconst ejeT = bunker.add(linea3d([[-0.46, 0.56, -0.578], [0.46, 0.56, -0.578]], { color: '#D8D7C6', grosor: 0.005 }));\nconst marcas = [0, 1, 2].map(u => { const b = bunker.add(bombilla('#FFFF3F', 0.015, { fuerza: 2.4 })); b.position.set(X(u), 0.56, -0.574); return b; });\nconst flechas = [0, 1, 2].map(u => bunker.add(linea3d([[X(u) + 0.03, 0.75 - u * 0.06, -0.578], [X(u) + 0.03, 0.62 - u * 0.03, -0.578]], { color: '#FFFF3F', grosor: 0.005 })));\nconst m11 = bunker.add(bombilla('#FFAF1A', 0.02, { fuerza: 3 })); m11.position.set(X(Math.log(11) / Math.log(7)), 0.56, -0.572);\n// contador de radiación amarillo\nconst contador = new THREE.Group(); bunker.add(contador);\ncontador.add(caja(0.06, 0.1, 0.03, '#FFFF3F', 0, 0, 0), caja(0.045, 0.03, 0.004, '#7CFFB9', 0, 0.025, 0.016, { emissive: '#7CFFB9', emissiveIntensity: 1.4 }),\n  caja(0.012, 0.012, 0.006, '#1B1B1F', 0, -0.025, 0.016));\nconst antena = malla(new THREE.CylinderGeometry(0.004, 0.004, 0.06, 6), '#1B1B1F'); antena.position.set(0.022, 0.08, 0); contador.add(antena);\n// mano (para sellar la junta y dibujar con tiza), gota de sudor, nube de lo que exhalas, polvo y burbujas de oxígeno\nconst mano = new THREE.Group(); bunker.add(mano);\nmano.add(malla(new THREE.SphereGeometry(0.025, 14, 14), '#E0C184'));\nconst manga = malla(new THREE.CylinderGeometry(0.022, 0.026, 0.12, 12), '#FFAF1A'); manga.position.set(0, -0.07, 0.03); manga.rotation.x = 0.4; mano.add(manga);\nconst gota = bunker.add(malla(new THREE.SphereGeometry(0.007, 10, 10), '#BFD9FF', { emissive: '#BFD9FF', emissiveIntensity: 0.6, roughness: 0.1 }));\nconst humo = bunker.add(new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), mat('#8C93A6', { transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide })));\nhumo.position.set(0, 0.28, 0.02);\nconst polvo = bunker.add(particulas({ tipo: 'polvo', n: 220, area: [0.4, 0.75, 0.4], centro: [0.15, 0.4, -0.1] }));\nconst burbujas = bunker.add(particulas({ tipo: 'burbujas', n: 70, area: [1.1, 0.7, 1.1], centro: [0, 0.38, 0] }));\nconst tu = bunker.add(personaje2d({ pelo: 'corto', colorPelo: '#2B1B12', piel: '#E0C184', ropa: '#FFAF1A', pantalon: '#2C3066' }, { alto: 0.5 }));\n\n// Pone TODO el búnker en su estado para la toma; se llama después de mover la cámara\nfunction B(cam, t, tl, o = {}) {\n  const k = golpes(tl, o.golpes) * (o.fuerza ?? 1);\n  puerta.position.set(0.15, 0.785 - 0.02 * k, -0.1);\n  puerta.rotation.set(0, 0, 0.06 * k * Math.sin(tl * 80));\n  rueda.rotation.y = o.rueda || 0;\n  junta.progreso(o.junta ?? 1);\n  lampara.rotation.z = (o.vaiven ?? 0.04) * Math.sin(tl * 2.3) + 0.25 * k * Math.sin(tl * 11);\n  const parp = o.parpadeo && Math.sin(tl * 21) + Math.sin(tl * 34 + 1) < -0.6;\n  foco.visible = !parp;\n  rojo.visible = !!o.rojo && Math.sin(tl * 7) > -0.25;\n  frio.visible = !!o.frio;\n  sol.visible = rayo.visible = (o.rayo || 0) > 0.01;\n  rayo.material.opacity = 0.3 * (o.rayo || 0);\n  polvo.visible = k > 0.08 || !!o.polvo; polvo.mover(t);\n  humo.visible = (o.humo || 0) > 0.01; humo.scale.setScalar(Math.max(0.01, o.humo || 0));\n  burbujas.visible = !!o.burbujas; burbujas.mover(t * 0.6);\n  aire.scale.y = o.aire ?? 0.8;\n  gas.valor(o.gas ?? 0.18);\n  curva.progreso(o.curva ?? 1); ejeT.progreso(o.curva === undefined ? 1 : Math.min(1, o.curva * 2));\n  marcas.forEach((m, i) => { const a = Math.min(1, Math.max(0, (o.marcas ?? 3) - i)); m.visible = a > 0; m.scale.setScalar(0.3 + 0.7 * a + 0.3 * Math.max(0, 1 - ((o.marcas ?? 3) - i)) * a); flechas[i].progreso(a); });\n  m11.visible = !!o.m11; m11.scale.setScalar(1 + 0.35 * Math.sin(tl * 6));\n  tu.visible = !o.sinTu;\n  tu.position.set(...(o.pos || [0, 0, 0]));\n  tu.pose({ expresion: o.cara || 'serio', pose: o.pose || 'parado', habla: !!o.habla, mira: o.mira ?? 0 }, tl);\n  contador.visible = !!o.contador;\n  if (o.contador === 'catre') { contador.position.set(-0.38, 0.18, 0.2); contador.rotation.set(-1.2, 0, 0.3); }\n  else { contador.position.set(tu.position.x + 0.1, 0.26 + 0.005 * Math.sin(tl * 3), tu.position.z + 0.08); contador.rotation.set(0, -0.2, 0); }\n  mano.visible = !!o.mano; if (o.mano) mano.position.set(...o.mano);\n  gota.visible = !!o.sudor && !o.sinTu;\n  gota.position.set(tu.position.x + 0.065, 0.47 - ((tl * 0.05) % 0.07), tu.position.z + 0.03);\n  if (k > 0.02) temblor(cam, t, 0.014 * k);\n  return k;\n}\n\n// ---------- mundo 2: el cuarto transparente de 30 m³ (laboratorio frío) ----------\nconst lab = escena({ cielo: { arriba: '#1D233A', medio: '#161B2E', horizonte: '#0e1620' }, niebla: 0.03, suelo: '#1A1D30' });\nlab.add(new THREE.GridHelper(10, 40, '#3F94FF', '#242E4D'));\nconst vidrio = (w, h, d, x) => {\n  const geo = new THREE.BoxGeometry(w, h, d);\n  const m = new THREE.Mesh(geo, mat('#9FC2FF', { transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide }));\n  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: '#3F94FF' })));\n  m.position.set(x, h / 2, 0); lab.add(m); return m;\n};\nvidrio(1.6, 0.75, 1.0, 0); vidrio(0.7, 0.7, 0.7, -1.75);\nconst gasLab = lab.add(new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.73, 0.96), mat('#8C93A6', { transparent: true, opacity: 0.35, depthWrite: false })));\ngasLab.geometry.translate(0, 0.365, 0);\nconst siluetas = [0, 1, 2, 3, 4].map(i => lab.add(personaje2d({ pelo: ['corto', 'largo', 'calvo', 'rizado', 'cola'][i], colorPelo: '#5b616e',\n  piel: '#a7adba', ropa: '#6f7686', pantalon: '#4a5060' }, { alto: 0.42 })));\nconst medLab = medidor(0.22); medLab.position.set(1.15, 0.45, 0.2); lab.add(medLab);\nconst medTu = medidor(0.1); medTu.position.set(-1.25, 0.42, 0.25); lab.add(medTu);\nconst tuB = lab.add(personaje2d({ pelo: 'corto', colorPelo: '#2B1B12', piel: '#E0C184', ropa: '#FFAF1A', pantalon: '#2C3066' }, { alto: 0.42 }));\nconst luzLab = lab.add(bombilla('#BFD7FF', 0.03, { luz: true, fuerza: 2.2 })); luzLab.position.set(0, 1.2, 0.6);\nconst rojoLab = lab.add(bombilla('#FF6030', 0.03, { luz: true, fuerza: 2.6 })); rojoLab.position.set(1.15, 0.85, 0.2);\nfunction L(cam, tl, o) {\n  gasLab.scale.y = Math.max(0.01, o.gas * 0.9);\n  medLab.valor(o.gas); medTu.valor(0.05 + o.gas * 0.12);\n  rojoLab.visible = o.gas > 0.78 && Math.sin(tl * 8) > -0.3;\n  siluetas.forEach((s, i) => {\n    s.position.set(-0.56 + i * 0.28, 0, -0.12 + (i % 2) * 0.22);\n    s.pose({ expresion: o.gas > 0.7 ? 'asustado' : o.gas > 0.4 ? 'serio' : 'aburrido', pose: o.gas > 0.7 && i === 2 ? 'senala' : 'parado', mira: (i - 2) * 0.3 }, tl + i * 0.3);\n  });\n  tuB.position.set(-1.75, 0, 0); tuB.pose({ expresion: 'pensativo', pose: 'brazos_cruzados', mira: 0.5 }, tl);\n}\n\n// ---------- mundo 3: la superficie, calle vacía con ceniza ----------\nconst sup = escena({ cielo: { arriba: '#555a55', medio: '#454a45', horizonte: '#2c302d' }, niebla: 0.045, suelo: '#3a3d3a' });\nconst tipos = ['building-small-a', 'building-small-b', 'building-small-c', 'building-small-d', 'building-garage', 'grass-trees-tall'];\nfor (let i = -10; i <= 5; i++) {\n  const r = await modelo(i % 2 ? 'ciudad-basica/road-straight-lightposts' : 'ciudad-basica/road-straight', { color: '#7a7f78' });\n  r.position.set(0, 0, i); sup.add(r);\n  for (const lado of [-1, 1]) {\n    const acera = await modelo('ciudad-basica/pavement', { color: '#7a7f78' }); acera.position.set(lado, 0, i);\n    const ed = await modelo('ciudad-basica/' + tipos[(((i * 7 + lado * 3) % 6) + 6) % 6], { color: '#8a9088' });\n    ed.position.set(lado * 2, 0, i); ed.rotation.y = lado > 0 ? -Math.PI / 2 : Math.PI / 2;\n    sup.add(acera, ed);\n  }\n}\nconst camionetaVacia = sup.add(await modelo('carreras/vehicle-truck-yellow', { largo: 0.6, color: '#6b6f68' }));\ncamionetaVacia.position.set(-0.2, 0, -1.6); camionetaVacia.rotation.y = 0.3;\nconst ceniza = sup.add(particulas({ tipo: 'nieve', n: 900, area: [4, 2.4, 10], centro: [0, 1.1, -2] }));\nconst brasas = Array.from({ length: 16 }, (_, i) => {\n  const b = sup.add(bombilla('#92FF5A', 0.014, { fuerza: 2.2 }));\n  b.base = [((i * 37) % 17) / 17 * 1.0 - 0.5, 0.12 + ((i * 53) % 13) / 13 * 0.5, -0.3 - ((i * 29) % 11) / 11 * 1.0];\n  return b;\n});\nfunction C(t, p, apagar) {\n  ceniza.mover(t);\n  brasas.forEach((b, i) => {\n    const [x, y, z] = b.base;\n    b.position.set(x + 0.03 * Math.sin(t + i), y - ((t * 0.04 + i * 0.05) % 0.12), z);\n    const s = apagar ? 1 - tramo(p, i * 0.045, i * 0.045 + 0.2) : 1;\n    b.visible = s > 0.02; b.scale.setScalar(Math.max(0.02, s));\n  });\n}\n\n// Tarjetas de la elección (ABRES / ESPERAS) arriba, sobre la cara\nfunction tarjeta(g, txt, lado, a, color) {\n  if (a <= 0) return;\n  const W = g.canvas?.width || 1080, H = g.canvas?.height || 1920, s = W / 1080, e = salida(Math.min(1, a));\n  const w = 380 * s, h = 140 * s, x = W / 2 + lado * W * 0.24 - w / 2, y = H * 0.17 + (1 - e) * 60 * s;\n  g.save(); g.globalAlpha = e;\n  g.fillStyle = color; g.strokeStyle = '#1B1B1F'; g.lineWidth = 8 * s;\n  g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, 34 * s); else g.rect(x, y, w, h); g.fill(); g.stroke();\n  g.fillStyle = '#14161D'; g.font = `900 ${74 * s}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';\n  g.fillText(txt, x + w / 2, y + h / 2 + 4 * s); g.restore();\n}\n\nconst cam = camara(38);\nconst P = (g, mundo, f, o = {}) => pintar3d(g, mundo, cam, { foco: f, desenfoque: 0.55, brillo: 1.35, ...o });\nconst contra = (g, t, tl, p, gl, fuerza) => { // contrapicado a la trampilla (inicio, mitad y final)\n  viaje(cam, [-0.06, 0.1, 0.42], [0.06, 0.1, 0.32], [0.15, 0.78, -0.1], [0.15, 0.75, -0.1], p);\n  B(cam, t, tl, { golpes: gl, fuerza, rojo: true, vaiven: 0.12, pos: [-0.2, 0, 0.05], cara: 'asustado', mira: 0.6, sudor: true, humo: 0 });\n  P(g, bunker, dist(cam, 0.15, 0.76, -0.1));\n};\n\nexport default armar({\n  frases: ['Someone is pounding on your hatch. You\\'ve been sealed in for eleven hours. Do you open it?', 'You sealed everything eleven hours ago. One lamp, one door, and only the air that\\'s already inside.', 'But here\\'s the catch. The first thing you run out of isn\\'t oxygen. It\\'s air you\\'ve already breathed.', 'The air you breathe out carries about four percent carbon dioxide. Five people in a sealed room of about one thousand cubic feet hit their limit in an hour and a half.', 'You\\'re alone, so your clock ticks slower. But it\\'s still ticking. And up above, they pound again.', 'Open up, or wait?', 'Outside, radioactive dust is falling. But that dust fades on its own over time.', 'And it follows a rough rule of thumb: the seven-ten rule. Every time you multiply the time since the blast by seven, the radiation drops tenfold.', 'At seven hours, you\\'re down to one tenth of the first-hour radiation. At forty-nine, one hundredth. You\\'re at eleven: it\\'s dropped a lot. But it\\'s not low yet.', 'And here\\'s the key: you don\\'t leave because you\\'re scared. You leave when the numbers say so.', 'So you wait. Watch the counter. Turn the crank... and someone pounds on the hatch. Would you have opened it at eleven hours?'],\n  subtitulos: { modo: 'viral', palabras: 2, resalte: '#FFAF1A' },\n  tomas: [\n    { t: 0, dibujar: (g, t, tl, p) => { // GANCHO: tu cara sudando, golpe, la luz pasa a rojo y la cámara se abre al búnker\n      viaje(cam, [0.04, 0.4, 0.42], [0.34, 0.52, 1.05], [0, 0.42, 0], [0.05, 0.48, -0.2], salida(p));\n      B(cam, t, tl, { golpes: [0.2, 1.0], parpadeo: tl > 1, rojo: tl > 1, sudor: true, cara: 'asustado', pose: tl > 1.3 ? 'senala' : 'parado', mira: 0.4 });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n      cifra(g, String(Math.min(11, 1 + Math.floor(tl * 4.5))), 'hours sealed in', tl - 0.2);\n    } },\n    { desde: 'pounding', transicion: 'corte', dibujar: (g, t, tl, p) => contra(g, t, tl, p, [0.15, 0.9, 1.7, 2.5], 1) },\n    { desde: 'sealed', transicion: 'zoom', dibujar: (g, t, tl, p) => { // tu mano sella la junta de goma\n      viaje(cam, [0.36, 0.6, 0.14], [0.27, 0.64, 0.06], [0.15, 0.77, -0.1], [0.15, 0.77, -0.12], salida(p));\n      const a = 0.6 + p * 5.2;\n      B(cam, t, tl, { junta: p, frio: true, sinTu: true, mano: [0.15 + Math.cos(a) * 0.16, 0.745, -0.1 + Math.sin(a) * 0.16] });\n      P(g, bunker, dist(cam, 0.15, 0.76, -0.1));\n    } },\n    { desde: 'One', dibujar: (g, t, tl, p) => { // la lámpara, la puerta y la barra de aire\n      viaje(cam, [0.28, 0.42, 1.0], [0.12, 0.4, 0.82], [0.12, 0.4, 0], [0.15, 0.42, 0], p);\n      B(cam, t, tl, { aire: 1 - 0.06 * p, cara: 'pensativo', mira: -0.4, vaiven: 0.07 });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n    } },\n    { desde: 'only', dibujar: (g, t, tl, p) => {\n      orbitar(cam, [0.2, 0.36, 0.08], 0.62, 0.06, 0.55 - p * 0.35);\n      B(cam, t, tl, { aire: 0.94 - 0.12 * p, cara: tl < 1 ? 'pensativo' : 'serio', mira: 0.6, parpadeo: p > 0.6 });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n    } },\n    { desde: 'But', transicion: 'latigo', dibujar: (g, t, tl, p) => { // exhalas: sale la primera nube gris\n      viaje(cam, [-0.22, 0.42, 0.46], [-0.13, 0.42, 0.42], [0, 0.42, 0], [0, 0.4, 0], salida(p));\n      B(cam, t, tl, { humo: 0.03 + 0.09 * p, burbujas: true, frio: true, cara: 'sorprendido', habla: true, mira: -0.3, aire: 0.82 });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n    } },\n    { desde: 'isn\\'t', dibujar: (g, t, tl, p) => {\n      viaje(cam, [0.05, 0.52, 1.45], [0, 0.46, 1.15], [0, 0.36, -0.1], [0, 0.36, -0.1], p);\n      B(cam, t, tl, { humo: 0.12 + 0.35 * salida(p), burbujas: true, frio: true, cara: 'sorprendido', aire: 0.8 });\n      P(g, bunker, dist(cam, 0, 0.4, 0));\n    } },\n    { desde: 'already', dibujar: (g, t, tl, p) => {\n      orbitar(cam, [0, 0.36, 0], 0.85, 0.06, -0.45 + p * 0.5);\n      B(cam, t, tl, { humo: 0.47 + 0.15 * p, burbujas: true, frio: true, cara: 'asustado', mira: 0.5, aire: 0.78 });\n      P(g, bunker, dist(cam, 0, 0.4, 0));\n    } },\n    { desde: 'air', transicion: 'corte', dibujar: (g, t, tl, p) => { // el medidor de gas: 4 % en lo que exhalas\n      viaje(cam, [0.3, 0.47, -0.12], [0.37, 0.46, -0.19], [0.585, 0.45, -0.25], [0.585, 0.45, -0.25], salida(p));\n      B(cam, t, tl, { gas: 0.4 * tramo(p, 0.1, 0.7), humo: 0.2, sinTu: true });\n      P(g, bunker, dist(cam, 0.585, 0.45, -0.25));\n      cifra(g, '4 %', 'CO₂ exhaled', tl - 0.5);\n    } },\n    { desde: 'about', dibujar: (g, t, tl, p) => {\n      viaje(cam, [-0.02, 0.46, 0.62], [0.1, 0.45, 0.5], [0.3, 0.42, -0.2], [0.35, 0.44, -0.22], p);\n      B(cam, t, tl, { gas: 0.4, humo: 0.12 + 0.05 * Math.sin(tl * 2), pos: [0.12, 0, 0.05], cara: 'serio', habla: true, mira: 0.7 });\n      P(g, bunker, dist(cam, 0.3, 0.42, -0.1));\n      cifra(g, '4 %', 'of carbon dioxide', tl - 0.2);\n    } },\n    { desde: 'Five', transicion: 'zoom', dibujar: (g, t, tl, p) => { // comparación: cinco personas, 30 m³\n      viaje(cam, [0.2, 1.3, 3.1], [0, 0.85, 2.2], [0, 0.3, 0], [0, 0.35, 0], salida(p));\n      L(cam, tl, { gas: 0.08 + 0.35 * p });\n      P(g, lab, dist(cam, 0, 0.35, 0));\n      cifra(g, '5', 'personas', tl - 0.4);\n    } },\n    { desde: 'thousand', dibujar: (g, t, tl, p) => {\n      orbitar(cam, [0, 0.35, 0], 1.7, 0.45, -0.5 + p * 0.45);\n      L(cam, tl, { gas: 0.43 + 0.32 * p });\n      P(g, lab, dist(cam, 0, 0.35, 0));\n      cifra(g, '30', 'cubic feet', tl - 0.3);\n    } },\n    { desde: 'hit', dibujar: (g, t, tl, p) => {\n      viaje(cam, [0.62, 0.52, 1.05], [0.82, 0.5, 0.82], [1.0, 0.45, 0.1], [1.15, 0.45, 0.2], salida(p));\n      L(cam, tl, { gas: 0.75 + 0.25 * tramo(p, 0, 0.7) });\n      if (p > 0.6) temblor(cam, t, 0.006);\n      P(g, lab, dist(cam, 1.15, 0.45, 0.2));\n      cifra(g, '1,5', 'hours to the limit', tl - 0.4);\n    } },\n    { desde: 'You\\'re', transicion: 'corte', dibujar: (g, t, tl, p) => { // tú solo: tu aguja sube apenas\n      viaje(cam, [0.36, 0.5, -0.15], [0.33, 0.46, -0.2], [0.585, 0.45, -0.25], [0.585, 0.45, -0.25], p);\n      B(cam, t, tl, { gas: 0.15 + 0.04 * p, sinTu: true, rojo: false, parpadeo: true });\n      P(g, bunker, dist(cam, 0.585, 0.45, -0.25));\n    } },\n    { desde: 'ticking', dibujar: (g, t, tl, p) => {\n      viaje(cam, [-0.08, 0.45, 0.72], [0.05, 0.44, 0.6], [0.2, 0.42, -0.1], [0.25, 0.42, -0.15], p);\n      B(cam, t, tl, { gas: 0.19 + 0.06 * p, parpadeo: true, rojo: p > 0.5, pos: [0.08, 0, 0.05], cara: p < 0.5 ? 'serio' : 'pensativo', mira: 0.7 });\n      P(g, bunker, dist(cam, 0.08, 0.42, 0.05));\n    } },\n    { desde: 'And', transicion: 'flash', dibujar: (g, t, tl, p) => contra(g, t, tl, p, [0.25, 0.8, 1.35], 1.5) },\n    { desde: 'Open', dibujar: (g, t, tl, p) => { // la decisión: dos tarjetas sobre tu cara\n      viaje(cam, [0.02, 0.38, 0.54], [0, 0.39, 0.44], [0, 0.39, 0], [0, 0.39, 0], p);\n      B(cam, t, tl, { rojo: true, sudor: true, cara: tl < 1 ? 'asustado' : 'pensativo', pose: 'senala', mira: Math.sin(tl * 3) * 0.6 });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n      tarjeta(g, 'OPEN UP', -1, tl * 3, '#FFAF1A');\n      tarjeta(g, 'WAIT', 1, (tl - 0.35) * 3, '#3F94FF');\n    } },\n    { desde: 'Outside', transicion: 'latigo', ficha: ['Outside', 'the surface, hour 11'], dibujar: (g, t, tl, p) => {\n      viaje(cam, [0.6, 2.3, 3.0], [0.3, 1.1, 1.4], [0, 0.2, -1], [0, 0.25, -1.4], salida(p));\n      C(t, p, false);\n      P(g, sup, dist(cam, 0, 0.3, -0.8), { desenfoque: 0.4 });\n    } },\n    { desde: 'But', dibujar: (g, t, tl, p) => { // cada partícula brilla y se apaga\n      viaje(cam, [0.15, 0.32, 0.45], [0.05, 0.3, 0.25], [0, 0.32, -0.6], [-0.05, 0.3, -0.7], p);\n      C(t, p, true);\n      P(g, sup, dist(cam, 0, 0.32, -0.6), { brillo: 1.6 });\n    } },\n    { desde: 'And', transicion: 'zoom', dibujar: (g, t, tl, p) => { // tu mano dibuja la regla con tiza\n      viaje(cam, [0.05, 0.64, -0.12], [-0.08, 0.63, -0.2], [-0.15, 0.62, -0.585], [-0.1, 0.62, -0.585], p);\n      const pr = 0.45 * p, pt = ptsCurva[Math.min(31, Math.floor(pr * 31))];\n      B(cam, t, tl, { curva: pr, marcas: 0, sinTu: true, mano: [pt[0] + 0.01, pt[1] - 0.025, -0.55] });\n      P(g, bunker, dist(cam, -0.15, 0.62, -0.585));\n      cifra(g, '7 · 10', 'the rule', tl - 0.6);\n    } },\n    { desde: 'rule', dibujar: (g, t, tl, p) => {\n      viaje(cam, [0.28, 0.5, 0.42], [0.16, 0.5, 0.3], [0, 0.55, -0.58], [0, 0.57, -0.58], p);\n      const pr = 0.45 + 0.55 * p, pt = ptsCurva[Math.min(31, Math.floor(pr * 31))];\n      B(cam, t, tl, { curva: pr, marcas: 0, pos: [-0.25, 0, -0.3], pose: 'senala', cara: 'pensativo', mira: 0.6, mano: [pt[0], pt[1] - 0.025, -0.55] });\n      P(g, bunker, dist(cam, 0, 0.56, -0.58));\n    } },\n    { desde: 'Every', dibujar: (g, t, tl, p) => { // se encienden 1 h, 7 h y 49 h\n      viaje(cam, [0, 0.6, 0.85], [0, 0.6, 0.62], [0, 0.6, -0.58], [0, 0.62, -0.58], p);\n      B(cam, t, tl, { marcas: tramo(p, 0.05, 0.9) * 3, pos: [-0.45, 0, -0.2], pose: 'senala', cara: 'sorprendido', mira: 0.8 });\n      P(g, bunker, dist(cam, 0, 0.6, -0.58));\n      cifra(g, '× 7', 'the time', tl - 0.3);\n    } },\n    { desde: 'since', dibujar: (g, t, tl, p) => {\n      viaje(cam, [-0.28, 0.6, 0.25], [0.26, 0.6, 0.22], [0, 0.63, -0.58], [0, 0.63, -0.58], p);\n      B(cam, t, tl, { marcas: 3, pos: [-0.45, 0, -0.2], pose: 'senala', cara: 'serio', mira: 0.8 });\n      P(g, bunker, dist(cam, 0, 0.62, -0.58));\n      cifra(g, '÷ 10', 'the radiation', tl - 0.3);\n    } },\n    { desde: 'tenfold', dibujar: (g, t, tl, p) => {\n      viaje(cam, [-0.22, 0.68, -0.28], [-0.12, 0.64, -0.36], [-0.25, 0.68, -0.585], [-0.05, 0.6, -0.585], salida(p));\n      B(cam, t, tl, { marcas: 3, sinTu: true });\n      P(g, bunker, dist(cam, -0.15, 0.64, -0.585));\n      cifra(g, '÷ 10', 'every × 7', tl - 0.2);\n    } },\n    { desde: 'At', transicion: 'corte', dibujar: (g, t, tl, p) => { // el contador baja de 100 a 10 a 1\n      viaje(cam, [0.18, 0.32, 0.36], [0.13, 0.3, 0.28], [0.1, 0.26, 0.08], [0.1, 0.26, 0.08], p);\n      B(cam, t, tl, { contador: 'mano', pos: [0, 0, 0], cara: 'pensativo', mira: 0.5, marcas: 3 });\n      P(g, bunker, dist(cam, 0.1, 0.26, 0.08));\n      cifra(g, p < 0.35 ? '100' : p < 0.7 ? '10' : '1', '% radiation', tl - 0.1);\n    } },\n    { desde: 'of', dibujar: (g, t, tl, p) => {\n      viaje(cam, [-0.1, 0.4, 0.5], [-0.05, 0.4, 0.44], [0, 0.4, 0], [0, 0.4, 0], p);\n      B(cam, t, tl, { contador: 'mano', cara: 'sorprendido', habla: true, mira: 0.3, marcas: 3 });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n      cifra(g, '1/10', 'at 7 hours', tl - 0.3);\n    } },\n    { desde: 'At', dibujar: (g, t, tl, p) => {\n      viaje(cam, [0.34, 0.5, 0.72], [0.22, 0.5, 0.6], [0, 0.5, -0.4], [0, 0.52, -0.45], p);\n      B(cam, t, tl, { contador: 'mano', pos: [-0.15, 0, -0.1], cara: 'feliz', mira: 0.6, marcas: 3 });\n      P(g, bunker, dist(cam, -0.15, 0.42, -0.1));\n      cifra(g, '1/100', 'at 49 hours', tl - 0.3);\n    } },\n    { desde: 'You\\'re', dibujar: (g, t, tl, p) => { // la marca de las 11 horas, entre 7 y 49\n      viaje(cam, [0.28, 0.52, 0.12], [0.22, 0.54, 0.02], [0.09, 0.56, -0.585], [0.09, 0.56, -0.585], p);\n      B(cam, t, tl, { marcas: 3, m11: true, frio: true, pos: [-0.08, 0, -0.32], pose: 'senala', cara: 'serio', mira: 0.7 });\n      P(g, bunker, dist(cam, 0.09, 0.56, -0.585));\n      cifra(g, '11', 'horas', tl - 0.4);\n    } },\n    { desde: 'But', transicion: 'latigo', dibujar: (g, t, tl, p) => {\n      viaje(cam, [-0.34, 0.48, 0.42], [-0.26, 0.48, 0.32], [0.05, 0.5, -0.4], [0.05, 0.5, -0.4], p);\n      B(cam, t, tl, { marcas: 3, m11: true, frio: true, rojo: p > 0.4, pos: [-0.08, 0, -0.32], pose: 'senala', cara: p < 0.5 ? 'serio' : 'asustado', mira: 0.7 });\n      P(g, bunker, dist(cam, -0.08, 0.42, -0.32));\n    } },\n    { desde: 'And', transicion: 'corte', dibujar: (g, t, tl, p) => { // te relajas: decides con los números\n      viaje(cam, [0.08, 0.41, 0.58], [0.03, 0.4, 0.46], [0, 0.4, 0], [0, 0.4, 0], salida(p));\n      B(cam, t, tl, { cara: tl < 0.6 ? 'serio' : 'feliz', mira: -0.2, marcas: 3, m11: true, contador: 'mano' });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n    } },\n    { desde: 'don\\'t', sello: 'TRUE', dibujar: (g, t, tl, p) => {\n      viaje(cam, [0.18, 0.42, 0.25], [0.1, 0.44, 0.16], [0, 0.55, -0.585], [0, 0.56, -0.585], p);\n      B(cam, t, tl, { contador: 'mano', pos: [0.02, 0, 0.02], sinTu: true, marcas: 3, m11: true, golpes: [1.2], fuerza: 0.4 });\n      contador.position.set(0.12, 0.38, 0.06);\n      P(g, bunker, dist(cam, 0, 0.55, -0.585), { desenfoque: 0.35 });\n    } },\n    { desde: 'numbers', dibujar: (g, t, tl, p) => {\n      orbitar(cam, [-0.1, 0.4, -0.05], 0.85, 0.08, -0.35 + p * 0.3);\n      B(cam, t, tl, { contador: 'catre', pos: [-0.05, 0, -0.05], pose: 'brazos_cruzados', cara: 'picaro', mira: -0.5, marcas: 3, m11: true, golpes: [0.5, 1.3], fuerza: 0.5 });\n      P(g, bunker, dist(cam, -0.05, 0.42, -0.05));\n    } },\n    { desde: 'So', transicion: 'zoom', dibujar: (g, t, tl, p) => { // el reloj corre de 11:00 a 49:00\n      const h = 11 + 38 * tramo(p, 0.1, 0.9);\n      viaje(cam, [-0.24, 0.35, -0.3], [-0.28, 0.34, -0.36], [-0.3, 0.33, -0.596], [-0.3, 0.33, -0.596], p);\n      minutero.rotation.z = -h * Math.PI * 2; horario.rotation.z = -h / 12 * Math.PI * 2;\n      B(cam, t, tl, { sinTu: true, marcas: 3, m11: true });\n      P(g, bunker, dist(cam, -0.3, 0.33, -0.596));\n      cifra(g, Math.round(h) + ':00', 'hours sealed in', tl - 0.2);\n    } },\n    { desde: 'Turn', dibujar: (g, t, tl, p) => { // giras la rueda y se cuela la luz\n      viaje(cam, [0.12, 0.3, 0.42], [0.07, 0.32, 0.36], [0.05, 0.52, -0.05], [0.1, 0.58, -0.08], p);\n      B(cam, t, tl, { rueda: p * 5, rayo: tramo(p, 0.55, 1), pos: [0.05, 0, 0], pose: 'senala', cara: 'feliz', mira: 0.4, contador: 'catre' });\n      P(g, bunker, dist(cam, 0.05, 0.42, 0));\n    } },\n    { desde: 'and', transicion: 'flash', dibujar: (g, t, tl, p) => contra(g, t, tl, p, [0.2, 0.75, 1.3], 1.6) },\n    { desde: 'Would', dibujar: (g, t, tl, p) => { // vuelve al primer encuadre: tu cara y la trampilla detrás\n      viaje(cam, [0.34, 0.52, 1.05], [0.04, 0.4, 0.44], [0.05, 0.48, -0.2], [0, 0.42, 0], salida(p));\n      minutero.rotation.z = 0; horario.rotation.z = -11 / 12 * Math.PI * 2;\n      B(cam, t, tl, { golpes: [0.4, 1.4], rojo: true, sudor: true, cara: tl < 1.5 ? 'asustado' : 'pensativo', mira: 0.4, marcas: 3, m11: true });\n      P(g, bunker, dist(cam, 0, 0.42, 0));\n      cifra(g, '11', 'would you open?', tl - 0.5);\n    } },\n  ],\n});\n"
+  }
+ }
+]

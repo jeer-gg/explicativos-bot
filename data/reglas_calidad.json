@@ -17,6 +17,14 @@
       "ejemplo": "solo se entiende el 50 % del guion en el audio"
     },
     {
+      "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-03T19:59:17+00:00",
+      "clave": "cambio claro elemento encuadre nueva segundos visual",
+      "ejemplo": "8.6 s sin un cambio claro de imagen desde el segundo 31.4"
+    },
+    {
       "regla": "Ninguna toma empieza ni termina en negro: siempre hay dibujo en pantalla.",
       "area": "escenas",
       "veces": 1,
@@ -231,14 +239,6 @@
       "ultima": "2026-11-23T04:55:28+00:00",
       "clave": "ellos escena fogata frase gancho inicial mostrar nombra objetos portada resumir título verse árbol",
       "ejemplo": "Fotograma 1: el gancho dice que el árbol esconde la misma idea que una fogata, pero la imagen solo muestra el árbol, sin fogata. El título «FOGATA DISFRAZADA» está encima del árbol y no es lo que dice la voz."
-    },
-    {
-      "regla": "Cada fotograma debe mostrar exactamente lo que la voz dice en ese segundo (aquí, el mito), no una escena de otro momento del guion. No deben aparecer objetos sueltos o sin sentido en primer plano.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-11-23T04:55:28+00:00",
-      "clave": "aparecer deben escena exactamente fotograma guion momento mostrar objetos plano primer segundo sentido sueltos",
-      "ejemplo": "Fotograma 2: la voz dice que muchos piensan que se calientan por tener más potencia, pero la imagen muestra una fogata con madera y el subtítulo «LA FOGATA». No hay nada de potencia ni de luces de Navidad. Dos troncos verdes flotan sueltos en primer plano."
     }
   ]
 }
