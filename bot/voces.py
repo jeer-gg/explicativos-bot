@@ -64,20 +64,23 @@ def voz_elegida() -> dict | None:
     return v if v.get("elegida") else None
 
 
-def _disenar(cfg: dict, c: dict) -> str | None:
+def _disenar(cfg: dict, c: dict) -> tuple[str, str]:
     from .voz_gemini import URL_VOCES, cuerpo_diseno
     from .gemini_claves import post, ClavesNoDisponibles
     d = cfg["produccion"].get("voz_marca", {})
     cuerpo = cuerpo_diseno(c["descripcion"], {**d, "genero": "female", "persona": c["nombre"]}, c["nombre"])
     r = post(URL_VOCES, json=cuerpo, timeout=180)
     r.raise_for_status()
-    return r.json()["id"]
+    return r.json()["id"], r._gemini_huella
 
 
-def _decir(cfg: dict, voz: dict, destino: Path) -> Path:
+def _decir(cfg: dict, voz: dict, destino: Path, propietario=None) -> Path:
     """Dice la frase de prueba con una voz concreta y la guarda como WAV."""
     from .voz_gemini import URL, _acepta_metadata
-    from .gemini_claves import post, ClavesNoDisponibles
+    from .gemini_claves import post, ClavesNoDisponibles, claves, _huella
+    solo = next((k for k in claves() if _huella(k, "voz") == propietario), None) if propietario else None
+    if propietario and solo is None:
+        raise ClavesNoDisponibles("Credencial de la muestra no disponible")
     p = cfg["produccion"]
     frase = (cfg["produccion"].get("frase_prueba_voz")
              or (FRASE_EN if config.codigo_idioma(cfg) == "en" else FRASE))
@@ -91,7 +94,7 @@ def _decir(cfg: dict, voz: dict, destino: Path) -> Path:
                 nombre = voz.get('voice') or voz['prebuiltVoiceConfig']['voiceName']
                 peticion = {'model': modelo, 'input': [{'type': 'user_input', 'content': [{'type': 'text', 'text': frase}]}],
                             'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': [{'voice': nombre}]}, 'store': False}
-                r = post('https://generativelanguage.googleapis.com/v1beta/interactions', json=peticion, timeout=300)
+                r = post('https://generativelanguage.googleapis.com/v1beta/interactions', json=peticion, timeout=300, solo=solo)
             else:
                 if voz.get('voice'):
                     continue
@@ -157,16 +160,17 @@ def ofrecer_si_toca(cfg: dict) -> bool:
         if c["tipo"] == "diseñada" and diseno_rechazado:
             continue
         try:
+            propietario = None
             if c["tipo"] == "diseñada":
-                voz_id = _disenar(cfg, c)
-                config_voz, guardar = {"voice": voz_id}, {"id": voz_id, "descripcion": c["descripcion"]}
+                voz_id, propietario = _disenar(cfg, c)
+                config_voz, guardar = {"voice": voz_id}, {"id": voz_id, "descripcion": c["descripcion"], "por_clave": {propietario: voz_id}}
             elif c["tipo"] == "gemini" or (c["tipo"] == "actual" and c.get("voz")):
                 config_voz = {"prebuiltVoiceConfig": {"voiceName": c["voz"]}}
                 guardar = {"prebuilt": c["voz"]}
             else:
                 config_voz, guardar = {"voice": c["id"]}, {"id": c["id"], "descripcion": actual.get("descripcion", "")}
             n = len(opciones) + 1
-            muestra = _decir(cfg, config_voz, carpeta / f"voz_{n}.wav")
+            muestra = _decir(cfg, config_voz, carpeta / f"voz_{n}.wav", propietario)
             telegram.audio(muestra, f"Voz {n}: {c['nombre']}")
             opciones.append({"n": n, "nombre": c["nombre"], **guardar})
         except Exception as e:  # noqa: BLE001  (una voz que falla no impide ofrecer las demás)
@@ -195,7 +199,7 @@ def elegir(canal: str, n: int) -> str:
     opcion = next((o for o in hechas.get("opciones", []) if o["n"] == n), None)
     if not opcion:
         return "Esa voz ya no está disponible"
-    guardar = {k: v for k, v in opcion.items() if k in ("id", "descripcion", "prebuilt", "nombre")}
+    guardar = {k: v for k, v in opcion.items() if k in ("id", "descripcion", "prebuilt", "nombre", "por_clave")}
     guardar["elegida"] = True
     guardar["genero"] = str(config.cargar_config(canal)["produccion"].get("voz_marca", {}).get("genero", "female"))
     _ruta_voz().write_text(json.dumps(guardar, ensure_ascii=False, indent=1), encoding="utf-8")

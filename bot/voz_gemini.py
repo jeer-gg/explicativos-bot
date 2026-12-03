@@ -14,15 +14,24 @@ import re
 import time
 import unicodedata
 import wave
+import tempfile
+import uuid
+from contextvars import ContextVar
 from pathlib import Path
 
 import requests
 
 from .voz import _ffmpeg, duracion
-from .gemini_claves import post, ClavesNoDisponibles
+from .gemini_claves import post, ClavesNoDisponibles, _huella, claves
+from . import gemini_claves as _gestor
 
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
 _WHISPER = None
+_SESION_VOZ = ContextVar("sesion_voz_gemini", default=None)
+
+
+class NarracionClaveFallida(ClavesNoDisponibles):
+    """No se puede terminar el guion con la credencial y voz actuales."""
 
 
 def _normal(s: str) -> str:
@@ -102,7 +111,7 @@ def voz_de_marca(cfg: dict) -> str | None:
         print("No se pudo diseñar la voz de marca:", type(e).__name__)
         return None
     VOZ.parent.mkdir(parents=True, exist_ok=True)
-    VOZ.write_text(json.dumps({"id": voz_id, "descripcion": descripcion, "genero": _genero(cfg)},
+    VOZ.write_text(json.dumps({"id": voz_id, "descripcion": descripcion, "genero": _genero(cfg), "por_clave": {r._gemini_huella: voz_id}},
                               ensure_ascii=False, indent=1),
                    encoding="utf-8")
     try:  # que el dueño la escuche
@@ -115,6 +124,110 @@ def voz_de_marca(cfg: dict) -> str | None:
     except Exception as e:  # noqa: BLE001
         print("No se pudo enviar la muestra de voz:", e)
     return voz_id
+
+
+def _leer_voz():
+    try:
+        return json.loads(VOZ.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _guardar_voz(datos):
+    VOZ.parent.mkdir(parents=True, exist_ok=True)
+    tmp = VOZ.with_suffix(".tmp")
+    tmp.write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(VOZ)
+
+
+def _voz_para_clave(cfg, clave):
+    """Nunca se prueba un ID personalizado cuya propiedad no se conoce."""
+    d = cfg["produccion"].get("voz_marca", {})
+    datos = _leer_voz()
+    elegida = datos.get("elegida") and _mismo_genero(datos, cfg)
+    if elegida and datos.get("prebuilt"):
+        return {"prebuiltVoiceConfig": {"voiceName": datos["prebuilt"]}}
+    if not d.get("activa"):
+        return {"prebuiltVoiceConfig": {"voiceName": voz_de_reserva(cfg)}}
+    descripcion = (datos.get("descripcion") if elegida else None) or d.get("descripcion", "").strip()
+    if not descripcion:
+        raise NarracionClaveFallida("Falta la descripción de la voz de marca")
+    h = _huella(clave, "voz")
+    # Una voz elegida o diseñada para esta misma descripción puede reutilizarse,
+    # pero nunca se hereda el ID principal sin conocer su propietario.
+    compatible = _mismo_genero(datos, cfg) and (elegida or datos.get("descripcion") == descripcion)
+    mapa = datos.get("por_clave", {}) if compatible else {}
+    if mapa.get(h):
+        return {"voice": mapa[h]}
+    peticion = cuerpo_diseno(descripcion, d, d.get("nombre", "Voz del canal"))
+    try:
+        r = post(URL_VOCES, json=peticion, timeout=180, solo=clave)
+        if r.status_code not in (200, 201):
+            raise NarracionClaveFallida(f"Diseño de voz rechazado (HTTP {r.status_code})")
+        voz = r.json()["id"]
+        if not isinstance(voz, str) or not voz.strip():
+            raise ValueError()
+    except (ClavesNoDisponibles, requests.RequestException, ValueError, KeyError, TypeError):
+        raise NarracionClaveFallida("No se pudo diseñar una voz para esta clave") from None
+    if not compatible:
+        datos = {"id": voz, "descripcion": descripcion, "genero": _genero(cfg)}
+    datos.setdefault("id", voz)
+    datos.setdefault("descripcion", descripcion)
+    datos.setdefault("genero", _genero(cfg))
+    datos["por_clave"] = {**mapa, h: voz}
+    _guardar_voz(datos)
+    return {"voice": voz}
+
+
+def _olvidar_voz_invalida(clave, voz, url, modelo):
+    ambito = url + "#" + modelo if url.endswith("/interactions") else url
+    bloqueo = _gestor._bloqueadas.get((clave, ambito))
+    if not bloqueo or bloqueo[1] != "voz no disponible en este proyecto":
+        return
+    datos = _leer_voz()
+    h = _huella(clave, "voz")
+    if datos.get("por_clave", {}).get(h) == voz.get("voice"):
+        datos["por_clave"].pop(h, None)
+        _guardar_voz(datos)
+
+
+def _gestionar_voz(cfg, original):
+    """Vincula cada ID a la credencial que puede usarlo; migra IDs antiguos sin borrarlos."""
+    from copy import deepcopy
+    d = cfg["produccion"].get("voz_marca", {})
+    def poner(cuerpo, voz):
+        nuevo = deepcopy(cuerpo)
+        nuevo["generation_config"]["speech_config"][0]["voice"] = voz
+        return nuevo
+    def preparar(clave, cuerpo):
+        datos = _leer_voz()
+        propia = datos.get("por_clave", {}).get(_huella(clave, "voz"))
+        if propia:
+            return poner(cuerpo, propia)
+        # Incluso en llamadas aisladas, no enviar un ID de otro proyecto.
+        nuevo = reparar(clave, cuerpo)
+        if nuevo is None:
+            raise ClavesNoDisponibles("Falta la descripción de la voz")
+        return nuevo
+    def reparar(clave, cuerpo):
+        datos = _leer_voz()
+        descripcion = datos.get("descripcion") or d.get("descripcion", "")
+        if not descripcion:
+            return None
+        peticion = cuerpo_diseno(descripcion, d, d.get("nombre", "Voz del canal"))
+        r = post(URL_VOCES, json=peticion, timeout=180, solo=clave)
+        if r.status_code != 200 and r.status_code != 201:
+            raise ClavesNoDisponibles("Diseño de voz rechazado")
+        try:
+            voz = r.json()["id"]
+            if not isinstance(voz, str) or not voz:
+                raise ValueError()
+        except (ValueError, KeyError, TypeError):
+            raise ClavesNoDisponibles("Diseño sin identificador válido") from None
+        datos.setdefault("por_clave", {})[_huella(clave, "voz")] = voz
+        _guardar_voz(datos)
+        return poner(cuerpo, voz)
+    return preparar, reparar
 
 
 def _sin_etiquetas(texto: str) -> str:
@@ -151,13 +264,17 @@ def sintetizar(texto: str, cfg: dict, destino: Path, partes: list | None = None)
     # Solo el texto que se lee. El tono ya viene en la voz de marca (diseñada con ese estilo):
     # mandar instrucciones junto al texto hacía que a veces se leyeran en voz alta al principio.
     indicacion = p.get("estilo_voz_gemini", "").strip() if p.get("notas_de_voz") else ""
-    voz_id = voz_de_marca(cfg)
-    elegida = json.loads(VOZ.read_text(encoding="utf-8")) if VOZ.exists() else {}
-    if elegida.get("elegida") and elegida.get("prebuilt") and _mismo_genero(elegida, cfg):  # la eligió el dueño
-        voz = {"prebuiltVoiceConfig": {"voiceName": elegida["prebuilt"]}}
+    sesion = _SESION_VOZ.get()
+    if sesion is not None:
+        clave, voz, lote = sesion
     else:
-        voz = ({"voice": voz_id} if voz_id
-               else {"prebuiltVoiceConfig": {"voiceName": voz_de_reserva(cfg)}})
+        voz_id = voz_de_marca(cfg)
+        elegida = json.loads(VOZ.read_text(encoding="utf-8")) if VOZ.exists() else {}
+        if elegida.get("elegida") and elegida.get("prebuilt") and _mismo_genero(elegida, cfg):  # la eligió el dueño
+            voz = {"prebuiltVoiceConfig": {"voiceName": elegida["prebuilt"]}}
+        else:
+            voz = ({"voice": voz_id} if voz_id
+                   else {"prebuiltVoiceConfig": {"voiceName": voz_de_reserva(cfg)}})
     # Formato recomendado para Gemini TTS: notas de dirección + transcripción. Solo se lee la
     # transcripción (antes, al ir todo junto, a veces leía las instrucciones en voz alta).
     prompt = (f"### NOTAS DEL DIRECTOR (no se leen en voz alta)\n{indicacion}\n\n"
@@ -170,10 +287,11 @@ def sintetizar(texto: str, cfg: dict, destino: Path, partes: list | None = None)
             "speechConfig": {"voiceConfig": voz},
         },
     }
-    # Caché por petición exacta e intento: conserva audio incluso si cambia el runner.
-    # No guarda claves ni respuestas de error. Se limita a siete días.
+    # Caché por petición exacta e intento. Las narraciones completas utilizan
+    # caché temporal aislada; las llamadas sueltas conservan la caché de siete días.
     from . import config
-    cache = config.DATOS / "cache_voz"
+    cache = (destino.parent / ".cache_gemini" if sesion is not None
+             else config.DATOS / "cache_voz")
     cache.mkdir(parents=True, exist_ok=True)
     for viejo in cache.glob("*.wav"):
         if time.time() - viejo.stat().st_mtime > 7 * 86400:
@@ -202,7 +320,8 @@ def sintetizar(texto: str, cfg: dict, destino: Path, partes: list | None = None)
                 continue  # no enviar un identificador personalizado a modelos antiguos
             peticion = {**cuerpo, "contents": [{"parts": [{"text": _sin_etiquetas(prompt) if partes else prompt}]}]}
             url = URL.format(modelo=modelo)
-        huella = hashlib.sha256(json.dumps([modelo, peticion, destino.name], sort_keys=True,
+        huella = hashlib.sha256(json.dumps([modelo, peticion, destino.name,
+                                            [_huella(clave, "voz"), lote] if sesion else None], sort_keys=True,
                                            ensure_ascii=False).encode()).hexdigest()
         guardado = cache / (huella + ".wav")
         def valido(ruta):
@@ -219,8 +338,21 @@ def sintetizar(texto: str, cfg: dict, destino: Path, partes: list | None = None)
                 return destino
             guardado.unlink(missing_ok=True)
         try:
-            r = post(url, json=peticion, timeout=300)
+            if sesion is not None:
+                # Una sola credencial y un solo ID de voz durante todo el guion.
+                r = post(url, json=peticion, timeout=300, solo=clave)
+            elif moderno and voz.get("voice"):
+                preparar, reparar = _gestionar_voz(cfg, voz["voice"])
+                r = post(url, json=peticion, timeout=300, preparar=preparar, reparar=reparar)
+                if r.status_code == 200:
+                    datos = _leer_voz()
+                    datos.setdefault("por_clave", {})[r._gemini_huella] = r._gemini_cuerpo["generation_config"]["speech_config"][0]["voice"]
+                    _guardar_voz(datos)
+            else:
+                r = post(url, json=peticion, timeout=300)
         except (ClavesNoDisponibles, requests.RequestException):
+            if sesion is not None:
+                _olvidar_voz_invalida(clave, voz, url, modelo)
             errores.append(f"{modelo}: no disponible; ver diagnóstico en Actions o Telegram")
             continue
         if r.status_code != 200:
@@ -259,7 +391,10 @@ def sintetizar(texto: str, cfg: dict, destino: Path, partes: list | None = None)
         print(f"Voz generada con {modelo}")
         return destino
 
-    raise RuntimeError("; ".join(errores)[-800:])
+    error = "; ".join(errores)[-800:] or "No hay un modelo compatible con la voz"
+    if sesion is not None:
+        raise NarracionClaveFallida(error)
+    raise RuntimeError(error)
 
 
 def escuchar_palabras(ruta: Path, cfg: dict, pista: str) -> list:
@@ -738,13 +873,56 @@ def _armar_tiempos(textos, tokens, escena_de, tiempos, limpio, cfg, publico, nom
 
 
 def narrar_guion_gemini(guion: dict, cfg: dict, carpeta_trabajo: Path, publico: Path) -> dict:
+    """Unidad de rotación: el guion completo, nunca un fragmento de audio.
+
+    Se conserva el texto y el trabajo de Claude. Cada intento usa exclusivamente
+    una clave y su propia voz. Una nueva clave comienza desde la escena 1, incluso
+    si falló la variante B; nada parcial se publica ni se mezcla con otro intento.
+    """
     textos = [e["voz"] for e in guion["escenas"]]
-    # La emoción de cada escena (la pone el guionista): sorpresa, suspenso, complicidad...
     tonos = [str(e.get("tono_voz") or "") for e in guion["escenas"]]
-    resultado = {"A": narrar_variante(textos, cfg, carpeta_trabajo / "voz", publico, "A", tonos)}
-    if cfg["produccion"].get("ab_gancho") and guion.get("gancho_b", {}).get("voz"):
-        resultado["B"] = narrar_variante([guion["gancho_b"]["voz"]] + textos[1:], cfg,
-                                         carpeta_trabajo / "voz", publico, "B",
-                                         [str(guion["gancho_b"].get("tono_voz") or "")] + tonos[1:])
-    (carpeta_trabajo / "tiempos.json").write_text(json.dumps(resultado, ensure_ascii=False, indent=1))
-    return resultado
+    lista = claves()
+    if not lista:
+        raise NarracionClaveFallida("Falta el secreto GEMINI_API_KEY")
+    carpeta_trabajo.mkdir(parents=True, exist_ok=True)
+    publico.mkdir(parents=True, exist_ok=True)
+    modelos = cfg["produccion"].get("modelos_voz_gemini", ["gemini-3.8-flash-tts"])
+    for numero, clave in enumerate(lista, 1):
+        # No gastar diseño en un proyecto cuyos modelos ya están bloqueados.
+        ambitos = [("https://generativelanguage.googleapis.com/v1beta/interactions#" + m)
+                   if _acepta_metadata(m) else URL.format(modelo=m) for m in modelos]
+        for ambito in ambitos:
+            _gestor._restaurar([clave], ambito)
+        if ambitos and all(_gestor._bloqueadas.get((clave, a), (0, ""))[0] > time.monotonic()
+                           for a in ambitos):
+            print(f"Gemini: clave {numero} en espera para todos los modelos de voz", flush=True)
+            continue
+        try:
+            voz = _voz_para_clave(cfg, clave)
+            # Nueva caché por intento: no se recupera ningún fragmento de otra clave
+            # ni de otro intento abandonado. El identificador de voz sí se conserva.
+            token = _SESION_VOZ.set((clave, voz, uuid.uuid4().hex))
+            try:
+                with tempfile.TemporaryDirectory(prefix="intento_voz_", dir=carpeta_trabajo) as tmp:
+                    raiz = Path(tmp)
+                    etapa = raiz / "publico"
+                    etapa.mkdir()
+                    resultado = {"A": narrar_variante(textos, cfg, raiz / "voz", etapa, "A", tonos)}
+                    if cfg["produccion"].get("ab_gancho") and guion.get("gancho_b", {}).get("voz"):
+                        resultado["B"] = narrar_variante([guion["gancho_b"]["voz"]] + textos[1:], cfg,
+                            raiz / "voz", etapa, "B", [str(guion["gancho_b"].get("tono_voz") or "")] + tonos[1:])
+                    for variante in resultado.values():
+                        shutil.copyfile(etapa / variante["audio"], publico / variante["audio"])
+                    tiempos = carpeta_trabajo / "tiempos.json"
+                    temporal = tiempos.with_suffix(".tmp")
+                    temporal.write_text(json.dumps(resultado, ensure_ascii=False, indent=1))
+                    temporal.replace(tiempos)
+                    print(f"Gemini: guion completo terminado con clave {numero}", flush=True)
+                    return resultado
+            finally:
+                _SESION_VOZ.reset(token)
+        except ClavesNoDisponibles:
+            print(f"Gemini: clave {numero} no pudo terminar; se descarta el intento completo", flush=True)
+            # El administrador común conserva la pausa aleatoria al enviar con otra clave.
+            continue
+    raise NarracionClaveFallida("Gemini: ninguna clave pudo completar la narración; se conserva el guion para reintentar.")
