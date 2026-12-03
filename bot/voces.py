@@ -66,7 +66,7 @@ def voz_elegida() -> dict | None:
 
 def _disenar(cfg: dict, c: dict) -> str | None:
     from .voz_gemini import URL_VOCES
-    from .gemini_claves import post
+    from .gemini_claves import post, ClavesNoDisponibles
     d = cfg["produccion"].get("voz_marca", {})
     cuerpo = {"voice": {"type": "prompted", "display_name": c["nombre"][:40],
                         "prompted": {"input": c["descripcion"], "language_code": d.get("idioma", "es-419"),
@@ -82,7 +82,7 @@ def _disenar(cfg: dict, c: dict) -> str | None:
 def _decir(cfg: dict, voz: dict, destino: Path) -> Path:
     """Dice la frase de prueba con una voz concreta y la guarda como WAV."""
     from .voz_gemini import URL
-    from .gemini_claves import post
+    from .gemini_claves import post, ClavesNoDisponibles
     p = cfg["produccion"]
     frase = (cfg["produccion"].get("frase_prueba_voz")
              or (FRASE_EN if config.codigo_idioma(cfg) == "en" else FRASE))
@@ -90,7 +90,11 @@ def _decir(cfg: dict, voz: dict, destino: Path) -> Path:
               "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": voz}}}
     ultimo = ""
     for modelo in p.get("modelos_voz_gemini", ["gemini-2.5-flash-preview-tts"]):
-        r = post(URL.format(modelo=modelo), json=cuerpo, timeout=300)
+        try:
+            r = post(URL.format(modelo=modelo), json=cuerpo, timeout=300)
+        except ClavesNoDisponibles:
+            ultimo = "ninguna clave disponible; ver diagnóstico"
+            continue
         if r.status_code != 200:
             ultimo = f"HTTP {r.status_code}"
             continue

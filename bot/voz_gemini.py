@@ -17,7 +17,7 @@ from pathlib import Path
 import requests
 
 from .voz import _ffmpeg, duracion
-from .gemini_claves import post
+from .gemini_claves import post, ClavesNoDisponibles
 
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
 _WHISPER = None
@@ -169,6 +169,9 @@ def sintetizar(texto: str, cfg: dict, destino: Path, partes: list | None = None)
         for intento in range(3):
             try:
                 r = post(URL.format(modelo=modelo), json=cuerpo, timeout=300)
+            except ClavesNoDisponibles:
+                errores.append(f"{modelo}: ninguna clave disponible; ver diagnóstico en Actions o Telegram")
+                break
             except requests.RequestException as e:
                 errores.append(f"{modelo}: error de conexión")
                 time.sleep(5)
