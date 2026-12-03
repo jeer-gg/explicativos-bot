@@ -39,6 +39,13 @@ def sortear_estilo(cfg: dict) -> dict:
         if combo not in recientes:
             break
     nombre, gancho, estructura = combo
+    # Historias en 2 partes con final abierto (si la página las tiene activas): se sortean aparte,
+    # aunque la página solo use fórmulas probadas, y nunca mientras haya otra serie a medias.
+    ser = cfg.get("series") or {}
+    if ser.get("historias_en_partes") and random.random() < float(ser.get("probabilidad", 0.33)) \
+            and permitir_estructura(cfg, "HISTORIA EN PARTES"):
+        estructura = ("HISTORIA EN PARTES: " + ser.get("como", "una historia real con misterio contada en 2 partes; "
+                      "la parte 1 corta en el momento de más tensión y la parte 2 revela lo que pasó"))
     colores = cfg["estilo"][grupo][nombre]
     return {
         "tendencia": toca_tendencia(cfg),

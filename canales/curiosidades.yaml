@@ -211,6 +211,19 @@ ganchos:
     - "NO ES MAGIA: un fenómeno real que parece sobrenatural; cómo se ve, lo que la gente creía y la explicación científica"
     - "EL MECANISMO ESCONDIDO: algo en un lugar público que vigila, protege o engaña sin que lo notes; se muestra, se entra en corte y se revela cómo funciona"
 
+# Historias en 2 partes con final abierto: la parte 1 corta en el momento de más tensión y la parte 2
+# (escrita y verificada desde el principio) sale en el siguiente horario de la página, el mismo día
+# si se puede. Solo con temas que lo merecen (casos, misterios, lugares) y nunca dos series a la vez.
+series:
+  historias_en_partes: true
+  probabilidad: 0.33          # 1 de cada 3 videos nuevos, más o menos
+  final_abierto: true
+  misma_jornada: true         # la parte 2 puede salir el mismo día que la parte 1
+  dias_entre_series: 1
+  como: >-
+    un caso histórico, un misterio o un lugar con una historia real contada en 2 partes; la parte 1
+    corta en el momento de más tensión (la pista, la puerta, el hallazgo) y la parte 2 revela qué pasó
+
 publicacion:
   horarios: ["15:00", "22:30"]   # hora de RD = 13:00 y 20:30 en México, 14:00 y 21:30 en Colombia (lo oscuro rinde de noche)
   hashtags: ["#curiosidades", "#sabiasque", "#datososcuros", "#misterio"]

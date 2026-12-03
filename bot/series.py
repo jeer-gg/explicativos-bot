@@ -30,7 +30,7 @@ def siguiente(cfg: dict | None = None) -> dict | None:
     pend = datos()["pendientes"]
     if not pend:
         return None
-    if cfg is not None:
+    if cfg is not None and not (cfg.get("series") or {}).get("misma_jornada"):
         from .director import _hoy
         hoy = _hoy(cfg)
         if datos().get("ultima_parte_fecha") == hoy:

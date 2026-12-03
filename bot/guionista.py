@@ -26,9 +26,19 @@ def _reglas_guion() -> str:
     return texto_reglas("guion")
 
 
-def _bloque_serie(tema: dict, estilo: dict) -> str:
+def _bloque_serie(tema: dict, estilo: dict, cfg: dict | None = None) -> str:
     """Instrucciones extra para historias en partes y continuaciones."""
     parte = tema.get("serie")
+    abierto = bool(((cfg or {}).get("series") or {}).get("final_abierto"))
+    if parte and abierto and parte["parte"] < parte["total"]:
+        return f"""
+SERIE: este video es la PARTE {parte['parte']} de {parte['total']} de «{parte['serie']}».
+Lo que ya se contó antes: {parte.get('anterior', '')}
+- En una frase corta recuerda lo esencial («en la parte anterior viste que…») y sigue la historia.
+- FINAL ABIERTO: corta en el momento de más tensión, justo antes de la revelación, y di que sigue en
+  la parte {parte['parte'] + 1}. Lo que prometes tiene que ser verdad y llegar en esa parte.
+- "portada" empieza con "PARTE {parte['parte']}:".
+"""
     if parte:
         ultima = parte["parte"] >= parte["total"]
         return f"""
@@ -40,6 +50,19 @@ Lo que ya se contó antes: {parte.get('anterior', '')}
 - {"Es la ÚLTIMA parte: cierra la historia con un remate satisfactorio." if ultima else
    "NO es la última: la última frase deja una intriga concreta y verdadera sobre lo que viene en la parte " + str(parte['parte'] + 1) + " (por ejemplo «pero lo más raro pasó después... en la parte " + str(parte['parte'] + 1) + "»). En vez de final en bucle, final con intriga."}
 - "portada" empieza con "PARTE {parte['parte']}:".
+"""
+    if "HISTORIA EN PARTES" in estilo.get("estructura", "") and abierto:
+        return """
+SERIE NUEVA CON FINAL ABIERTO: este video es la PARTE 1 de una historia real en 2 partes.
+- Cuenta la historia con suspenso hasta el momento de más tensión (el giro, la pista clave, lo que
+  encontraron…) y CORTA AHÍ, sin revelar la respuesta: la última frase deja la pregunta concreta en
+  el aire y dice que la respuesta llega en la parte 2 («lo que encontraron detrás de esa puerta… te
+  lo cuento en la parte 2»). Nada de «sígueme» ni de pedir likes.
+- Todo lo que prometes es verdad y se revela en la parte 2: escribe también qué revela la parte 2.
+- "portada" empieza con "PARTE 1:".
+- Añade al JSON el plan de la parte 2 (que debe pagar todo lo prometido):
+  "serie": {"titulo": "nombre corto de la serie", "total": 2,
+            "siguientes": [{"parte": 2, "tema": "qué se revela", "angulo": "el dato o giro final"}]}
 """
     if "HISTORIA EN PARTES" in estilo.get("estructura", ""):
         return """
@@ -200,7 +223,7 @@ def escribir_guion(claude: Claude, cfg: dict, tema: dict, estilo: dict) -> dict:
 Ángulo: {tema['angulo']}{(chr(10) + "Gancho propuesto por el director (úsalo o mejóralo, sin perder la idea): «" + tema['gancho'] + "»") if tema.get('gancho') else ""}{(chr(10) + "Tendencia del momento que lo inspira: " + tema['tendencia'] + " (menciónala en la primera frase para enganchar, sin inventar detalles: verifica con la búsqueda web)") if tema.get('tendencia') else ""}
 Tipo de gancho: {estilo['tipo_gancho']}
 Formato ganador: {estilo['estructura']}
-{_bloque_serie(tema, estilo)}{aprendizaje.texto_lecciones()}{_reglas_guion()}
+{_bloque_serie(tema, estilo, cfg)}{aprendizaje.texto_lecciones()}{_reglas_guion()}
 {bloque_skills}{bloque_receta}{bloque_guia}{manual_guion(cfg)}Reglas:
 - IDIOMA: todo lo que se oye, se ve o se publica (voz, portada, rótulos, conceptos, título,
   descripción, hashtags, pregunta para comentarios y la palabra "PARTE" de las series) va en
