@@ -18,9 +18,9 @@
     "duracion": 75.7,
     "video_fb": "1135198212617674",
     "metricas": {
-      "blue_reels_play_count": 5686,
-      "fb_reels_total_plays": 6074,
-      "post_video_avg_time_watched": 11488,
+      "blue_reels_play_count": 5702,
+      "fb_reels_total_plays": 6093,
+      "post_video_avg_time_watched": 11479,
       "post_video_followers": 7
     }
   },
@@ -62,7 +62,12 @@
     },
     "duracion": 63.21,
     "video_fb": "2238365043559909",
-    "metricas": {}
+    "metricas": {
+      "blue_reels_play_count": 331,
+      "fb_reels_total_plays": 355,
+      "post_video_avg_time_watched": 8811,
+      "post_video_followers": 1
+    }
   },
   {
     "id": "20261203-1248",
