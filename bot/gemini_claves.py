@@ -193,23 +193,27 @@ def _persistir(clave, ambito, espera=0, motivo='', fallos=0):
         print('Gemini: no se pudo conservar el estado de cuotas', flush=True)
 
 
-def post(url, *, json, timeout):
+def post(url, *, json, timeout, solo=None, preparar=None, reparar=None):
     # Si todos están temporalmente limitados, espera una vez cuando la renovación es próxima.
-    return _post(url, json=json, timeout=timeout, reintentar=2)
+    return _post(url, json=json, timeout=timeout, reintentar=2, solo=solo, preparar=preparar, reparar=reparar)
 
 
-def _post(url, *, json, timeout, reintentar):
-    lista = claves()
+def _post(url, *, json, timeout, reintentar, solo=None, preparar=None, reparar=None):
+    todas = claves()
+    lista = todas if solo is None else [k for k in todas if k == solo]
     modelo = json.get('model') or url.rsplit('/', 1)[-1].split(':')[0]
     ambito = url + '#' + modelo if url.endswith('/interactions') else url
-    encabezado = f'Gemini ({modelo}): {len(lista)} claves detectadas.'
+    encabezado = f'Gemini ({modelo}): {len(todas)} claves detectadas.'
+    if solo is not None and lista:
+        encabezado += f' Clave {todas.index(solo) + 1} seleccionada para esta operación.'
     if not lista:
         _avisar(ambito, encabezado + '\nFalta el secreto GEMINI_API_KEY o está vacío.')
         raise RuntimeError('Falta el secreto GEMINI_API_KEY')
     _restaurar(lista, ambito)
     estados = []
     esperas = []
-    for i, clave in enumerate(lista, 1):
+    for clave in lista:
+        i = todas.index(clave) + 1
         bloqueo = _bloqueadas.get((clave, ambito))
         if bloqueo and bloqueo[0] > time.monotonic():
             esperas.append(bloqueo[0] - time.monotonic())
@@ -219,7 +223,16 @@ def _post(url, *, json, timeout, reintentar):
         fallos = _fallos.get(identificador, 0) + 1
         espera = min(900, 60 * 2 ** min(fallos - 1, 4)) + random.uniform(2, 8)
         try:
-            r = _enviar(url, json, timeout, clave)
+            nuevo = None
+            cuerpo = preparar(clave, json) if preparar else json
+            r = _enviar(url, cuerpo, timeout, clave)
+            if reparar and r.status_code in (400, 403, 404) and _motivo(r) == "voz no disponible en este proyecto":
+                nuevo = reparar(clave, cuerpo)
+                if nuevo is not None:
+                    r = _enviar(url, nuevo, timeout, clave)
+        except ClavesNoDisponibles:
+            estados.append(f"Clave {i}: diseño de voz no disponible; ver diagnóstico de voices.")
+            continue
         except requests.RequestException as exc:
             motivo = ('formato inválido' if isinstance(exc, requests.exceptions.InvalidHeader)
                       else 'error de conexión o tiempo de espera')
@@ -231,6 +244,8 @@ def _post(url, *, json, timeout, reintentar):
                 if estados:
                     _avisar(ambito, encabezado + '\n' + '\n'.join(estados) +
                             f'\nClave {i}: conexión exitosa. Continuando.')
+                r._gemini_huella = _huella(clave, "voz")
+                r._gemini_cuerpo = nuevo if nuevo is not None else cuerpo
                 return r
             motivo = _motivo(r)
             espera = _espera(r, motivo, fallos)
@@ -249,6 +264,6 @@ def _post(url, *, json, timeout, reintentar):
                  for k in lista if (k, ambito) in _bloqueadas]
     if reintentar and restantes and min(restantes) <= MAX_ESPERA:
         time.sleep(max(1, min(restantes)) + 1)
-        return _post(url, json=json, timeout=timeout, reintentar=reintentar - 1)
+        return _post(url, json=json, timeout=timeout, reintentar=reintentar - 1, solo=solo, preparar=preparar, reparar=reparar)
     _avisar(ambito, encabezado + '\n' + '\n'.join(estados) + '\nNinguna clave disponible para esta operación.')
     raise ClavesNoDisponibles('Gemini: ninguna clave disponible; diagnóstico individual registrado en Actions.')
