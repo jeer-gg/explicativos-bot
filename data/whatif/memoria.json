@@ -58,5 +58,43 @@
     "duracion": 63.37,
     "video_fb": "2990876087943124",
     "metricas": {}
+  },
+  {
+    "id": "20261203-1248-whatif",
+    "fecha": "2026-12-03",
+    "publicado_en": "2026-12-04T00:01:00+00:00",
+    "programado": true,
+    "titulo": "Freeze for 60 seconds and Earth leaves without you",
+    "tema": "¿Qué pasaría si dejaras de moverte con la Tierra durante 60 segundos?",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "el planeta se mueve",
+    "nicho_origen": "escalas",
+    "estructura": "MINI HISTORIA ANIMADA CON GIRO: fórmula probada en 6 videos de 6 creadores (mediana 1.4 M vistas). GANCHO: Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).. PASOS: Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible. CIERRE: Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.. VISUAL: Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.. POR QUÉ FUNCIONA: La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «The Spider and The Butterfly - Animated Short» (102.8 M); «What If The Other Half Got Snapped? | Alternate Endgame Animated Short» (6.4 M); «Why You Should NEVER Take a Break / Funny animated short film» (2.0 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "pregunta en segunda persona con límite («¿Qué pasaría si tuvieras 60 segundos para salir de aquí?»)",
+    "gancho": "Right now, you're flying through space. What if you stayed behind for one minute?",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 83,
+      "partes": {
+        "tema": 9.1,
+        "gancho": 10.0,
+        "ritmo": 7.5,
+        "duracion": 3.4,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion"
+      ],
+      "motivos": {
+        "ritmo": "4.6 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "duracion": 72.61,
+    "video_fb": "2099216164106934",
+    "metricas": {}
   }
 ]

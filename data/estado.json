@@ -29,11 +29,8 @@
     }
   },
   "latido": "2026-12-03T12:36:56+00:00",
-  "turno_hecho": "explicativos@2026-12-02T16:57",
+  "turno_hecho": "2026-12-02T07:17",
   "avisado_limite": "2026-12-01T23:05:00+00:00",
   "vigilante": "2026-11-23T14:23:01+00:00",
-  "gemelo_turno": 3,
-  "fallos_voz": 8,
-  "reintentar_desde": "2026-12-03T12:46:49+00:00",
-  "esperando": "2026-12-03T10:36:44+00:00"
+  "gemelo_turno": 3
 }
