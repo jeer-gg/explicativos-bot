@@ -18,9 +18,9 @@
     "duracion": 75.7,
     "video_fb": "1135198212617674",
     "metricas": {
-      "blue_reels_play_count": 5718,
-      "fb_reels_total_plays": 6111,
-      "post_video_avg_time_watched": 11470,
+      "blue_reels_play_count": 5727,
+      "fb_reels_total_plays": 6122,
+      "post_video_avg_time_watched": 11476,
       "post_video_followers": 7
     }
   },
@@ -63,9 +63,9 @@
     "duracion": 63.21,
     "video_fb": "2238365043559909",
     "metricas": {
-      "blue_reels_play_count": 332,
-      "fb_reels_total_plays": 356,
-      "post_video_avg_time_watched": 8787,
+      "blue_reels_play_count": 333,
+      "fb_reels_total_plays": 357,
+      "post_video_avg_time_watched": 8806,
       "post_video_followers": 1
     }
   },
@@ -144,6 +144,45 @@
     },
     "duracion": 87.52,
     "video_fb": "1031989465877599",
+    "metricas": {}
+  },
+  {
+    "id": "20261203-2112",
+    "fecha": "2026-12-03",
+    "publicado_en": "2026-12-04T00:57:00+00:00",
+    "programado": true,
+    "titulo": "Dos puertas, un Lamborghini y la vuelta al mundo",
+    "tema": "¿Qué pasaría si tuvieras que dar la vuelta a la Tierra en un Lamborghini sin parar y solo te dieran dos puertas para elegir la ruta?",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "supervivencia extrema en segunda persona",
+    "nicho_origen": "historia-alternativa",
+    "estructura": "MINI HISTORIA ANIMADA CON GIRO: fórmula probada en 6 videos de 6 creadores (mediana 1.4 M vistas). GANCHO: Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).. PASOS: Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible. CIERRE: Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.. VISUAL: Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.. POR QUÉ FUNCIONA: La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «The Spider and The Butterfly - Animated Short» (102.8 M); «What If The Other Half Got Snapped? | Alternate Endgame Animated Short» (6.4 M); «Why You Should NEVER Take a Break / Funny animated short film» (2.0 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "elige ya («Dos puertas. Una te salva. Tienes 10 segundos»)",
+    "gancho": "Crees que el ecuador es el camino fácil. Error.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 76,
+      "partes": {
+        "tema": 7.8,
+        "gancho": 8.3,
+        "ritmo": 7.8,
+        "duracion": 3.4,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "no habla al espectador ni hace pregunta, la imagen no cambia hasta el segundo 2.6",
+        "ritmo": "4.4 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "duracion": 69.77,
+    "video_fb": "1040710192382092",
     "metricas": {}
   }
 ]

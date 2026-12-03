@@ -96,5 +96,83 @@
     "duracion": 72.61,
     "video_fb": "2099216164106934",
     "metricas": {}
+  },
+  {
+    "id": "20261203-1855-whatif",
+    "fecha": "2026-12-03",
+    "publicado_en": "2026-12-04T16:35:00+00:00",
+    "programado": true,
+    "titulo": "11 Hours Sealed In a Bunker: Open Up or Wait?",
+    "tema": "¿Qué pasaría si estás 11 horas en un búnker sellado y solo tienes el aire que hay dentro?",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "supervivencia extrema en segunda persona",
+    "nicho_origen": "sobrevivirias",
+    "estructura": "MINI HISTORIA ANIMADA CON GIRO: fórmula probada en 6 videos de 6 creadores (mediana 1.4 M vistas). GANCHO: Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).. PASOS: Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible. CIERRE: Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.. VISUAL: Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.. POR QUÉ FUNCIONA: La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «The Spider and The Butterfly - Animated Short» (102.8 M); «What If The Other Half Got Snapped? | Alternate Endgame Animated Short» (6.4 M); «Why You Should NEVER Take a Break / Funny animated short film» (2.0 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "el mundo cambia de golpe («La Tierra deja de girar. Durante un segundo»)",
+    "gancho": "Someone is pounding on your hatch. You've been sealed in for eleven hours. Do you open it?",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 74,
+      "partes": {
+        "tema": 8.6,
+        "gancho": 10.0,
+        "ritmo": 5.7,
+        "duracion": 0.0,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion",
+        "ritmo"
+      ],
+      "motivos": {
+        "ritmo": "4.5 cortes cada 10 s (los virales: 3.5), un plano de 8.6 s"
+      }
+    },
+    "duracion": 78.77,
+    "video_fb": "1162320209863046",
+    "metricas": {}
+  },
+  {
+    "id": "20261203-2112-whatif",
+    "fecha": "2026-12-03",
+    "publicado_en": "2026-12-05T00:06:00+00:00",
+    "programado": true,
+    "titulo": "Two Doors, One Lamborghini, Around the World",
+    "tema": "¿Qué pasaría si tuvieras que dar la vuelta a la Tierra en un Lamborghini sin parar y solo te dieran dos puertas para elegir la ruta?",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "supervivencia extrema en segunda persona",
+    "nicho_origen": "historia-alternativa",
+    "estructura": "MINI HISTORIA ANIMADA CON GIRO: fórmula probada en 6 videos de 6 creadores (mediana 1.4 M vistas). GANCHO: Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).. PASOS: Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible. CIERRE: Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.. VISUAL: Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.. POR QUÉ FUNCIONA: La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «The Spider and The Butterfly - Animated Short» (102.8 M); «What If The Other Half Got Snapped? | Alternate Endgame Animated Short» (6.4 M); «Why You Should NEVER Take a Break / Funny animated short film» (2.0 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "elige ya («Dos puertas. Una te salva. Tienes 10 segundos»)",
+    "gancho": "Drive around the world in a Lamborghini? Easy, right? Wrong.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 76,
+      "partes": {
+        "tema": 7.8,
+        "gancho": 8.3,
+        "ritmo": 7.8,
+        "duracion": 3.4,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "no habla al espectador ni hace pregunta, la imagen no cambia hasta el segundo 2.6",
+        "ritmo": "4.4 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "duracion": 72.0,
+    "video_fb": "1328530542745797",
+    "metricas": {}
   }
 ]
