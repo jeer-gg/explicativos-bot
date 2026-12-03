@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 249267181,
+  "telegram_offset": 249267183,
   "pendientes": {
     "20261201-2307": {
       "titulo": "60 segundos para escapar de la Tierra",
@@ -28,7 +28,7 @@
       "creado": "2026-12-01T23:35:45+00:00"
     }
   },
-  "latido": "2026-12-03T08:12:18+00:00",
+  "latido": "2026-12-03T08:42:22+00:00",
   "turno_hecho": "explicativos@2026-12-02T16:57",
   "avisado_limite": "2026-12-01T23:05:00+00:00",
   "vigilante": "2026-11-23T14:23:01+00:00",
