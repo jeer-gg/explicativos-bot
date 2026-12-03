@@ -17,6 +17,7 @@ from pathlib import Path
 import requests
 
 from .voz import _ffmpeg, duracion
+from .gemini_claves import post
 
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
 _WHISPER = None
@@ -60,10 +61,6 @@ def _mismo_genero(guardada: dict, cfg: dict) -> bool:
 URL_VOCES = "https://generativelanguage.googleapis.com/v1beta/voices"
 
 
-def _clave() -> str:
-    return os.environ["GEMINI_API_KEY"].strip()
-
-
 def voz_de_marca(cfg: dict) -> str | None:
     """La voz única del canal, diseñada una sola vez con Voice Design de Gemini y reutilizada en
     TODOS los videos (se guarda su id en data/voz.json). Si cambias la descripción en
@@ -87,12 +84,12 @@ def voz_de_marca(cfg: dict) -> str | None:
                                      "persona": d.get("persona", ""), "context": d.get("contexto", "")}},
               "store": True}
     try:
-        r = requests.post(URL_VOCES, json=cuerpo, headers={"x-goog-api-key": _clave()}, timeout=180)
+        r = post(URL_VOCES, json=cuerpo, timeout=180)
         r.raise_for_status()
         voz = r.json()
         voz_id = voz["id"]
     except Exception as e:  # noqa: BLE001
-        print("No se pudo diseñar la voz de marca:", e, getattr(locals().get("r"), "text", "")[:300])
+        print("No se pudo diseñar la voz de marca:", type(e).__name__)
         return None
     VOZ.parent.mkdir(parents=True, exist_ok=True)
     VOZ.write_text(json.dumps({"id": voz_id, "descripcion": descripcion, "genero": _genero(cfg)},
@@ -171,10 +168,9 @@ def sintetizar(texto: str, cfg: dict, destino: Path, partes: list | None = None)
             cuerpo["contents"] = [{"parts": [{"text": _sin_etiquetas(prompt) if partes else prompt}]}]
         for intento in range(3):
             try:
-                r = requests.post(URL.format(modelo=modelo), json=cuerpo, timeout=300,
-                                  headers={"x-goog-api-key": _clave()})
+                r = post(URL.format(modelo=modelo), json=cuerpo, timeout=300)
             except requests.RequestException as e:
-                errores.append(f"{modelo}: {e}")
+                errores.append(f"{modelo}: error de conexión")
                 time.sleep(5)
                 continue
             if r.status_code in (429, 500, 503) and intento < 2:
@@ -184,7 +180,7 @@ def sintetizar(texto: str, cfg: dict, destino: Path, partes: list | None = None)
                 if "API key not valid" in r.text or "API_KEY_INVALID" in r.text:
                     raise RuntimeError("Google rechazó la clave GEMINI_API_KEY (no es válida). "
                                        "Créala de nuevo en aistudio.google.com/apikey y vuelve a guardarla en GitHub.")
-                errores.append(f"{modelo}: {r.status_code} {r.text[:200]}")
+                errores.append(f"{modelo}: HTTP {r.status_code}")
                 if r.status_code == 400 and "speech_metadata" in json.dumps(cuerpo["contents"]) and intento < 2:
                     # no aceptó la dirección aparte: mismo modelo y MISMA voz, solo con el texto
                     cuerpo["contents"] = [{"parts": [{"text": _sin_etiquetas(prompt)}]}]
