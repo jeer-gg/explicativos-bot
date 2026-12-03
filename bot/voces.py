@@ -65,7 +65,8 @@ def voz_elegida() -> dict | None:
 
 
 def _disenar(cfg: dict, c: dict) -> str | None:
-    from .voz_gemini import URL_VOCES, _clave
+    from .voz_gemini import URL_VOCES
+    from .gemini_claves import post
     d = cfg["produccion"].get("voz_marca", {})
     cuerpo = {"voice": {"type": "prompted", "display_name": c["nombre"][:40],
                         "prompted": {"input": c["descripcion"], "language_code": d.get("idioma", "es-419"),
@@ -73,14 +74,15 @@ def _disenar(cfg: dict, c: dict) -> str | None:
                                      "accent": d.get("acento", "Latin American neutral Spanish"),
                                      "persona": c["nombre"], "context": d.get("contexto", "")}},
               "store": True}
-    r = requests.post(URL_VOCES, json=cuerpo, headers={"x-goog-api-key": _clave()}, timeout=180)
+    r = post(URL_VOCES, json=cuerpo, timeout=180)
     r.raise_for_status()
     return r.json()["id"]
 
 
 def _decir(cfg: dict, voz: dict, destino: Path) -> Path:
     """Dice la frase de prueba con una voz concreta y la guarda como WAV."""
-    from .voz_gemini import URL, _clave
+    from .voz_gemini import URL
+    from .gemini_claves import post
     p = cfg["produccion"]
     frase = (cfg["produccion"].get("frase_prueba_voz")
              or (FRASE_EN if config.codigo_idioma(cfg) == "en" else FRASE))
@@ -88,9 +90,9 @@ def _decir(cfg: dict, voz: dict, destino: Path) -> Path:
               "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": voz}}}
     ultimo = ""
     for modelo in p.get("modelos_voz_gemini", ["gemini-2.5-flash-preview-tts"]):
-        r = requests.post(URL.format(modelo=modelo), json=cuerpo, timeout=300, headers={"x-goog-api-key": _clave()})
+        r = post(URL.format(modelo=modelo), json=cuerpo, timeout=300)
         if r.status_code != 200:
-            ultimo = r.text[:200]
+            ultimo = f"HTTP {r.status_code}"
             continue
         for parte in r.json()["candidates"][0]["content"]["parts"]:
             dato = parte.get("inlineData") or parte.get("inline_data")
@@ -148,7 +150,7 @@ def ofrecer_si_toca(cfg: dict) -> bool:
             telegram.audio(muestra, f"Voz {n}: {c['nombre']}")
             opciones.append({"n": n, "nombre": c["nombre"], **guardar})
         except Exception as e:  # noqa: BLE001  (una voz que falla no impide ofrecer las demás)
-            print(f"No se pudo preparar la voz «{c['nombre']}»:", e)
+            print(f"No se pudo preparar la voz «{c['nombre']}»:", type(e).__name__)
     if not opciones:
         _ruta_candidatas().write_text(json.dumps({"intento_fallido": hoy}), encoding="utf-8")
         return False
