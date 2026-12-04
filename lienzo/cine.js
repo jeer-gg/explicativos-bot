@@ -6,6 +6,7 @@
 // El workflow instala three y postprocessing en ./npm y baja la biblioteca de modelos a ./modelos.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { EffectComposer, RenderPass, EffectPass, BloomEffect, DepthOfFieldEffect, VignetteEffect,
   ToneMappingEffect, ToneMappingMode } from 'postprocessing';
@@ -148,6 +149,33 @@ export function escena({ cielo = 'atardecer', niebla = 0.03, suelo = '#24222a', 
     }, matPuntos({ size: 2.2, vertexColors: true, fog: false, opacity: 0.9 })));
   }
   return { escena: s, sol, hemi, add: (...o) => { o.forEach((x) => s.add(x)); return o[0]; } };
+}
+
+// ---------------------------------------------------------------- luz realista (HDRI de Poly Haven, CC0)
+const pmrem = new THREE.PMREMGenerator(renderer);
+const AMBIENTES = new Map();
+/**
+ * Luz y reflejos de un lugar real (foto HDRI de 360°): los modelos dejan de verse de plástico y
+ * brillan como en los Reels 3D buenos. Usar con await arriba del archivo, una vez por mundo:
+ *   await ambiente(mundo, 'atardecer');   // 'atardecer' | 'noche' | 'dia' | 'ciudad' | 'estudio' | 'interior'
+ * fuerza: 0,6 a 1,5 (más = más luz y reflejos). fondo: true pone la foto como cielo (casi nunca:
+ * el cielo del estudio queda mejor). Si no está disponible, no pasa nada (devuelve false).
+ */
+export async function ambiente(mundo, nombre = 'atardecer', { fuerza = 1, fondo = false } = {}) {
+  try {
+    if (!AMBIENTES.has(nombre)) {
+      const tex = await new HDRLoader().loadAsync(`./modelos/hdri/${nombre}.hdr`);
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      AMBIENTES.set(nombre, { tex, env: pmrem.fromEquirectangular(tex).texture });
+    }
+    const a = AMBIENTES.get(nombre);
+    mundo.escena.environment = a.env;
+    mundo.escena.environmentIntensity = fuerza;
+    if (fondo) mundo.escena.background = a.tex;
+    return true;
+  } catch (e) {
+    return false;
+  }
 }
 
 // ---------------------------------------------------------------- modelos CC0 (biblioteca)
@@ -395,6 +423,71 @@ export function linea3d(puntosLista, { color = '#ffb43a', grosor = 0.06, fuerza 
   return m;
 }
 
+/**
+ * La Tierra REAL (mapa de la NASA, continentes en su sitio) con ciudades y rutas en sus coordenadas.
+ * Usar con await arriba del archivo:  const tierra = await tierraReal(5);  mundo.add(tierra);
+ *   tierra.punto(lat, lon, alto)  → posición 3D (en el grupo) de un lugar: Cabo -33.9, 18.4
+ *   tierra.ruta([[lat, lon], ...], {color}) → linea3d que sigue la superficie (ruta.progreso(p))
+ *   tierra.marca(lat, lon, color) → bombilla brillante sobre ese lugar
+ *   tierra.mirar(lat, lon) → gira el planeta para que ese lugar quede de frente a +Z
+ * Si el mapa no está disponible usa el planeta procedural (las funciones siguen sirviendo).
+ */
+export async function tierraReal(radio = 5) {
+  const g = new THREE.Group();
+  let mapa = null;
+  try { mapa = await new THREE.TextureLoader().loadAsync('./modelos/tierra.jpg'); } catch (e) { mapa = null; }
+  if (mapa) {
+    mapa.colorSpace = THREE.SRGBColorSpace;
+    mapa.anisotropy = 4;
+    const esfera = new THREE.Mesh(new THREE.SphereGeometry(radio, 128, 96), new THREE.MeshStandardMaterial({
+      map: mapa, roughness: 0.85, metalness: 0, emissive: new THREE.Color('#0b1630'), emissiveIntensity: 0.35,
+    }));
+    g.add(esfera);
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(radio * 1.04, 64, 48), new THREE.ShaderMaterial({
+      transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
+      vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+      fragmentShader: 'varying vec3 vN; void main(){ float i = pow(.75 - dot(vN, vec3(0,0,1.)), 3.); gl_FragColor = vec4(.3,.6,1.,1.)*i*1.6; }',
+    })));
+    // luz propia suave para que el planeta nunca quede en sombra total
+    const luz = new THREE.DirectionalLight('#ffffff', 1.6); luz.position.set(radio * 2, radio, radio * 3); g.add(luz);
+  } else {
+    g.add(planeta('tierra', radio));
+  }
+  g.real = !!mapa;
+  // misma convención que el mapa equirectangular de three.js (u = 0 en longitud -180)
+  g.punto = (lat, lon, alto = 0) => {
+    const r = radio * (1 + alto), phi = (lon + 180) * Math.PI / 180, theta = (90 - lat) * Math.PI / 180;
+    return new THREE.Vector3(-r * Math.cos(phi) * Math.sin(theta), r * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta));
+  };
+  g.ruta = (lugares, { color = '#ffb43a', grosor = radio * 0.012, alto = 0.015 } = {}) => {
+    const pts = [];
+    for (let k = 0; k < lugares.length - 1; k++) {
+      const a = g.punto(lugares[k][0], lugares[k][1]).normalize(), b = g.punto(lugares[k + 1][0], lugares[k + 1][1]).normalize();
+      const ang = a.angleTo(b), n = Math.max(8, Math.ceil(ang * 40));
+      for (let i = 0; i <= n; i++) {
+        if (k > 0 && i === 0) continue;
+        const v = a.clone().lerp(b, i / n).normalize().multiplyScalar(radio * (1 + alto + Math.sin(Math.PI * i / n) * ang * 0.02));
+        pts.push([v.x, v.y, v.z]);
+      }
+    }
+    const l = linea3d(pts, { color, grosor });
+    g.add(l);
+    return l;
+  };
+  g.marca = (lat, lon, color = '#ff3b30') => {
+    const b = bombilla(color, radio * 0.018, { fuerza: 5 });
+    b.position.copy(g.punto(lat, lon, 0.01));
+    g.add(b);
+    return b;
+  };
+  g.mirar = (lat, lon) => {
+    g.rotation.set(0, 0, 0);
+    const v = g.punto(lat, lon).normalize();
+    g.quaternion.setFromUnitVectors(v, new THREE.Vector3(0, 0, 1));
+  };
+  return g;
+}
+
 // ---------------------------------------------------------------- personajes 2D dentro del mundo 3D
 /**
  * Personaje de caricatura 2D (el mismo de pj del motor) metido en el mundo 3D como un recorte que
@@ -445,6 +538,63 @@ export function personaje2d(rasgos = {}, { alto = 0.45, contorno = '#1B1B1F', so
   };
   grupo.rasgos = (nuevos) => { base = { ...base, ...nuevos }; return grupo; };
   grupo.pose({}, 0);
+  return grupo;
+}
+
+// ---------------------------------------------------------------- objetos ilustrados en 2D dentro del 3D
+/**
+ * Un objeto DIBUJADO con detalle (canvas 2D) metido en el mundo 3D, en el mismo estilo que los
+ * personajes. Úsalo para el objeto principal cuando la biblioteca no lo tiene o lo tiene de juguete:
+ * un Lamborghini, un submarino, un órgano del cuerpo, una momia, una bomba atómica, un microchip...
+ *   const coche = ilustracion2d((ctx, w, h, t) => { ...dibujo detallado con caminos, degradados,
+ *     brillos, sombras y contorno... }, {alto: 0.5, proporcion: 2.2});
+ *   mundo.add(coche); coche.position.set(x, 0, z);   coche.dibujar(t) lo redibuja (para animarlo)
+ * proporcion = ancho / alto del dibujo. mirarCamara: true (gira hacia la cámara, como un recorte) o
+ * false (plano fijo, por ejemplo un cartel en una pared). borde: 'sticker' | 'ninguno'.
+ */
+export function ilustracion2d(dibujar, { alto = 0.5, proporcion = 1, mirarCamara = true, borde = 'ninguno', sombra = true, res = 1024 } = {}) {
+  const wpx = proporcion >= 1 ? res : Math.round(res * proporcion);
+  const hpx = proporcion >= 1 ? Math.round(res / proporcion) : res;
+  const lienzo = document.createElement('canvas');
+  lienzo.width = wpx; lienzo.height = hpx;
+  const ctx = lienzo.getContext('2d');
+  const tex = new THREE.CanvasTexture(lienzo);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  const ancho = alto * proporcion;
+  const plano = new THREE.Mesh(new THREE.PlaneGeometry(ancho, alto),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.05, side: THREE.DoubleSide, fog: false }));
+  plano.position.y = alto / 2;
+  const grupo = new THREE.Group();
+  grupo.add(plano);
+  if (sombra) {
+    const sm = new THREE.Mesh(new THREE.CircleGeometry(ancho * 0.45, 24),
+      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.3, depthWrite: false }));
+    sm.rotation.x = -Math.PI / 2; sm.position.y = 0.004; sm.scale.set(1, 0.25, 1);
+    grupo.add(sm);
+  }
+  grupo.mirarCamara = mirarCamara;
+  grupo.plano = plano;
+  grupo.dibujar = (t = 0) => {
+    ctx.clearRect(0, 0, wpx, hpx);
+    try {
+      if (borde === 'sticker') {
+        const tmp = document.createElement('canvas'); tmp.width = wpx; tmp.height = hpx;
+        const t2 = tmp.getContext('2d');
+        t2.translate(wpx / 2, hpx / 2); t2.scale(0.92, 0.92); t2.translate(-wpx / 2, -hpx / 2);
+        dibujar(t2, wpx, hpx, t);
+        for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2; ctx.drawImage(tmp, Math.cos(a) * 12, Math.sin(a) * 12); }
+        ctx.globalCompositeOperation = 'source-in'; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, wpx, hpx);
+        ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(tmp, 0, 0);
+      } else dibujar(ctx, wpx, hpx, t);
+    } catch (e) {
+      if (typeof window !== 'undefined') (window.ERRORES = window.ERRORES || []).push('ilustracion2d: ' + e.message);
+    }
+    tex.needsUpdate = true;
+    plano.scale.x = grupo.espejo ? -1 : 1;
+    return grupo;
+  };
+  grupo.dibujar(0);
   return grupo;
 }
 

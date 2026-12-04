@@ -684,7 +684,11 @@ export function armar(spec) {
       previa = 0;
       return;
     }
-    if (tm.desde != null) {
+    if (typeof tm.desde === 'number' && palabras.length) {
+      // Ancla exacta: número de palabra de la voz (la usan las versiones traducidas)
+      const ix = Math.max(0, Math.min(palabras.length - 1, Math.round(tm.desde)));
+      tm.t = Math.max(0, palabras[ix].t - 0.08);
+    } else if (tm.desde != null) {
       const buscada = normal(String(tm.desde).split(' ')[0]);
       const ix = palabras.findIndex((p) => p.t > previa + 0.3 && normal(p.w).startsWith(buscada));
       tm.t = ix >= 0 ? Math.max(0, palabras[ix].t - 0.08) : undefined;

@@ -18,6 +18,7 @@ import colorsys
 import contextlib
 import json
 import re
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -234,6 +235,88 @@ def _citar(texto: str, q: str) -> str:
     return q + t + q
 
 
+def _normal(w: str) -> str:
+    """Igual que normal() del motor: minúsculas, sin tildes, solo letras y números."""
+    w = unicodedata.normalize("NFD", str(w).lower())
+    w = "".join(ch for ch in w if unicodedata.category(ch) != "Mn")
+    return re.sub(r"[^a-z0-9ñ]", "", w)
+
+
+def _tokens(guion: dict) -> list[tuple[int, str]]:
+    """(escena, palabra) de toda la voz, en el mismo orden que las palabras que recibe el motor."""
+    return [(i, w) for i, e in enumerate(guion["escenas"]) for w in str(e.get("voz", "")).split()]
+
+
+def posiciones_anclas(originales: list, propuestas: list, guion: dict, guion2: dict) -> list:
+    """Convierte cada ancla en el NÚMERO de palabra de la voz traducida donde debe cortar la toma.
+
+    Antes se pasaba una palabra suelta en inglés y el motor la buscaba: si esa palabra salía antes,
+    después o no salía, una toma se quedaba 20 segundos y las demás se amontonaban al final. Ahora se
+    ubica la toma en el mismo punto de la historia: misma escena y misma posición relativa dentro de
+    ella, afinada con la palabra que propone Claude si está cerca."""
+    t1, t2 = _tokens(guion), _tokens(guion2)
+    if not t1 or not t2:
+        return [None] * len(originales)
+    inicio2, largo2 = {}, {}
+    for k, (e, _) in enumerate(t2):
+        inicio2.setdefault(e, k)
+        largo2[e] = largo2.get(e, 0) + 1
+    inicio1, largo1 = {}, {}
+    for k, (e, _) in enumerate(t1):
+        inicio1.setdefault(e, k)
+        largo1[e] = largo1.get(e, 0) + 1
+    resultado, previa1, previa2 = [], 0, 0
+    for n, ancla in enumerate(originales):
+        buscada = _normal(str(ancla).split(" ")[0])
+        # dónde corta en el original (mismo criterio que el motor: la siguiente que empieza igual)
+        ix1 = next((k for k in range(previa1 + 1, len(t1)) if buscada and _normal(t1[k][1]).startswith(buscada)), None)
+        if ix1 is None:
+            resultado.append(None)
+            continue
+        previa1 = ix1
+        esc = t1[ix1][0]
+        if esc not in inicio2:
+            resultado.append(None)
+            continue
+        rel = (ix1 - inicio1[esc]) / max(1, largo1[esc])
+        esperado = inicio2[esc] + min(largo2[esc] - 1, round(rel * largo2[esc]))
+        elegido = esperado
+        prop = propuestas[n] if n < len(propuestas) and isinstance(propuestas[n], str) else ""
+        objetivo = _normal(prop.strip().split(" ")[0]) if prop.strip() else ""
+        if objetivo:
+            candidatos = [k for k in range(inicio2[esc], inicio2[esc] + largo2[esc])
+                          if _normal(t2[k][1]).startswith(objetivo)]
+            if candidatos:
+                cerca = min(candidatos, key=lambda k: abs(k - esperado))
+                if abs(cerca - esperado) <= max(3, largo2[esc] // 3):
+                    elegido = cerca
+        elegido = max(elegido, previa2 + 1)
+        if elegido >= len(t2):
+            resultado.append(None)
+            continue
+        previa2 = elegido
+        resultado.append(elegido)
+    return resultado
+
+
+def reanclar(codigo: str, codigo2: str, guion: dict, guion2: dict) -> str:
+    """Pasa a número de palabra las anclas de un código ya traducido que todavía usa palabras."""
+    orig = [c["texto"] for c in cadenas(codigo) if c["ancla"]]
+    trad = [c for c in cadenas(codigo2) if c["ancla"]]
+    if not orig or len(orig) != len(trad):
+        return codigo2
+    nuevas = posiciones_anclas(orig, [c["texto"] for c in trad], guion, guion2)
+    piezas, pos = [], 0
+    for c, n in zip(trad, nuevas):
+        if n is None:
+            continue
+        piezas.append(codigo2[pos:c["ini"]])
+        piezas.append(str(n))
+        pos = c["fin"]
+    piezas.append(codigo2[pos:])
+    return "".join(piezas)
+
+
 def traducir_codigo(claude, codigo: str, guion: dict, guion2: dict, cfg2: dict) -> str:
     """Traduce los textos de pantalla del archivo del video y mueve las anclas de las tomas."""
     todas = cadenas(codigo)
@@ -263,6 +346,9 @@ Voz original y voz nueva de cada escena (en orden):
    fichas, frases). Mantén mayúsculas/minúsculas, los saltos de línea (\\n) y un largo parecido. Si alguno
    NO es texto para el espectador (un nombre de color, una clave interna, una fuente), devuélvelo igual.
    Las frases de la voz original se reemplazan por la frase equivalente de la voz nueva.
+   Si la voz nueva usa otras unidades (millas, pies, °F), los textos de pantalla usan LAS MISMAS que la
+   voz: una unidad suelta ('km') pasa a la de la voz ('mi') y una cifra con unidad se convierte
+   ('40.000 km' → '25,000 mi'), con el formato de números del idioma de destino.
 2) "anclas": cada toma empieza cuando la voz dice su "ancla" (en la escena indicada). Para cada una, da la
    palabra de la voz NUEVA de esa escena donde debe empezar esa toma: una sola palabra, tal como está
    escrita en la voz nueva.
@@ -273,7 +359,8 @@ Anclas: {json.dumps(lista_anclas, ensure_ascii=False)}
 JSON: {{"textos": ["..."], "anclas": ["..."]}}"""
     r = claude.json(system, usuario, max_tokens=8000)
     trad = r.get("textos") or []
-    nuevas = r.get("anclas") or []
+    palabras_nuevas = r.get("anclas") or []
+    nuevas = posiciones_anclas([a["texto"] for a in anclas], palabras_nuevas, guion, guion2)
     mapa = ({o: t for o, t in zip(textos, trad) if isinstance(t, str) and t.strip()}
             if len(trad) == len(textos) else {})
     if textos and not mapa:
@@ -282,9 +369,16 @@ JSON: {{"textos": ["..."], "anclas": ["..."]}}"""
     for c in todas:
         nuevo = None
         if c["ancla"]:
-            if k < len(nuevas) and isinstance(nuevas[k], str) and nuevas[k].strip():
-                nuevo = re.sub(r"[^\w'’-]", "", nuevas[k].strip().split(" ")[0]) or None
+            if k < len(nuevas) and nuevas[k] is not None:
+                # número de palabra exacto: la toma corta en el mismo punto de la historia
+                piezas.append(codigo[pos:c["ini"]])
+                piezas.append(str(nuevas[k]))
+                pos = c["fin"]
+            elif k < len(palabras_nuevas) and isinstance(palabras_nuevas[k], str) and palabras_nuevas[k].strip():
+                nuevo = re.sub(r"[^\w'’-]", "", palabras_nuevas[k].strip().split(" ")[0]) or None
             k += 1
+            if nuevo is None:
+                continue
         elif c["texto"] in mapa:
             nuevo = mapa[c["texto"]]
         if nuevo is None:
@@ -339,6 +433,8 @@ def hacer(claude, cfg: dict, guion: dict, codigo: str, info: dict, trabajo: Path
         (carpeta / "guion.json").write_text(json.dumps(guion2, ensure_ascii=False, indent=1), encoding="utf-8")
         tiempos2 = narrar_guion(guion2, cfg2, carpeta / "voz", PUBLICO)
         codigo2 = guardado.get("codigo2")
+        if codigo2:  # traducciones guardadas con anclas de palabra suelta: se corrigen sin gastar Claude
+            codigo2 = reanclar(codigo, codigo2, guion, guion2)
         if not codigo2:
             codigo2 = traducir_codigo(claude, codigo, guion, guion2, cfg2)
             if variar:

@@ -2,11 +2,12 @@
 // Dos mundos (la calle al atardecer y el espacio) definidos UNA vez arriba; cada toma solo mueve la
 // cámara y los objetos y pinta con pintar3d. El motor pone subtítulos, sellos y transiciones.
 import { armar, tramo, salida } from './engine.js';
-import { escena, modelo, faros, bombilla, planeta, linea3d, particulas, personaje2d, camara, viaje, orbitar,
+import { ambiente, escena, modelo, faros, bombilla, planeta, linea3d, particulas, personaje2d, camara, viaje, orbitar,
   seguir, temblor, pintar3d, cifra, THREE } from './cine.js';
 
 // ---------- mundo 1: una calle de ciudad al atardecer ----------
 const calle = escena({ cielo: 'atardecer', niebla: 0.03, lucesLejanas: 1400 });
+await ambiente(calle, 'atardecer', { fuerza: 1.1 });  // luz y reflejos realistas
 for (let i = -22; i <= 22; i++) {
   const tramoCalle = await modelo(i % 2 ? 'ciudad-basica/road-straight-lightposts' : 'ciudad-basica/road-straight');
   tramoCalle.position.set(0, 0, i);
@@ -38,6 +39,7 @@ polvo.visible = false;  // solo aparece cuando todo sale disparado
 
 // ---------- mundo 2: la Tierra desde el espacio ----------
 const espacio = escena({ cielo: 'espacio', suelo: false, niebla: 0 });
+await ambiente(espacio, 'noche', { fuerza: 1.1 });  // luz y reflejos realistas
 const tierra = espacio.add(planeta('tierra', 5));
 const giro = espacio.add(linea3d(Array.from({ length: 40 }, (_, k) => {
   const a = -0.4 + k * 0.09;

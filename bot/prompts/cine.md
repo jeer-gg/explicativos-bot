@@ -33,6 +33,25 @@ rompe. Las tomas cambian rápido, pero siempre es el mismo lugar, la misma luz y
 - Las cifras y nombres van cortos. Los subtítulos los pone el motor ARRIBA (entre el 10 % y el 22 % de
   alto). Encuadra al héroe y al personaje entre el 28 % y el 85 % de alto; nada importante arriba.
 
+## Que se ENTIENDA (el espectador ve cada toma 2 segundos en un celular)
+- DETALLE donde mira el ojo: el objeto principal de cada toma lleva sus piezas reconocibles y materiales
+  creíbles (metal que brilla, vidrio con reflejo, goma mate, luces encendidas), no una forma lisa. Si con
+  la biblioteca sale de juguete, haz ese objeto con ilustracion2d, dibujado con detalle. El fondo puede
+  ser simple; el héroe, nunca.
+- Cada toma tiene UN sujeto que se reconoce al instante y ocupa entre un tercio y la mitad del cuadro.
+  Si el guion habla de un Lamborghini, se ve un coche deportivo inconfundible (modelo de la biblioteca o
+  un personaje2d/dibujo 2D claro del objeto), nunca cajas, tubos o círculos que "representan" algo.
+- Luz principal de FRENTE o de lado al sujeto (luzSol/foco apuntando a él) aunque el cielo sea de
+  atardecer o noche: nada de siluetas negras a contraluz. El fondo puede ser oscuro; el sujeto, nunca.
+- Entre la cámara y el sujeto no hay nada: ningún pilar, poste o pieza pegada al lente tapando el cuadro.
+- Lo que se dice, se ve TAL CUAL: si la voz dice «puerta», hay una puerta; «ruta», una línea sobre el
+  mapa; «tanque lleno», un indicador de gasolina. Nada de metáforas abstractas.
+- Menos cortes, mejor armados: una toma por idea (unos 2,5 a 4 s), y DENTRO de cada toma la cámara se
+  mueve (avanza, orbita, sigue al sujeto) y algo pasa. Lo que marea (3 tomas seguidas de menos de 1 s)
+  solo se usa en un golpe fuerte, una vez.
+- Rótulos: como mucho uno a la vez, grandes (que se lean en un celular), enteros dentro de la pantalla
+  y con texto que explica (nada de circulitos con un número suelto).
+
 ## Enganche: lo que separa un video de millones de vistas de uno flojo
 - Primer segundo = la imagen más fuerte del video. La toma 1 NO es un plano de presentación: ya estamos
   dentro de la situación, en el momento más tenso o más raro (la Tierra frenando, tú flotando sin
@@ -79,10 +98,25 @@ rompe. Las tomas cambian rápido, pero siempre es el mismo lugar, la misma luz y
   senala|saluda|celular|brazos_cruzados|piensa|manos_cadera', habla: true|false, mira: -1..1}.
   En cada toma: p.pose({expresion, pose, habla, mira}, tl). p.espejo = true lo voltea. alto 0,4 a 0,5
   junto a la biblioteca de ciudad. Se crea arriba del archivo (sin await).
+- ilustracion2d((ctx, w, h, t) => {...}, {alto, proporcion, mirarCamara, borde}) → un objeto DIBUJADO con
+  canvas 2D dentro del mundo 3D (mismo estilo que los personajes). Es la forma de que el objeto principal
+  se vea detallado y se entienda cuando la biblioteca no lo tiene o lo tiene de juguete: dibújalo con
+  caminos (bezierCurveTo), degradados, brillos, sombras, contorno y sus piezas reconocibles (un
+  Lamborghini: carrocería en cuña, tomas de aire, llantas con rines, faros, vidrio con reflejo; una momia:
+  vendas en capas, manchas, cara hundida). .dibujar(t) lo redibuja si debe animarse.
 - faros(vehiculo): le pone faros delanteros y luces traseras que brillan.
 - bombilla(color, tamaño, {luz: true, fuerza}) → esfera que brilla (farola, ventana, chispa, estrella);
   con luz: true ilumina lo de alrededor (pocas, máximo 6 por mundo).
 - planeta('tierra' | 'luna' | 'marte' | 'sol', radio) → planeta con atmósfera; .girar(angulo), .luz(x, y, z).
+- await ambiente(mundo, 'atardecer' | 'noche' | 'dia' | 'ciudad' | 'estudio' | 'interior', {fuerza}) → luz y
+  reflejos realistas de un lugar real (HDRI). Ponlo SIEMPRE, una vez por mundo, justo después de escena():
+  es lo que hace que los modelos se vean como en los Reels 3D buenos y no de plástico. fuerza 0,8 a 1,4.
+- await tierraReal(radio) → la Tierra REAL (mapa de la NASA): úsala SIEMPRE que se hable de países,
+  ciudades, océanos o rutas. .punto(lat, lon, alto) → Vector3 del lugar; .ruta([[lat, lon], ...], {color})
+  → línea que sigue la superficie (ruta.progreso(p) la dibuja); .marca(lat, lon, color) → luz sobre el
+  lugar; .mirar(lat, lon) → gira el planeta para ponerlo de frente. Coordenadas reales (Ciudad del Cabo
+  -33.9, 18.4; Magadán 59.6, 150.8). Con la cámara cerca del lugar del que se habla, nunca un globo
+  lejano que no deja ver nada.
 - terreno({tipo: 'desierto' | 'hierba' | 'nieve' | 'roca' | 'luna' | 'playa', tam, relieve}) → suelo con colinas.
 - agua({tam, color, claro}) → mar con olas; agua.mover(t) en cada cuadro.
 - particulas({tipo: 'nieve' | 'lluvia' | 'polvo' | 'chispas' | 'burbujas', n, area: [x, y, z], centro}) →
