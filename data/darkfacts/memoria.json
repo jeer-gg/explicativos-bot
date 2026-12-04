@@ -37,5 +37,44 @@
     "duracion": 67.65,
     "video_fb": "2364004097499711",
     "metricas": {}
+  },
+  {
+    "id": "20261204-0524-darkfacts",
+    "fecha": "2026-12-04",
+    "publicado_en": "2026-12-05T02:11:00+00:00",
+    "programado": true,
+    "titulo": "The Board Game That Helped Soldiers Escape",
+    "tema": "El Monopoly que escondía mapas de escape para prisioneros de guerra",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "la razón oscura o inesperada detrás de un objeto cotidiano",
+    "nicho_origen": "origen-oscuro",
+    "estructura": "TEST INTERACTIVO DE REACCIÓN: fórmula probada en 6 videos de 1 creadores (mediana 9.8 M vistas). GANCHO: Orden directa al espectador en el primer segundo: «Baja un dedo si…», «¿Qué tan rápido eres?», «¿Es este tu nombre/cumpleaños?». El texto en pantalla ya lo interpela personalmente.. PASOS: Orden o pregunta directa al espectador → lista rápida de ítems o opciones en pantalla, uno por uno → el espectador se identifica o se compara en cada ítem → pequeña escalada (cada ítem es más específico o más raro que el anterior) → resultado o remate final. Para el nicho oscuro: «Levanta la mano si conoces X dato inquietante», avanzando de lo común a lo perturbador.. CIERRE: Remate con el resultado del «test» o un último ítem sorpresa que sorprende a quien llegó hasta el final; invita a repetir o comentar cuántos acertó.. VISUAL: Plano fijo o animación simple, texto grande en pantalla con cada ítem, cambio de ítem cada 2 a 4 segundos, íconos o emojis, conteo visible. Ritmo constante y predecible.. POR QUÉ FUNCIONA: El espectador participa y se ve reflejado, así que se queda hasta el final para saber su resultado y lo comparte para comparar.. Ejemplos reales (no copiarlos, solo la fórmula): «Put a Finger Down if... 🖐» (22.0 M); «How FAST are YOU...? 🕒» (13.0 M); «Is this your Name...?» (12.0 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "secreto de marca («El logo de esta marca esconde algo que nunca viste»)",
+    "gancho": "A harmless board game sat on the shelf. And one tiny red dot gave away its secret.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 79,
+      "partes": {
+        "tema": 9.4,
+        "gancho": 8.5,
+        "ritmo": 9.1,
+        "duracion": 0.0,
+        "formula": 8.6,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "no habla al espectador ni hace pregunta",
+        "ritmo": "3.4 cortes cada 10 s (los virales: 3.5), un plano de 5.9 s"
+      }
+    },
+    "duracion": 86.26,
+    "video_fb": "1934183601048093",
+    "metricas": {}
   }
 ]
