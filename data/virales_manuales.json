@@ -10,7 +10,41 @@
   "creador": "EXPLICADO RAPIDO | CURIOSIDADES",
   "duracion": null,
   "transcripcion": "",
-  "transcrito": false
+  "transcrito": false,
+  "estructura": {
+   "duracion": 78.8,
+   "brillo": 91.1,
+   "contraste": 55.8,
+   "oscuro": 22.6,
+   "movimiento": 6.97,
+   "cambio_cada": 0.32,
+   "max_sin_cambio": 1.75,
+   "cortes_por_10s": 2.4,
+   "cortes_por_tramo": {
+    "0-3": 0.0,
+    "3-10": 2.9,
+    "10-30": 3.5,
+    "30-fin": 2.1
+   },
+   "energia_audio": 8.72,
+   "fin_gancho": 3.94,
+   "planos": 20
+  },
+  "lamina": "data/virales/ba63d76152.jpg",
+  "analisis": {
+   "gancho_visual": "Calle de Madrid al atardecer en 2D plano. Un personaje barbudo con sudadera amarilla está en el centro. Los vecinos a los lados se desvanecen en círculos translúcidos. Arriba hay un contador «HOMBRES EN EL MUNDO: 10» y un rótulo de lugar y ",
+   "planos": "Casi todo son planos medios frontales y fijos, con el personaje centrado. Hay primeros planos de cara (sudor, nervios) y planos de espaldas, con el personaje de espaldas frente a una pared de pantallas. También hay un plano general del pais",
+   "como_muestra": "Con objetos literales y rótulos gráficos. Aparecen un cartel del METRO, una pared de pantallas con «ÚLTIMA HORA», un cubo de basura, tarjetas de «REGLA 2» y «REGLA 3», una radio, una lata y una nota de papel manuscrita. El mapa se reduce a ",
+   "lugares": "Unos 5 lugares: calle de Madrid, metro y pantallas, vagón de tren nocturno, sierra, y cabaña de día y de noche. Cada uno lleva su rótulo fijo arriba, en una píldora con punto rojo, con el lugar, el día y la hora. Así se sigue el paso del ti",
+   "personaje": "Dani, un hombre barbudo con sudadera amarilla. Siempre está en el centro, con el mismo diseño de cara y ropa. Cambia de expresión y aparece de frente, de espaldas o sudando. Los secundarios son figuras 2D sencillas (mujeres con gafas, ancia",
+   "luz": "Cada lugar tiene su paleta. Madrid es violeta y rosa de atardecer. La noche es azul oscuro. La sierra es azul cielo con verde. La cabaña es marrón cálido de madera. El final es casi negro. Los colores son planos y saturados, con estilo de d",
+   "texto_en_pantalla": "Subtítulos grandes en blanco, mayúsculas y negrita, con contorno oscuro. Van centrados en el tercio inferior, con una o dos palabras por golpe y la palabra clave resaltada (HARÍAS en amarillo). Arriba hay una píldora de lugar y hora. Hay ta",
+   "transiciones": "Son cortes directos entre escenas, sin efectos. A veces cambia el fondo manteniendo al personaje. Hay desenfoques de profundidad para pasar a un primer plano. Los rótulos aparecen con un pequeño rebote (pop).",
+   "ritmo": "Rápido y constante. Cambia algo en pantalla cada 0.32 s (palabra, rótulo o expresión). El gancho hablado dura casi 4 s. Los cortes se hacen cada 2.9 a 3.5 s, y más seguidos al final. Es una escalada de tensión, con regla tras regla, hasta t",
+   "lo_que_copiar": "1) Una píldora fija de lugar y hora arriba, para orientar al espectador. 2) Un contador o dato en pantalla que muestra la apuesta, como «HOMBRES EN EL MUNDO 10». 3) Subtítulos de una o dos palabras con la palabra clave resaltada. 4) Un fina",
+   "receta": "1) Ambiente: usa escena({cielo:'atardecer'}) para Madrid, 'noche' para el tren, 'dia' para la sierra e 'interior' para la cabaña. Pon await ambiente(mundo,'ciudad'|'interior',{fuerza:0.6}) para una luz suave y plana. 2) Luz: sube la fuerza (0.8) en las escenas de día y bájala (0.4) en las de noche, con un toque cálido en la cabaña. 3) Cámara: camara(30) casi fija y frontal. Añade viaje() muy lento, como un empuje, y temblor() leve en los momentos de miedo. 4) Modelos: personaje2d() para Dani con color amarillo. Usa modelo('ciudad/...') para edificios y modelo('naturaleza/...') para pinos y mon"
+  },
+  "estudiado": true
  },
  {
   "url": "https://www.instagram.com/reel/DfkfnG8OmS_/?hvrq=OGNrangza2Y0ZGNh",
@@ -23,6 +57,40 @@
   "creador": "tecnologiadescubierta",
   "duracion": null,
   "transcripcion": "",
-  "transcrito": false
+  "transcrito": false,
+  "estructura": {
+   "duracion": 54.8,
+   "brillo": 77.0,
+   "contraste": 39.1,
+   "oscuro": 23.3,
+   "movimiento": 8.75,
+   "cambio_cada": 0.29,
+   "max_sin_cambio": 1.25,
+   "cortes_por_10s": 2.6,
+   "cortes_por_tramo": {
+    "0-3": 3.3,
+    "3-10": 4.3,
+    "10-30": 2.5,
+    "30-fin": 2.0
+   },
+   "energia_audio": 7.46,
+   "fin_gancho": 2.35,
+   "planos": 15
+  },
+  "lamina": "data/virales/dbb4eff481.jpg",
+  "analisis": {
+   "gancho_visual": "Plano general del interior del búnker, en penumbra. Una figura sube por una escalera hacia la trampilla, con estanterías de latas a la izquierda y un hombre sentado a la derecha. El subtítulo «el búnker.» aparece arriba, con la palabra clav",
+   "planos": "Mezcla de general interior (el búnker entero), medio de personajes, primeros planos y planos subjetivos con el móvil en primer plano. También hay contrapicados hacia la trampilla y un plano exterior de edificios sobreexpuestos. La cámara es",
+   "como_muestra": "Con objetos literales y grandes: un medidor de radiación con aguja y arco verde-amarillo-rojo, colgado como un cartel; un móvil con un chat legible; una escalera y una trampilla; latas en las estanterías. Un círculo rojo dibujado sobre el m",
+   "lugares": "Pocos lugares, todos con una misma identidad visual. El búnker es el principal y se ve desde varios ángulos: escalera, estantes, trampilla. Se suman un exterior urbano al estallar la luz blanca, un mapa con rutas y un pasillo de metro. El e",
+   "personaje": "Personajes 3D simples, de estilo muñeco, con ropa de un solo color (amarillo mostaza, rojo, gris, verde oliva y gorro rojo). Aparecen de espaldas, sentados, de pie frente a la cámara o en primer plano. La madre y el protagonista se muestran",
+   "luz": "Interior oscuro y cálido: marrones, ocres y mostazas, con una bombilla puntual como foco y fondos casi negros. Las partículas de polvo flotan en el aire. Los contrastes fuertes son el destello blanco sobreexpuesto del exterior y los acentos",
+   "texto_en_pantalla": "Subtítulos grandes, blancos y centrados en el tercio superior, de una a tres palabras por vez. La palabra activa va resaltada con una caja azul o en negrita, y las demás se atenúan. Hay una marca de agua pequeña abajo a la izquierda. Al fin",
+   "transiciones": "Cortes secos. A veces hay un fogonazo blanco que sobreexpone y lleva a otra escena. También se pasa de un plano a otro por un objeto o personaje en primer plano que sirve de continuidad. No hay efectos complicados.",
+   "ritmo": "Rápido y constante: algo cambia en pantalla cada 0,29 s y hay un corte cada 2 a 4 s. Los cortes son más seguidos al principio (3,3 s) y al final (2,0 s), con un tramo medio algo más lento. El subtítulo marca el pulso casi palabra por palabr",
+   "lo_que_copiar": "1) Un objeto literal grande como protagonista de la información (el medidor de radiación), que ocupa media pantalla. 2) Un ambiente cerrado y oscuro, con una luz puntual y polvo flotando, que da mucha atmósfera con pocos modelos. 3) Subtítu",
+   "receta": "1) Ambiente: escena({cielo:'interior', niebla:true}) y await ambiente(mundo,'interior',{fuerza:0.4}) para una luz baja y cálida. 2) Luz: bombilla() colgada como foco principal, tono ámbar, y un fondo casi negro para los contrastes. Para el destello del exterior, una escena aparte con cielo:'dia' y ambiente 'ciudad' a fuerza alta, con brillo alto en pintar3d. 3) Cámara: camara(38) para el interior y camara(30) en los primeros planos. Usa orbitar() o viaje() lentos, con temblor() leve en los momentos de tensión; seguir() al subir por la escalera. 4) Modelos: await modelo() con personajes de la b"
+  },
+  "estudiado": true
  }
 ]
