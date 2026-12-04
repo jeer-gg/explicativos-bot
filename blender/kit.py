@@ -59,7 +59,9 @@ def preparar(segundos: float = 5.0, ancho: int = 720, alto: int = 1280, muestras
     escena = bpy.context.scene
     escena.render.engine = "CYCLES"
     escena.cycles.device = "CPU"
-    escena.cycles.samples = muestras or {"baja": 12, "media": 24, "alta": 64}.get(calidad, 24)
+    escena.cycles.samples = muestras or {"previa": 6, "baja": 12, "media": 24, "alta": 64}.get(calidad, 24)
+    if calidad == "previa":  # vista previa rápida: la mitad de resolución
+        ancho, alto = ancho // 2, alto // 2
     escena.cycles.use_adaptive_sampling = True
     escena.cycles.adaptive_threshold = 0.05
     escena.cycles.use_denoising = True
@@ -101,6 +103,12 @@ def renderizar():
         escena.frame_end = min(escena.frame_end, int(a["fin"]))
     salida = a.get("salida", os.path.join(RAIZ, "salida", "blender"))
     os.makedirs(salida, exist_ok=True)
+    if a.get("cuadros"):  # vista previa: solo algunos cuadros sueltos (uno por toma)
+        for f in [int(x) for x in str(a["cuadros"]).split(",") if x.strip()]:
+            escena.frame_set(max(1, f))
+            escena.render.filepath = os.path.join(salida, f"f_{f:04d}.jpg")
+            bpy.ops.render.render(write_still=True)
+        return
     escena.render.filepath = os.path.join(salida, "f_")
     if escena.frame_start <= escena.frame_end:
         bpy.ops.render.render(animation=True)

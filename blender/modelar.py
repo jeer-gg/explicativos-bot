@@ -263,7 +263,9 @@ _SIN_CONTORNO = ("brillo", "pupila", "boca", "ceja", "parpado", "lente", "rizo")
 
 
 def contorno(obj, grosor: float = 0.015, color: str = "#141418"):
-    """Línea de dibujo alrededor del objeto (casco invertido; funciona en Cycles). Barato de renderizar."""
+    """Línea de dibujo alrededor del objeto (OPCIONAL: los virales de referencia no la usan).
+    Se hace con una copia aparte, un poco inflada, que solo se ve por detrás: el objeto original no se
+    toca, así nunca queda tapado ni negro."""
     global _CONTORNO
     if _CONTORNO is None:
         m = bpy.data.materials.new("contorno")
@@ -276,23 +278,39 @@ def contorno(obj, grosor: float = 0.015, color: str = "#141418"):
         trans = nt.nodes.new("ShaderNodeBsdfTransparent")
         emi = nt.nodes.new("ShaderNodeEmission")
         emi.inputs["Color"].default_value = _color(color)
-        # Casco invertido: la cara cercana del casco queda de espaldas a la cámara (normales volteadas)
-        # y debe ser INVISIBLE; solo la cara lejana, que asoma por el borde, se pinta de negro.
+        # la cara de la copia que mira a la cámara es invisible; la de atrás asoma por el borde en negro
         nt.links.new(geo.outputs["Backfacing"], mez.inputs["Fac"])
-        nt.links.new(emi.outputs[0], mez.inputs[1])     # de frente (asoma por el borde): línea negra
-        nt.links.new(trans.outputs[0], mez.inputs[2])   # de espaldas (tapa el objeto): transparente
+        nt.links.new(trans.outputs[0], mez.inputs[1])
+        nt.links.new(emi.outputs[0], mez.inputs[2])
         nt.links.new(mez.outputs[0], sal.inputs["Surface"])
+        try:
+            m.shadow_method = "NONE"
+        except (AttributeError, TypeError):
+            pass
         _CONTORNO = m
     for o in [obj] + list(obj.children_recursive):
-        if o.type != "MESH" or o.name.split("_")[0] in _SIN_CONTORNO or not o.data.materials:
+        if o.type != "MESH" or o.name.split("_")[0] in _SIN_CONTORNO or o.name.startswith("contorno"):
             continue
-        o.data.materials.append(_CONTORNO)
-        s = o.modifiers.new("contorno", "SOLIDIFY")
-        s.thickness = grosor
-        s.offset = 1
-        s.use_flip_normals = True
-        s.use_rim = False
-        s.material_offset = len(o.data.materials) - 1
+        copia = o.copy()
+        copia.data = o.data.copy()
+        copia.name = "contorno_" + o.name
+        bpy.context.collection.objects.link(copia)
+        copia.parent = o
+        copia.matrix_parent_inverse = o.matrix_world.inverted()
+        copia.matrix_world = o.matrix_world.copy()
+        copia.data.materials.clear()
+        copia.data.materials.append(_CONTORNO)
+        inflar = copia.modifiers.new("inflar", "DISPLACE")
+        inflar.strength = grosor
+        inflar.mid_level = 0.0
+        inflar.direction = "NORMAL"
+        try:  # que no proyecte sombras ni se vea en reflejos
+            copia.visible_shadow = False
+            copia.visible_glossy = False
+            copia.visible_transmission = False
+            copia.visible_diffuse = False
+        except AttributeError:
+            pass
     return obj
 
 
@@ -326,7 +344,7 @@ def personaje3d(r: dict | None = None, pos=(0, 0, 0)):
        alto (m), complexion (0.8 delgado a 1.3 ancho), expresion, pose, gafas (bool), barba (bool), contorno (bool)."""
     r = {"piel": "#e8b68e", "pelo": "corto", "color_pelo": "#2b1b12", "ropa": "#2f4f9e", "pantalon": "#2c3e66",
          "zapatos": "#1d1d22", "alto": 1.7, "complexion": 1.0, "expresion": "neutral", "pose": "parado",
-         "gafas": False, "barba": False, "contorno": True, **(r or {})}
+         "gafas": False, "barba": False, "contorno": False, **(r or {})}
     h = float(r["alto"]) / 1.7          # todo se escala desde un personaje de 1,7 m
     c = float(r["complexion"])
     piel, ropa, pant = mat("piel", r["piel"]), mat("tela", r["ropa"]), mat("tela", r["pantalon"])

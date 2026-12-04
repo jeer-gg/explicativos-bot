@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import _vacio, ambiente, brillo, camara, foco, halo, mirar, mover, preparar, renderizar, suelo  # noqa: E402
-from modelar import (agrupar, bloque, contorno, expresion, extruir, mat, mirar_a, personaje3d,  # noqa: E402
+from modelar import (agrupar, bloque, expresion, extruir, mat, mirar_a, personaje3d,  # noqa: E402
                      pose, torno)
 
 
@@ -33,9 +33,7 @@ def deportivo(color="#d4202a", pos=(0, 0, 0)):
     for y in (0.62, -0.62):                                                              # faros y luces traseras
         piezas.append(bloque((0.08, 0.42, 0.1), (2.2, y, 0.75), luz, redondeo=0.03))
         piezas.append(bloque((0.06, 0.4, 0.08), (-2.2, y, 0.78), mat("luz", "#ff2a1a"), redondeo=0.02))
-    coche = agrupar("deportivo", piezas, pos)
-    contorno(coche, grosor=0.012)
-    return coche
+    return agrupar("deportivo", piezas, pos)   # sin contorno: los virales de referencia no lo usan
 
 
 preparar(segundos=5)
