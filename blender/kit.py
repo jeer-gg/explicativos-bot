@@ -187,6 +187,81 @@ def bombilla(pos, color: str = "#ffb066", fuerza: float = 50, radio: float = 0.1
     return obj
 
 
+def halo(pos, color: str = "#ffcf8a", tam: float = 0.6, fuerza: float = 25.0):
+    """Fuente de luz visible con resplandor (lámpara, foco del púlpito, sol bajo detrás del sujeto):
+    una esfera que brilla y además ilumina. Con brillo() el resplandor se ve como halo."""
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=tam / 2, location=pos, segments=24, ring_count=12)
+    o = bpy.context.object
+    m = bpy.data.materials.new("halo")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    sal = nt.nodes.new("ShaderNodeOutputMaterial")
+    emi = nt.nodes.new("ShaderNodeEmission")
+    emi.inputs["Color"].default_value = _color(color)
+    emi.inputs["Strength"].default_value = fuerza
+    nt.links.new(emi.outputs[0], sal.inputs["Surface"])
+    o.data.materials.append(m)
+    return o
+
+
+def brillo(fuerza: float = 0.6, umbral: float = 1.0):
+    """Resplandor de las luces (como en los virales: halo cálido alrededor de lámparas y faros).
+    Se hace en el compositor, casi sin costo de render."""
+    escena = bpy.context.scene
+    escena.use_nodes = True
+    nt = escena.node_tree
+    capas = next((n for n in nt.nodes if n.type == "R_LAYERS"), None) or nt.nodes.new("CompositorNodeRLayers")
+    comp = next((n for n in nt.nodes if n.type == "COMPOSITE"), None) or nt.nodes.new("CompositorNodeComposite")
+    glare = nt.nodes.new("CompositorNodeGlare")
+    glare.glare_type = "FOG_GLOW"
+    glare.quality = "MEDIUM"
+    glare.threshold = umbral
+    glare.mix = max(-1.0, min(1.0, fuerza - 1.0))   # -1 = solo imagen, 0 = mitad, 1 = solo brillo
+    glare.size = 8
+    nt.links.new(capas.outputs["Image"], glare.inputs["Image"])
+    nt.links.new(glare.outputs["Image"], comp.inputs["Image"])
+    return glare
+
+
+def multitud(n: int = 200, centro=(0, 0, 0), ancho: float = 20, fondo: float = 12, alto: float = 1.7,
+             colores=("#c0392b", "#2f4f9e", "#e6b800", "#3b8f4f", "#ffffff", "#8e44ad", "#d35400"),
+             semilla: int = 7, mirando: float = 0.0):
+    """Muchas personas simples sin rasgos (cuerpo de color y cabeza), como en los virales de
+    multitudes. Se dibujan como copias ligeras: cientos cuestan poco. mirando = hacia dónde (grados)."""
+    import random
+    rnd = random.Random(semilla)
+    piel = material("piel_multitud", "#c99a74", rugosidad=0.6)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.18 * alto / 1.7, depth=0.75 * alto / 1.7, vertices=12)
+    cuerpo_base = bpy.context.object
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.12 * alto / 1.7, segments=12, ring_count=8)
+    cabeza_base = bpy.context.object
+    pintar(cabeza_base, piel)
+    mats = [material(f"ropa_{c}", c, rugosidad=0.8) for c in colores]
+    cuerpo_base.data.materials.append(mats[0])          # un hueco de material que cada copia cambia
+    grupo = _vacio("multitud")
+    for k in range(n):
+        x = centro[0] + rnd.uniform(-ancho / 2, ancho / 2)
+        y = centro[1] + rnd.uniform(-fondo / 2, fondo / 2)
+        esc = rnd.uniform(0.9, 1.08)
+        cuerpo = cuerpo_base.copy()                     # comparte la malla: copia ligera
+        bpy.context.collection.objects.link(cuerpo)
+        cuerpo.location = (x, y, centro[2] + 0.55 * alto * esc)
+        cuerpo.scale = (esc, esc, esc)
+        cuerpo.rotation_euler = (0, 0, math.radians(mirando + rnd.uniform(-20, 20)))
+        cuerpo.material_slots[0].link = "OBJECT"        # color propio sin copiar la malla
+        cuerpo.material_slots[0].material = mats[rnd.randrange(len(mats))]
+        cuerpo.parent = grupo
+        cab = cabeza_base.copy()
+        bpy.context.collection.objects.link(cab)
+        cab.location = (x, y, centro[2] + 1.02 * alto * esc)
+        cab.scale = (esc, esc, esc)
+        cab.parent = grupo
+    bpy.data.objects.remove(cuerpo_base, do_unlink=True)
+    bpy.data.objects.remove(cabeza_base, do_unlink=True)
+    return grupo
+
+
 def niebla(densidad: float = 0.02, color: str = "#c8d0e0"):
     """Niebla de volumen suave en toda la escena (da profundidad). Densidad baja: cuesta tiempo de render."""
     mundo = bpy.context.scene.world

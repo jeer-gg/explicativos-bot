@@ -9,7 +9,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kit import _vacio, ambiente, camara, foco, mirar, mover, preparar, renderizar, suelo  # noqa: E402
+from kit import _vacio, ambiente, brillo, camara, foco, halo, mirar, mover, preparar, renderizar, suelo  # noqa: E402
 from modelar import (agrupar, bloque, contorno, expresion, extruir, mat, mirar_a, personaje3d,  # noqa: E402
                      pose, torno)
 
@@ -61,6 +61,9 @@ foco((5, -8, 6), coche, fuerza=2500, color="#fff3e0", tam=5)
 foco((-6, -6, 4), coche, fuerza=1200, color="#ffe2c8", tam=4)
 foco((-5, 7, 5), coche, fuerza=900, color="#9fc4ff", tam=3)
 foco((2, -6, 3), yo, fuerza=500, color="#fff3e0", tam=2)
+
+halo((-7, 9, 4.5), color="#ffcf8a", tam=0.7, fuerza=30)   # farola detrás: halo cálido como en los virales
+brillo(0.6)
 
 objetivo = _vacio("objetivo")
 objetivo.location = (0.6, -1.2, 0.9)

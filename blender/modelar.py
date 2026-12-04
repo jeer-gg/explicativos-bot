@@ -365,12 +365,13 @@ def personaje3d(r: dict | None = None, pos=(0, 0, 0)):
     pieza("nariz", bola(0.035 * h, (0, -0.22 * h, -0.02 * h), piel, escala=(0.9, 1.0, 1.1)), cabeza)
     for lado, s in (("izq", 1), ("der", -1)):
         pieza(f"oreja_{lado}", bola(0.05 * h, (s * 0.225 * h, 0, -0.01 * h), piel, escala=(0.5, 0.9, 1.2)), cabeza)
-        pieza(f"ojo_{lado}", bola(0.055 * h, (s * 0.085 * h, -0.19 * h, 0.04 * h), mat("ojo"),
-                                        escala=(0.9, 0.6, 1.1)), cabeza)
-        pieza(f"pupila_{lado}", bola(0.028 * h, (s * 0.085 * h, -0.225 * h, 0.035 * h), mat("pupila")), cabeza)
-        pieza(f"brillo_{lado}", bola(0.009 * h, (s * 0.075 * h, -0.248 * h, 0.05 * h), mat("luz", "#ffffff")), cabeza)
-        pieza(f"parpado_{lado}", bola(0.058 * h, (s * 0.085 * h, -0.19 * h, 0.09 * h), piel, escala=(0.95, 0.65, 0.25)), cabeza)
-        pieza(f"ceja_{lado}", bloque((0.08 * h, 0.02 * h, 0.018 * h), (s * 0.09 * h, -0.215 * h, 0.115 * h),
+        # ojos grandes y blancos con pupila negra (como los personajes de los virales)
+        pieza(f"ojo_{lado}", bola(0.07 * h, (s * 0.09 * h, -0.18 * h, 0.04 * h), mat("ojo"),
+                                        escala=(0.9, 0.6, 1.15)), cabeza)
+        pieza(f"pupila_{lado}", bola(0.034 * h, (s * 0.09 * h, -0.222 * h, 0.035 * h), mat("pupila")), cabeza)
+        pieza(f"brillo_{lado}", bola(0.011 * h, (s * 0.078 * h, -0.25 * h, 0.052 * h), mat("luz", "#ffffff")), cabeza)
+        pieza(f"parpado_{lado}", bola(0.073 * h, (s * 0.09 * h, -0.18 * h, 0.1 * h), piel, escala=(0.95, 0.65, 0.25)), cabeza)
+        pieza(f"ceja_{lado}", bloque((0.08 * h, 0.02 * h, 0.018 * h), (s * 0.09 * h, -0.21 * h, 0.13 * h),
                                      mat("tela", r["color_pelo"]), redondeo=0.008 * h), cabeza)
     pieza("boca", torno([(0.0, 0.0), (0.04 * h, 0.0), (0.045 * h, 0.006 * h), (0.0, 0.012 * h)],
                         mat("plastico", "#5a1e22"), pos=(0, -0.205 * h, -0.1 * h), giro=(90, 0, 0)), cabeza)
@@ -426,12 +427,12 @@ def expresion(raiz, cual: str = "neutral", segundo: float | None = None):
     for lado, s in (("izq", 1), ("der", -1)):
         ceja = _hijo(raiz, f"ceja_{lado}")
         if ceja:
-            ceja.location.z = 0.115 * h + e["cejas"][0] * h
+            ceja.location.z = 0.13 * h + e["cejas"][0] * h
             ceja.rotation_euler = (0, math.radians(-s * e["cejas"][1]), 0)
             _clave(ceja, segundo, ("location", "rotation_euler"))
         parp = _hijo(raiz, f"parpado_{lado}")
         if parp:
-            parp.location.z = (0.09 - 0.05 * e["parpado"]) * h
+            parp.location.z = (0.1 - 0.06 * e["parpado"]) * h
             _clave(parp, segundo, ("location",))
     boca = _hijo(raiz, "boca")
     if boca:
