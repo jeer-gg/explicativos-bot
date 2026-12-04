@@ -1,0 +1,140 @@
+{
+ "fecha": "2026-12-04T11:01:20+00:00",
+ "virales": 3,
+ "guion": [
+  {
+   "regla": "Abrir con una pregunta imposible, una cifra brutal o una paradoja personal en la primera frase, dicha en menos de 4-5 s (mediana 4.3 s; el más rápido, 2.3 s). Debe plantear un misterio que solo se resuelve viendo el video entero. Ej.: «918 personas murieron el",
+   "virales": 3
+  },
+  {
+   "regla": "Hablar al espectador en segunda persona o plantearle un dilema vivido («¿Aceptarías…?», «La dejasteis cerrada, a las 24 horas abrís…»). El «tú» convierte el dato oscuro en una situación que el espectador siente como propia. Si hay una historia real, dale un no",
+   "virales": 2
+  },
+  {
+   "regla": "Un hilo o ancla que se repite y ordena el video: un reloj, un día de la semana, un ascensor, un plazo de 24 h. Debe aparecer al principio, volver a mitad y cerrarse al final. El espectador se queda para ver cómo termina ese hilo.",
+   "virales": 3
+  },
+  {
+   "regla": "Escalar con datos concretos y frases cortas: una idea por frase, cada una más rara o más grave que la anterior, con números exactos (918, 304 niños, 24 h, 10 pisos). Una frase nueva trae siempre un elemento visual nuevo. Sin rodeos ni explicaciones largas.",
+   "virales": 3
+  },
+  {
+   "regla": "Mantener un tono de narrador cercano, calmado e inquietante: frases sencillas, sin gritar y sin adornos. Dejar que el dato oscuro pese solo, sin adjetivos.",
+   "virales": 3
+  },
+  {
+   "regla": "Cerrar con una pregunta de elección o un dilema que obligue a opinar («¿Lo dejas irse o le pides que se quede?», «¿Aceptarías?»). Alternativa: el dato más fuerte en la última frase. Cierra el hilo ancla antes de la pregunta.",
+   "virales": 2
+  },
+  {
+   "regla": "Dar un mini-giro a mitad del video: algo que contradice lo que el espectador ya daba por hecho (el vecino se pone el gorro para irse, el trabajo que nunca recuerdas). Es el segundo gancho, para que no se vaya a los 25 s.",
+   "virales": 2
+  },
+  {
+   "regla": "Duración de 54-78 s (mediana ~57 s). Planear unas 15-20 frases cortas. No alargar más allá de lo que da la historia.",
+   "virales": 3
+  }
+ ],
+ "escenas": [
+  {
+   "regla": "Un solo escenario ancla (pabellón, sótano, ascensor) repetido con ángulos y ocupación distintos, más 2-3 inserts breves de otros lugares. Da continuidad barata, y cada salto de lugar debe tener un motivo narrativo.",
+   "virales": 3
+  },
+  {
+   "regla": "Personajes sin rostro o de rasgos mínimos: siluetas negras a contraluz o muñecos 3D/low-poly redondeados, con ropa de un solo color fuerte. Se leen al instante, son baratos de animar y dejan que el espectador se ponga en su lugar. Un solo protagonista claro po",
+   "virales": 3
+  },
+  {
+   "regla": "Mostrar la información como objeto literal dentro del mundo: pasaportes, reloj de pared, calendario, carta, trampilla, edificio con ventanas, caja con cartel. Si una idea no se puede enseñar con un objeto reconocible, se reescribe.",
+   "virales": 3
+  },
+  {
+   "regla": "Contraste de escala para hacer visible la cifra: una multitud de cientos de figuras frente a un púlpito, una figura pequeña y centrada en un decorado enorme, un edificio de diez pisos. La cifra se ve antes de leerse.",
+   "virales": 3
+  },
+  {
+   "regla": "Luz con intención: una fuente puntual (foco, ventana, trampilla, láser) que guía el ojo hacia el sujeto sobre un fondo más oscuro, con borde o halo. Paleta de 2-3 colores por video; si el relato tiene dos mundos, dos paletas opuestas (fría para la opresión, cá",
+   "virales": 3
+  },
+  {
+   "regla": "Composición vertical pensada para el formato 9:16: sujeto centrado y simétrico en planos generales, o contrapicado con figuras cortadas por el borde. Dejar la franja superior libre para los subtítulos y la inferior izquierda para los botones.",
+   "virales": 3
+  },
+  {
+   "regla": "Cámara casi quieta dentro de la toma (pequeños empujes lentos, giros suaves), pero siempre con algo que se mueve en el cuadro: figuras que entran por el borde, polvo en el aire, personajes que asoman. Da inquietud sin gastar en movimientos complejos.",
+   "virales": 3
+  },
+  {
+   "regla": "Para explicar «por dentro» o lo abstracto, usar un corte de sección o una metáfora gráfica simple (cerebro en rayos X, lente metálica como ojo, ascensor como cambio de identidad). Un símbolo por idea.",
+   "virales": 2
+  }
+ ],
+ "edicion": [
+  {
+   "regla": "Que algo cambie en pantalla cada ~0.3 s (subtítulos palabra a palabra, movimiento de figuras, efectos), con un máximo de 1.5-2.5 s sin cambio. Nunca dejar un plano estático sin ningún cambio visible.",
+   "virales": 3
+  },
+  {
+   "regla": "Cortes cada 2-4 s (≈1.5-3 por cada 10 s), con una idea por toma. El ritmo lo da el cambio interno de cada toma, no solo el montaje, y se guardan los cortes más bruscos para los giros del relato.",
+   "virales": 3
+  },
+  {
+   "regla": "Subtítulos grandes en la parte superior, de 1-3 líneas y pocas palabras. La palabra que se dice va resaltada (caja azul translúcida o negrita) y el resto en blanco. Aparecen palabra a palabra, sincronizados con la voz.",
+   "virales": 3
+  },
+  {
+   "regla": "Rótulos de dato de uno en uno: cápsula oscura con la cifra grande en dorado o naranja y la unidad pequeña («918 muertos», «304 niños»), y una etiqueta de lugar si hace falta («JONESTOWN · GUYANA»). Nunca dos rótulos a la vez y nunca texto largo.",
+   "virales": 3
+  },
+  {
+   "regla": "Botones de elección en pantalla (píldoras con icono, abajo a la izquierda) al abrir y al cerrar: «LA DEJAS cerrada» al principio, «LE DEJAS irse / LE PIDES…» al final. Plantean el dilema desde el segundo 0 y empujan al comentario.",
+   "virales": 2
+  },
+  {
+   "regla": "Cortes secos entre ángulos del mismo lugar, sin efectos ni transiciones llamativas. Usar como puntuación objetos y planos de inserto (reloj, edificio, puertas del ascensor, un objeto que tapa el cuadro) para marcar el paso del tiempo o el cambio de mundo.",
+   "virales": 3
+  },
+  {
+   "regla": "El gancho visual del primer cuadro debe leerse sin sonido: el sujeto principal, el rótulo con la cifra o el botón de elección ya en pantalla desde el frame 0. El plano inicial se repite o se cierra al final.",
+   "virales": 3
+  },
+  {
+   "regla": "Música baja y tensa con un golpe de sonido en las cifras y los sellos, siempre por debajo de la voz. Es la base del manual y los 3 virales no lo contradicen.",
+   "virales": 3
+  }
+ ],
+ "evitar": [
+  {
+   "regla": "Gancho lento: saludos, contexto previo o una presentación del tema antes de la cifra o la pregunta. Ninguno de los 3 tarda más de 6 s en llegar al gancho.",
+   "virales": 3
+  },
+  {
+   "regla": "Tomas sin sujeto, fondos vacíos, objetos irreconocibles o escenas oscuras sin una luz que guíe el ojo. Ninguno de los 3 deja un plano sin un sujeto claro.",
+   "virales": 3
+  },
+  {
+   "regla": "Saltar de lugar sin motivo o abrir demasiados escenarios. Ninguno usa más de 3 espacios, y siempre vuelve al ancla.",
+   "virales": 3
+  },
+  {
+   "regla": "Más de un rótulo a la vez, texto largo en pantalla o subtítulos en la parte baja que choquen con los botones o los rótulos.",
+   "virales": 3
+  },
+  {
+   "regla": "Planos estáticos de más de 2.5 s sin cambio interno (ni subtítulo, ni movimiento, ni efecto).",
+   "virales": 3
+  },
+  {
+   "regla": "Efectos y transiciones llamativos (fundidos largos, barridos, zooms exagerados). Todos usan el corte seco.",
+   "virales": 3
+  },
+  {
+   "regla": "Rostros realistas, expresivos o detallados. Ninguno los usa: siluetas o muñecos simples para que el foco esté en la situación, no en el actor.",
+   "virales": 3
+  },
+  {
+   "regla": "Cerrar sin dilema ni dato final fuerte (un «gracias por ver» o un resumen). Ninguno termina sin una pregunta, un dilema o una cifra que pese.",
+   "virales": 3
+  }
+ ]
+}

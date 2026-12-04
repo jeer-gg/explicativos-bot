@@ -10,7 +10,41 @@
   "creador": "Detras de lo obvio",
   "duracion": null,
   "transcripcion": "",
-  "transcrito": false
+  "transcrito": false,
+  "estructura": {
+   "duracion": 56.8,
+   "brillo": 110.5,
+   "contraste": 56.7,
+   "oscuro": 16.9,
+   "movimiento": 8.45,
+   "cambio_cada": 0.31,
+   "max_sin_cambio": 1.5,
+   "cortes_por_10s": 2.8,
+   "cortes_por_tramo": {
+    "0-3": 0.0,
+    "3-10": 2.9,
+    "10-30": 2.5,
+    "30-fin": 3.4
+   },
+   "energia_audio": 6.17,
+   "fin_gancho": 4.29,
+   "planos": 17
+  },
+  "lamina": "data/curiosidades/virales/37829a3c1a.jpg",
+  "analisis": {
+   "gancho_visual": "Silueta negra de un hombre de pie dentro de un ascensor de cristal, con un rayo láser rojo que lo cruza a la altura del pecho. El fondo es gris azulado frío y el contorno de la figura tiene un brillo cian. El subtítulo va arriba, con una pa",
+   "planos": "Casi todo son planos generales frontales y simétricos, en formato vertical, con la figura pequeña y centrada dentro del decorado. Hay planos medios del ascensor con el reloj encima. Se usa un corte de sección en rayos X (cerebro de perfil) ",
+   "como_muestra": "Con objetos literales y símbolos gráficos. Hay un ascensor como metáfora del cambio de identidad, un reloj de pared, un calendario con el día «LUNES 1», una carta de renuncia en la mano y billetes que vuelan entre palmeras. Para el cerebro ",
+   "lugares": "Solo dos o tres espacios que se repiten. Uno es el ascensor, que sirve de ancla y vuelve al principio y al final. Otro es la playa al atardecer (palmeras, mar, sol), que representa la vida fuera del trabajo. El tercero es la oficina turques",
+   "personaje": "Una sola silueta negra masculina, de traje, sin rostro, que aparece de pie y de perfil o de frente. Está siempre pequeña y centrada, con un borde de luz. Camina, entrega la carta o toca el ordenador. Aparece también reflejada y boca abajo e",
+   "luz": "Dos paletas opuestas que cuentan la historia. Una es fría y azul turquesa para la oficina y el ascensor, con neones cian y láseres rojos. La otra es cálida, de atardecer naranja, rosa y morado, para la playa. La silueta queda a contraluz en",
+   "texto_en_pantalla": "Subtítulos grandes en la parte superior, en blanco, de una a tres líneas. La palabra clave va resaltada con una caja azul translúcida y un borde, a veces en negrita. También hay rótulos de dato centrados con números grandes en dorado y títu",
+   "transiciones": "Cortes secos entre planos que repiten la composición centrada. Hay una continuidad temática en el ascensor, cuyas puertas y el pozo vertical sirven de salto entre la playa y la oficina. También se usa el desplazamiento vertical del pozo par",
+   "ritmo": "Rápido y constante. Cambia algo en pantalla cada 0,31 s, con cortes cada 2,5 a 3,4 s. Casi no hay quietud: cada frase de la narración trae un decorado, un objeto o un efecto nuevo. El gancho llega hasta el segundo 4,29. El final se cierra e",
+   "lo_que_copiar": "1) Una silueta negra a contraluz y sin rostro dentro de decorados muy iluminados, que da identidad y lectura inmediata. 2) Contraste de dos paletas, fría para el trabajo y cálida para la libertad, para que cada lugar se entienda sin explica",
+   "receta": "1) Ambiente: para la oficina, escena({cielo:'interior', niebla:true}) con await ambiente(mundo,'interior',{fuerza:0.8}). Para la playa, escena({cielo:'atardecer', lucesLejanas:true}) con await ambiente(mundo,'atardecer',{fuerza:1.2}). 2) Luz: en la oficina, tono turquesa frío con luces cian y una línea roja (linea3d) como láser a la altura del pecho. En la playa, naranja, rosa y morado, con el personaje a contraluz. 3) Personaje: personaje2d() como silueta negra de traje, con el contorno cian, en el centro y pequeño; para el reflejo, duplicarlo boca abajo sobre agua(). 4) Modelos: ascensor y r"
+  },
+  "estudiado": true
  },
  {
   "url": "https://www.instagram.com/reel/DfiP-3IMOLY/?bqrl=czhxZ3NraWppcmFi",
@@ -23,7 +57,41 @@
   "creador": "Modo curioso",
   "duracion": null,
   "transcripcion": "",
-  "transcrito": false
+  "transcrito": false,
+  "estructura": {
+   "duracion": 77.8,
+   "brillo": 58.3,
+   "contraste": 31.0,
+   "oscuro": 37.8,
+   "movimiento": 5.87,
+   "cambio_cada": 0.32,
+   "max_sin_cambio": 2.25,
+   "cortes_por_10s": 1.5,
+   "cortes_por_tramo": {
+    "0-3": 0.0,
+    "3-10": 1.4,
+    "10-30": 2.0,
+    "30-fin": 1.5
+   },
+   "energia_audio": 6.54,
+   "fin_gancho": 5.78,
+   "planos": 13
+  },
+  "lamina": "data/curiosidades/virales/8c02e6dd67.jpg",
+  "analisis": {
+   "gancho_visual": "Pabellón de madera con una multitud de cientos de figuras de colores en gradas. Una luz cálida cuelga al fondo y, justo debajo, un rótulo grande «918 muertos» en el primer plano.",
+   "planos": "Casi todo es plano general o medio-general, en 3D low-poly estilizado. Hay picados suaves sobre la multitud y contrapicados al púlpito. También aparece un plano muy cerca de objetos: pasaportes y una lente metálica. La cámara se mueve poco ",
+   "como_muestra": "Con objetos literales y repetidos: una multitud de cientos de figuras para la cifra, una pila de pasaportes para los documentos, vasos sobre barriles para el ensayo, una caja con cartel «JONESTOWN · GUYANA» sobre la selva. El líder es una s",
+   "lugares": "Un solo escenario dominante, el pabellón de madera, visto desde distintos ángulos y con distinta ocupación: lleno, con gente entrando, y vacío con velas al final. Se suman dos o tres inserciones breves: la selva, un claro con edificios y ge",
+   "personaje": "No hay un protagonista individual. Cada figura es una silueta low-poly sin rostro, con ropa de colores. El líder aparece solo en un contrapicado, con el brazo extendido, sobre un púlpito. Los demás son masa de multitud.",
+   "luz": "Oscura y de poco contraste. Dominan los marrones cálidos de la madera y los verdes azulados de la selva. Una luz puntual naranja o blanca (foco o ventana al fondo) crea un halo. La multitud aporta manchas saturadas de rojo y azul, y alguna ",
+   "texto_en_pantalla": "Subtítulos grandes arriba, centrados, en sans blanca, con una palabra clave en negrita, en frases cortas que cambian cada pocos segundos. Los rótulos de datos («918 muertos», «304 niños») van en una píldora oscura con la cifra en naranja y ",
+   "transiciones": "Cortes secos entre planos, sin efectos. Los planos varían de ángulo dentro del mismo pabellón, lo que da continuidad. La lente del plano 55 s sirve de ojo o transición simbólica.",
+   "ritmo": "Contemplativo y tenso. El plano cambia cada 2–3 s con movimiento de cámara lento, pero algo se mueve en pantalla cada 0.32 s (figuras de la multitud, subtítulos que aparecen palabra a palabra). El gancho hablado dura casi 6 s y las cifras l",
+   "lo_que_copiar": "1) Un solo escenario reconocible, repetido con ángulos y ocupación distintos, para dar continuidad barata. 2) Multitud de figuras low-poly sin cara, con muchos colores, para volver visible la cifra. 3) Objetos literales en primer plano (pas",
+   "receta": "1) Ambiente: escena({cielo:'noche', niebla:true, lucesLejanas:false}) y await ambiente(mundo,'interior',{fuerza:0.5}) para tener un interior oscuro de madera cálida con reflejos suaves. 2) Luz: un foco o bombilla() naranja fuerte al fondo del pabellón como halo, y una luz roja tenue para los momentos de alarma. Mantén todo lo demás en penumbra. 3) Escenario: monta el pabellón con modelos Kenney de ciudad o naturaleza (cajas de madera para techo, pilares y gradas) con color marrón cálido. Rellena las gradas con personaje2d() o con modelo('personajes/...') repetidos en filas, con colores aleator"
+  },
+  "estudiado": true
  },
  {
   "url": "https://www.instagram.com/reel/DfmYby1OSaP/?evlk=MWQycnl5aThvbnpxMA==",
@@ -36,6 +104,40 @@
   "creador": "tecnologiadescubierta",
   "duracion": null,
   "transcripcion": "",
-  "transcrito": false
+  "transcrito": false,
+  "estructura": {
+   "duracion": 54.0,
+   "brillo": 81.4,
+   "contraste": 43.8,
+   "oscuro": 26.2,
+   "movimiento": 8.11,
+   "cambio_cada": 0.29,
+   "max_sin_cambio": 2.5,
+   "cortes_por_10s": 3.1,
+   "cortes_por_tramo": {
+    "0-3": 3.3,
+    "3-10": 4.3,
+    "10-30": 4.0,
+    "30-fin": 2.1
+   },
+   "energia_audio": 8.23,
+   "fin_gancho": 2.32,
+   "planos": 18
+  },
+  "lamina": "data/curiosidades/virales/d5c6626cb1.jpg",
+  "analisis": {
+   "gancho_visual": "Un hombre mayor cuelga de una escalera junto a una trampilla, en un sótano cálido y oscuro, con motas de polvo en el aire. Un botón azul «LA DEJAS cerrada» aparece abajo a la izquierda. Los subtítulos están arriba.",
+   "planos": "Casi todo en vertical y desde abajo, en contrapicado, con las figuras cortadas por el borde del cuadro. Hay planos medios y cercanos del personaje, un plano general del edificio y un primer plano del reloj. La cámara se mueve poco: pequeños",
+   "como_muestra": "Con objetos literales. Una trampilla, una escalera, un reloj de pared y garrafas de colores en estantes sirven de atrezo. Un edificio de pisos con ventanas encendidas ilustra el «con diez pisos». Un reloj enorme a las 9 marca el «pasan 24 h",
+   "lugares": "Uno solo, el sótano o trastero con escalera, estantes y trampilla. Se repite desde ángulos distintos. Hay dos inserts breves: la fachada del edificio y el reloj. El espacio es muy coherente.",
+   "personaje": "Muñecos 3D simples de formas redondeadas y sin rasgos finos. Hay un abuelo con gorro, una vecina de rojo y una figura en amarillo. Aparecen al entrar en cuadro, colgando de la escalera o asomando por la trampilla, y a veces solo se ven part",
+   "luz": "Cálida y de poco contraste, con marrones, ocres y rojos apagados en el sótano. Un foco blanco en la trampilla contrasta con el fondo. Hay acentos saturados de verde, rojo y azul en las garrafas y los botones. El edificio es nocturno, con ve",
+   "texto_en_pantalla": "Subtítulos grandes arriba, de pocas palabras. La palabra que se dice va resaltada con un recuadro azul. Abajo a la izquierda hay botones tipo píldora con icono: «LA DEJAS cerrada» al principio y, al final, «LE DEJAS irse» en rojo y «LE PIDE",
+   "transiciones": "Cortes secos entre ángulos del mismo lugar, sin efectos. Los inserts (edificio, reloj) hacen de puntuación temporal. Alguna vez el personaje o un objeto tapa el cuadro y sirve de corte.",
+   "ritmo": "Muy rápido. Cambia algo en pantalla cada 0,3 s y hay un corte cada 2 a 4 s. El gancho entra en los primeros 2,3 s. Mantiene el ritmo con subtítulos por palabra y con el movimiento de los personajes. Termina con una pregunta de elección para",
+   "lo_que_copiar": "1) Un solo escenario con muchos ángulos bajos y cortos, y personajes que entran por el borde del cuadro. 2) Inserts de objetos literales (reloj, edificio) para marcar el paso del tiempo. 3) Botones de elección en pantalla al principio y al ",
+   "receta": "1) Ambiente: escena({cielo:'interior', niebla:true}) y await ambiente(mundo,'interior',{fuerza:0.6}) para una luz cálida y apagada. 2) Escenario: modela el sótano con modelo() de la biblioteca Kenney (estantes, escalera, cajas) y suma garrafas de colores como acentos; ponles color con {color}. 3) Luz: bombilla() en la trampilla como foco blanco fuerte y particulas('polvo') para las motas. 4) Personajes: personaje2d() o modelos de personajes Kenney, con abuelo, vecina de rojo y figura amarilla; colócalos cortados por el borde del cuadro. 5) Cámara: camara(38) o camara(30) a baja altura, mirando"
+  },
+  "estudiado": true
  }
 ]

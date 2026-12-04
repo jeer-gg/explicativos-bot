@@ -212,5 +212,59 @@
     "duracion": 60.14,
     "video_fb": "2389240901611205",
     "metricas": {}
+  },
+  {
+    "id": "20261204-0810-whatif",
+    "fecha": "2026-12-04",
+    "publicado_en": "2026-12-06T00:02:00+00:00",
+    "programado": true,
+    "titulo": "A Giant Dog Is Chasing You. Do This Instead.",
+    "tema": "¿Qué pasaría si saltaras como una pulga?",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "animales y naturaleza vistos desde tu lugar",
+    "nicho_origen": "historia-alternativa",
+    "estructura": "MINI HISTORIA ANIMADA CON GIRO: fórmula probada en 6 videos de 6 creadores (mediana 1.4 M vistas). GANCHO: Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).. PASOS: Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible. CIERRE: Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.. VISUAL: Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.. POR QUÉ FUNCIONA: La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «The Spider and The Butterfly - Animated Short» (102.8 M); «What If The Other Half Got Snapped? | Alternate Endgame Animated Short» (6.4 M); «Why You Should NEVER Take a Break / Funny animated short film» (2.0 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "reto de supervivencia con número («Sobrevive 7 días en esta isla con solo 3 objetos»)",
+    "gancho": "Giant dog on your tail? Don't run. Jump.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 80,
+      "partes": {
+        "tema": 7.9,
+        "gancho": 7.0,
+        "ritmo": 8.6,
+        "duracion": 7.9,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [],
+      "motivos": {
+        "gancho": "la imagen no cambia hasta el segundo 6.2",
+        "ritmo": "3.8 cortes cada 10 s (los virales: 3.5), un plano de 6.2 s"
+      }
+    },
+    "medidas": {
+      "duracion": 52.8,
+      "brillo": 116.1,
+      "contraste": 48.7,
+      "oscuro": 11.0,
+      "movimiento": 8.73,
+      "cambio_cada": 0.29,
+      "max_sin_cambio": 1.75,
+      "cortes_por_10s": 7.2,
+      "cortes_por_tramo": {
+        "0-3": 6.7,
+        "3-10": 20.0,
+        "10-30": 5.0,
+        "30-fin": 5.3
+      },
+      "energia_audio": 7.17
+    },
+    "duracion": 62.53,
+    "video_fb": "3381869905534336",
+    "metricas": {}
   }
 ]
