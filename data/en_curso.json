@@ -1,0 +1,683 @@
+{
+  "inicio": "2026-12-04T01:55:29+00:00",
+  "escenas": {},
+  "tema": {
+    "tema": "¿Qué pasaría si todos los hombres del mundo desaparecieran menos tú?",
+    "angulo": "Versión «tú» del viral: en vez del chiste, se cuenta con datos reales qué se detendría primero (una gran parte de la maquinaria, el transporte y la energía depende de plantillas con mayoría masculina) y qué demografía quedaría. Se evita el contenido sexual y se centra en cómo el mundo seguiría o se frenaría. El giro: la humanidad no se extingue de inmediato, pero la diversidad genética sí se reduce de golpe.",
+    "subtema": "el mundo sin algo cotidiano",
+    "tendencia": "",
+    "pregunta_origen": "Todos los hombres desaparecen… menos uno",
+    "gancho": "Mañana despiertas y eres el único hombre del planeta.",
+    "dato_sorpresa": "Los hombres son aproximadamente el 50,3 % de la población mundial, unos 4 000 millones de personas que desaparecerían en un día.",
+    "fuente": "https://population.un.org/wpp/",
+    "tono_visual": "planeta",
+    "puntos": {
+      "curiosidad": 5,
+      "emocion": 4,
+      "compartir": 5,
+      "utilidad": 1,
+      "universal": 4,
+      "visual": 4,
+      "verificable": 3,
+      "probado": 4
+    },
+    "inspirado_en": "Todos los hombres del mundo desaparecen… menos uno 😳",
+    "nicho_origen": "que-pasaria-si",
+    "por_que": "Es el viral que el dueño pidió con máxima prioridad. Se cuenta con datos demográficos y de infraestructura, sin sexualizar, y despierta mucho debate y envíos entre amigos. Riesgo: la parte de sistemas se apoya en estimaciones, y el tono hay que cuidarlo.",
+    "puntaje_viral": 8.5
+  },
+  "estilo": {
+    "tendencia": false,
+    "paleta": "marca",
+    "colores": {
+      "fondo": "#14161D",
+      "tinta": "#F4F1EA",
+      "acentos": [
+        "#FF7A1A",
+        "#8C93A6",
+        "#3FC1FF",
+        "#FFD23F",
+        "#1E2029"
+      ]
+    },
+    "tipo_gancho": "elige ya («Dos puertas. Una te salva. Tienes 10 segundos»)",
+    "estructura": "PREGUNTA IMPOSIBLE EN 2ª PERSONA: fórmula probada en 6 videos de 2 creadores (mediana 1.4 M vistas). GANCHO: Pregunta «¿Qué pasaría si…?» con un escenario extremo y cósmico o físico, planteado sobre el espectador («tú»), con una promesa implícita de que la respuesta es peor o más rara de lo que imagina.. PASOS: Pregunta extrema en pantalla y voz → Establecer la situación con una cifra real (distancia, temperatura, tiempo) → Primera consecuencia inmediata y visible → Escalada: cada consecuencia es más grave o extraña que la anterior, con un dato científico por paso → Punto límite en que ya nada se puede hacer → Resultado final para el planeta o para ti. CIERRE: Remate contundente con la consecuencia final, o giro que contradice lo que el espectador suponía; a veces una pregunta que invita a comentar el siguiente escenario.. VISUAL: Animación o simulación 2D/3D de planetas, Tierra, océanos y cuerpos celestes; texto grande con la pregunta al inicio; cifras en pantalla al nombrar datos; zoom de lo cósmico a lo personal; ritmo de un cambio de plano cada 3 a 5 s.. POR QUÉ FUNCIONA: Combina curiosidad por lo imposible con escalada constante de consecuencias, por lo que cada dato obliga a seguir viendo el siguiente.. Ejemplos reales (no copiarlos, solo la fórmula): «¿Qué pasaría si la Tierra fuera succionada por un agujero negro?» (7.4 M); «¿Y si un agujero negro pasara cerca de la Tierra a la velocidad de la luz?» (3.0 M); «¿Qué pasaría si la Antártida se derritiera por completo?» (1.5 M)"
+  },
+  "guion": {
+    "titulo": "Si fueras el único hombre del planeta",
+    "descripcion": "Mañana despiertas y eres el único hombre del mundo. Mira qué se frena primero y por qué el golpe más fuerte no es el que imaginas.",
+    "portada": "4.000 MILLONES DESAPARECEN",
+    "pregunta_comentarios": "Si mañana despertaras en esa sala de control, ¿aprenderías a manejar la central o buscarías a alguien que sepa?",
+    "hashtags": [
+      "#QuéPasaríaSi",
+      "#ÚnicoHombre",
+      "#DiversidadGenética",
+      "#CuriosidadesDelMundo",
+      "#EscenarioImposible"
+    ],
+    "historia_ancla": {
+      "quien": "tú",
+      "cuando": "mañana por la mañana",
+      "donde": "la sala de control de una central eléctrica, con la ciudad al fondo",
+      "que_paso": "Despiertas y eres el único hombre del planeta, y la ciudad empieza a frenarse.",
+      "fuente": "https://www.iea.org/topics/energy-and-gender"
+    },
+    "datos_clave": [
+      {
+        "dato": "Las mujeres son alrededor de una quinta parte de la fuerza laboral del sector energético mundial.",
+        "escala_humana": "De cada cinco personas en una central o red eléctrica, solo una es mujer.",
+        "fuente": "https://www.iea.org/topics/energy-and-gender"
+      },
+      {
+        "dato": "Según una estimación de la OIT citada por la Federación Internacional de Trabajadores del Transporte, el 16,8 % de la fuerza laboral mundial del transporte son mujeres.",
+        "escala_humana": "Aproximadamente una de cada seis personas que trabajan en transporte.",
+        "fuente": "https://www.itfglobal.org/en/sector/women/systemic-exclusion/access-decent-work"
+      },
+      {
+        "dato": "En Estados Unidos, las mujeres fueron el 11,3 % de los empleos de la construcción en 2025 (análisis del IWPR con datos del BLS).",
+        "escala_humana": "Una de cada nueve personas en una obra.",
+        "fuente": "https://iwpr.org/wp-content/uploads/2025/08/Women-in-Construction-QF_2025.pdf"
+      },
+      {
+        "dato": "Hay unos 44 millones más de hombres que de mujeres en la población mundial (2021, ONU vía Pew); los hombres son algo más de la mitad de la humanidad, cerca de 4.000 millones.",
+        "escala_humana": "Casi la mitad de la gente del planeta, unos cuatro mil millones.",
+        "fuente": "https://www.pewresearch.org/short-reads/2022/08/31/global-population-skews-male-but-un-projects-parity-between-sexes-by-2050/"
+      }
+    ],
+    "escenas": [
+      {
+        "voz": "Cuatro mil millones de hombres desaparecen en un parpadeo. Tú, no.",
+        "visual": "Fotograma 0: la sala llena, con diez hombres sentados ante la consola y tú en el centro. En el primer segundo nueve siluetas se desvanecen como humo, las sillas quedan girando y un contador gigante en el ventanal se desploma a la mitad.",
+        "rotulo": "4.000 MILLONES",
+        "palabra_clave": "desaparecen",
+        "concepto": "CUATRO MIL MILLONES",
+        "mundo": "Sala de control de noche, con una silla vacía girando y la ciudad iluminada por el ventanal.",
+        "corte": false,
+        "tono_voz": "calm, curious, slightly incredulous, straight to the point",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Mañana",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "misterio",
+            "ve": "Tú abres los ojos en el sillón y las sillas vecinas giran vacías.",
+            "inserto": {},
+            "ficha": {
+              "titulo": "Tú",
+              "sub": "mañana por la mañana"
+            },
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "único",
+            "tipo": "lugar",
+            "encuadre": "general",
+            "luz": "misterio",
+            "ve": "La sala de control entera, con todos los puestos vacíos y la ciudad al fondo.",
+            "inserto": {},
+            "ficha": {},
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "Cuatro mil millones de hombres desaparecen. Tú no. La ciudad sigue encendida... por ahora.",
+        "visual": "Por el ventanal se ve la ciudad con sus luces. Un contador de personas baja de golpe mientras los edificios siguen iluminados.",
+        "rotulo": "4.000 MILLONES",
+        "palabra_clave": "desaparecen",
+        "concepto": "CUATRO MIL MILLONES",
+        "mundo": "La ciudad sigue iluminada, pero en el panel de control parpadea una luz ámbar.",
+        "corte": false,
+        "tono_voz": "ominous, slower, letting the number sink in",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Cuatro",
+            "tipo": "contador",
+            "encuadre": "general",
+            "luz": "fria",
+            "ve": "Un contador de personas con iconos baja de golpe a la mitad.",
+            "inserto": {
+              "desde": "8.200 millones",
+              "hasta": "4.100 millones",
+              "etiqueta": "personas",
+              "icono": "persona"
+            },
+            "ficha": {},
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "ciudad",
+            "tipo": "lugar",
+            "encuadre": "picado",
+            "luz": "noche",
+            "ve": "La ciudad desde el ventanal, aún con las luces encendidas.",
+            "inserto": {},
+            "ficha": {},
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Los hombres son cerca de la mitad de la población mundial.",
+            "fuente": "https://www.pewresearch.org/short-reads/2022/08/31/global-population-skews-male-but-un-projects-parity-between-sexes-by-2050/"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Primera hora. Nada explota. Según la Agencia Internacional de la Energía, solo una de cada cinco personas en energía es mujer.",
+        "visual": "En la sala de control, de diez puestos solo dos tienen a alguien; los otros ocho están vacíos con la pantalla encendida. Una luz del panel pasa de verde a ámbar.",
+        "rotulo": "UNA DE CADA CINCO",
+        "palabra_clave": "cinco",
+        "concepto": "UNA DE CADA CINCO",
+        "mundo": "Ocho de diez puestos de la sala están vacíos y el panel eléctrico muestra alertas ámbar.",
+        "corte": false,
+        "tono_voz": "matter-of-fact, tension building",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Primera",
+            "tipo": "reloj",
+            "encuadre": "detalle",
+            "luz": "fria",
+            "ve": "El reloj de la sala avanza una hora.",
+            "inserto": {
+              "desde": "7:00",
+              "hora": "8:00"
+            },
+            "ficha": {},
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "Según",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "normal",
+            "ve": "Cinco puestos se iluminan y cuatro se apagan, dejando un puesto ocupado.",
+            "inserto": {},
+            "ficha": {
+              "titulo": "Agencia Internacional de la Energía",
+              "sub": "datos del sector"
+            },
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "una",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "peligro",
+            "ve": "La luz del panel eléctrico pasa de verde a ámbar.",
+            "inserto": {},
+            "ficha": {},
+            "sello": "",
+            "3d": true
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Las mujeres son alrededor de una quinta parte de la fuerza laboral del sector energético.",
+            "fuente": "https://www.iea.org/topics/energy-and-gender"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Primer día. En transporte, solo una de cada seis personas es mujer, calcula la Organización Internacional del Trabajo.",
+        "visual": "Por el ventanal se ve la avenida: los autobuses se paran en las paradas con las puertas abiertas y el tráfico se espesa. En el panel de la central aparece una luz roja.",
+        "rotulo": "UNA DE CADA SEIS",
+        "palabra_clave": "seis",
+        "concepto": "UNA DE CADA SEIS",
+        "mundo": "La avenida vista desde la ventana tiene autobuses parados y el panel muestra una luz roja.",
+        "corte": false,
+        "tono_voz": "serious, a bit faster, building pressure",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Primer",
+            "tipo": "calendario",
+            "encuadre": "detalle",
+            "luz": "fria",
+            "ve": "Una hoja de calendario con el día uno.",
+            "inserto": {
+              "mes": "",
+              "desde": "1",
+              "numero": "1",
+              "texto": "DÍA 1",
+              "tachar": false
+            },
+            "ficha": {},
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "transporte",
+            "tipo": "accion",
+            "encuadre": "picado",
+            "luz": "peligro",
+            "ve": "Autobuses detenidos en la avenida, con los semáforos cambiando sin que nadie avance.",
+            "inserto": {},
+            "ficha": {
+              "titulo": "OIT",
+              "sub": "16,8 % del transporte"
+            },
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Según una estimación de la OIT, las mujeres son el 16,8 % de la fuerza laboral mundial del transporte.",
+            "fuente": "https://www.itfglobal.org/en/sector/women/systemic-exclusion/access-decent-work"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Y en la construcción de Estados Unidos, la proporción es aún menor: solo una de cada nueve personas es mujer.",
+        "visual": "Una tarjeta con tres barras crece sobre el ventanal. Al fondo, una grúa de obra se queda quieta con la luz de la cabina apagada.",
+        "rotulo": "UNA DE CADA NUEVE",
+        "palabra_clave": "nueve",
+        "concepto": "UNA DE CADA NUEVE",
+        "mundo": "La grúa de obra junto a la ciudad está inmóvil y las barras de datos flotan sobre el ventanal.",
+        "corte": false,
+        "tono_voz": "leaning in, 'it gets worse' energy",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": {
+          "tipo": "barras",
+          "items": [
+            {
+              "etiqueta": "energía",
+              "valor": 20,
+              "unidad": "%"
+            },
+            {
+              "etiqueta": "transporte",
+              "valor": 17,
+              "unidad": "%"
+            },
+            {
+              "etiqueta": "construcción EE. UU.",
+              "valor": 11,
+              "unidad": "%"
+            }
+          ]
+        },
+        "tomas": [
+          {
+            "desde": "Y",
+            "tipo": "reaccion",
+            "encuadre": "cerca",
+            "luz": "misterio",
+            "ve": "Tu cara se tensa mientras miras por el ventanal.",
+            "inserto": {},
+            "ficha": {},
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "construcción",
+            "tipo": "accion",
+            "encuadre": "contrapicado",
+            "luz": "peligro",
+            "ve": "Una grúa de obra gira y se detiene del todo.",
+            "inserto": {},
+            "ficha": {
+              "titulo": "Mujeres en obra",
+              "sub": "11,3 % en 2025"
+            },
+            "sello": "",
+            "3d": true
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Las mujeres fueron el 11,3 % de los empleos de construcción en EE. UU. en 2025.",
+            "fuente": "https://iwpr.org/wp-content/uploads/2025/08/Women-in-Construction-QF_2025.pdf"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Una semana después, estás ante los controles. ¿Los aprendes o buscas a quien sepa?",
+        "visual": "Estás de pie frente a la consola de la central. Aparecen dos tarjetas grandes a los lados: «APRENDER» y «BUSCAR».",
+        "rotulo": "¿APRENDES O BUSCAS?",
+        "palabra_clave": "aprendes",
+        "concepto": "¿APRENDES O BUSCAS?",
+        "mundo": "La consola tiene luces ámbar y rojas, y dos tarjetas de elección flotan a los lados.",
+        "corte": false,
+        "tono_voz": "challenging, a short pause after the question",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Una",
+            "tipo": "calendario",
+            "encuadre": "detalle",
+            "luz": "noche",
+            "ve": "El calendario pasa del día uno al día siete.",
+            "inserto": {
+              "mes": "",
+              "desde": "1",
+              "numero": "7",
+              "texto": "DÍA 7",
+              "tachar": true
+            },
+            "ficha": {},
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "controles",
+            "tipo": "personaje",
+            "encuadre": "lateral",
+            "luz": "peligro",
+            "ve": "Tú, de pie ante la consola, con dos tarjetas de elección a los lados.",
+            "inserto": {},
+            "ficha": {},
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "Ojo, la humanidad no se extingue. Quedan unos cuatro mil millones de mujeres y hay bancos de esperma.",
+        "visual": "Por el ventanal, las calles se llenan de personas caminando, y la luz del panel pasa a verde fijo en parte de la consola.",
+        "rotulo": "NO SE EXTINGUE",
+        "palabra_clave": "extingue",
+        "concepto": "NO SE EXTINGUE",
+        "mundo": "La ciudad se ve activa con gente caminando y una parte de la consola vuelve a verde.",
+        "corte": false,
+        "tono_voz": "relieved, warmer, a small smile",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Ojo",
+            "tipo": "lugar",
+            "encuadre": "general",
+            "luz": "calida",
+            "ve": "La calle llena de gente caminando vista desde el ventanal.",
+            "inserto": {},
+            "ficha": {},
+            "sello": "CIERTO",
+            "3d": false
+          },
+          {
+            "desde": "bancos",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "fria",
+            "ve": "Un contenedor refrigerado de un banco de esperma con vapor frío.",
+            "inserto": {},
+            "ficha": {},
+            "sello": "",
+            "3d": true
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Las mujeres son cerca de la mitad de la población mundial, por lo que la población no desaparece de golpe.",
+            "fuente": "https://www.pewresearch.org/short-reads/2022/08/31/global-population-skews-male-but-un-projects-parity-between-sexes-by-2050/"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Pero aquí viene el golpe. Casi todos los hijos del futuro compartirían el mismo padre. Tú.",
+        "visual": "Un árbol genealógico de líneas luminosas sale de ti hacia arriba. Casi todas las ramas nuevas parten de una sola raíz.",
+        "rotulo": "UN SOLO PADRE",
+        "palabra_clave": "padre",
+        "concepto": "UN SOLO PADRE",
+        "mundo": "El árbol luminoso con una sola raíz se proyecta sobre la sala de control, con ciudad al fondo.",
+        "corte": false,
+        "tono_voz": "quiet suspense, almost a whisper, then a punch on 'Tú'",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Pero",
+            "tipo": "reaccion",
+            "encuadre": "cerca",
+            "luz": "misterio",
+            "ve": "Tu cara cambia al darte cuenta de lo que implica.",
+            "inserto": {},
+            "ficha": {},
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "padre",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "misterio",
+            "ve": "Cientos de ramas de luz nacen de una sola raíz sobre ti.",
+            "inserto": {},
+            "ficha": {},
+            "sello": "",
+            "3d": true
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Si solo queda un hombre vivo, casi todos los hijos futuros tendrían el mismo padre biológico (salvo los concebidos con esperma congelado de otros hombres).",
+            "fuente": "https://www.nature.com/scitable/topicpage/genetic-variation-aka-genetic-diversity-1/"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Una sola familia genética. La diversidad no baja poco a poco: se desploma en una sola generación.",
+        "visual": "Las ramas del árbol se vuelven del mismo color, una a una. Una barra de diversidad sobre el árbol cae de golpe a un nivel muy bajo.",
+        "rotulo": "SE DESPLOMA",
+        "palabra_clave": "desploma",
+        "concepto": "SE DESPLOMA",
+        "mundo": "El árbol es casi de un solo color y la barra de diversidad está muy baja.",
+        "corte": false,
+        "tono_voz": "grave, slower, emphasizing the drop",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Una",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "peligro",
+            "ve": "Las ramas del árbol se tiñen del mismo color.",
+            "inserto": {},
+            "ficha": {},
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "desploma",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "peligro",
+            "ve": "La barra de diversidad cae de golpe a un nivel muy bajo.",
+            "inserto": {},
+            "ficha": {},
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "La diversidad genética se reduce cuando una población pasa por un cuello de botella.",
+            "fuente": "https://www.nature.com/scitable/topicpage/genetic-variation-aka-genetic-diversity-1/"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "El mundo no se apaga. Se frena. Y todo empieza mañana, cuando despiertas siendo el único hombre.",
+        "visual": "El panel de la central parpadea, medio verde y medio ámbar. La cámara vuelve a ti en el sillón, abriendo los ojos como en la primera escena.",
+        "rotulo": "SE FRENA",
+        "palabra_clave": "frena",
+        "concepto": "NO SE APAGA, SE FRENA",
+        "mundo": "La sala vuelve a su estado inicial, contigo abriendo los ojos en el sillón y las luces de la ciudad al fondo.",
+        "corte": false,
+        "tono_voz": "warm, reflective, leaving a hook for the loop",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "El",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "misterio",
+            "ve": "Las luces del panel parpadean entre verde y ámbar.",
+            "inserto": {},
+            "ficha": {},
+            "sello": "",
+            "3d": true
+          },
+          {
+            "desde": "mañana",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "misterio",
+            "ve": "Tú abres los ojos en el sillón, igual que al principio.",
+            "inserto": {},
+            "ficha": {},
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      }
+    ],
+    "fondos": [
+      {
+        "id": "sala_control",
+        "descripcion": "Sala de control de una central eléctrica moderna, de noche, con una consola larga de pantallas y luces de panel, sillas giratorias y un gran ventanal que da a una ciudad iluminada con una avenida y una grúa de obra al fondo.",
+        "cielo": [
+          "#0b1530",
+          "#2a3b6b"
+        ],
+        "suelo": true,
+        "luz": "noche con pantallas azules y luces ámbar del panel"
+      }
+    ],
+    "personajes": [
+      {
+        "nombre": "Tú",
+        "rol": "protagonista",
+        "pelo": "corto",
+        "colorPelo": "#4a3320",
+        "piel": "#e0ac84",
+        "ropa": "#2f6fd0",
+        "pantalon": "#2b2f3a",
+        "accesorio": "ninguno"
+      }
+    ],
+    "objeto_recurrente": "El panel de luces de la central, que pasa de verde a ámbar y a rojo según avanzan los días",
+    "direccion_arte": {
+      "protagonista": "Tú: hombre joven de pelo corto castaño, piel clara, camiseta azul y pantalón gris oscuro, siempre igual.",
+      "secundarios": "Sillas giratorias vacías, el calendario de días y un árbol genealógico luminoso que nace de una sola raíz.",
+      "ambiente": "Una sola sala de control de central eléctrica de noche, con ventanal a la ciudad, avenida y grúa de obra.",
+      "escenario": "interior",
+      "partes": "Panel de luces de la consola (verde, ámbar, rojo), puestos vacíos que se apagan, barra de diversidad genética, tarjetas de elección.",
+      "metafora": "La sala de control como el mundo: cada puesto vacío y cada luz que cambia de color muestra qué se frena.",
+      "tono_visual": "supervivencia: el personaje «tú» en el lugar extremo, con un indicador grande (oxígeno, agua, frío) que baja"
+    },
+    "verificacion": {
+      "cambios": [
+        "Escena 5: se quitó «eso no es lo peor» porque compara una cifra mundial (transporte) con una de solo EE. UU. (construcción); ahora dice «aún menor» sin sugerir comparación global. También se corrigió «luz del cabina» por «luz de la cabina».",
+        "Escena 7: «cuatro mil millones de mujeres» pasa a «unos cuatro mil millones», porque es una cifra aproximada. «Bancos de esperma» pasa a «hay bancos de esperma».",
+        "Escena 8: «todos los hijos» pasa a «casi todos», porque con esperma congelado de bancos podrían existir hijos de otros padres. Esto también corrige la contradicción con la escena anterior.",
+        "Escena 9: «cae de golpe… a casi cero» era exagerado. Los hijos heredarían la mitad de su genoma de madres distintas, así que la diversidad se desploma pero no llega a cero. Ahora dice «se desploma en una sola generación» y «nivel muy bajo». Se cambió el rótulo a «SE DESPLOMA».",
+        "Dato clave 4: la diferencia de 44 millones es de 2021, no de la «revisión 2022»; Pew no da la cifra de 4.000 millones. Se reformuló como «algo más de la mitad, cerca de 4.000 millones», cifra aproximada coherente con unos 8.000 millones de habitantes y un 50,3 % de hombres."
+      ],
+      "afirmaciones": [
+        {
+          "texto": "Las mujeres son alrededor de una quinta parte de la fuerza laboral del sector energético.",
+          "veredicto": "cierta",
+          "fuente": "IEA, Energy and gender (https://www.iea.org/topics/energy-and-gender); la página dio 403 al abrirla directamente, pero los resultados de búsqueda de IEA confirman ~20 %."
+        },
+        {
+          "texto": "Las mujeres son el 16,8 % de la fuerza laboral mundial del transporte (estimación de la OIT).",
+          "veredicto": "cierta",
+          "fuente": "ITF, Access to decent work, que cita a la OIT (https://www.itfglobal.org/en/sector/women/systemic-exclusion/access-decent-work)"
+        },
+        {
+          "texto": "Las mujeres fueron el 11,3 % de los empleos de construcción en EE. UU. en 2025.",
+          "veredicto": "cierta",
+          "fuente": "IWPR, Numbers Matter: Women Working in Construction in 2025 (https://iwpr.org/numbers-matter-women-working-in-construction-in-2025/); NAHB también cita 11,3 %."
+        },
+        {
+          "texto": "Hay unos 44 millones más de hombres que de mujeres en el mundo; los hombres son cerca de la mitad de la humanidad.",
+          "veredicto": "cierta",
+          "fuente": "Pew Research, agosto de 2022 (datos de 2021)"
+        },
+        {
+          "texto": "Cuatro mil millones de hombres desaparecen.",
+          "veredicto": "cierta",
+          "fuente": "Orden de magnitud coherente con Pew/ONU: unos 8.000 millones de habitantes y ~50,3 % hombres. El contador de 8.200 → 4.100 millones es aproximado y aceptable."
+        },
+        {
+          "texto": "La OIT calcula que solo una de cada seis personas en transporte es mujer.",
+          "veredicto": "cierta",
+          "fuente": "ITF citando a la OIT"
+        },
+        {
+          "texto": "Si solo queda un hombre, casi todos los hijos futuros tendrían el mismo padre biológico.",
+          "veredicto": "exagerada",
+          "fuente": "Razonamiento biológico básico; corregido a «casi todos» por los bancos de esperma."
+        },
+        {
+          "texto": "La diversidad genética se reduce cuando una población pasa por un cuello de botella.",
+          "veredicto": "cierta",
+          "fuente": "Nature Scitable, Genetic variation (https://www.nature.com/scitable/topicpage/genetic-variation-aka-genetic-diversity-1/)"
+        },
+        {
+          "texto": "La diversidad genética cae «a casi cero».",
+          "veredicto": "exagerada",
+          "fuente": "Las madres aportan variación autosómica distinta; se corrigió a «nivel muy bajo»."
+        },
+        {
+          "texto": "La historia ancla (tú, mañana, una central eléctrica).",
+          "veredicto": "cierta",
+          "fuente": "Es un escenario hipotético, no un hecho histórico. Se presenta como tal («qué pasaría si»), por lo que no hace falta cambiarla."
+        }
+      ],
+      "confianza": "alta"
+    }
+  }
+}
