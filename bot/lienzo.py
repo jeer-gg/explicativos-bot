@@ -71,6 +71,27 @@ def _ritmo_viral(cfg: dict) -> str:
         return ""
 
 
+def _aprendido() -> str:
+    """Lo que el bot aprendió solo, sin gastar Claude: su fórmula con tus datos y los errores que se repiten."""
+    texto = ""
+    try:
+        from .virales import bloque_estilo
+        texto += bloque_estilo()
+    except Exception as e:  # noqa: BLE001
+        print("Sin estilo de virales elegidos:", e)
+    try:
+        from .formula_propia import bloque as formula
+        texto += formula()
+    except Exception as e:  # noqa: BLE001
+        print("Sin fórmula propia:", e)
+    try:
+        from .autocontrol import texto_reglas
+        texto += texto_reglas("escenas", 8)
+    except Exception as e:  # noqa: BLE001
+        print("Sin reglas aprendidas:", e)
+    return texto
+
+
 def pedido(cfg: dict, guion: dict, plan: dict, estilo: dict) -> str:
     colores = estilo.get("colores") or {}
     reparto = json.dumps(guion.get("personajes") or [], ensure_ascii=False)
@@ -87,6 +108,7 @@ def pedido(cfg: dict, guion: dict, plan: dict, estilo: dict) -> str:
             f"frases (pásalas tal cual a armar): {frases}\n"
             f"Idioma de TODO texto en pantalla (títulos, rótulos, fichas, insertos, carteles): {cfg['canal']['idioma']}\n"
             + (f"{_ritmo_viral(cfg)}\n" if _ritmo_viral(cfg) else "")
+            + _aprendido()
             + f"\nPLAN DE TOMAS (una toma por línea, en este orden):{_plan_tomas(plan, guion)}\n")
 
 
@@ -211,10 +233,15 @@ def modo_cine(cfg: dict) -> bool:
     return pedido_cine and cine_disponible()
 
 
-def _system_cine(cfg: dict) -> str:
+def _system_cine(cfg: dict, guion: dict | None = None) -> str:
     from .modelos3d import resumen_para_claude
     c = (cfg.get("produccion") or {}).get("cine3d") or {}
-    texto = prompt("cine.md").replace("{catalogo}", resumen_para_claude() or "(vacía: construye con THREE)") \
+    tema = ""
+    if guion:
+        tema = " ".join([str(guion.get("titulo", "")), str(guion.get("objeto_recurrente", "")),
+                         json.dumps(guion.get("fondos") or [], ensure_ascii=False)]
+                        + [str(e.get("voz", "")) + " " + str(e.get("visual", "")) for e in guion.get("escenas", [])])
+    texto = prompt("cine.md").replace("{catalogo}", resumen_para_claude(tema=tema) or "(vacía: construye con THREE)") \
         .replace("{ejemplo}", (CARPETA / "ejemplos" / "cine.js").read_text(encoding="utf-8"))
     if c.get("guia"):
         texto += "\n## Estilo de ESTA página\n" + str(c["guia"]).strip() + "\n"
@@ -222,9 +249,9 @@ def _system_cine(cfg: dict) -> str:
 
 
 def escribir(claude: Claude, cfg: dict, guion: dict, plan: dict, estilo: dict, error: str = "",
-             previo: str = "") -> str:
+             previo: str = "", revision: str = "") -> str:
     cine = modo_cine(cfg)
-    system = _system_cine(cfg) if cine else \
+    system = _system_cine(cfg, guion) if cine else \
         profesional("director_arte") + prompt("lienzo.md").replace("{ejemplo}", _ejemplo(cfg))
     extra = "" if cine else bloque_extras(cfg)
     if extra:
@@ -234,6 +261,8 @@ def escribir(claude: Claude, cfg: dict, guion: dict, plan: dict, estilo: dict, e
     if error:
         texto += (f"\n\nEsta versión falló al dibujarse:\n```js\n{previo}\n```\nError:\n{error[-2500:]}\n"
                   "Corrígela y devuelve el archivo completo.")
+    elif revision:
+        texto += f"\n\nVersión anterior:\n```js\n{previo}\n```\n{revision}\nDevuelve el archivo completo nuevo."
     salida = claude.texto(system, texto, modelo=claude.modelo_escenas, max_tokens=20000)
     codigo = extraer_codigo(salida)
     # siempre importa del motor del estudio
@@ -405,9 +434,13 @@ def hacer_codigo(claude: Claude, cfg: dict, guion: dict, plan: dict, estilo: dic
     return codigo
 
 
+ULTIMAS_TOMAS: list = []  # las tomas de la última grabación (calidad_visual las mide)
+
+
 def renderizar(codigo: str, tiempos: dict, trabajo: Path, destino: Path) -> tuple[Path, list]:
     datos = datos_voz(tiempos)
     tomas, errores = grabar(datos, codigo, trabajo / "cuadros")
+    ULTIMAS_TOMAS[:] = list(tomas or [])
     if errores:
         print(f"Aviso: {len(errores)} cuadro(s) usaron la toma anterior:", errores[:3])
     unir(trabajo / "cuadros", PUBLICO / tiempos["audio"], tomas, destino, datos["duracion"], trabajo)

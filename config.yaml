@@ -201,9 +201,9 @@ produccion:
   # nuevo cada 1-2 s; comedia/cotidiano: 0,5 a 1,5 s). Cada página ajusta el suyo.
   montaje:
     activo: true
-    toma_min: 1.2
-    toma_max: 3.5
-    toma_objetivo: 2.2
+    toma_min: 1.8                # menos cortes y mejor armados: el cambio cada 1-2 s lo da
+    toma_max: 4.5                # el movimiento DENTRO de la toma (como el tren y el barrio)
+    toma_objetivo: 3.0
   # Producción CONTINUA: el bot hace videos sin parar cada vez que hay uso de Claude disponible
   # (también de madrugada), siempre para la página con menos videos en cola, y los deja
   # programados en Facebook para el siguiente horario libre de esa página. Descansa cuando todas
@@ -249,8 +249,17 @@ produccion:
     videos: 8                    # cuántos Reels de referencia mide
     cada_dias: 7
     ajustar_montaje: true        # false = solo se lo dice a Claude, sin tocar las duraciones
-    toma_minima: 0.9             # límites: nunca tomas más cortas o más largas que esto
-    toma_maxima: 4.5
+    toma_minima: 1.5             # límites: nunca tomas más cortas o más largas que esto
+    toma_maxima: 5.0
+  # Revisión visual antes de publicar (calidad_visual.py): medidas gratis de cada toma y una mirada
+  # corta de Claude a UNA lámina con todas las tomas; si hay tomas que no se entienden, Claude manda
+  # parches solo para esas (no reescribe el video). Una sola ronda.
+  calidad_visual:
+    activo: true
+    revisar_con_claude: true     # false = solo las medidas gratis (no gasta Claude)
+    corregir: true               # false = solo avisa y aprende reglas, no corrige
+    max_tomas: 4                 # como mucho se corrigen estas tomas por video
+    rehacer_si_malas: 0.5        # si más de la mitad de las tomas salen malas, se rehace el video entero (una vez)
   sonidos_reales:
     activo: true
     por_tipo: 6                  # cuántos sonidos distintos de cada tipo guarda
@@ -438,3 +447,10 @@ viralidad:
   activo: true
   calibrar: true      # con las vistas reales ajusta el peso de cada parte y dice cuánto acierta
   # pesos: {tema: 30, gancho: 20, ritmo: 20, duracion: 10, formula: 10, calidad: 10}
+
+# Virales que mandas por Telegram: el bot baja el video COMPLETO (no solo el audio), mide su edición
+# (gancho, cortes, cambios en pantalla, luz), guarda una lámina de 12 cuadros en data/<página>/virales/
+# y Claude la mira UNA vez (llamada corta) para apuntar cómo están hechas sus escenas. Eso se le pasa
+# a quien anima cada video y ajusta el ritmo del montaje (pesan el doble que las referencias).
+virales:
+  mirar_con_claude: true   # false = solo medidas y lámina (no gasta Claude)

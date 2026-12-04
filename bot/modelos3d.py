@@ -105,8 +105,78 @@ def escribir_catalogo() -> dict:
     return catalogo
 
 
+# Mapa real de la Tierra (NASA Blue Marble, dominio público). Lo usa tierraReal() del modo cine.
+TIERRA = DESTINO / "tierra.jpg"
+URLS_TIERRA = [
+    "https://svs.gsfc.nasa.gov/vis/a000000/a002900/a002915/earth-2048_web.jpg",
+    "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73909/world.topo.bathy.200412.3x5400x2700.jpg",
+]
+
+
+def tierra_real() -> bool:
+    """Baja una vez el mapa de la Tierra (equirectangular, 2048x1024). Nunca falla."""
+    if TIERRA.exists() and TIERRA.stat().st_size > 50_000:
+        return True
+    import requests
+    from PIL import Image
+    DESTINO.mkdir(parents=True, exist_ok=True)
+    for url in URLS_TIERRA:
+        try:
+            r = requests.get(url, headers=NAVEGADOR, timeout=90)
+            r.raise_for_status()
+            img = Image.open(io.BytesIO(r.content)).convert("RGB")
+            if abs(img.width / img.height - 2) > 0.05:
+                continue
+            img.resize((2048, 1024)).save(TIERRA, "JPEG", quality=88)
+            print("Mapa real de la Tierra listo (NASA Blue Marble)")
+            return True
+        except Exception as e:  # noqa: BLE001
+            print("Mapa de la Tierra no disponible en", url.split("/")[2], str(e)[:100])
+    return False
+
+
+# Luz realista: un HDRI (foto 360° con la luz real de un lugar) por ambiente, de Poly Haven (CC0).
+# Se eligen por la API los más descargados de cada categoría, así no dependen de nombres fijos.
+HDRI = DESTINO / "hdri"
+CATEGORIAS_HDRI = {"atardecer": "sunrise-sunset", "noche": "night", "dia": "skies", "ciudad": "urban",
+                   "estudio": "studio", "interior": "indoor"}
+
+
+def hdris() -> int:
+    """Baja los HDRI que falten (1k, ~1,5 MB cada uno). Devuelve cuántos hay. Nunca falla."""
+    import requests
+    HDRI.mkdir(parents=True, exist_ok=True)
+    cab = {"User-Agent": "explicativos-bot (Reels animados; CC0 Poly Haven)"}
+    hay = 0
+    for nombre, cat in CATEGORIAS_HDRI.items():
+        destino = HDRI / f"{nombre}.hdr"
+        if destino.exists() and destino.stat().st_size > 100_000:
+            hay += 1
+            continue
+        try:
+            activos = requests.get("https://api.polyhaven.com/assets", params={"t": "hdris", "c": cat},
+                                   headers=cab, timeout=40).json()
+            mejores = sorted(activos.items(), key=lambda kv: -int(kv[1].get("download_count") or 0))
+            for ident, _ in mejores[:3]:
+                archivos = requests.get(f"https://api.polyhaven.com/files/{ident}", headers=cab, timeout=40).json()
+                url = (((archivos.get("hdri") or {}).get("1k") or {}).get("hdr") or {}).get("url")
+                if not url:
+                    continue
+                r = requests.get(url, headers=cab, timeout=120)
+                r.raise_for_status()
+                destino.write_bytes(r.content)
+                print(f"Luz realista: {nombre} ← Poly Haven «{ident}»")
+                hay += 1
+                break
+        except Exception as e:  # noqa: BLE001
+            print(f"Luz realista {nombre} no disponible:", str(e)[:120])
+    return hay
+
+
 def preparar(forzar: bool = False) -> dict:
     """Baja lo que falte y deja el catálogo listo. Nunca falla."""
+    tierra_real()
+    hdris()
     lista = (DESTINO / "version.txt").exists() and (DESTINO / "version.txt").read_text().strip() == str(VERSION)
     if lista and CATALOGO.exists() and not forzar:
         cat = json.loads(CATALOGO.read_text(encoding="utf-8"))
@@ -132,8 +202,39 @@ def preparar(forzar: bool = False) -> dict:
     return cat
 
 
-def resumen_para_claude(maximo_por_paquete: int = 140) -> str:
-    """El catálogo en pocas líneas: 'paquete: modelo1, modelo2, ...'."""
+# Palabras del guion (español) -> nombres de los modelos (inglés), para mostrarle a Claude solo lo útil
+_SINONIMOS = {
+    "coche": "car vehicle sedan sports race", "auto": "car vehicle sedan", "carro": "car vehicle", "camion": "truck",
+    "lamborghini": "car vehicle sports race", "ferrari": "car vehicle sports race", "policia": "police", "ambulancia": "ambulance",
+    "taxi": "taxi", "bus": "bus", "autobus": "bus", "tren": "train rail locomotive wagon", "via": "rail track",
+    "barco": "boat ship", "bote": "boat", "submarino": "submarine", "avion": "plane airplane jet", "helicoptero": "helicopter",
+    "cohete": "rocket", "nave": "ship craft rocket", "astronauta": "astronaut", "luna": "moon", "satelite": "satellite",
+    "casa": "house home", "edificio": "building skyscraper", "puente": "bridge", "calle": "road street",
+    "carretera": "road highway", "ciudad": "building road", "arbol": "tree", "bosque": "tree", "roca": "rock stone",
+    "montana": "mountain rock", "playa": "palm sand", "isla": "palm", "cementerio": "grave tomb crypt fence",
+    "tumba": "grave tomb", "ataud": "coffin", "calavera": "skull", "esqueleto": "skeleton", "fantasma": "ghost",
+    "castillo": "castle tower wall", "pirata": "pirate ship", "tesoro": "chest", "mesa": "table desk",
+    "silla": "chair", "cama": "bed", "puerta": "door", "comida": "food", "pan": "bread", "perro": "dog",
+    "gato": "cat", "vaca": "cow", "caballo": "horse", "pez": "fish", "tiburon": "shark", "fabrica": "factory",
+    "torre": "tower", "reloj": "clock", "lampara": "lamp", "fuego": "fire campfire", "tienda": "tent shop",
+}
+
+
+def _palabras_tema(texto: str) -> set:
+    import unicodedata
+    t = unicodedata.normalize("NFD", (texto or "").lower())
+    t = "".join(ch for ch in t if unicodedata.category(ch) != "Mn")
+    palabras = set(re.findall(r"[a-z]{4,}", t))
+    for w in list(palabras):
+        for es, en in _SINONIMOS.items():
+            if w.startswith(es):
+                palabras.update(en.split())
+    return palabras
+
+
+def resumen_para_claude(maximo_por_paquete: int = 140, tema: str = "", base: int = 18) -> str:
+    """El catálogo en pocas líneas: 'paquete: modelo1, modelo2, ...'. Con tema, de cada paquete van los
+    modelos que tienen que ver con el video y unos pocos más (ahorra miles de tokens de Claude por video)."""
     try:
         cat = json.loads(CATALOGO.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
@@ -142,9 +243,18 @@ def resumen_para_claude(maximo_por_paquete: int = 140) -> str:
     for clave in cat:
         p, m = clave.split("/", 1)
         paquetes.setdefault(p, []).append(m)
+    claves = _palabras_tema(tema) if tema else set()
     lineas = []
     for p, ms in sorted(paquetes.items()):
         ms = sorted(ms)
+        if claves:
+            utiles = [m for m in ms if any(k in m.lower() for k in claves)]
+            resto = [m for m in ms if m not in utiles]
+            paso = max(1, len(resto) // base) if resto else 1
+            elegidos = utiles[:60] + resto[::paso][:base]
+            extra = f" (+{len(ms) - len(elegidos)} más)" if len(ms) > len(elegidos) else ""
+            lineas.append(f"- {p}: " + ", ".join(sorted(elegidos)) + extra)
+            continue
         extra = f" (+{len(ms) - maximo_por_paquete} más)" if len(ms) > maximo_por_paquete else ""
         lineas.append(f"- {p}: " + ", ".join(ms[:maximo_por_paquete]) + extra)
     return "\n".join(lineas)

@@ -44,8 +44,30 @@ def analizar(video: Path) -> dict | None:
     planos = [b - a for a, b in zip(limites, limites[1:]) if b - a > 0.04]
     if not planos:
         return None
-    return {"duracion": round(dur, 2), "planos": [round(x, 2) for x in planos],
-            "primer_corte": round(limites[1] if len(limites) > 2 else dur, 2)}
+    salida = {"duracion": round(dur, 2), "planos": [round(x, 2) for x in planos],
+              "primer_corte": round(limites[1] if len(limites) > 2 else dur, 2)}
+    # Estructura (lista fija de medidas, siempre las mismas, para poder promediar entre videos)
+    try:
+        from .medidas_video import medir as medir_video
+        m = medir_video(video, cortes=[c for c in cortes if 0.05 < c < dur - 0.05])
+        if m:
+            salida["estructura"] = {k: m[k] for k in ("movimiento", "cambio_cada", "max_sin_cambio", "brillo",
+                                                       "contraste", "oscuro", "energia_audio", "cortes_por_tramo")}
+            salida["estructura"]["fin_gancho"] = _fin_gancho(video)
+    except Exception as e:  # noqa: BLE001
+        print("Ritmo viral: sin estructura:", str(e)[:120])
+    return salida
+
+
+def _fin_gancho(video: Path) -> float | None:
+    """Segundo en que termina la primera frase (primera pausa de la voz después del segundo 1)."""
+    import re
+    salida = subprocess.run(["ffmpeg", "-hide_banner", "-t", "12", "-i", str(video), "-af",
+                             "silencedetect=n=-32dB:d=0.3", "-f", "null", "-"], capture_output=True, text=True).stderr
+    for s in re.findall(r"silence_start: ([0-9.]+)", salida):
+        if float(s) > 1.0:
+            return round(float(s), 2)
+    return None
 
 
 def _bajar(url: str, carpeta: Path) -> Path | None:
@@ -121,6 +143,18 @@ def medir(cfg: dict, forzar: bool = False) -> dict:
         "planos_menos_1s": round(100 * sum(1 for p in todos if p < 1.0) / len(todos)),
         "duracion_mediana": round(statistics.median(m["duracion"] for m in medidos), 1),
     }
+    est = [m["estructura"] for m in medidos if m.get("estructura")]
+    if len(est) >= 3:
+        def med(clave, sub=None):
+            vals = [(e.get(clave) or {}).get(sub) if sub else e.get(clave) for e in est]
+            vals = [v for v in vals if isinstance(v, (int, float))]
+            return round(statistics.median(vals), 2) if vals else None
+        resumen["estructura"] = {
+            "fin_gancho": med("fin_gancho"), "max_sin_cambio": med("max_sin_cambio"),
+            "cambio_cada": med("cambio_cada"), "movimiento": med("movimiento"),
+            "brillo": med("brillo"), "contraste": med("contraste"), "oscuro": med("oscuro"),
+            "cortes_por_tramo": {t: med("cortes_por_tramo", t) for t in ("0-3", "3-10", "10-30", "30-fin")},
+        }
     try:
         ruta.parent.mkdir(parents=True, exist_ok=True)
         ruta.write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -146,7 +180,17 @@ def aplicar(cfg: dict, medida: dict | None = None) -> dict | None:
         return None
     montaje = cfg.setdefault("produccion", {}).setdefault("montaje", {})
     piso, techo = float(a.get("toma_minima", 0.9)), float(a.get("toma_maxima", 4.5))
-    objetivo = _limitar(m["plano_mediano"], piso + 0.3, techo - 1.0)
+    plano = m["plano_mediano"]
+    try:  # los virales que mandó el dueño pesan el doble que las referencias automáticas
+        from .virales import lista
+        propios = [d["estructura"]["duracion"] / max(1, d["estructura"].get("planos", 1))
+                   for d in lista() if (d.get("estructura") or {}).get("duracion")]
+        if len(propios) >= 2:
+            plano = (2 * statistics.median(propios) + plano) / 3
+            print(f"Ritmo: con {len(propios)} virales tuyos, plano ideal {plano:.2f} s")
+    except Exception as e:  # noqa: BLE001
+        print("Ritmo: sin virales propios:", e)
+    objetivo = _limitar(plano, piso + 0.3, techo - 1.0)
     montaje["toma_objetivo"] = objetivo
     montaje["toma_min"] = _limitar(m.get("plano_corto", objetivo * 0.6), piso, objetivo)
     montaje["toma_max"] = _limitar(max(m.get("plano_largo", objetivo * 1.5) * 1.2, objetivo + 0.6), objetivo + 0.4, techo)
@@ -161,8 +205,18 @@ def bloque(cfg: dict) -> str:
     m = ((cfg.get("produccion") or {}).get("montaje") or {}).get("ritmo_medido")
     if not m:
         return ""
-    return (f"RITMO MEDIDO en {m['videos']} Reels virales de este nicho (esta semana): un cambio de plano cada "
-            f"{m['plano_mediano']} s de mediana ({m['cortes_por_10s']} cortes cada 10 s), el primer cambio a los "
-            f"{m['primer_corte']} s, y {m['planos_menos_1s']} % de los planos duran menos de 1 s. Sigue ese "
-            "ritmo: el gancho cambia de imagen tan pronto como ellos y los momentos fuertes van con planos "
-            "cortísimos.")
+    texto = (f"RITMO MEDIDO en {m['videos']} Reels virales de este nicho (esta semana): un cambio de plano cada "
+             f"{m['plano_mediano']} s de mediana ({m['cortes_por_10s']} cortes cada 10 s), el primer cambio a los "
+             f"{m['primer_corte']} s, y {m['planos_menos_1s']} % de los planos duran menos de 1 s. Sigue ese "
+             "ritmo: el gancho cambia de imagen tan pronto como ellos y los momentos fuertes van con planos "
+             "cortísimos.")
+    e = m.get("estructura") or {}
+    if e:
+        tramos = e.get("cortes_por_tramo") or {}
+        partes = [f"{t} s: {v} cortes cada 10 s" for t, v in tramos.items() if v is not None]
+        texto += ("\nPLANTILLA DE TIEMPOS de esos virales: "
+                  + (f"la primera frase (gancho) termina a los {e['fin_gancho']} s; " if e.get("fin_gancho") else "")
+                  + (f"algo cambia en pantalla cada {e['cambio_cada']} s y nunca pasan más de {e['max_sin_cambio']} s "
+                     "sin cambio (cuenta el movimiento de cámara, no solo los cortes); " if e.get("max_sin_cambio") is not None else "")
+                  + ("cortes por tramo → " + "; ".join(partes) + "." if partes else ""))
+    return texto

@@ -154,6 +154,16 @@ def acabado_de(cfg: dict | None = None) -> dict:
             "color_contorno": estilo.get("color_contorno") or "#1B1B1F"}
 
 
+def _medidas_seguras(video) -> dict | None:
+    """Medidas visuales y de audio del video final (gratis), para cruzarlas luego con el tiempo visto."""
+    try:
+        from . import medidas_video
+        return medidas_video.medir(video)
+    except Exception as e:  # noqa: BLE001
+        print("No se pudieron medir el video:", e)
+        return None
+
+
 def armar_plan(cfg, tiempos_variante, nombres, guion, estilo, variante):
     fuentes = list(guion["escenas"])
     if variante == "B":
@@ -374,7 +384,7 @@ def producir():
         print("Fórmulas ganadoras no disponibles:", str(e)[:200])
     try:
         from . import virales
-        virales.preparar(cfg)  # transcribe los virales que mandaste por Telegram
+        virales.preparar(cfg, claude=claude)  # estudia (video completo) los virales que mandaste por Telegram
     except Exception as e:  # noqa: BLE001
         print("No pude preparar los virales enviados:", e)
     id_video = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
@@ -518,6 +528,42 @@ def producir():
             return [final]
 
         videos = renderizar_todo()
+
+        # 6a. Revisión visual (medidas gratis + una mirada corta de Claude; parches solo si hace falta)
+        if not avance.get("calidad_visual_hecha"):
+            from . import calidad_visual
+            try:
+                datos_lz = lienzo.datos_voz(tiempos["A"])
+                rv = calidad_visual.revisar(claude, cfg, guion, datos_lz, codigo_video, trabajo / "cuadros",
+                                            lienzo.ULTIMAS_TOMAS, trabajo)
+                avance["calidad_visual_hecha"] = True
+                if rv["rehacer"]:
+                    print("Calidad visual: demasiadas tomas malas; rehago el video completo una vez")
+                    nuevo = lienzo.escribir(claude, cfg, guion, planes["A"], estilo, previo=codigo_video,
+                                            revision=rv["rehacer"])
+                    err = lienzo.probar(datos_lz, nuevo)
+                    if not err or all(x.startswith(lienzo.AVISO) for x in err.splitlines()):
+                        rv["codigo"] = nuevo
+                    else:
+                        print("Calidad visual: la versión nueva no dibuja; sigo con la anterior:", err[:200])
+                if rv["codigo"]:
+                    err = lienzo.probar(datos_lz, rv["codigo"])
+                    if not err or all(x.startswith(lienzo.AVISO) for x in err.splitlines()):
+                        codigo_video = rv["codigo"]
+                        avance["escenas"]["Lienzo"] = codigo_video
+                        videos = renderizar_todo()
+                        print("Calidad visual: tomas corregidas y video grabado de nuevo")
+                    else:
+                        print("Calidad visual: la corrección no dibuja; sigo con la versión anterior:", err[:200])
+                try:
+                    from . import autocontrol as _ac
+                    _ac.registrar(calidad_visual.reglas_de(rv["malas"]))
+                except Exception as e:  # noqa: BLE001
+                    print("Calidad visual: no pude guardar reglas:", e)
+            except Exception as e:  # noqa: BLE001
+                if type(e).__name__ == "LimiteDeSuscripcion":
+                    raise
+                print("Calidad visual: revisión omitida:", str(e)[:200])
     else:
         # 4. Estudio: una escena por llamada
         n = len(guion["escenas"])
@@ -765,6 +811,7 @@ def producir():
         "ganchos": {"A": guion["escenas"][0]["voz"], "B": guion.get("gancho_b", {}).get("voz", "")},
         "nota_media": nota_media,
         "viralidad": viral,
+        "medidas": _medidas_seguras(videos[0]),
         "creado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     guardar_estado(est)
