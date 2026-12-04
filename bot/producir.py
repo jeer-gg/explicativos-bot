@@ -385,6 +385,8 @@ def producir():
     try:
         from . import virales
         virales.preparar(cfg, claude=claude)  # estudia (video completo) los virales que mandaste por Telegram
+        from . import manual_estilo
+        manual_estilo.actualizar(claude, cfg)  # junta lo aprendido de todos tus virales en un manual
     except Exception as e:  # noqa: BLE001
         print("No pude preparar los virales enviados:", e)
     id_video = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")

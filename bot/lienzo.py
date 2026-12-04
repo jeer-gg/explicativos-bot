@@ -75,8 +75,13 @@ def _aprendido() -> str:
     """Lo que el bot aprendió solo, sin gastar Claude: su fórmula con tus datos y los errores que se repiten."""
     texto = ""
     try:
+        from .manual_estilo import bloque as manual
+        texto += manual("animacion")
+    except Exception as e:  # noqa: BLE001
+        print("Sin manual de estilo:", e)
+    try:
         from .virales import bloque_estilo
-        texto += bloque_estilo()
+        texto += bloque_estilo(maximo=2)
     except Exception as e:  # noqa: BLE001
         print("Sin estilo de virales elegidos:", e)
     try:
