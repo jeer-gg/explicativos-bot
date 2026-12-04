@@ -87,6 +87,7 @@ def preparar(segundos: float = 5.0, ancho: int = 720, alto: int = 1280, muestras
         escena.view_settings.look = "AgX - Punchy"
     except TypeError:
         escena.view_settings.view_transform = "Filmic"
+    escena.view_settings.exposure = 0.6   # imagen luminosa: en el celular lo oscuro no se entiende
     return escena
 
 
@@ -110,7 +111,8 @@ def guardar_blend(ruta: str):
 
 
 # ---------------------------------------------------------------- luz
-def ambiente(nombre: str = "atardecer", fuerza: float = 1.0, fondo: bool = True, giro: float = 0.0):
+def ambiente(nombre: str = "atardecer", fuerza: float = 1.0, fondo: bool = True, giro: float = 0.0,
+             color_cielo: str = "#9ec9ff"):
     """Luz y reflejos de un lugar real (HDRI). Si no está el archivo, un cielo de color parecido."""
     mundo = bpy.data.worlds.new("mundo")
     bpy.context.scene.world = mundo
@@ -135,11 +137,12 @@ def ambiente(nombre: str = "atardecer", fuerza: float = 1.0, fondo: bool = True,
                                                          "ciudad": "#b0b8c8", "estudio": "#d8d8d8",
                                                          "interior": "#e8d8c0"}.get(nombre, "#9cc8ff"))
     l.new(fondo_n.outputs["Background"], salida.inputs["Surface"])
-    if not fondo:  # luz del HDRI pero cielo de color liso detrás
+    if not fondo:  # luz del HDRI pero cielo de color liso detrás (color_cielo)
         mezcla = n.new("ShaderNodeMixShader")
         camino = n.new("ShaderNodeLightPath")
         liso = n.new("ShaderNodeBackground")
-        liso.inputs["Color"].default_value = _color("#101018")
+        liso.inputs["Color"].default_value = _color(color_cielo)
+        liso.inputs["Strength"].default_value = 1.0
         l.new(camino.outputs["Is Camera Ray"], mezcla.inputs["Fac"])
         l.new(fondo_n.outputs["Background"], mezcla.inputs[1])
         l.new(liso.outputs["Background"], mezcla.inputs[2])

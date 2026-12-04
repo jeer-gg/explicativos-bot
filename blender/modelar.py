@@ -276,9 +276,11 @@ def contorno(obj, grosor: float = 0.015, color: str = "#141418"):
         trans = nt.nodes.new("ShaderNodeBsdfTransparent")
         emi = nt.nodes.new("ShaderNodeEmission")
         emi.inputs["Color"].default_value = _color(color)
+        # Casco invertido: la cara cercana del casco queda de espaldas a la cámara (normales volteadas)
+        # y debe ser INVISIBLE; solo la cara lejana, que asoma por el borde, se pinta de negro.
         nt.links.new(geo.outputs["Backfacing"], mez.inputs["Fac"])
-        nt.links.new(trans.outputs[0], mez.inputs[1])
-        nt.links.new(emi.outputs[0], mez.inputs[2])
+        nt.links.new(emi.outputs[0], mez.inputs[1])     # de frente (asoma por el borde): línea negra
+        nt.links.new(trans.outputs[0], mez.inputs[2])   # de espaldas (tapa el objeto): transparente
         nt.links.new(mez.outputs[0], sal.inputs["Surface"])
         _CONTORNO = m
     for o in [obj] + list(obj.children_recursive):
