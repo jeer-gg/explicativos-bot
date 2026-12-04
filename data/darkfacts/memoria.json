@@ -1,0 +1,41 @@
+[
+  {
+    "id": "20261203-2348-darkfacts",
+    "fecha": "2026-12-04",
+    "publicado_en": "2026-12-04T17:38:00+00:00",
+    "programado": true,
+    "titulo": "Two Towns Where Dying Is Against the Rules",
+    "tema": "¿Cuál prefieres? Dos lugares donde el estado prohíbe morir: Longyearbyen (Noruega) y Sellia/Falciano del Massico (Italia)",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "lugares reales prohibidos, extraños o inquietantes y por qué son así",
+    "nicho_origen": "curiosidades-oscuras",
+    "estructura": "ELIGE UNA OPCIÓN: fórmula probada en 4 videos de 3 creadores (mediana 2.6 M vistas). GANCHO: Pregunta de preferencia con dos o más opciones visibles desde el segundo cero («¿Cuál te gusta más?», «¿Qué elegirías?»), con las alternativas ya dibujadas en pantalla.. PASOS: Pregunta de elección con opciones visibles → presentación rápida de cada opción con un detalle llamativo → comparación que revela que una opción esconde algo inquietante o inesperado → revelación de la verdad detrás de la opción más elegida. Para el nicho: dos objetos o marcas cotidianas y se revela el dato oscuro de cada uno.. CIERRE: Vuelta a la pregunta inicial, ahora con otro peso, o una pregunta final que invita a comentar qué opción elegirías sabiendo la verdad.. VISUAL: Pantalla dividida o dos elementos lado a lado, colores contrastados, texto corto sobre cada opción, zoom al revelar el detalle oscuro.. POR QUÉ FUNCIONA: Elegir es un acto mínimo que compromete al espectador, y la revelación convierte su elección en algo con consecuencias.. Ejemplos reales (no copiarlos, solo la fórmula): «¿Cuál te gusta más?» (119.0 M); «World's WORST Playgrounds! 🙄» (3.5 M); «Would you take the road less traveled? #shorts» (566 mil)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "esto existe de verdad («Hay un lugar en el mundo donde está prohibido morir»)",
+    "gancho": "There are two towns where you're not allowed to die. And that's not a joke.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 80,
+      "partes": {
+        "tema": 8.4,
+        "gancho": 8.5,
+        "ritmo": 8.7,
+        "duracion": 3.0,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "la imagen no cambia hasta el segundo 3.7",
+        "ritmo": "4.1 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "duracion": 67.65,
+    "video_fb": "2364004097499711",
+    "metricas": {}
+  }
+]
