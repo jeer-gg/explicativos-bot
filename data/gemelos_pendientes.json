@@ -1,1 +1,660 @@
-[]
+[
+ {
+  "id": "20261204-0810",
+  "canal": "explicativos",
+  "pagina": "whatif",
+  "cuando_original": "2026-12-04T21:07:00-04:00",
+  "guion": {
+   "titulo": "¿Y si saltaras como una pulga?",
+   "descripcion": "Un perro te persigue y tu salto es de pulga. Descubre hasta dónde llegarías y por qué no son los músculos los que saltan.",
+   "portada": "NO CORRAS, SALTA",
+   "pregunta_comentarios": "¿Saltas o corres si te persigue un perro gigante? Cuéntanos.",
+   "hashtags": [
+    "#pulga",
+    "#resilina",
+    "#biomecanica",
+    "#quepasariasi"
+   ],
+   "historia_ancla": {
+    "quien": "tú",
+    "cuando": "una tarde cualquiera",
+    "donde": "un parque",
+    "que_paso": "Un perro enorme te persigue y tu salto es de pulga. Escenario hipotético, no una historia real.",
+    "fuente": "https://www.cam.ac.uk/research/news/mystery-of-how-fleas-jump-resolved"
+   },
+   "datos_clave": [
+    {
+     "dato": "Según Bennet-Clark y Lucey (1967), una pulga de conejo salta unos 35 mm, unas 23 veces la longitud de su cuerpo, con una velocidad de despegue de cerca de 1 m/s.",
+     "escala_humana": "Con esa proporción, una persona de 1,70 m subiría unos 39 metros, más o menos la altura de un edificio de doce pisos. Es una cuenta proporcional hipotética: el cuerpo humano no escala así.",
+     "fuente": "https://cob.silverchair.com/jeb/article-split/212/18/2881/18364/HOW-FLEAS-JUMP"
+    },
+    {
+     "dato": "La energía del salto se guarda en una almohadilla elástica de resilina, una proteína, en el tórax, y se libera como una catapulta (Bennet-Clark y Lucey, 1967).",
+     "escala_humana": "Un resorte hecho de proteína, no un músculo que empuja.",
+     "fuente": "https://cob.silverchair.com/jeb/article/47/1/59/21175/The-Jump-of-the-Flea-A-Study-of-the-Energetics-and"
+    },
+    {
+     "dato": "Sutton y Burrows (2011) filmaron con cámara de alta velocidad saltos de pulgas de erizo (no de conejo) y midieron una aceleración máxima cercana a 1.500 m/s², unas 150 veces la gravedad. La fuerza pasa por la tibia y el tarso hasta el suelo, no por el trocánter.",
+     "escala_humana": "Unas 150 veces tu propio peso empujando al mismo tiempo.",
+     "fuente": "https://pubmed.ncbi.nlm.nih.gov/21307071/"
+    }
+   ],
+   "escenas": [
+    {
+     "voz": "Si un perro te persigue, no corras. Salta.",
+     "visual": "Fotograma 0: Bruno, un perro enorme con la lengua afuera, a un metro de tu cara y a punto de lanzarse. Tú miras atrás con pánico. En el primer segundo te agachas y sales disparado hacia arriba, y el perro se queda mordiendo aire.",
+     "rotulo": "NO CORRAS",
+     "palabra_clave": "salta",
+     "concepto": "No corras, salta",
+     "mundo": "Parque al atardecer, tú agachado, listo para saltar.",
+     "corte": false,
+     "tono_voz": "urgent, intriguing, straight into the action",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Saltas",
+       "tipo": "personaje",
+       "encuadre": "contrapicado",
+       "luz": "calida",
+       "ve": "Tú agachado con las rodillas dobladas, los ojos abiertos.",
+       "inserto": {},
+       "ficha": {
+        "titulo": "Tú",
+        "sub": "1,70 m"
+       },
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "¿Dónde",
+       "tipo": "accion",
+       "encuadre": "general",
+       "luz": "calida",
+       "ve": "Una flecha punteada sube desde tus pies hasta arriba de la pantalla.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "Una pulga de conejo salta unas 23 veces la longitud de su cuerpo.",
+       "fuente": "https://cob.silverchair.com/jeb/article-split/212/18/2881/18364/HOW-FLEAS-JUMP"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Un perro enorme te persigue por el parque. Y tú tienes patas de pulga.",
+     "visual": "Un perro grande y torpe corre hacia ti con la lengua afuera; tú miras atrás con cara de pánico.",
+     "rotulo": "",
+     "palabra_clave": "persigue",
+     "concepto": "UN PERRO TE PERSIGUE",
+     "mundo": "El perro Bruno corre a diez metros de ti.",
+     "corte": false,
+     "tono_voz": "playful panic, fast",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Un perro",
+       "tipo": "reaccion",
+       "encuadre": "cerca",
+       "luz": "peligro",
+       "ve": "El perro corriendo, orejas al viento.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Y tú",
+       "tipo": "personaje",
+       "encuadre": "medio",
+       "luz": "peligro",
+       "ve": "Tú corres mirando atrás, con cara de susto.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "Una pulga de conejo salta unos tres centímetros y medio. Veintitrés veces su cuerpo.",
+     "visual": "Una pulga diminuta junto a una regla de tres centímetros y medio; salta y la regla marca la altura.",
+     "rotulo": "3,5 cm",
+     "palabra_clave": "veintitrés",
+     "concepto": "VEINTITRÉS VECES",
+     "mundo": "Parque; una pulga salta junto a una regla sobre una piedra.",
+     "corte": false,
+     "tono_voz": "genuinely surprised, a bit faster",
+     "lugar": "mundo",
+     "plano": "comparacion",
+     "ambiente": "",
+     "grafico": {
+      "tipo": "contador",
+      "valor": 23,
+      "etiqueta": "cuerpos de altura"
+     },
+     "tomas": [
+      {
+       "desde": "Una pulga",
+       "tipo": "detalle",
+       "encuadre": "detalle",
+       "luz": "normal",
+       "ve": "Una pulga sobre una piedra junto a una regla.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Veintitrés",
+       "tipo": "accion",
+       "encuadre": "lateral",
+       "luz": "normal",
+       "ve": "La pulga salta y deja una estela hasta la marca de 3,5 cm.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "La pulga de conejo salta unos 35 mm, unas 23 longitudes corporales.",
+       "fuente": "https://cob.silverchair.com/jeb/article-split/212/18/2881/18364/HOW-FLEAS-JUMP"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Hazlo contigo: casi cuarenta metros. Más o menos un edificio de doce pisos.",
+     "visual": "Tú junto a un edificio de doce pisos; una línea dorada marca tu salto hasta la azotea.",
+     "rotulo": "40 m",
+     "palabra_clave": "cuarenta",
+     "concepto": "CUARENTA METROS",
+     "mundo": "Un edificio de doce pisos aparece al borde del parque, con tu salto marcado hasta la azotea.",
+     "corte": false,
+     "tono_voz": "awed, slower",
+     "lugar": "mundo",
+     "plano": "comparacion",
+     "ambiente": "",
+     "grafico": {
+      "tipo": "barras",
+      "items": [
+       {
+        "etiqueta": "tú",
+        "valor": 2,
+        "unidad": "m"
+       },
+       {
+        "etiqueta": "tu salto",
+        "valor": 39,
+        "unidad": "m"
+       }
+      ]
+     },
+     "tomas": [
+      {
+       "desde": "Hazlo",
+       "tipo": "personaje",
+       "encuadre": "medio",
+       "luz": "dorada",
+       "ve": "Tú haces la cuenta con los dedos.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Más o menos",
+       "tipo": "lugar",
+       "encuadre": "contrapicado",
+       "luz": "dorada",
+       "ve": "Edificio de doce pisos con la línea de tu salto hasta arriba.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "23 por 1,70 m da unos 39 m, cuenta proporcional hipotética.",
+       "fuente": "https://cob.silverchair.com/jeb/article-split/212/18/2881/18364/HOW-FLEAS-JUMP"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "El perro ya está encima. Tú te agachas y... ¡saltas!",
+     "visual": "El perro se lanza; tú te impulsas y sales disparado hacia arriba, el perro muerde aire.",
+     "rotulo": "",
+     "palabra_clave": "saltas",
+     "concepto": "¡SALTAS!",
+     "mundo": "Tú en el aire, el perro abajo mordiendo aire.",
+     "corte": false,
+     "tono_voz": "tense then explosive",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "El perro",
+       "tipo": "accion",
+       "encuadre": "lateral",
+       "luz": "peligro",
+       "ve": "El perro salta hacia ti.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "¡saltas!",
+       "tipo": "accion",
+       "encuadre": "picado",
+       "luz": "normal",
+       "ve": "Sales disparado hacia arriba, el perro se ve cada vez más pequeño.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "Pero ojo: ese salto no sale de los músculos. Y eso es lo más raro.",
+     "visual": "Corte transparente de tu pierna: el músculo se ve pequeño y sin brillo, con un signo de interrogación.",
+     "rotulo": "¿Músculos?",
+     "palabra_clave": "músculos",
+     "concepto": "NO SON MÚSCULOS",
+     "mundo": "Sigues en el aire; tu pierna se abre en corte.",
+     "corte": false,
+     "tono_voz": "leaning in, intrigued",
+     "lugar": "mundo",
+     "plano": "por_dentro",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Pero ojo",
+       "tipo": "detalle",
+       "encuadre": "detalle",
+       "luz": "misterio",
+       "ve": "Pierna en corte, el músculo apagado.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "El salto usa energía guardada en una almohadilla elástica de resilina.",
+       "fuente": "https://cob.silverchair.com/jeb/article/47/1/59/21175/The-Jump-of-the-Flea-A-Study-of-the-Energetics-and"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Un músculo es lento. Así que la pulga lo usa para cargar un resorte.",
+     "visual": "El músculo tira de la pata y comprime lentamente una almohadilla azul brillante.",
+     "rotulo": "Carga",
+     "palabra_clave": "cargar",
+     "concepto": "CARGA UN RESORTE",
+     "mundo": "Tu pierna abierta: músculo, almohadilla azul comprimiéndose.",
+     "corte": false,
+     "tono_voz": "explaining, clear",
+     "lugar": "mundo",
+     "plano": "por_dentro",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Un músculo",
+       "tipo": "accion",
+       "encuadre": "cerca",
+       "luz": "normal",
+       "ve": "El músculo tensa y la almohadilla se aplasta.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": true
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "Esa almohadilla es de resilina, una proteína elástica. Se carga, se traba... y se suelta de golpe.",
+     "visual": "La almohadilla azul se comprime, un seguro la traba, el seguro se abre y la pata se dispara.",
+     "rotulo": "Resilina",
+     "palabra_clave": "resilina",
+     "concepto": "RESILINA",
+     "mundo": "Almohadilla etiquetada «resilina», seguro y pata disparándose.",
+     "corte": false,
+     "tono_voz": "warm, satisfied, building up",
+     "lugar": "mundo",
+     "plano": "por_dentro",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Esa almohadilla",
+       "tipo": "detalle",
+       "encuadre": "detalle",
+       "luz": "normal",
+       "ve": "Almohadilla azul con etiqueta.",
+       "inserto": {},
+       "ficha": {
+        "titulo": "Resilina",
+        "sub": "proteína elástica"
+       },
+       "sello": "",
+       "3d": true
+      },
+      {
+       "desde": "se suelta",
+       "tipo": "accion",
+       "encuadre": "lateral",
+       "luz": "normal",
+       "ve": "El seguro se abre y la pata dispara.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": true
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "La energía del salto se guarda en una almohadilla de resilina y se libera como catapulta.",
+       "fuente": "https://cob.silverchair.com/jeb/article/47/1/59/21175/The-Jump-of-the-Flea-A-Study-of-the-Energetics-and"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Resultado: en pulgas filmadas, unas ciento cincuenta veces la gravedad. En un parpadeo.",
+     "visual": "Un medidor de fuerza sube de golpe hasta 150 g mientras tu cara se estira hacia atrás.",
+     "rotulo": "150 g",
+     "palabra_clave": "ciento",
+     "concepto": "CIENTO CINCUENTA G",
+     "mundo": "Medidor de aceleración a tope sobre tu pierna abierta.",
+     "corte": false,
+     "tono_voz": "genuinely surprised, faster",
+     "lugar": "mundo",
+     "plano": "detalle",
+     "ambiente": "",
+     "grafico": {
+      "tipo": "contador",
+      "valor": 150,
+      "etiqueta": "veces la gravedad"
+     },
+     "tomas": [
+      {
+       "desde": "Resultado",
+       "tipo": "contador",
+       "encuadre": "detalle",
+       "luz": "peligro",
+       "ve": "Contador que sube de 0 a 150 g.",
+       "inserto": {
+        "desde": "0",
+        "hasta": "150",
+        "etiqueta": "g",
+        "icono": "punto"
+       },
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "Aceleración máxima medida en pulgas de erizo cercana a 1.500 m/s², unas 150 g.",
+       "fuente": "https://pubmed.ncbi.nlm.nih.gov/21307071/"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Y mientras subes, el perro abajo se hace chiquito. Entonces lo ves: movía la cola. Solo quería jugar.",
+     "visual": "Vista desde arriba: el perro, diminuto, mueve la cola con una pelota en el hocico.",
+     "rotulo": "",
+     "palabra_clave": "cola",
+     "concepto": "SOLO QUERÍA JUGAR",
+     "mundo": "El perro minúsculo abajo con una pelota; tú arriba de la azotea.",
+     "corte": false,
+     "tono_voz": "amused, deadpan",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Y mientras",
+       "tipo": "lugar",
+       "encuadre": "picado",
+       "luz": "dorada",
+       "ve": "Parque diminuto desde arriba.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Solo",
+       "tipo": "reaccion",
+       "encuadre": "cerca",
+       "luz": "calida",
+       "ve": "El perro mueve la cola con la pelota.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "Y ahora estás a doce pisos. Con patas de pulga. ¿Dónde aterrizas?",
+     "visual": "Tú en lo alto, con el viento en el pelo, mirando hacia abajo; la imagen se congela como al inicio.",
+     "rotulo": "x20",
+     "palabra_clave": "aterrizas",
+     "concepto": "¿DÓNDE ATERRIZAS?",
+     "mundo": "Tú en lo alto del salto, el parque pequeño abajo.",
+     "corte": false,
+     "tono_voz": "quiet suspense, playful",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Y ahora",
+       "tipo": "personaje",
+       "encuadre": "contrapicado",
+       "luz": "dorada",
+       "ve": "Tú suspendido en lo alto, cara de duda.",
+       "inserto": {},
+       "ficha": {},
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    }
+   ],
+   "fondos": [
+    {
+     "id": "parque",
+     "descripcion": "Parque de ciudad al atardecer, pasto verde, un banco, un árbol grande y un edificio de doce pisos al fondo, luz dorada cálida.",
+     "cielo": [
+      "#ffb36b",
+      "#ffe3b0"
+     ],
+     "suelo": true,
+     "luz": "cálida de atardecer"
+    }
+   ],
+   "personajes": [
+    {
+     "nombre": "Tú",
+     "rol": "protagonista",
+     "pelo": "corto",
+     "colorPelo": "#3b2a20",
+     "piel": "#e8b98f",
+     "ropa": "#2f80ed",
+     "pantalon": "#34495e",
+     "accesorio": "ninguno"
+    },
+    {
+     "nombre": "Bruno",
+     "rol": "otro",
+     "pelo": "calvo",
+     "colorPelo": "#8b5a2b",
+     "piel": "#c68642",
+     "ropa": "#c0392b",
+     "pantalon": "#c0392b",
+     "accesorio": "ninguno"
+    }
+   ],
+   "objeto_recurrente": "Un contador de metros de altura/distancia al perro que sube con cada golpe.",
+   "direccion_arte": {
+    "protagonista": "Tú: personaje de pelo corto castaño oscuro, camiseta azul y pantalón gris azulado, ojos grandes y expresivos.",
+    "secundarios": "Bruno, perro grande marrón, torpe y simpático, con collar rojo. Una pulga diminuta en la escena de la comparación.",
+    "ambiente": "Parque de ciudad al atardecer con un edificio de doce pisos al fondo.",
+    "escenario": "exterior",
+    "partes": "Pierna en corte con músculo rojo, almohadilla azul brillante de resilina, seguro (trampa) y pata que se dispara.",
+    "metafora": "Tu pierna es una ballesta: el músculo la carga lento y la resilina la dispara de golpe.",
+    "tono_visual": "escala: el personaje junto a objetos conocidos para mostrar el tamaño; zoom que cambia de escala"
+   },
+   "verificacion": {
+    "cambios": [
+     "Escena 8 (voz): se añadió «en pulgas filmadas» porque las 150 g se midieron en pulgas de erizo (Sutton y Burrows 2011), no en pulgas de conejo.",
+     "Dato clave 3: aclarado que Sutton y Burrows filmaron pulgas de erizo (Archaeopsyllus erinacei) y que la fuerza pasa por el trocánter se descarta («trocánter» en masculino como en el original, sin cambio de fondo).",
+     "Dato clave 1: atribuidos los 35 mm / 23 longitudes / 1 m/s a Bennet-Clark y Lucey (1967), citados en el artículo JEB Classics de Burrows.",
+     "Escena 4 (voz): «Un edificio de doce pisos» pasa a «Más o menos un edificio de doce pisos», porque 39 m son unos 12-13 pisos y la cuenta es proporcional e hipotética.",
+     "Fuentes: se sustituyó zoo.cam.ac.uk/node/727 (página genérica) por la nota de prensa de la Universidad de Cambridge y por PubMed; en la escena 8 la fuente del dato de 1.500 m/s² es ahora PubMed; en la escena de la resilina se cita el estudio de 1967, que es el que propone la catapulta.",
+     "Se quitó el sello «CIERTO» de la escena 9, que no corresponde a un dato verificable (el perro que quiere jugar es ficción)."
+    ],
+    "afirmaciones": [
+     {
+      "texto": "Una pulga de conejo salta unos 35 mm, unas 23 veces su longitud corporal, con velocidad de despegue de cerca de 1 m/s.",
+      "veredicto": "cierta",
+      "fuente": "Burrows, «How fleas jump», JEB 212:2881 (cita a Bennet-Clark y Lucey, 1967)"
+     },
+     {
+      "texto": "La energía del salto se guarda en una almohadilla de resilina del tórax y se libera como una catapulta.",
+      "veredicto": "cierta",
+      "fuente": "Bennet-Clark y Lucey 1967, JEB 47:59; Sutton y Burrows 2011 (resorte en el tórax)"
+     },
+     {
+      "texto": "Aceleración máxima de unos 1.500 m/s², unas 150 g.",
+      "veredicto": "cierta",
+      "fuente": "Sutton y Burrows 2011, J Exp Biol 214:836 (pulgas de erizo); nota de la Universidad de Cambridge"
+     },
+     {
+      "texto": "La fuerza pasa por la tibia y el tarso, no por el trocánter.",
+      "veredicto": "cierta",
+      "fuente": "Sutton y Burrows 2011, J Exp Biol 214:836"
+     },
+     {
+      "texto": "23 × 1,70 m ≈ 39 m, equivalente a unos doce pisos.",
+      "veredicto": "exagerada",
+      "fuente": "Cuenta proporcional hipotética; el salto no escala linealmente con el tamaño y 39 m son unos 12-13 pisos. Se marcó con «más o menos»."
+     },
+     {
+      "texto": "El salto de la pulga no sale directamente de los músculos; el músculo carga el resorte lentamente.",
+      "veredicto": "cierta",
+      "fuente": "Bennet-Clark y Lucey 1967; Sutton y Burrows 2011"
+     },
+     {
+      "texto": "Historia anclada: perro persigue a «tú» en un parque.",
+      "veredicto": "sin confirmar",
+      "fuente": "Escenario hipotético declarado como tal, no es un hecho histórico."
+     }
+    ],
+    "confianza": "alta"
+   }
+  },
+  "codigo": "// «¿Y si saltaras como una pulga?» — UN decorado: el parque al atardecer con la torre de 12 pisos.\n// Todo pasa ahí: la persecución, la pulga en su piedra, la pata en corte dentro de una lupa sobre esa\n// misma piedra y tu salto pegado a la fachada (la línea dorada es el contador de altura).\nimport { armar, tramo, salida } from './engine.js';\nimport { ambiente, escena, modelo, bombilla, linea3d, particulas, personaje2d, ilustracion2d, camara, viaje,\n  temblor, pintar3d, cifra, THREE } from './cine.js';\n\nconst TINTA = '#1B1B1F';\nconst parque = escena({ cielo: 'atardecer', niebla: 0.025, suelo: '#557d38', lucesLejanas: 1000, sombras: true });\nawait ambiente(parque, 'atardecer', { fuerza: 1.1 });\nconst sol = new THREE.DirectionalLight('#ffd6a8', 2.2);   // luz principal de frente-izquierda\nsol.position.set(-4, 6, 9);\nparque.add(sol, sol.target);\nconst m = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, ...o });\n\n// ---------- la torre de 12 pisos (≈ 40 m a la escala de TÚ) ----------\nconst torre = new THREE.Group();\nconst cuerpo = new THREE.Mesh(new THREE.BoxGeometry(2, 10.6, 2), m('#b39478'));\ncuerpo.position.y = 5.3; cuerpo.castShadow = cuerpo.receiveShadow = true; torre.add(cuerpo);\nconst vLuz = m('#ffcf7a', { emissive: '#ffb347', emissiveIntensity: 1.4 });\nconst vOsc = m('#2b3650', { metalness: 0.8, roughness: 0.15 });\nconst gV = new THREE.PlaneGeometry(0.3, 0.5), gL = new THREE.BoxGeometry(2.08, 0.06, 2.08), mL = m('#e2d3bd');\nfor (let f = 0; f < 12; f++) {\n  const losa = new THREE.Mesh(gL, mL); losa.position.y = f * 0.88; torre.add(losa);\n  for (let k = 0; k < 4; k++) for (const cara of [0, 1]) {\n    const v = new THREE.Mesh(gV, (f * 7 + k * 3 + cara) % 5 < 2 ? vLuz : vOsc);\n    const u = -0.66 + k * 0.44, y = f * 0.88 + 0.46;\n    if (cara === 0) v.position.set(u, y, 1.005); else { v.position.set(-1.005, y, u); v.rotation.y = -Math.PI / 2; }\n    torre.add(v);\n  }\n}\nconst pretil = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.18, 2.1), mL); pretil.position.y = 10.69; torre.add(pretil);\nconst antena = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.6), m('#2a2c33', { metalness: 0.7 }));\nantena.position.set(0.6, 11.1, -0.4); torre.add(antena);\ntorre.position.set(2.6, 0, -5);\nparque.add(torre);\nconst baliza = bombilla('#ff4a3a', 0.06, { fuerza: 2 }); baliza.position.set(3.2, 11.42, -5.4); parque.add(baliza);\n\nfunction rr(ctx, x, y, w, h, r) {\n  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);\n  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();\n}\nfunction trazo(ctx, pts, ancho, color, borde = 9) {\n  ctx.lineCap = 'round'; ctx.lineJoin = 'round';\n  for (const [lw, c] of [[ancho + borde, TINTA], [ancho, color]]) {\n    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);\n    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);\n    ctx.lineWidth = lw; ctx.strokeStyle = c; ctx.stroke();\n  }\n}\nconst letrero = parque.add(ilustracion2d((ctx, w, h) => {\n  ctx.clearRect(0, 0, w, h); ctx.save(); ctx.scale(w / 400, h / 160);\n  rr(ctx, 6, 6, 388, 148, 30); ctx.fillStyle = '#1E2029'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#FFD23F'; ctx.stroke();\n  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';\n  ctx.fillStyle = '#FFD23F'; ctx.font = '900 72px sans-serif'; ctx.fillText('PISO 12', 200, 62);\n  ctx.fillStyle = '#F4F1EA'; ctx.font = '700 42px sans-serif'; ctx.fillText('≈ 40 m', 200, 122);\n  ctx.restore();\n}, { alto: 0.36, proporcion: 2.5, mirarCamara: false }));\nletrero.position.set(2.05, 10.05, -3.97);\n\n// ---------- el parque: calle, casas, árboles, banco y farolas ----------\nconst casas = ['building-small-a', 'building-small-b', 'building-small-c', 'building-small-d', 'building-garage'];\nfor (let x = -9; x <= 9; x++) {\n  const calle = await modelo(x % 2 ? 'ciudad-basica/road-straight-lightposts' : 'ciudad-basica/road-straight');\n  calle.position.set(x, 0, -7.2); calle.rotation.y = Math.PI / 2;\n  const casa = await modelo('ciudad-basica/' + casas[((x * 3) % 5 + 5) % 5]);\n  casa.position.set(x, 0, -8.4);\n  parque.add(calle, casa);\n}\nfor (let x = -5; x <= 5; x++) { const pav = await modelo('ciudad-basica/pavement'); pav.position.set(x, 0, -3); parque.add(pav); }\nfor (const [x, z, a] of [[-2.3, -2.2, 1.5], [-3.4, -0.6, 1.1], [-1.8, 1.6, 1.0], [4.3, -1.6, 1.2], [4.8, 0.6, 1.0],\n  [-4.2, -4.0, 1.3], [0.4, -5.6, 1.2], [-1.2, -5.8, 1.1], [5.6, -3.8, 1.3]]) {\n  const arbol = await modelo('ciudad-basica/grass-trees-tall', { alto: a }); arbol.position.set(x, 0, z); parque.add(arbol);\n}\nconst banco = new THREE.Group(), madera = m('#8a5a32', { roughness: 0.7 }), hierro = m('#2a2c33', { metalness: 0.7, roughness: 0.35 });\nfor (let i = 0; i < 3; i++) { const tb = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.015, 0.04), madera); tb.position.set(0, 0.11, -0.05 + i * 0.05); banco.add(tb); }\nfor (let i = 0; i < 2; i++) { const tb = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.04, 0.012), madera); tb.position.set(0, 0.16 + i * 0.05, -0.085); banco.add(tb); }\nfor (const sx of [-0.22, 0.22]) { const pt = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.24, 0.14), hierro); pt.position.set(sx, 0.11, -0.01); banco.add(pt); }\nbanco.position.set(-0.9, 0, -3.75); parque.add(banco);\nfor (const [x, z] of [[-1.6, -3.6], [0.5, -3.6], [4.0, -3.6]]) {\n  const poste = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.015, 0.7), hierro); poste.position.set(x, 0.35, z);\n  const luz = bombilla('#ffb066', 0.045, { luz: true, fuerza: 2.4 }); luz.position.set(x, 0.72, z);\n  parque.add(poste, luz);\n}\n\n// ---------- personajes: TÚ (camiseta naranja de la página) y Bruno, el perrazo ----------\nconst tu = parque.add(personaje2d({ pelo: 'corto', colorPelo: '#3b2a20', piel: '#e8b98f', ropa: '#FF7A1A', pantalon: '#2C3E66' }, { alto: 0.45 }));\nconst P = { corre: 0, boca: 0.4, cola: 0, pelota: false, feliz: false, mira: 1 };\nfunction pataPerro(ctx, x, y, a, rod, col) {\n  const kx = x + Math.sin(a) * 34, ky = y + Math.cos(a) * 34;\n  const px = kx + Math.sin(a + rod) * 34, py = ky + Math.cos(a + rod) * 34;\n  trazo(ctx, [[x, y], [kx, ky], [px, py]], 20, col);\n  ctx.beginPath(); ctx.ellipse(px + 6, py + 2, 13, 8, 0, 0, 7); ctx.fillStyle = col; ctx.fill();\n  ctx.lineWidth = 4.5; ctx.strokeStyle = TINTA; ctx.stroke();\n}\nconst perro = parque.add(ilustracion2d((ctx, w, h, t) => {\n  ctx.clearRect(0, 0, w, h); ctx.save();\n  if (P.mira < 0) { ctx.translate(w, 0); ctx.scale(-1, 1); }\n  ctx.scale(w / 300, h / 200);\n  const c = P.corre, f = t * 13;\n  ctx.translate(0, -c * Math.abs(Math.sin(f)) * 6);\n  if (c > 0.5) { ctx.strokeStyle = 'rgba(255,240,220,0.7)'; ctx.lineWidth = 4; for (const y of [80, 108, 136]) { ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(44, y); ctx.stroke(); } }\n  const ac = -0.9 + P.cola * 0.6 * Math.sin(t * 20) - c * 0.3;\n  trazo(ctx, [[64, 98], [64 - Math.cos(ac) * 22, 98 + Math.sin(ac) * 22], [64 - Math.cos(ac * 1.3) * 42, 98 + Math.sin(ac * 1.3) * 44]], 12, '#8b5a2b');\n  pataPerro(ctx, 92, 122, Math.sin(f + 1) * 0.6 * c, 0.2, '#6e4320');\n  pataPerro(ctx, 198, 122, Math.sin(f + 2.5) * 0.6 * c, -0.2, '#6e4320');\n  const gr = ctx.createLinearGradient(0, 60, 0, 150); gr.addColorStop(0, '#a8703c'); gr.addColorStop(1, '#6e4320');\n  ctx.beginPath(); ctx.ellipse(140, 105, 82, 40, 0, 0, 7); ctx.fillStyle = gr; ctx.fill();\n  ctx.beginPath(); ctx.ellipse(150, 126, 52, 14, 0, 0, 7); ctx.fillStyle = '#c89660'; ctx.fill();\n  ctx.beginPath(); ctx.ellipse(140, 105, 82, 40, 0, 0, 7); ctx.lineWidth = 5; ctx.strokeStyle = TINTA; ctx.stroke();\n  pataPerro(ctx, 78, 126, Math.sin(f + 3.1) * 0.6 * c, 0.2, '#9a6634');\n  pataPerro(ctx, 210, 126, Math.sin(f) * 0.6 * c, -0.2, '#9a6634');\n  const gh = ctx.createRadialGradient(228, 50, 6, 238, 62, 44); gh.addColorStop(0, '#b47a42'); gh.addColorStop(1, '#7a4a22');\n  ctx.beginPath(); ctx.arc(238, 62, 40, 0, 7); ctx.fillStyle = gh; ctx.fill(); ctx.stroke();\n  const b = P.boca;\n  ctx.beginPath(); ctx.ellipse(268, 90 + b * 8, 20, 4 + b * 10, 0, 0, 7); ctx.fillStyle = '#5a1a22'; ctx.fill(); ctx.stroke();\n  if (b > 0.3 && !P.pelota) {\n    ctx.beginPath(); ctx.ellipse(268, 102 + 14 * b + Math.sin(f) * 3, 9, 11 + 10 * b, 0, 0, 7); ctx.fillStyle = '#ff6f8a'; ctx.fill(); ctx.stroke();\n    ctx.beginPath(); ctx.moveTo(268, 96); ctx.lineTo(268, 108 + 14 * b); ctx.lineWidth = 2.5; ctx.stroke(); ctx.lineWidth = 5;\n  }\n  ctx.beginPath(); ctx.ellipse(273, 76, 28, 18, 0, 0, 7); ctx.fillStyle = '#c8925c'; ctx.fill(); ctx.stroke();\n  ctx.beginPath(); ctx.ellipse(296, 70, 9, 7, 0, 0, 7); ctx.fillStyle = TINTA; ctx.fill();\n  ctx.beginPath(); ctx.arc(293, 67, 2.5, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();\n  if (P.feliz) { ctx.beginPath(); ctx.arc(250, 54, 11, Math.PI * 1.1, Math.PI * 1.9); ctx.lineWidth = 6; ctx.stroke(); ctx.lineWidth = 5; }\n  else {\n    ctx.beginPath(); ctx.arc(250, 50, 14, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke();\n    ctx.beginPath(); ctx.arc(254, 52, 7.5, 0, 7); ctx.fillStyle = TINTA; ctx.fill();\n    ctx.beginPath(); ctx.arc(257, 48, 2.5, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();\n    ctx.beginPath(); ctx.moveTo(238, 30); ctx.lineTo(262, 36); ctx.stroke();\n  }\n  ctx.save(); ctx.translate(222, 30); ctx.rotate(0.25 - c * 0.7 + Math.sin(t * 11) * 0.35 * c);\n  ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-26, 14, -22, 52, -4, 58); ctx.bezierCurveTo(10, 50, 14, 20, 0, 0);\n  ctx.fillStyle = '#5c3517'; ctx.fill(); ctx.stroke(); ctx.restore();\n  ctx.save(); ctx.translate(208, 90); ctx.rotate(-0.45); rr(ctx, -10, -28, 20, 56, 8);\n  ctx.fillStyle = '#c0392b'; ctx.fill(); ctx.stroke();\n  ctx.beginPath(); ctx.arc(4, 32, 7, 0, 7); ctx.fillStyle = '#FFD23F'; ctx.fill(); ctx.stroke(); ctx.restore();\n  if (P.pelota) {\n    ctx.beginPath(); ctx.arc(288, 94, 15, 0, 7); ctx.fillStyle = '#c9e34a'; ctx.fill(); ctx.stroke();\n    ctx.beginPath(); ctx.arc(300, 94, 12, 2.2, 4.1); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke();\n  }\n  ctx.restore();\n}, { alto: 0.34, proporcion: 1.5 }));\n\n// ---------- la pulga, su piedra y la regla ----------\nconst piedra = parque.add(new THREE.Mesh(new THREE.DodecahedronGeometry(0.06), m('#8d8478', { roughness: 0.9 })));\npiedra.scale.set(1.4, 0.35, 1.1); piedra.position.set(-0.6, 0.01, 0.6);\nconst pulga = parque.add(ilustracion2d((ctx, w, h) => {\n  ctx.clearRect(0, 0, w, h); ctx.save(); ctx.scale(w / 120, h / 100);\n  trazo(ctx, [[45, 60], [26, 78], [46, 94], [24, 97]], 5, '#5a2410', 4);\n  trazo(ctx, [[64, 66], [58, 84], [66, 96]], 4, '#5a2410', 4);\n  trazo(ctx, [[82, 62], [88, 82], [94, 96]], 4, '#5a2410', 4);\n  const gp = ctx.createLinearGradient(30, 25, 80, 75); gp.addColorStop(0, '#b0592a'); gp.addColorStop(1, '#4a1a0c');\n  ctx.beginPath(); ctx.ellipse(58, 50, 38, 26, -0.25, 0, 7); ctx.fillStyle = gp; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = TINTA; ctx.stroke();\n  ctx.lineWidth = 2; for (const x of [40, 52, 64, 76]) { ctx.beginPath(); ctx.arc(x, 50, 24, -0.9, 0.9); ctx.stroke(); }\n  ctx.beginPath(); ctx.ellipse(52, 36, 16, 6, -0.3, 0, 7); ctx.fillStyle = 'rgba(255,230,200,0.45)'; ctx.fill();\n  ctx.beginPath(); ctx.ellipse(95, 44, 14, 12, 0, 0, 7); ctx.fillStyle = '#7a3415'; ctx.fill(); ctx.lineWidth = 3; ctx.stroke();\n  ctx.beginPath(); ctx.arc(100, 41, 3, 0, 7); ctx.fillStyle = TINTA; ctx.fill();\n  ctx.beginPath(); ctx.moveTo(104, 50); ctx.lineTo(110, 63); ctx.moveTo(98, 34); ctx.lineTo(108, 24); ctx.lineWidth = 2; ctx.stroke();\n  for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.moveTo(28 + i * 9, 30 - i * 1.5); ctx.lineTo(24 + i * 9, 22 - i * 1.5); ctx.stroke(); }\n  ctx.restore();\n}, { alto: 0.05, proporcion: 1.2 }));\nconst regla = parque.add(ilustracion2d((ctx, w, h) => {\n  ctx.clearRect(0, 0, w, h); ctx.save(); ctx.scale(w / 120, h / 400);\n  rr(ctx, 4, 4, 112, 392, 10); const gr = ctx.createLinearGradient(0, 0, 120, 0);\n  gr.addColorStop(0, '#FFE27A'); gr.addColorStop(1, '#FFD23F'); ctx.fillStyle = gr; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = TINTA; ctx.stroke();\n  ctx.fillStyle = TINTA; ctx.font = '900 30px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';\n  for (let mm = 0; mm <= 40; mm++) {\n    const y = 390 - mm * 9, L = mm % 10 === 0 ? 46 : mm % 5 === 0 ? 32 : 18;\n    ctx.beginPath(); ctx.moveTo(114 - L, y); ctx.lineTo(114, y); ctx.lineWidth = mm % 10 ? 2 : 4; ctx.stroke();\n    if (mm % 10 === 0 && mm < 40) ctx.fillText(String(mm / 10), 14, y - 2);\n  }\n  ctx.fillStyle = '#FF7A1A'; ctx.fillRect(6, 72, 108, 7);\n  ctx.font = '900 25px sans-serif'; ctx.fillStyle = '#C24E00'; ctx.fillText('3,5 cm', 12, 50);\n  ctx.restore();\n}, { alto: 0.6, proporcion: 0.3 }));\nregla.position.set(-0.5, 0.03, 0.56);\nconst estela = parque.add(linea3d([[-0.62, 0.06, 0.6], [-0.65, 0.22, 0.6], [-0.64, 0.4, 0.6], [-0.6, 0.53, 0.6]], { color: '#FFD23F', grosor: 0.012 }));\n\n// ---------- la pata en corte: una lupa sobre la misma piedra ----------\nconst maquina = parque.add(new THREE.Group());\nconst disco = new THREE.Mesh(new THREE.CircleGeometry(0.3, 48), m('#14161D', { transparent: true, opacity: 0.88 })); disco.position.z = -0.05;\nconst aro = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.018, 12, 64), m('#FFD23F', { metalness: 0.8, roughness: 0.25 }));\nconst casco = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.2, 8, 16), m('#8a4a26', { transparent: true, opacity: 0.3, roughness: 0.2 }));\ncasco.rotation.z = Math.PI / 2; casco.position.set(-0.02, 0.1, 0);\nconst musculo = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.1, 8, 16), m('#6a2626', { emissive: '#ff3b3b', emissiveIntensity: 0.05 }));\nmusculo.rotation.z = Math.PI / 2; musculo.position.set(-0.07, 0.1, 0.02);\nconst resilina = new THREE.Mesh(new THREE.SphereGeometry(0.04, 24, 16), m('#3FC1FF', { emissive: '#3FC1FF', emissiveIntensity: 0.6, roughness: 0.15 }));\nresilina.position.set(0.05, 0.1, 0.03);\nconst seguro = new THREE.Group(); seguro.position.set(0.1, 0.055, 0.035);\nconst pestillo = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.015, 0.03), m('#FFD23F', { metalness: 0.6, roughness: 0.3 })); pestillo.position.x = -0.02; seguro.add(pestillo);\nconst cadera = new THREE.Group(); cadera.position.set(0.08, 0.04, 0);\nconst mPata = m('#7a3d1c', { roughness: 0.4 });\nconst muslo = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.12, 6, 12), mPata); muslo.position.y = -0.075;\nconst rodilla = new THREE.Group(); rodilla.position.y = -0.15;\nconst tibia = new THREE.Mesh(new THREE.CapsuleGeometry(0.014, 0.12, 6, 12), mPata); tibia.position.y = -0.075;\nconst pie = new THREE.Mesh(new THREE.SphereGeometry(0.018, 12, 8), mPata); pie.position.y = -0.15;\nrodilla.add(tibia, pie); cadera.add(muslo, rodilla);\nmaquina.add(disco, aro, casco, musculo, resilina, seguro, cadera);\nmaquina.position.set(-0.6, 0.48, 0.6);\nfunction mecanismo(c, traba, suelta) {\n  const k = c * (1 - suelta);\n  musculo.scale.set(1 + 0.45 * k, 1 - 0.3 * k, 1 + 0.45 * k);\n  musculo.material.emissiveIntensity = 0.05 + 0.9 * c * (1 - suelta);\n  resilina.scale.set(1 + 0.4 * k, 1 - 0.5 * k, 1 + 0.4 * k);\n  resilina.material.emissiveIntensity = 0.5 + 1.8 * k;\n  seguro.rotation.z = -1.0 * (1 - traba);\n  cadera.rotation.z = -0.5 + 1.8 * k - 0.4 * Math.sin(suelta * Math.PI);\n  rodilla.rotation.z = 0.15 - 2.45 * k;\n}\nconst CART = { txt: '' };\nconst cartel = parque.add(ilustracion2d((ctx, w, h) => {\n  ctx.clearRect(0, 0, w, h); ctx.save(); ctx.scale(w / 500, h / 120);\n  rr(ctx, 6, 6, 488, 108, 50); ctx.fillStyle = 'rgba(30,32,41,0.94)'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#FFD23F'; ctx.stroke();\n  ctx.font = '800 54px sans-serif'; const a = ctx.measureText(CART.txt).width;\n  if (a > 440) ctx.font = `800 ${Math.floor(54 * 440 / a)}px sans-serif`;\n  ctx.fillStyle = '#F4F1EA'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(CART.txt, 250, 62);\n  ctx.restore();\n}, { alto: 0.085, proporcion: 500 / 120 }));\ncartel.position.set(-0.6, 0.07, 0.62);\n\n// ---------- el contador de altura: línea dorada por la fachada, partículas ----------\nconst ruta = parque.add(linea3d([[1.2, 0.25, -3], [1.25, 3, -3.1], [1.3, 6, -3.15], [1.25, 9, -3.1], [1.2, 10.7, -3]], { color: '#FFD23F', grosor: 0.04 }));\nconst polvo = parque.add(particulas({ tipo: 'polvo', n: 300, area: [1.2, 0.3, 0.8], centro: [0, 0.1, 0] }));\nconst viento = parque.add(particulas({ tipo: 'polvo', n: 200, area: [1.4, 1.4, 1.4], centro: [0, 0, 0] }));\nconst chispas = parque.add(particulas({ tipo: 'chispas', n: 120, area: [0.3, 0.3, 0.2], centro: [0, 0, 0] }));\nchispas.position.set(-0.55, 0.58, 0.63);\n\nconst cam = camara(38);\nconst lente = (v) => { cam.fov = v; cam.updateProjectionMatrix(); };\nconst V = (x, y, z) => new THREE.Vector3(x, y, z);\nconst toma = (pos, mira) => viaje(cam, pos, pos, mira, mira, 0);\nfunction base() {\n  lente(38);\n  tu.visible = true; tu.position.set(1.2, 0, -3); tu.scale.set(1, 1, 1);\n  perro.visible = true; perro.position.set(0.6, 0, -3.1);\n  Object.assign(P, { corre: 0, boca: 0.4, cola: 0, pelota: false, feliz: false, mira: 1 });\n  for (const o of [piedra, pulga, regla, estela, maquina, cartel, polvo, viento, chispas, ruta]) o.visible = false;\n}\nfunction pintar(g, t, focoEn, o = {}) {\n  perro.dibujar(t); cartel.dibujar(t);\n  pintar3d(g, parque, cam, { foco: cam.position.distanceTo(focoEn), desenfoque: 0.22, brillo: 1.3, ...o });\n}\nconst pataMacro = (g, t, c, traba, suelta, pos, txt) => {\n  base(); tu.visible = false; perro.visible = false; maquina.visible = true;\n  mecanismo(c, traba, suelta);\n  if (txt) { cartel.visible = true; CART.txt = txt; }\n};\n\nexport default armar({\n  frases: ['Si un perro te persigue, no corras. Salta.', 'Un perro enorme te persigue por el parque. Y tú tienes patas de pulga.', 'Una pulga de conejo salta unos tres centímetros y medio. Veintitrés veces su cuerpo.', 'Hazlo contigo: casi cuarenta metros. Más o menos un edificio de doce pisos.', 'El perro ya está encima. Tú te agachas y... ¡saltas!', 'Pero ojo: ese salto no sale de los músculos. Y eso es lo más raro.', 'Un músculo es lento. Así que la pulga lo usa para cargar un resorte.', 'Esa almohadilla es de resilina, una proteína elástica. Se carga, se traba... y se suelta de golpe.', 'Resultado: en pulgas filmadas, unas ciento cincuenta veces la gravedad. En un parpadeo.', 'Y mientras subes, el perro abajo se hace chiquito. Entonces lo ves: movía la cola. Solo quería jugar.', 'Y ahora estás a doce pisos. Con patas de pulga. ¿Dónde aterrizas?'],\n  subtitulos: { modo: 'cine', resalte: '#FFD23F' },\n  tomas: [\n    { // GANCHO: Bruno a punto de morder, TÚ agachado... y sales disparado; el perro muerde aire\n      t: 0, ficha: ['Tú', '1,70 m'],\n      dibujar: (g, t, tl, p) => {\n        base(); lente(45);\n        const salto = salida(tramo(tl, 0.9, 2.6)), ag = tramo(tl, 0.15, 0.8) * (1 - tramo(tl, 0.85, 1));\n        tu.position.set(1.2, salto * 3.2, -3); tu.scale.set(1 + 0.1 * ag, 1 - 0.2 * ag, 1);\n        tu.pose({ expresion: 'asustado', pose: 'parado', habla: true, mira: -0.8 }, tl);\n        const l = tramo(tl, 0.9, 1.5);\n        perro.position.set(0.45 + l * 0.55, Math.sin(l * Math.PI) * 0.15, -2.95);\n        P.corre = 0.5; P.boca = tl < 1.3 ? 0.85 : 0.1 + 0.7 * Math.abs(Math.sin(tl * 9));\n        ruta.visible = true; ruta.progreso(salto * 0.3);\n        polvo.visible = true; polvo.position.set(1, 0, -3); polvo.mover(tl * 2);\n        toma([0.85 + 0.05 * p, 0.07 + 0.04 * p, -1.6 - 0.15 * p], [1.05, 0.3 + salto * 2.6, -3]);\n        temblor(cam, t, 0.012 * tramo(tl, 0.9, 1.1) * (1 - tramo(tl, 1.4, 2)));\n        pintar(g, t, tu.position);\n      },\n    },\n    { desde: 'Un', transicion: 'latigo', // Bruno corriendo, orejas al viento\n      dibujar: (g, t, tl, p) => {\n        base(); tu.visible = false;\n        const x = -1.6 + tl * 0.9; perro.position.set(x, 0, -2.9);\n        P.corre = 1; P.boca = 0.75;\n        polvo.visible = true; polvo.position.set(x - 0.35, 0, -2.9); polvo.mover(tl * 3);\n        toma([x + 0.3 - 0.15 * p, 0.12, -0.95], [x, 0.18, -2.9]);\n        temblor(cam, t, 0.006);\n        pintar(g, t, perro.position);\n      },\n    },\n    { desde: 'Y', // TÚ corres mirando atrás, Bruno pegado\n      dibujar: (g, t, tl, p) => {\n        base();\n        const x = -0.3 + tl * 0.8;\n        tu.position.set(x, 0, -2.8); tu.pose({ expresion: 'asustado', pose: 'camina', habla: true, mira: -1 }, tl);\n        perro.position.set(x - 0.75, 0, -3.35); P.corre = 1; P.boca = 0.8;\n        toma([x + 0.45, 0.25, -0.6 - 0.2 * p], [x - 0.3, 0.2, -3]);\n        pintar(g, t, tu.position);\n      },\n    },\n    { desde: 'Una', transicion: 'zoom', // la pulga sobre la piedra junto a la regla\n      dibujar: (g, t, tl, p) => {\n        base(); tu.visible = false; perro.visible = false;\n        piedra.visible = pulga.visible = regla.visible = true;\n        pulga.position.set(-0.6, 0.03 + Math.abs(Math.sin(tl * 3)) * 0.003, 0.6);\n        viaje(cam, [-0.4, 0.11, 1.05], [-0.48, 0.09, 0.92], [-0.57, 0.08, 0.6], [-0.57, 0.08, 0.6], salida(p));\n        pintar(g, t, pulga.position, { desenfoque: 0.3 });\n      },\n    },\n    { desde: 'Veintitrés', // salta y deja la estela hasta 3,5 cm\n      dibujar: (g, t, tl, p) => {\n        base(); tu.visible = false; perro.visible = false;\n        piedra.visible = pulga.visible = regla.visible = estela.visible = true;\n        const s = salida(tramo(tl, 0.3, 0.75));\n        pulga.position.set(-0.6 - Math.sin(s * Math.PI) * 0.04, 0.03 + s * 0.46, 0.6);\n        estela.progreso(s);\n        viaje(cam, [-0.3, 0.3, 1.9], [-0.38, 0.32, 1.75], [-0.57, 0.3, 0.6], [-0.57, 0.3, 0.6], p);\n        pintar(g, t, pulga.position);\n      },\n    },\n    { desde: 'Hazlo', transicion: 'latigo', // TÚ haces la cuenta: casi 40 m\n      dibujar: (g, t, tl, p) => {\n        base(); perro.position.set(-3, 0, -6);\n        const listo = tl > 1.7;\n        tu.pose({ expresion: listo ? 'sorprendido' : 'pensativo', pose: listo ? 'senala' : 'piensa', habla: true, mira: listo ? 0.6 : 0 }, tl);\n        const a = -0.35 + p * 0.4;\n        toma([1.2 + Math.sin(a) * 1.4, 0.3, -3 + Math.cos(a) * 1.4], [1.25, 0.26, -3]);\n        pintar(g, t, tu.position);\n        cifra(g, '≈ 40', 'm', tl - 1.2);\n      },\n    },\n    { desde: 'Más', // contrapicado de la torre: la línea dorada sube hasta la azotea\n      dibujar: (g, t, tl, p) => {\n        base(); lente(55); perro.position.set(-3, 0, -6);\n        tu.pose({ expresion: 'sorprendido', pose: 'senala', mira: 0.5 }, tl);\n        ruta.visible = true; ruta.progreso(salida(tramo(p, 0.05, 0.75)));\n        viaje(cam, [-1.1, 0.25, 5.6], [-0.8, 0.4, 4.6], [1.9, 4.4, -4], [1.9, 5.4, -4], salida(p));\n        pintar(g, t, V(1.6, 5, -4), { desenfoque: 0.15 });\n      },\n    },\n    { desde: 'El', transicion: 'latigo', // Bruno se lanza; TÚ te agachas\n      dibujar: (g, t, tl, p) => {\n        base();\n        const ag = tramo(p, 0.3, 0.9);\n        tu.scale.set(1 + 0.1 * ag, 1 - 0.22 * ag, 1);\n        tu.pose({ expresion: 'asustado', pose: 'parado', habla: true, mira: -1 }, tl);\n        const l = salida(tramo(p, 0.15, 1));\n        perro.position.set(0.4 + 0.45 * l, Math.sin(l * Math.PI * 0.9) * 0.14, -3.05);\n        P.corre = 0.8; P.boca = 0.95;\n        toma([0.85, 0.2 - 0.05 * p, -0.75 - 0.25 * p], [0.85, 0.22, -3]);\n        temblor(cam, t, 0.01 * tramo(p, 0.6, 1));\n        pintar(g, t, tu.position);\n      },\n    },\n    { desde: 'saltas', transicion: 'flash', // picado: sales disparado y Bruno se hace chico\n      dibujar: (g, t, tl, p) => {\n        base();\n        const y = 0.2 + salida(tramo(tl, 0, 1.1)) * 5;\n        tu.position.set(1.2, y, -3); tu.scale.set(0.9, 1.15, 1);\n        tu.pose({ expresion: 'sorprendido', pose: 'parado', habla: true }, tl);\n        perro.position.set(1.0, Math.abs(Math.sin(tl * 8)) * 0.1, -3.05); P.boca = 0.2 + 0.7 * Math.abs(Math.sin(tl * 9)); P.corre = 0.3;\n        ruta.visible = true; ruta.progreso(y / 10.7);\n        toma([1.55, y + 1.3, -2.2], [1.15, y - 0.6, -3.05]);\n        temblor(cam, t, 0.015);\n        pintar(g, t, tu.position);\n      },\n    },\n    { desde: 'Pero', transicion: 'latigo', // la pata en corte: el músculo, apagado\n      dibujar: (g, t, tl, p) => {\n        pataMacro(g, t, 0, 1, 0, null, tl > 0.8 ? '¿EL MÚSCULO?' : '');\n        cartel.visible = tl > 0.8;\n        cadera.rotation.z += Math.sin(tl * 2) * 0.05;\n        viaje(cam, [-0.3, 0.5, 2.3], [-0.45, 0.47, 2.05], [-0.6, 0.42, 0.6], [-0.6, 0.42, 0.6], salida(p));\n        pintar(g, t, maquina.position);\n      },\n    },\n    { desde: 'Un', // el músculo carga lento y aplasta la almohadilla\n      dibujar: (g, t, tl, p) => {\n        pataMacro(g, t, tramo(p, 0.1, 0.95), 0, 0, null, p < 0.45 ? 'MÚSCULO: LENTO' : 'CARGA EL RESORTE');\n        const a = -0.25 + p * 0.35;\n        toma([-0.6 + Math.sin(a) * 1.6, 0.5, 0.6 + Math.cos(a) * 1.6], [-0.6, 0.42, 0.6]);\n        pintar(g, t, maquina.position);\n      },\n    },\n    { desde: 'Esa', ficha: ['Resilina', 'proteína elástica'], // la almohadilla azul: se carga y se traba\n      dibujar: (g, t, tl, p) => {\n        pataMacro(g, t, 0.6 + 0.4 * tramo(p, 0.3, 0.65), tramo(p, 0.7, 0.82), 0, null, '');\n        resilina.material.emissiveIntensity *= 0.85 + 0.15 * Math.sin(tl * 6);\n        viaje(cam, [-0.4, 0.62, 1.55], [-0.47, 0.6, 1.3], [-0.55, 0.56, 0.63], [-0.55, 0.56, 0.63], salida(p));\n        pintar(g, t, resilina.getWorldPosition(V(0, 0, 0)), { desenfoque: 0.28 });\n      },\n    },\n    { desde: 'y', transicion: 'flash', // el seguro se abre y la pata se dispara\n      dibujar: (g, t, tl, p) => {\n        pataMacro(g, t, 1, 1 - tramo(tl, 0, 0.15), salida(tramo(tl, 0.15, 0.3)), null, tl > 0.35 ? '¡SE SUELTA!' : '');\n        cartel.visible = tl > 0.35;\n        chispas.visible = tl > 0.15; chispas.mover(tl * 4);\n        toma([-0.25, 0.48, 2.0], [-0.6, 0.42, 0.6]);\n        temblor(cam, t, 0.02 * tramo(tl, 0.15, 0.25) * (1 - tramo(tl, 0.6, 1.2)));\n        pintar(g, t, maquina.position);\n      },\n    },\n    { desde: 'Resultado', transicion: 'zoom', // subes pegado a la fachada: ≈150 g\n      dibujar: (g, t, tl, p) => {\n        base(); lente(42); perro.position.set(1.0, 0, -3.05);\n        const y = 2 + tl * 2.2;\n        tu.position.set(1.2, y, -3); tu.scale.set(0.88, 1.16, 1);\n        tu.pose({ expresion: tl < 1.6 ? 'sorprendido' : 'asustado', pose: 'parado', habla: true }, tl);\n        ruta.visible = true; ruta.progreso(y / 10.7);\n        viento.visible = true; viento.position.set(1.2, y, -3); viento.mover(-tl * 6);\n        toma([1.55, y + 0.15, -1.7], [1.2, y + 0.22, -3]);\n        temblor(cam, t, 0.008);\n        pintar(g, t, tu.position);\n        cifra(g, '≈' + Math.round(150 * salida(tramo(tl, 0.3, 2.2))), 'g', tl - 0.3);\n      },\n    },\n    { desde: 'parpadeo', // tu cara estirada por la aceleración\n      dibujar: (g, t, tl, p) => {\n        base(); perro.position.set(1.0, 0, -3.05);\n        const y = 9.7 + tl * 0.4;\n        tu.position.set(1.2, y, -3); tu.scale.set(0.86, 1.18, 1);\n        tu.pose({ expresion: 'sorprendido', pose: 'parado', habla: true, mira: 0.2 }, tl);\n        ruta.visible = true; ruta.progreso(y / 10.7);\n        viento.visible = true; viento.position.set(1.2, y, -3); viento.mover(-tl * 6);\n        toma([1.4, y + 0.36, -2.05 + 0.1 * p], [1.2, y + 0.33, -3]);\n        temblor(cam, t, 0.012);\n        pintar(g, t, tu.position);\n      },\n    },\n    { desde: 'Y', transicion: 'zoom', // lo que ves desde arriba: el parque chiquito\n      dibujar: (g, t, tl, p) => {\n        base(); tu.visible = false;\n        perro.position.set(0.6, 0, -3.0); P.pelota = true; P.cola = 0.6;\n        viaje(cam, [1.3, 10.2, -1.7], [1.3, 10.7, -1.6], [0.6, 0, -2.9], [0.6, 0, -2.9], p);\n        pintar(g, t, perro.position, { desenfoque: 0.15 });\n      },\n    },\n    { desde: 'ves', // zoom al perro: mueve la cola\n      dibujar: (g, t, tl, p) => {\n        base(); tu.visible = false; lente(20 - 4 * p);\n        perro.position.set(0.6, 0, -3.0); P.pelota = true; P.cola = 1; P.feliz = tl > 0.6;\n        viaje(cam, [0.95, 4.2, -0.8], [0.88, 3.2, -1.2], [0.6, 0.15, -3], [0.6, 0.17, -3], salida(p));\n        pintar(g, t, perro.position);\n      },\n    },\n    { desde: 'Solo', // Bruno con la pelota, feliz\n      dibujar: (g, t, tl, p) => {\n        base(); tu.visible = false;\n        perro.position.set(0.6, Math.abs(Math.sin(tl * 7)) * 0.02, -3.0); P.pelota = true; P.cola = 1; P.feliz = true;\n        toma([0.8 - 0.05 * p, 0.22, -1.05 - 0.15 * p], [0.6, 0.17, -3]);\n        pintar(g, t, perro.position);\n      },\n    },\n    { desde: 'Y', transicion: 'latigo', // TÚ arriba, piso 12, el suelo muy abajo\n      dibujar: (g, t, tl, p) => {\n        base(); lente(48);\n        perro.position.set(0.6, 0, -3.0); P.pelota = true; P.cola = 1;\n        tu.position.set(1.2, 10.55 + Math.sin(tl * 2) * 0.03, -3);\n        tu.pose({ expresion: tl < 1.2 ? 'sorprendido' : 'asustado', pose: 'parado', habla: true, mira: -0.3 }, tl);\n        ruta.visible = true; ruta.progreso(1);\n        viento.visible = true; viento.position.set(1.2, 10.6, -3); viento.mover(tl);\n        viaje(cam, [0.85, 11.35, -1.6], [0.95, 11.2, -1.75], [1.45, 10.2, -3.6], [1.45, 10.2, -3.6], salida(p));\n        pintar(g, t, tu.position);\n      },\n    },\n    { desde: 'Dónde', // cierre: contrapicado como en la toma 1, la imagen se congela\n      dibujar: (g, t, tl, p) => {\n        base(); lente(45);\n        const tq = p < 0.7 ? tl : 0.7 * tl / Math.max(p, 0.001);\n        tu.position.set(1.2, 10.55 + Math.sin(tq * 2) * 0.03, -3);\n        tu.pose({ expresion: 'pensativo', pose: 'piensa', habla: p < 0.7, mira: -0.4 }, tq);\n        ruta.visible = true; ruta.progreso(1);\n        viento.visible = true; viento.position.set(1.2, 10.6, -3); viento.mover(tq);\n        viaje(cam, [0.85, 10.05, -1.6], [0.92, 10.1, -1.85], [1.15, 10.8, -3], [1.15, 10.8, -3], salida(Math.min(p, 0.7) / 0.7));\n        pintar(g, t, tu.position);\n      },\n    },\n  ],\n});\n",
+  "info": {
+   "titulo": "¿Y si saltaras como una pulga?",
+   "descripcion": "Un perro te persigue y tu salto es de pulga. Descubre hasta dónde llegarías y por qué no son los músculos los que saltan.\n\n¿Saltas o corres si te persigue un perro gigante? Cuéntanos.",
+   "hashtags": [
+    "#pulga",
+    "#resilina",
+    "#biomecanica",
+    "#quepasariasi"
+   ],
+   "duracion": 52.72,
+   "tema": "¿Qué pasaría si saltaras como una pulga?",
+   "tendencia": "",
+   "serie": null,
+   "subtema": "animales y naturaleza vistos desde tu lugar",
+   "nicho_origen": "historia-alternativa",
+   "estructura": "MINI HISTORIA ANIMADA CON GIRO: fórmula probada en 6 videos de 6 creadores (mediana 1.4 M vistas). GANCHO: Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).. PASOS: Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible. CIERRE: Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.. VISUAL: Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.. POR QUÉ FUNCIONA: La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «The Spider and The Butterfly - Animated Short» (102.8 M); «What If The Other Half Got Snapped? | Alternate Endgame Animated Short» (6.4 M); «Why You Should NEVER Take a Break / Funny animated short film» (2.0 M)",
+   "paleta": "marca",
+   "tipo_gancho": "reto de supervivencia con número («Sobrevive 7 días en esta isla con solo 3 objetos»)",
+   "tipo_gancho_b": "",
+   "ganchos": {
+    "A": "Si un perro te persigue, no corras. Salta.",
+    "B": ""
+   },
+   "nota_media": null,
+   "viralidad": {
+    "total": 80,
+    "partes": {
+     "tema": 7.9,
+     "gancho": 7.0,
+     "ritmo": 8.6,
+     "duracion": 7.9,
+     "formula": 10.0,
+     "calidad": 7.0
+    },
+    "flojas": [],
+    "motivos": {
+     "gancho": "la imagen no cambia hasta el segundo 6.2",
+     "ritmo": "3.8 cortes cada 10 s (los virales: 3.5), un plano de 6.2 s"
+    }
+   },
+   "medidas": {
+    "duracion": 52.8,
+    "brillo": 116.1,
+    "contraste": 48.7,
+    "oscuro": 11.0,
+    "movimiento": 8.73,
+    "cambio_cada": 0.29,
+    "max_sin_cambio": 1.75,
+    "cortes_por_10s": 7.2,
+    "cortes_por_tramo": {
+     "0-3": 6.7,
+     "3-10": 20.0,
+     "10-30": 5.0,
+     "30-fin": 5.3
+    },
+    "energia_audio": 7.17
+   },
+   "creado": "2026-12-04T09:10:52+00:00",
+   "id": "20261204-0810"
+  },
+  "intentos": 0,
+  "creado": "2026-12-04T09:11:44+00:00"
+ }
+]
