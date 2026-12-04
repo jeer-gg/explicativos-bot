@@ -48,6 +48,34 @@ def _pedido(cfg: dict, guion: dict, tomas: list, duracion: float) -> str:
             + "\n".join(lineas))
 
 
+def _plano(claude, cfg: dict, guion: dict, tomas: list, duracion: float) -> dict:
+    """Plano de la escena ANTES del código (como SceneCraft): qué objetos y personajes hay, dónde van, qué
+    luz, cómo es cada toma y qué rótulos van encima. Llamada corta, solo texto."""
+    from .manual_estilo import bloque
+    usuario = (_pedido(cfg, guion, tomas, duracion) + "\n" + bloque("animacion")
+               + "\n\nAntes de programar, diseña el PLANO DE LA ESCENA en JSON:\n"
+               '{"decorado": "un solo lugar y cómo es", "paleta": ["#..", "#..", "#.."], "cielo": "#..",\n'
+               ' "ambiente": "atardecer|noche|dia|ciudad|estudio|interior", "luz": "calida|dramatica|dia|noche|misterio|peligro",\n'
+               ' "objetos": [{"nombre": "..", "piezas": "cómo se modela con bloques, bolas, tornos, tubos... y materiales",'
+               ' "donde": [x, y, z], "tam": "medidas reales en metros"}],\n'
+               ' "personajes": [{"nombre": "..", "rasgos": {"ropa": "#..", "pelo": "..", ...}, "donde": [x, y, z]}],\n'
+               ' "tomas": [{"n": 1, "movimiento": "acercar|alejar|lateral|orbitar|subir|seguir|fija", "sujeto": "nombre",'
+               ' "distancia": 4, "lado": 0, "que_pasa": "qué se mueve o cambia en la toma", "temblor": false}],\n'
+               ' "rotulos": [{"tipo": "cifra|lugar|sello|reloj|pregunta", "texto": "..", "unidad": "..", "desde": s, "hasta": s,'
+               ' "de": 180, "a": 87, "opciones": ["A ..", "B .."]}]}\n'
+               "Reglas de los rótulos: cifras de la voz como 'cifra' (texto corto: «918», unidad «muertos»), el lugar real "
+               "como 'lugar' al presentarlo, como mucho un 'sello' en la palabra más fuerte, 'reloj' solo si el guion "
+               "tiene una cuenta atrás (de/a en segundos del reloj), 'pregunta' al final solo si el guion cierra con una "
+               "elección A/B. Uno a la vez, cada uno 1,5 a 3 s, en el segundo en que la voz lo dice. Una entrada en "
+               "'tomas' por cada toma del plan, en orden.")
+    try:
+        return claude.json("Eres el director de escena del estudio: planificas antes de animar. Concreto y realista.",
+                           usuario, max_tokens=5000)
+    except Exception as e:  # noqa: BLE001
+        print("Plano de la escena no disponible:", str(e)[:200])
+        return {}
+
+
 def _codigo(texto: str) -> str:
     m = re.search(r"```(?:python|py)?\s*\n(.*?)```", texto, re.S)
     return (m.group(1) if m else texto).strip() + "\n"
@@ -187,7 +215,12 @@ def preparar(canal: str | None = None):
     tomas = _tomas(plan, guion, duracion)
     _ass(datos["palabras"], duracion, CARPETA / "subtitulos.ass")
 
-    system, pedido = _system(), _pedido(cfg, guion, tomas, duracion)
+    plano = _plano(claude, cfg, guion, tomas, duracion)
+    (CARPETA / "plano.json").write_text(json.dumps(plano, ensure_ascii=False, indent=1), encoding="utf-8")
+    rotulos = [r for r in (plano.get("rotulos") or []) if isinstance(r, dict)]
+    system = _system()
+    pedido = (_pedido(cfg, guion, tomas, duracion) + "\n\nPLANO DE LA ESCENA (síguelo):\n"
+              + json.dumps({k: v for k, v in plano.items() if k != "rotulos"}, ensure_ascii=False, indent=1))
     codigo = _codigo(claude.texto(system, pedido, modelo=claude.modelo_escenas, max_tokens=20000))
     escena = CARPETA / "escena.py"
     cuadros = ",".join(str(1 + int(round((t["inicio"] + t["fin"]) / 2 * FPS))) for t in tomas)
@@ -225,7 +258,8 @@ def preparar(canal: str | None = None):
             print("No pude mandar la vista previa:", e)
 
     info = {"titulo": guion["titulo"], "tema": tema.get("tema", ""), "duracion": duracion,
-            "cuadros": int(round(duracion * FPS)), "tomas": len(tomas), "audio": "voz" + audio.suffix}
+            "cuadros": int(round(duracion * FPS)), "tomas": len(tomas), "audio": "voz" + audio.suffix,
+            "cortes": [t["inicio"] for t in tomas], "rotulos": rotulos}
     (CARPETA / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     print("Listo para renderizar:", info)
     return info
@@ -239,14 +273,19 @@ def unir(cuadros: str = "cuadros"):
     if not hechos:
         telegram.mensaje("La prueba de video con Blender no generó cuadros: revisa el paso de render.")
         return
-    crudo, final = CARPETA / "crudo.mp4", CARPETA / "video.mp4"
+    from . import capa_grafica, render
+    crudo, armado, final = CARPETA / "crudo.mp4", CARPETA / "armado.mp4", CARPETA / "video.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-start_number", "1",
                     "-i", str(carpeta / "f_%04d.jpg"), "-vf", "scale=1080:1920:flags=lanczos,format=yuv420p",
                     "-c:v", "libx264", "-crf", "19", "-preset", "veryfast", str(crudo)], check=True)
-    ass = str(CARPETA / "subtitulos.ass").replace(":", "\\:")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(crudo), "-i", str(CARPETA / info["audio"]),
-                    "-vf", f"ass={ass}", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "19",
-                    "-preset", "veryfast", "-c:a", "aac", "-b:a", "160k", "-shortest", str(final)], check=True)
+    # rótulos, subtítulos, voz y efectos de sonido encima (como los virales); luego música y volumen de redes
+    capa_grafica.aplicar(crudo, CARPETA / info["audio"], info.get("rotulos") or [], info.get("cortes") or [],
+                         armado, CARPETA / "capa", CARPETA / "subtitulos.ass")
+    try:
+        render.preparar_para_facebook(armado, final, render.elegir_musica(config.PUBLICO / "musica", 0), 0.14)
+    except Exception as e:  # noqa: BLE001
+        print("Sin pulido final de audio:", e)
+        shutil.copy(armado, final)
     tiempos = []
     for f in carpeta.glob("tiempo_*.json"):
         try:

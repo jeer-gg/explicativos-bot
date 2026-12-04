@@ -166,7 +166,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: |
-          pip install -q requests pyyaml pillow
+          pip install -q -r requirements.txt
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
       - uses: actions/download-artifact@v4
         with:

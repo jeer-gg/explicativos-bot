@@ -1,4 +1,4 @@
-"""Toma de prueba de 5 segundos con el ESTILO NUEVO: todo modelado desde cero en Blender.
+"""Prueba de 5 segundos (dos tomas) con el ESTILO NUEVO: todo modelado desde cero en Blender.
 
 Un deportivo rojo (carrocería, cabina de vidrio, ruedas con rin cromado, faros encendidos y alerón)
 y un personaje propio que lo señala sorprendido, en una calle al atardecer con luz realista (HDRI),
@@ -9,7 +9,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kit import _vacio, ambiente, brillo, camara, foco, halo, mirar, mover, preparar, renderizar, suelo  # noqa: E402
+from kit import ambiente, brillo, camara, halo, iluminar, preparar, renderizar, suelo, toma  # noqa: E402
 from modelar import (agrupar, bloque, expresion, extruir, mat, mirar_a, personaje3d,  # noqa: E402
                      pose, torno)
 
@@ -54,18 +54,14 @@ expresion(yo, "sorpresa", segundo=1.2)
 pose(yo, "parado", segundo=0.0)
 pose(yo, "senala", segundo=1.4)
 
-# luces: principal de frente, relleno del otro lado y borde por detrás (nada queda en silueta)
-foco((5, -8, 6), coche, fuerza=2500, color="#fff3e0", tam=5)
-foco((-6, -6, 4), coche, fuerza=1200, color="#ffe2c8", tam=4)
-foco((-5, 7, 5), coche, fuerza=900, color="#9fc4ff", tam=3)
-foco((2, -6, 3), yo, fuerza=500, color="#fff3e0", tam=2)
-
-halo((-7, 9, 4.5), color="#ffcf8a", tam=0.7, fuerza=30)   # farola detrás: halo cálido como en los virales
+# luz de cine en un comando (principal, relleno, borde y halo detrás): nada queda en silueta
+iluminar(coche, "calida", distancia=6)
+iluminar(yo, "calida", fuerza=0.6, distancia=3, halo_atras=False)
+halo((-7, 9, 4.5), color="#ffcf8a", tam=0.7, fuerza=30)   # farola detrás
 brillo(0.6)
 
-objetivo = _vacio("objetivo")
-objetivo.location = (0.6, -1.2, 0.9)
-cam = camara(lente=28, desenfoque=0.2, foco_en=objetivo)
-mover(cam, 0, (6.5, -15, 2.6), 5, (3.6, -8.5, 1.7))
-mirar(cam, objetivo)
+# dos tomas: el coche (la cámara se acerca) y el personaje sorprendido (de lado)
+camara(lente=30, desenfoque=0.2)
+toma(0.0, 2.6, "acercar", coche, distancia=9, altura=1.6, lado=25)
+toma(2.6, 5.0, "orbitar", yo, distancia=3.2, altura=1.5, lado=-20, fuerza=0.6)
 renderizar()
