@@ -18,9 +18,9 @@
     "duracion": 61.07,
     "video_fb": "2021599151841398",
     "metricas": {
-      "blue_reels_play_count": 268,
-      "fb_reels_total_plays": 281,
-      "post_video_avg_time_watched": 3751,
+      "blue_reels_play_count": 269,
+      "fb_reels_total_plays": 282,
+      "post_video_avg_time_watched": 3817,
       "post_video_followers": 0
     }
   },
@@ -100,6 +100,67 @@
     },
     "duracion": 86.36,
     "video_fb": "3232615533614213",
+    "metricas": {}
+  },
+  {
+    "id": "20261204-1338",
+    "fecha": "2026-12-04",
+    "publicado_en": "2026-12-05T02:51:00+00:00",
+    "programado": true,
+    "titulo": "El pintor que le pintó un Vermeer falso a Göring (Parte 2)",
+    "tema": "Lo que pasó cuando pintó «Jesús entre los doctores» bajo vigilancia y cómo se resolvió el juicio.",
+    "tendencia": "",
+    "serie": {
+      "titulo": "El Vermeer falso que lo salvó",
+      "parte": 2,
+      "total": 2
+    },
+    "subtema": "casos criminales históricos (de hace más de 50 años) contados como caso de detective o misterio",
+    "nicho_origen": "",
+    "estructura": "HISTORIA EN PARTES: un caso histórico, un misterio o un lugar con una historia real contada en 2 partes; la parte 1 corta en el momento de más tensión (la pista, la puerta, el hallazgo) y la parte 2 revela qué pasó",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "secreto de marca («El logo de esta marca esconde algo que nunca viste»)",
+    "gancho": "Si no demuestras que esto es una falsificación, puede costarte la vida. Él lo pintó con guardia.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 56,
+      "partes": {
+        "tema": 5.0,
+        "gancho": 6.2,
+        "ritmo": 8.8,
+        "duracion": 0.0,
+        "formula": 4.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion",
+        "formula"
+      ],
+      "motivos": {
+        "gancho": "no habla al espectador ni hace pregunta, la imagen no cambia hasta el segundo 4.4",
+        "ritmo": "3.0 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "medidas": {
+      "duracion": 83.5,
+      "brillo": 121.3,
+      "contraste": 63.2,
+      "oscuro": 18.5,
+      "movimiento": 6.99,
+      "cambio_cada": 0.34,
+      "max_sin_cambio": 2.25,
+      "cortes_por_10s": 5.9,
+      "cortes_por_tramo": {
+        "0-3": 10.0,
+        "3-10": 10.0,
+        "10-30": 7.0,
+        "30-fin": 4.7
+      },
+      "energia_audio": 7.04
+    },
+    "duracion": 83.59,
+    "video_fb": "1015600601020463",
     "metricas": {}
   }
 ]

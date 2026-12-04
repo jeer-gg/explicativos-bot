@@ -1,1 +1,676 @@
-[]
+[
+ {
+  "id": "20261204-1338",
+  "canal": "curiosidades",
+  "pagina": "darkfacts",
+  "cuando_original": "2026-12-04T22:51:00-04:00",
+  "guion": {
+   "titulo": "El pintor que le pintó un Vermeer falso a Göring (Parte 2)",
+   "descripcion": "Lo vigilaron mientras pintaba para probar que era falsificador y no traidor. Su condena fue muy distinta de lo que se temía. ¿Héroe o estafador?",
+   "portada": "PINTAR O MORIR",
+   "pregunta_comentarios": "¿Héroe que engañó a Göring o estafador que engañó a todos? Cuéntanos qué piensas.",
+   "hashtags": [
+    "#HanVanMeegeren",
+    "#Vermeer",
+    "#FalsificadorDeArte",
+    "#HistoriaOculta",
+    "#Göring"
+   ],
+   "historia_ancla": {
+    "quien": "Han van Meegeren",
+    "cuando": "Julio de 1945 a diciembre de 1947",
+    "donde": "Ámsterdam, Países Bajos",
+    "que_paso": "Para probar que había falsificado el Vermeer vendido a Göring, pintó Jesús entre los doctores bajo vigilancia; fue condenado a un año de cárcel por falsificación y fraude y murió antes de cumplirla.",
+    "fuente": "https://es.wikipedia.org/wiki/Han_van_Meegeren"
+   },
+   "datos_clave": [
+    {
+     "dato": "En 1945 (a partir de julio) Van Meegeren pintó Jesús entre los doctores bajo vigilancia para demostrar que era falsificador.",
+     "escala_humana": "Un hombre, un caballete y testigos mirando cada pincelada.",
+     "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+    },
+    {
+     "dato": "Una comisión internacional de expertos examinó los cuadros y confirmó que eran falsificaciones; la acusación de colaboración se cambió por falsificación y fraude.",
+     "escala_humana": "Lo que podía costarle la vida pasó a ser un año de cárcel.",
+     "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+    },
+    {
+     "dato": "El 12 de noviembre de 1947 fue condenado a un año de cárcel; murió el 30 de diciembre de 1947 sin cumplirla.",
+     "escala_humana": "Menos de dos meses entre la condena y su muerte.",
+     "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+    }
+   ],
+   "escenas": [
+    {
+     "voz": "Si no demuestras que esto es una falsificación, puede costarte la vida. Él lo pintó con guardia.",
+     "visual": "Fotograma 0: primer plano del pincel temblando a un centímetro del lienzo en blanco; detrás, desenfocado, el guardia con la mano sobre la funda del arma. En el primer segundo, la mano suelta una gota de pintura roja que cae sobre la tela.",
+     "rotulo": "TE JUEGAS LA VIDA",
+     "palabra_clave": "vida",
+     "concepto": "TE JUEGAS LA VIDA",
+     "mundo": "Sala vigilada con caballete y lienzo en blanco.",
+     "corte": false,
+     "tono_voz": "quiet suspense, direct, slightly low",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Dijo",
+       "tipo": "personaje",
+       "encuadre": "medio",
+       "luz": "misterio",
+       "ve": "Van Meegeren frente al caballete, mira a cámara; la tela cae del lienzo.",
+       "ficha": {
+        "titulo": "Han van Meegeren",
+        "sub": "pintor holandés"
+       },
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "Van Meegeren afirmó haber pintado el supuesto Vermeer vendido a Göring; la acusación de traición podía acarrear pena de muerte.",
+       "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Julio de 1945. Un caballete, un guardia y un pincel.",
+     "visual": "Casa de Ámsterdam; un guardia con uniforme sentado en una silla vigila al pintor que sostiene un pincel.",
+     "rotulo": "JULIO 1945",
+     "palabra_clave": "guardia",
+     "concepto": "UN GUARDIA",
+     "mundo": "Sala con guardia sentado junto a la puerta.",
+     "corte": false,
+     "tono_voz": "calm, tense, measured",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Julio",
+       "tipo": "calendario",
+       "encuadre": "cerca",
+       "luz": "fria",
+       "ve": "Hoja de calendario que marca julio de 1945.",
+       "inserto": {
+        "mes": "JULIO",
+        "desde": "1",
+        "numero": "1945",
+        "texto": "1945",
+        "tachar": false
+       },
+       "ficha": {
+        "titulo": "Julio de 1945",
+        "sub": "Ámsterdam"
+       },
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Un",
+       "tipo": "lugar",
+       "encuadre": "general",
+       "luz": "misterio",
+       "ve": "El guardia vigila al pintor junto al caballete.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "Pintó en 1945 bajo vigilancia.",
+       "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Pintó Jesús entre los doctores, con testigos mirando cada trazo.",
+     "visual": "Primer plano de la mano del pintor trazando figuras; sobre el lienzo aparece un Cristo joven rodeado de ancianos.",
+     "rotulo": "JESÚS ENTRE LOS DOCTORES",
+     "palabra_clave": "Jesús",
+     "concepto": "BAJO VIGILANCIA",
+     "mundo": "El lienzo ya muestra figuras a medio pintar.",
+     "corte": false,
+     "tono_voz": "leaning in, intrigued",
+     "lugar": "mundo",
+     "plano": "detalle",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Pintó",
+       "tipo": "detalle",
+       "encuadre": "detalle",
+       "luz": "calida",
+       "ve": "El pincel recorre el lienzo y aparecen las figuras.",
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "con",
+       "tipo": "reaccion",
+       "encuadre": "cerca",
+       "luz": "misterio",
+       "ve": "El guardia observa sin pestañear.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "El cuadro se llamó Jesús entre los doctores y se pintó ante testigos.",
+       "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Preparó la pintura él mismo. Molía los pigmentos y los mezclaba con una resina sintética del siglo veinte.",
+     "visual": "Sobre una mesa, frascos de pigmento y un mortero; sus manos muelen polvo de colores.",
+     "rotulo": "SUS PROPIOS COLORES",
+     "palabra_clave": "pintura",
+     "concepto": "SUS COLORES",
+     "mundo": "Mesa con pigmentos junto al caballete.",
+     "corte": false,
+     "tono_voz": "matter-of-fact, quietly impressed",
+     "lugar": "mundo",
+     "plano": "detalle",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Preparó",
+       "tipo": "accion",
+       "encuadre": "cerca",
+       "luz": "dorada",
+       "ve": "Molienda de pigmento azul en un mortero.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "Van Meegeren molía sus pigmentos y los mezclaba con resina sintética (fenol-formaldehído/baquelita) en lugar de aceite.",
+       "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Pero hay algo raro. Ese cuadro no era tan brillante como sus Vermeer falsos anteriores.",
+     "visual": "Dos lienzos lado a lado: el Cristo de 1945 apagado frente a una escena luminosa de estilo Vermeer.",
+     "rotulo": "MÁS DÉBIL",
+     "palabra_clave": "débil",
+     "concepto": "MÁS DÉBIL",
+     "mundo": "Los dos cuadros comparados sobre el caballete.",
+     "corte": false,
+     "tono_voz": "low, suspicious, slower",
+     "lugar": "mundo",
+     "plano": "comparacion",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Pero",
+       "tipo": "detalle",
+       "encuadre": "general",
+       "luz": "misterio",
+       "ve": "Comparación de los dos cuadros.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "Valoración crítica habitual (no confirmada en las fuentes consultadas): el cuadro de 1945 fue menos logrado que sus falsos Vermeer anteriores.",
+       "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Aun así, bastó. Nadie más que él podía haberlo pintado delante de todos.",
+     "visual": "Los oficiales miran el cuadro terminado; el pintor deja el pincel y cruza los brazos.",
+     "rotulo": "LA PRUEBA",
+     "palabra_clave": "bastó",
+     "concepto": "LA PRUEBA",
+     "mundo": "El cuadro terminado, secándose, con oficiales alrededor.",
+     "corte": false,
+     "tono_voz": "warm, relieved",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Aun",
+       "tipo": "reaccion",
+       "encuadre": "cerca",
+       "luz": "calida",
+       "ve": "Un oficial asiente mirando el lienzo.",
+       "sello": "CIERTO",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "La demostración ayudó a convencer de que era falsificador.",
+       "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Después, una comisión de expertos revisó sus cuadros. Eran falsificaciones.",
+     "visual": "Tres expertos con lupas y bata inspeccionan un falso Vermeer bajo una lámpara.",
+     "rotulo": "FALSIFICACIONES",
+     "palabra_clave": "expertos",
+     "concepto": "TODOS FALSOS",
+     "mundo": "Laboratorio con el cuadro bajo una lámpara.",
+     "corte": true,
+     "tono_voz": "serious, steady",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Después",
+       "tipo": "accion",
+       "encuadre": "medio",
+       "luz": "fria",
+       "ve": "Los expertos examinan el cuadro.",
+       "sello": "FALSO",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "Una comisión de expertos (con Paul Coremans) confirmó que los cuadros eran falsificaciones.",
+       "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Y entonces cayó la acusación grave. Ya no era un traidor.",
+     "visual": "Un documento con la palabra colaboración tachada con una línea roja.",
+     "rotulo": "NO TRAIDOR",
+     "palabra_clave": "traidor",
+     "concepto": "NO TRAIDOR",
+     "mundo": "Expediente judicial sobre la mesa.",
+     "corte": false,
+     "tono_voz": "surprised, a bit faster",
+     "lugar": "mundo",
+     "plano": "detalle",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Y",
+       "tipo": "documento",
+       "encuadre": "detalle",
+       "luz": "normal",
+       "ve": "Expediente con el cargo tachado.",
+       "inserto": {
+        "titulo": "ACUSACIÓN",
+        "lineas": [
+         "Colaboración",
+         "Falsificación y fraude"
+        ],
+        "tipo": "registro",
+        "firma": ""
+       },
+       "sello": "MENTIRA",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "La acusación de colaborar con el enemigo fue sustituida por falsificación y fraude.",
+       "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Noviembre de 1947. Un año de cárcel por falsificación y fraude.",
+     "visual": "Sala de tribunal; el juez golpea el mazo y el pintor escucha de pie.",
+     "rotulo": "UN AÑO",
+     "palabra_clave": "año",
+     "concepto": "UN AÑO",
+     "mundo": "Tribunal con el acusado de pie.",
+     "corte": true,
+     "tono_voz": "flat, heavy pause before the number",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": {
+      "tipo": "contador",
+      "valor": 1947,
+      "etiqueta": "año"
+     },
+     "tomas": [
+      {
+       "desde": "Noviembre",
+       "tipo": "calendario",
+       "encuadre": "cerca",
+       "luz": "fria",
+       "ve": "Calendario de noviembre de 1947.",
+       "inserto": {
+        "mes": "NOVIEMBRE",
+        "desde": "1",
+        "numero": "12",
+        "texto": "1947",
+        "tachar": false
+       },
+       "ficha": {
+        "titulo": "12 de noviembre de 1947",
+        "sub": "Ámsterdam"
+       },
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Un",
+       "tipo": "personaje",
+       "encuadre": "medio",
+       "luz": "normal",
+       "ve": "El juez dicta sentencia.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "Fue condenado el 12 de noviembre de 1947 a un año de cárcel.",
+       "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "No por traición. Por engañar a todos.",
+     "visual": "Primer plano del pintor con una leve sonrisa cansada.",
+     "rotulo": "",
+     "palabra_clave": "engañar",
+     "concepto": "NO POR TRAICIÓN",
+     "mundo": "Mismo tribunal, cámara cerca del acusado.",
+     "corte": false,
+     "tono_voz": "quiet, almost a whisper",
+     "lugar": "mundo",
+     "plano": "detalle",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "No",
+       "tipo": "reaccion",
+       "encuadre": "cerca",
+       "luz": "misterio",
+       "ve": "Rostro del pintor.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "La condena fue por falsificación y fraude, no por traición.",
+       "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Nunca la cumplió. Murió en diciembre de 1947.",
+     "visual": "El caballete solo, junto a la ventana, con el lienzo vacío y nieve cayendo afuera.",
+     "rotulo": "DICIEMBRE 1947",
+     "palabra_clave": "Murió",
+     "concepto": "NUNCA LA CUMPLIÓ",
+     "mundo": "Caballete vacío, sin pintor.",
+     "corte": false,
+     "tono_voz": "somber, slow",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Nunca",
+       "tipo": "detalle",
+       "encuadre": "general",
+       "luz": "fria",
+       "ve": "Caballete solitario ante la ventana.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "Murió el 30 de diciembre de 1947 sin cumplir la condena.",
+       "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Engañó a Göring. Y también a los expertos. ¿Era un héroe o un estafador?",
+     "visual": "El lienzo vacío del caballete se ilumina; dos siluetas a cada lado, una con corona de laurel y otra con un sello de fraude.",
+     "rotulo": "¿HÉROE O ESTAFADOR?",
+     "palabra_clave": "héroe",
+     "concepto": "HÉROE O ESTAFADOR",
+     "mundo": "Caballete central con el lienzo en blanco, listo para repetirse.",
+     "corte": false,
+     "tono_voz": "intriguing, leaning in",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Engañó",
+       "tipo": "detalle",
+       "encuadre": "general",
+       "luz": "misterio",
+       "ve": "El lienzo en blanco; dos siluetas lo flanquean.",
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "Sus falsificaciones engañaron a expertos y a Göring.",
+       "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+      }
+     ],
+     "aparte": false
+    }
+   ],
+   "fondos": [
+    {
+     "id": "sala_1945",
+     "descripcion": "Sala de una casa de canal en Ámsterdam en 1945: caballete con lienzo, mesa de pigmentos, ventana alta con luz fría de verano, un guardia sentado junto a la puerta.",
+     "cielo": [
+      "#2b2a33",
+      "#4a4452"
+     ],
+     "suelo": true,
+     "luz": "baja y fría, con un foco cálido sobre el caballete"
+    }
+   ],
+   "personajes": [
+    {
+     "nombre": "Han van Meegeren",
+     "rol": "protagonista",
+     "pelo": "corto",
+     "colorPelo": "#5a4a3a",
+     "piel": "#e0b896",
+     "ropa": "#6b4f3a",
+     "pantalon": "#3a3a44",
+     "accesorio": "bigote"
+    },
+    {
+     "nombre": "El guardia",
+     "rol": "otro",
+     "pelo": "gorra",
+     "colorPelo": "#3a3a3a",
+     "piel": "#d9b08c",
+     "ropa": "#44503a",
+     "pantalon": "#2e3a2e",
+     "accesorio": "ninguno"
+    }
+   ],
+   "objeto_recurrente": "El caballete con el lienzo, que empieza en blanco y termina en blanco",
+   "direccion_arte": {
+    "protagonista": "Han van Meegeren, hombre delgado de unos cincuenta años, bigote fino, chaqueta marrón de pintor, siempre junto al caballete.",
+    "secundarios": "El guardia con gorra y uniforme verde oliva sentado junto a la puerta; los expertos con bata blanca.",
+    "ambiente": "Sala de una casa de Ámsterdam en 1945, con luz fría de ventana y un foco cálido sobre el caballete.",
+    "escenario": "interior",
+    "partes": "Caballete, lienzo, pincel, frascos de pigmento, expediente judicial, calendario.",
+    "metafora": "Un lienzo en blanco que primero prueba su inocencia y al final deja abierta la pregunta.",
+    "tono_visual": "lugar: maqueta del lugar real con niebla y luz baja; la cámara entra despacio"
+   },
+   "verificacion": {
+    "cambios": [
+     "Escena 1: 'te fusilan' era exagerado; la traición podía castigarse con la pena de muerte, pero no se confirma el fusilamiento. Ahora dice 'puede costarte la vida'. Cambiados rótulo, concepto, palabra clave y portada.",
+     "Escena 4: 'como si nadie hubiera inventado el siglo veinte' era engañoso: usó resina sintética (fenol-formaldehído/baquelita). Reescrita la voz.",
+     "Escena 5: la 'debilidad' del cuadro no se confirmó en las fuentes consultadas. Se suavizó la voz y se marcó como valoración crítica.",
+     "Escena 3: 'alguien mirando' pasa a 'testigos'. Las fuentes hablan de varios testigos (policías, fotógrafo, experto), no de un solo guardia.",
+     "Descripción: se quitó la frase 'nadie esperaba', que era vaga, y se aclaró el motivo de la vigilancia.",
+     "Escena 7: se añadió a Paul Coremans en el dato, y la ficha del calendario ahora incluye el día 12.",
+     "Dato 1: se precisó que pintó el cuadro desde julio de 1945, porque duró varios meses."
+    ],
+    "afirmaciones": [
+     {
+      "texto": "Van Meegeren pintó Jesús entre los doctores en 1945 bajo vigilancia para probar que era falsificador",
+      "veredicto": "cierta",
+      "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+     },
+     {
+      "texto": "Enfrentaba una acusación de traición/colaboración que podía acarrear la pena de muerte",
+      "veredicto": "cierta",
+      "fuente": "https://www.britannica.com/biography/Han-van-Meegeren"
+     },
+     {
+      "texto": "Fusilamiento si pintaba mal",
+      "veredicto": "exagerada",
+      "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+     },
+     {
+      "texto": "Una comisión de expertos (Coremans) confirmó que los cuadros eran falsificaciones",
+      "veredicto": "cierta",
+      "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+     },
+     {
+      "texto": "La acusación de colaboración se cambió por falsificación y fraude",
+      "veredicto": "cierta",
+      "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+     },
+     {
+      "texto": "Condenado el 12 de noviembre de 1947 a un año de cárcel",
+      "veredicto": "cierta",
+      "fuente": "https://www.britannica.com/biography/Han-van-Meegeren"
+     },
+     {
+      "texto": "Murió el 30 de diciembre de 1947 sin cumplir la condena",
+      "veredicto": "cierta",
+      "fuente": "https://www.britannica.com/biography/Han-van-Meegeren"
+     },
+     {
+      "texto": "Usó pigmentos molidos y resina sintética (baquelita) en lugar de aceite",
+      "veredicto": "cierta",
+      "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+     },
+     {
+      "texto": "El cuadro de 1945 fue menos logrado que sus falsos Vermeer anteriores",
+      "veredicto": "sin confirmar",
+      "fuente": "No hallado en las fuentes consultadas; valoración crítica habitual"
+     },
+     {
+      "texto": "Sus falsificaciones engañaron a expertos y a Göring",
+      "veredicto": "cierta",
+      "fuente": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+     }
+    ],
+    "confianza": "media"
+   }
+  },
+  "codigo": "// «El pintor que le pintó un Vermeer falso a Göring (Parte 2)»: un solo decorado.\n// La sala de Ámsterdam en 1945 con su caballete. El lienzo empieza en blanco y termina en blanco.\nimport { armar, tramo, salida } from './engine.js';\nimport { ambiente, escena, bombilla, particulas, personaje2d, ilustracion2d, camara, viaje, temblor, pintar3d, cifra, THREE } from './cine.js';\n\nconst ROJO = '#E0352B', ORO = '#F0B44C', AZUL = '#5A7BD9', TINTA = '#F2EFE9', OSC = '#1A1B22';\nconst frac = (x) => x - Math.floor(x);\n\n// ---------- EL DECORADO: sala de una casa de canal, julio de 1945 ----------\nconst sala = escena({ cielo: 'interior', niebla: 0.04, suelo: '#2e2219' });\nawait ambiente(sala, 'interior', { fuerza: 0.7 });\nconst mat = (color, r = 0.8, m = 0) => new THREE.MeshStandardMaterial({ color, roughness: r, metalness: m });\nfunction caja(w, h, d, material, x, y, z, padre = sala) {\n  const k = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);\n  k.position.set(x, y, z); k.castShadow = k.receiveShadow = true; padre.add(k); return k;\n}\nconst pared = mat('#3d3a44', 0.95), madera = mat('#6b4a2e', 0.55), oscura = mat('#2a221c', 0.6);\ncaja(8, 3.4, 0.1, pared, 0, 1.7, -3.05);\ncaja(0.1, 3.4, 7, pared, -3.2, 1.7, 0);\ncaja(0.1, 3.4, 7, pared, 3.2, 1.7, 0);\ncaja(8, 0.9, 0.04, mat('#2a2026', 0.7), 0, 0.45, -2.98);          // zócalo\ncaja(8, 0.05, 0.06, mat('#5a4636', 0.5), 0, 0.92, -2.97);         // moldura\nfor (let i = -6; i <= 6; i++) caja(0.02, 0.005, 7, mat('#1e1610'), i * 0.35, 0.003, 0); // tablas\n// ventana alta con luz fría (y la nieve de diciembre detrás del vidrio)\nconst vidrio = new THREE.MeshStandardMaterial({ color: '#1c2a40', emissive: '#6f8fc4', emissiveIntensity: 0.9, roughness: 0.15 });\ncaja(1.1, 1.6, 0.02, vidrio, -1.3, 1.75, -2.98);\nfor (const [w, h, x, y] of [[1.24, 0.08, -1.3, 0.95], [1.24, 0.08, -1.3, 2.55], [0.08, 1.68, -1.92, 1.75], [0.08, 1.68, -0.68, 1.75], [0.04, 1.6, -1.3, 1.75], [1.1, 0.04, -1.3, 1.75]])\n  caja(w, h, 0.08, oscura, x, y, -2.95);\nconst nieve = sala.add(particulas({ tipo: 'nieve', n: 260, area: [1.05, 1.55, 0.03], centro: [-1.3, 0.97, -2.955] }));\nconst polvo = sala.add(particulas({ tipo: 'polvo', n: 260, area: [5, 2.8, 4], centro: [0, 0, -1.2] }));\n// puerta, silla del guardia\ncaja(0.9, 2.0, 0.04, mat('#3a2a1e', 0.6), 2.0, 1.0, -2.97);\ncaja(1.02, 0.08, 0.06, oscura, 2.0, 2.04, -2.95);\nconst pomo = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 8), mat('#c9a040', 0.25, 0.9)); pomo.position.set(1.68, 1.0, -2.93); sala.add(pomo);\ncaja(0.42, 0.04, 0.42, madera, 1.0, 0.46, -2.35); caja(0.42, 0.5, 0.04, madera, 1.0, 0.73, -2.56);\nfor (const [dx, dz] of [[-0.19, -0.19], [0.19, -0.19], [-0.19, 0.19], [0.19, 0.19]]) caja(0.035, 0.46, 0.035, madera, 1.0 + dx, 0.23, -2.35 + dz);\n// mesa de pigmentos con su lámpara\ncaja(1.0, 0.05, 0.6, madera, -1.35, 0.76, -0.55);\nfor (const [dx, dz] of [[-0.45, -0.25], [0.45, -0.25], [-0.45, 0.25], [0.45, 0.25]]) caja(0.05, 0.74, 0.05, madera, -1.35 + dx, 0.37, -0.55 + dz);\nconst lampara = bombilla('#ffb066', 0.035, { luz: true, fuerza: 3, alcance: 2.2 }); lampara.position.set(-1.4, 1.38, -0.62); sala.add(lampara);\nconst pantalla = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.1, 20, 1, true), mat('#2f4a38', 0.4, 0.4)); pantalla.position.set(-1.4, 1.42, -0.62); sala.add(pantalla);\ncaja(0.012, 0.6, 0.012, oscura, -1.4, 1.75, -0.62);\nconst pigmentos = ['#2f4fb0', '#c8952a', '#b8331f', '#efe9dc', '#5a3a22'];\npigmentos.forEach((c, k) => {\n  const x = -1.78 + k * 0.12;\n  const frasco = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.11, 18), new THREE.MeshStandardMaterial({ color: '#cfe0e8', roughness: 0.05, transparent: true, opacity: 0.3 }));\n  const dentro = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.06, 18), mat(c, 0.95));\n  const corcho = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.028, 0.025, 14), mat('#8a6a48', 0.9));\n  frasco.position.set(x, 0.84, -0.76); dentro.position.set(x, 0.815, -0.76); corcho.position.set(x, 0.905, -0.76);\n  sala.add(frasco, dentro, corcho);\n});\nconst mortero = new THREE.Mesh(new THREE.LatheGeometry([[0.001, 0], [0.07, 0], [0.085, 0.03], [0.09, 0.075], [0.075, 0.075], [0.065, 0.035], [0.001, 0.025]].map(([x, y]) => new THREE.Vector2(x, y)), 32), mat('#9a968c', 0.7));\nmortero.position.set(-1.15, 0.785, -0.5); mortero.castShadow = true; sala.add(mortero);\nconst pastaMat = mat('#2f4fb0', 0.95);\nconst pasta = new THREE.Mesh(new THREE.CircleGeometry(0.068, 28), pastaMat); pasta.rotation.x = -Math.PI / 2; pasta.position.set(-1.15, 0.835, -0.5); sala.add(pasta);\nconst mano = new THREE.Group(); mano.position.set(-1.15, 0.84, -0.5); sala.add(mano);\nconst maja = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.022, 0.18, 12), mat('#b9b3a6', 0.6)); maja.position.set(0.03, 0.07, 0); maja.rotation.z = -0.35; mano.add(maja);\nconst botella = new THREE.Group(); botella.position.set(-0.95, 0.785, -0.62); sala.add(botella);\nconst vBot = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.2, 20), new THREE.MeshStandardMaterial({ color: '#8a5a20', roughness: 0.08, transparent: true, opacity: 0.8 }));\nvBot.position.y = 0.1; botella.add(vBot);\nconst etiqueta = ilustracion2d((ctx, w, h) => {\n  ctx.fillStyle = '#efe4c8'; ctx.fillRect(0, 0, w, h); ctx.strokeStyle = '#5a3a22'; ctx.lineWidth = 18; ctx.strokeRect(14, 14, w - 28, h - 28);\n  ctx.fillStyle = '#2a2026'; ctx.textAlign = 'center'; ctx.font = `bold ${w * 0.2}px Georgia, serif`; ctx.fillText('RESINA', w / 2, h * 0.48);\n  ctx.fillStyle = ROJO; ctx.font = `bold ${w * 0.13}px Georgia, serif`; ctx.fillText('SINTÉTICA', w / 2, h * 0.8);\n}, { alto: 0.075, proporcion: 1.3, mirarCamara: false, sombra: false });\netiqueta.position.set(0, 0.06, 0.047); botella.add(etiqueta);\nconst chorro = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.06, 8), new THREE.MeshStandardMaterial({ color: '#c88a30', roughness: 0.05, emissive: '#5a3510' }));\nchorro.position.set(-1.14, 0.84, -0.5); sala.add(chorro);\n// el mazo de la sentencia y su taco\nconst taco = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.065, 0.025, 20), oscura); taco.position.set(-1.36, 0.797, -0.3); sala.add(taco);\nconst mazo = new THREE.Group(); mazo.position.set(-1.1, 0.84, -0.3); sala.add(mazo);\n{ const m = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.011, 0.26, 10), mat('#4a2c1a', 0.4)); m.rotation.z = Math.PI / 2; m.position.x = -0.13; mazo.add(m);\n  const c = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.1, 18), mat('#4a2c1a', 0.4)); c.rotation.x = Math.PI / 2; c.position.x = -0.26; mazo.add(c); }\n\n// ---------- LUZ: foco cálido sobre el caballete + luz fría de ventana ----------\nconst foco = new THREE.SpotLight('#ffb066', 22, 9, 0.5, 0.6, 1.2);\nfoco.position.set(0.55, 2.75, 0.4); foco.target.position.set(0, 1.2, -1); foco.castShadow = true;\nsala.add(foco, foco.target);\nconst farol = bombilla('#ffc27a', 0.06, { luz: true, fuerza: 3.2, alcance: 2.5 }); farol.position.set(0.55, 2.65, 0.3); sala.add(farol);\nconst frio = new THREE.DirectionalLight('#86a4dc', 0.7); frio.position.set(-2.5, 3, -4); sala.add(frio);\nfunction luces(calida, fria) { foco.intensity = 22 * calida; frio.intensity = 0.7 * fria; vidrio.emissiveIntensity = 0.9 * fria; farol.scale.setScalar(0.4 + 0.6 * Math.min(1, calida)); }\n\n// ---------- LOS LIENZOS (dibujados a mano) ----------\nconst E = { pintado: 0, gota: 0, apagado: 0, luz: 0 }, V = { grietas: 0 }, C = {}, D = { tachado: 0 };\nfunction poner(obj, st, cambios) {\n  for (const k in cambios) if (typeof cambios[k] === 'number') cambios[k] = Math.round(cambios[k] * 200) / 200;\n  const clave = JSON.stringify(cambios);\n  if (obj._clave !== clave) { obj._clave = clave; Object.assign(st, cambios); obj.dibujar(); }\n}\nfunction lino(ctx, w, h) {\n  ctx.fillStyle = '#eee8da'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 0.07; ctx.fillStyle = '#8a7d66';\n  for (let i = 0; i < w; i += 6) ctx.fillRect(i, 0, 2, h);\n  for (let j = 0; j < h; j += 6) ctx.fillRect(0, j, w, 2);\n  ctx.globalAlpha = 1;\n}\nfunction figura(ctx, w, h, x, y, manto, piel, barba) {\n  ctx.fillStyle = manto; ctx.beginPath(); ctx.ellipse(x * w, (y + 0.33) * h, w * 0.11, h * 0.3, 0, 0, Math.PI * 2); ctx.fill();\n  ctx.fillStyle = piel; ctx.beginPath(); ctx.arc(x * w, y * h, w * 0.055, 0, Math.PI * 2); ctx.fill();\n  if (barba) { ctx.fillStyle = barba; ctx.beginPath(); ctx.ellipse(x * w, (y + 0.06) * h, w * 0.045, h * 0.07, 0, 0, Math.PI); ctx.fill(); }\n  ctx.fillStyle = '#2a1a10'; ctx.fillRect(x * w - w * 0.025, y * h - 4, w * 0.014, 6); ctx.fillRect(x * w + w * 0.012, y * h - 4, w * 0.014, 6);\n}\nconst cuadro = caballete((ctx, w, h) => {\n  lino(ctx, w, h);\n  if (E.luz > 0) { const g = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.7); g.addColorStop(0, `rgba(255,205,130,${0.55 * E.luz})`); g.addColorStop(1, 'rgba(255,205,130,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); }\n  if (E.pintado > 0) {\n    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w * Math.min(1, E.pintado * 1.05), h); ctx.clip();\n    const f = ctx.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#3b2a1c'); f.addColorStop(1, '#1d140e'); ctx.fillStyle = f; ctx.fillRect(0, 0, w, h);\n    for (const [x, y, c] of [[0.16, 0.42, '#4a2e22'], [0.32, 0.28, '#2f3a4a'], [0.68, 0.28, '#5a2a20'], [0.84, 0.44, '#3b3a28']]) figura(ctx, w, h, x, y, c, '#b8936c', '#d6cfc0');\n    figura(ctx, w, h, 0.5, 0.4, '#b9a47e', '#d2ac84', null);\n    ctx.fillStyle = '#34507f'; ctx.beginPath(); ctx.ellipse(w * 0.44, h * 0.78, w * 0.07, h * 0.2, 0.3, 0, Math.PI * 2); ctx.fill();\n    ctx.fillStyle = '#5a3a22'; ctx.beginPath(); ctx.arc(w * 0.5, h * 0.37, w * 0.058, Math.PI, 0); ctx.fill();\n    const l = ctx.createRadialGradient(w * 0.5, h * 0.36, 5, w * 0.5, h * 0.36, w * 0.4); l.addColorStop(0, 'rgba(255,220,160,0.35)'); l.addColorStop(1, 'rgba(255,220,160,0)'); ctx.fillStyle = l; ctx.fillRect(0, 0, w, h);\n    if (E.apagado > 0) { ctx.fillStyle = `rgba(40,32,24,${E.apagado * 0.5})`; ctx.fillRect(0, 0, w, h); }\n    ctx.restore();\n  }\n  if (E.gota > 0) {\n    const x = w * 0.74, y = h * 0.6, r = 16 * Math.min(1, E.gota * 3);\n    ctx.fillStyle = ROJO; ctx.shadowColor = ROJO; ctx.shadowBlur = 18;\n    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();\n    ctx.fillRect(x - 5, y, 10, E.gota * h * 0.24); ctx.beginPath(); ctx.arc(x, y + E.gota * h * 0.24, 7, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;\n  }\n}, 0.72, 1.15);\ncuadro.position.set(0, 0, -1);\nconst vermeer = caballete((ctx, w, h) => {\n  const g = ctx.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#f4ead0'); g.addColorStop(1, '#a8987a'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);\n  ctx.fillStyle = '#fdf6e0'; ctx.fillRect(w * 0.04, h * 0.08, w * 0.26, h * 0.42); ctx.strokeStyle = '#9a8a6a'; ctx.lineWidth = 3;\n  for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(w * (0.04 + i * 0.065), h * 0.08); ctx.lineTo(w * (0.04 + i * 0.065), h * 0.5); ctx.stroke(); }\n  for (let j = 1; j < 6; j++) { ctx.beginPath(); ctx.moveTo(w * 0.04, h * (0.08 + j * 0.07)); ctx.lineTo(w * 0.3, h * (0.08 + j * 0.07)); ctx.stroke(); }\n  const l = ctx.createRadialGradient(w * 0.2, h * 0.3, 10, w * 0.2, h * 0.3, w * 0.9); l.addColorStop(0, 'rgba(255,248,220,0.6)'); l.addColorStop(1, 'rgba(255,248,220,0)'); ctx.fillStyle = l; ctx.fillRect(0, 0, w, h);\n  ctx.fillStyle = AZUL; ctx.beginPath(); ctx.moveTo(w * 0.46, h * 0.6); ctx.lineTo(w * 0.76, h * 0.6); ctx.lineTo(w * 0.9, h * 0.96); ctx.lineTo(w * 0.36, h * 0.96); ctx.fill();\n  ctx.fillStyle = ORO; ctx.beginPath(); ctx.ellipse(w * 0.61, h * 0.5, w * 0.16, h * 0.12, 0, 0, Math.PI * 2); ctx.fill();\n  ctx.strokeStyle = '#fbf7ee'; ctx.lineWidth = 10; ctx.stroke();\n  ctx.fillStyle = '#e8c4a0'; ctx.beginPath(); ctx.arc(w * 0.6, h * 0.33, w * 0.06, 0, Math.PI * 2); ctx.fill();\n  ctx.fillStyle = '#f8f4ea'; ctx.beginPath(); ctx.arc(w * 0.6, h * 0.32, w * 0.068, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();\n  ctx.fillStyle = '#7a2a20'; ctx.fillRect(0, h * 0.74, w * 0.36, h * 0.26); ctx.fillStyle = '#f2efe4'; ctx.beginPath(); ctx.ellipse(w * 0.2, h * 0.7, w * 0.05, h * 0.06, 0, 0, Math.PI * 2); ctx.fill();\n  if (V.grietas > 0) {\n    ctx.strokeStyle = ROJO; ctx.lineWidth = 4; ctx.shadowColor = ROJO; ctx.shadowBlur = 14; ctx.globalAlpha = V.grietas;\n    for (let k = 0; k < 16; k++) {\n      let x = w * (0.3 + 0.4 * frac(Math.sin(k * 12.9) * 437)), y = h * (0.25 + 0.5 * frac(Math.sin(k * 7.3) * 911));\n      ctx.beginPath(); ctx.moveTo(x, y);\n      for (let s = 0; s < 4; s++) { x += w * (frac(Math.sin(k * 3 + s) * 97) - 0.5) * 0.14; y += h * (frac(Math.sin(k * 5 + s) * 53) - 0.5) * 0.1; ctx.lineTo(x, y); }\n      ctx.stroke();\n    }\n    ctx.globalAlpha = 1; ctx.shadowBlur = 0;\n  }\n  ctx.strokeStyle = '#6a5428'; ctx.lineWidth = 22; ctx.strokeRect(0, 0, w, h);\n}, 0.62, 0.85);\nfunction caballete(dibujo, alto, prop) {\n  const g = new THREE.Group();\n  for (const s of [-1, 1]) caja(0.04, 1.9, 0.04, madera, s * 0.28, 0.95, 0, g).rotation.z = s * 0.12;\n  caja(0.04, 1.9, 0.04, madera, 0, 0.9, -0.32, g).rotation.x = 0.3;\n  caja(0.05, 1.95, 0.05, madera, 0, 1.0, 0.01, g);\n  caja(0.7, 0.04, 0.1, madera, 0, 0.95, 0.04, g);\n  caja(alto * prop + 0.02, alto + 0.02, 0.025, mat('#d8cfbd', 0.9), 0, 0.97 + alto / 2, 0.04, g);\n  caja(0.12, 0.05, 0.06, madera, 0, 0.99 + alto, 0.07, g);\n  g.tela = ilustracion2d(dibujo, { alto, proporcion: prop, mirarCamara: false, sombra: false });\n  g.tela.position.set(0, 0.97, 0.06); g.add(g.tela);\n  sala.add(g); return g;\n}\nconst lienzo = (c = {}) => poner(cuadro.tela, E, { pintado: 1, gota: 0, apagado: 0, luz: 0, ...c });\n// calendario de pared\nconst MESES = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'];\nconst pagina = (k) => [MESES[(6 + k + 120) % 12], String(1945 + Math.floor((6 + k) / 12))];\nfunction hoja(ctx, w, h, mes, anio, dia) {\n  ctx.fillStyle = '#efe9dc'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = OSC; ctx.fillRect(0, 0, w, h * 0.2);\n  ctx.textAlign = 'center'; ctx.fillStyle = TINTA; ctx.font = `bold ${w * (mes.length > 7 ? 0.1 : 0.13)}px Georgia, serif`; ctx.fillText(mes, w / 2, h * 0.14);\n  ctx.fillStyle = '#2a2830'; ctx.font = `bold ${w * 0.26}px Georgia, serif`; ctx.fillText(anio, w / 2, h * 0.44);\n  ctx.font = `${w * 0.055}px Georgia, serif`;\n  for (let i = 0; i < 31; i++) {\n    const x = w * (0.12 + (i % 7) * 0.127), y = h * (0.56 + Math.floor(i / 7) * 0.085);\n    ctx.fillStyle = i + 1 === dia ? ROJO : '#8A8D99'; ctx.fillText(String(i + 1), x, y);\n    if (i + 1 === dia) { ctx.strokeStyle = ROJO; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(x, y - w * 0.02, w * 0.055, 0, Math.PI * 2); ctx.stroke(); }\n  }\n}\nconst calendario = ilustracion2d((ctx, w, h) => {\n  hoja(ctx, w, h, C.mes, C.anio, C.dia);\n  if (C.flip < 1) { ctx.save(); ctx.scale(1, 1 - C.flip); hoja(ctx, w, h, C.pm, C.pa, 0); ctx.restore(); ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(0, h * (1 - C.flip), w, 14); }\n}, { alto: 0.5, proporcion: 0.75, mirarCamara: false, sombra: false });\ncalendario.position.set(0.55, 1.55, -2.96); sala.add(calendario);\nconst cal = (k, flip = 1, dia = 0) => { const [m, a] = pagina(k), [pm, pa] = pagina(k - 1); poner(calendario, C, { mes: m, anio: a, pm, pa, flip, dia }); };\n// expediente judicial sobre la mesa\nconst expediente = ilustracion2d((ctx, w, h) => {\n  ctx.fillStyle = '#e8dcc0'; ctx.fillRect(0, 0, w, h); ctx.strokeStyle = '#8a7350'; ctx.lineWidth = 12; ctx.strokeRect(6, 6, w - 12, h - 12);\n  ctx.fillStyle = '#2a2830'; ctx.textAlign = 'center'; ctx.font = `bold ${w * 0.11}px Georgia, serif`; ctx.fillText('ACUSACIÓN', w / 2, h * 0.14);\n  ctx.fillStyle = '#6a6470'; ctx.font = `${w * 0.045}px Georgia, serif`; ctx.fillText('EXPEDIENTE · 1945', w / 2, h * 0.2);\n  ctx.textAlign = 'left'; ctx.fillStyle = '#2a2830'; ctx.font = `bold ${w * 0.09}px Georgia, serif`;\n  ctx.fillText('Colaboración', w * 0.1, h * 0.38); ctx.fillText('Falsificación', w * 0.1, h * 0.55); ctx.fillText('y fraude', w * 0.1, h * 0.64);\n  ctx.fillStyle = 'rgba(60,50,40,0.25)'; for (let r = 0; r < 5; r++) ctx.fillRect(w * 0.1, h * (0.74 + r * 0.04), w * (0.8 - (r % 2) * 0.2), 8);\n  if (D.tachado > 0) { ctx.strokeStyle = ROJO; ctx.lineWidth = w * 0.022; ctx.lineCap = 'round'; ctx.shadowColor = ROJO; ctx.shadowBlur = 16; ctx.beginPath(); ctx.moveTo(w * 0.07, h * 0.37); ctx.lineTo(w * (0.07 + 0.82 * D.tachado), h * (0.37 - 0.02 * D.tachado)); ctx.stroke(); }\n}, { alto: 0.34, proporcion: 0.75, mirarCamara: false, sombra: false });\nexpediente.rotation.x = -Math.PI / 2; expediente.position.set(-1.6, 0.787, -0.25); sala.add(expediente);\n// el pincel y la lupa\nconst pincel = new THREE.Group(); sala.add(pincel);\n{ const a = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.009, 0.3, 10), mat('#7a2a1e', 0.35)); a.rotation.z = Math.PI / 2; a.position.x = 0.215;\n  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.007, 0.03, 10), mat('#c9c2b0', 0.25, 0.9)); b.rotation.z = Math.PI / 2; b.position.x = 0.05;\n  const c = new THREE.Mesh(new THREE.ConeGeometry(0.008, 0.035, 10), mat('#b5261c', 0.4)); c.rotation.z = Math.PI / 2; c.position.x = 0.0175;\n  pincel.add(a, b, c); }\nconst pin = (x, y, z, tiembla = 0, t = 0) => { pincel.visible = true; pincel.position.set(x + tiembla * 0.006 * Math.sin(t * 31), y + tiembla * 0.005 * Math.sin(t * 23), z); pincel.rotation.set(0, -0.7, -0.4); };\nconst lupa = new THREE.Group(); sala.add(lupa);\n{ const aro = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.008, 10, 32), mat('#b08a3a', 0.25, 0.9));\n  const lente = new THREE.Mesh(new THREE.CircleGeometry(0.07, 32), new THREE.MeshStandardMaterial({ color: '#dfefff', roughness: 0.02, transparent: true, opacity: 0.15 }));\n  const asa = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.012, 0.12, 10), mat('#3a2418', 0.5)); asa.position.y = -0.13; lupa.add(aro, lente, asa); }\n// las dos siluetas del final: héroe (laurel) o estafador (sello de fraude)\nfunction silueta(tipo) {\n  return (ctx, w, h) => {\n    const c = tipo === 'laurel' ? ORO : ROJO;\n    ctx.save(); if (tipo === 'sello') { ctx.translate(w, 0); ctx.scale(-1, 1); }\n    ctx.shadowColor = c; ctx.shadowBlur = 40; ctx.fillStyle = OSC; ctx.strokeStyle = c; ctx.lineWidth = 7;\n    ctx.beginPath(); ctx.moveTo(w * 0.36, h); ctx.lineTo(w * 0.38, h * 0.62); ctx.lineTo(w * 0.3, h * 0.6);\n    ctx.bezierCurveTo(w * 0.27, h * 0.45, w * 0.26, h * 0.32, w * 0.38, h * 0.26); ctx.lineTo(w * 0.6, h * 0.26);\n    ctx.bezierCurveTo(w * 0.72, h * 0.3, w * 0.72, h * 0.45, w * 0.7, h * 0.6); ctx.lineTo(w * 0.62, h * 0.62); ctx.lineTo(w * 0.64, h);\n    ctx.lineTo(w * 0.52, h); ctx.lineTo(w * 0.5, h * 0.7); ctx.lineTo(w * 0.48, h); ctx.closePath(); ctx.fill(); ctx.stroke();\n    ctx.beginPath(); ctx.ellipse(w * 0.5, h * 0.17, w * 0.13, h * 0.075, 0, 0, Math.PI * 2); ctx.moveTo(w * 0.62, h * 0.15); ctx.lineTo(w * 0.68, h * 0.18); ctx.lineTo(w * 0.62, h * 0.19); ctx.fill(); ctx.stroke();\n    if (tipo === 'laurel') for (let i = 0; i < 12; i++) {\n      const a = Math.PI * (0.95 + i * 0.1); ctx.fillStyle = ORO; ctx.beginPath();\n      ctx.ellipse(w * 0.5 + Math.cos(a) * w * 0.15, h * 0.16 + Math.sin(a) * h * 0.08, w * 0.04, w * 0.016, a + 1.2, 0, Math.PI * 2); ctx.fill();\n    } else { ctx.strokeStyle = OSC; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(w * 0.62, h * 0.32); ctx.lineTo(w * 0.86, h * 0.42); ctx.stroke(); }\n    ctx.restore();\n    if (tipo === 'sello') {\n      ctx.shadowColor = ROJO; ctx.shadowBlur = 30; ctx.fillStyle = ROJO; ctx.fillRect(w * 0.02, h * 0.42, w * 0.34, h * 0.07);\n      ctx.shadowBlur = 0; ctx.fillStyle = TINTA; ctx.textAlign = 'center'; ctx.font = `bold ${w * 0.075}px Georgia, serif`; ctx.fillText('FRAUDE', w * 0.19, h * 0.473);\n    }\n  };\n}\nconst silLaurel = sala.add(ilustracion2d(silueta('laurel'), { alto: 1.7, proporcion: 0.52, mirarCamara: false }));\nconst silSello = sala.add(ilustracion2d(silueta('sello'), { alto: 1.7, proporcion: 0.52, mirarCamara: false }));\n\n// ---------- REPARTO fijo ----------\nconst han = sala.add(personaje2d({ pelo: 'corto', colorPelo: '#5a4a3a', piel: '#e0b896', ropa: '#6b4f3a', pantalon: '#3a3a44', accesorio: 'bigote' }, { alto: 1.7 }));\nconst guardia = sala.add(personaje2d({ pelo: 'gorra', colorPelo: '#3a3a3a', piel: '#d9b08c', ropa: '#44503a', pantalon: '#2e3a2e' }, { alto: 1.75 }));\nconst experto = sala.add(personaje2d({ pelo: 'calvo', colorPelo: '#8A8D99', piel: '#e8c4a0', ropa: '#F2EFE9', pantalon: '#3a3a44', accesorio: 'lentes' }, { alto: 1.65 }));\n\nconst cam = camara(45);\nconst lente = (f) => { if (cam.fov !== f) { cam.fov = f; cam.updateProjectionMatrix(); } };\nconst nitido = (x, y, z) => cam.position.distanceTo(new THREE.Vector3(x, y, z));\nfunction base(t) {\n  lente(45); luces(1, 1);\n  han.visible = guardia.visible = true; experto.visible = false;\n  han.position.set(0.72, 0, -0.8); guardia.position.set(1.4, 0, -2.3);\n  vermeer.visible = lupa.visible = pincel.visible = chorro.visible = silLaurel.visible = silSello.visible = nieve.visible = false;\n  botella.rotation.z = 0; mazo.rotation.z = 0; mano.rotation.y = t * 0.3;\n  pastaMat.color.set('#2f4fb0'); pastaMat.roughness = 0.95;\n  polvo.mover(t); cal(t < 58.6 ? 0 : 28, 1, t < 58.6 ? 0 : 12);\n  poner(expediente, D, { tachado: t < 54 ? 0 : 1 });\n}\n\nexport default armar({\n  frases: ['Si no demuestras que esto es una falsificación, puede costarte la vida. Él lo pintó con guardia.', 'Julio de 1945. Un caballete, un guardia y un pincel.', 'Pintó Jesús entre los doctores, con testigos mirando cada trazo.', 'Preparó la pintura él mismo. Molía los pigmentos y los mezclaba con una resina sintética del siglo veinte.', 'Pero hay algo raro. Ese cuadro no era tan brillante como sus Vermeer falsos anteriores.', 'Aun así, bastó. Nadie más que él podía haberlo pintado delante de todos.', 'Después, una comisión de expertos revisó sus cuadros. Eran falsificaciones.', 'Y entonces cayó la acusación grave. Ya no era un traidor.', 'Noviembre de 1947. Un año de cárcel por falsificación y fraude.', 'No por traición. Por engañar a todos.', 'Nunca la cumplió. Murió en diciembre de 1947.', 'Engañó a Göring. Y también a los expertos. ¿Era un héroe o un estafador?'],\n  subtitulos: { modo: 'cine', resalte: ORO },\n  tomas: [\n    { t: 0, ficha: ['Han van Meegeren', 'pintor holandés'], dibujar: (g, t, tl, p) => { // GANCHO: pincel temblando, gota roja, guardia detrás\n      base(t); han.position.set(0.85, 0, -0.85); guardia.position.set(0.8, 0, -2.4);\n      han.pose({ expresion: 'asustado', pose: 'parado', mira: tl < 2 ? -0.6 : 0 }, tl);\n      guardia.pose({ expresion: 'serio', pose: 'manos_cadera', mira: -0.4 }, tl);\n      lienzo({ pintado: 0, gota: tramo(tl, 0.9, 2.8) });\n      pin(0.2, 1.27, -0.93 + 0.012 * (1 - tramo(tl, 0.6, 0.9)), 1, t);\n      const v = salida(tramo(tl, 1.4, 4.4));\n      viaje(cam, [0.55, 1.32, 0.0], [0.3, 1.4, 3.2], [0.45, 1.3, -1.6], [0.3, 1.15, -1.2], v);\n      pintar3d(g, sala, cam, { foco: v < 0.3 ? nitido(0.2, 1.27, -0.93) : nitido(0.6, 1.2, -0.9), desenfoque: 0.3, brillo: 1.3 });\n    } },\n    { desde: 'puede', dibujar: (g, t, tl, p) => { // su cara y, detrás, el guardia\n      base(t); lienzo({ pintado: 0, gota: 1 }); pin(0.2, 1.27, -0.93, 0.5, t);\n      han.pose({ expresion: tl < 1.8 ? 'serio' : 'asustado', pose: 'parado', habla: tl < 1.8, mira: tl < 2 ? 0 : 0.7 }, tl);\n      guardia.pose({ expresion: 'serio', pose: 'brazos_cruzados', mira: -0.6 }, tl);\n      const v = salida(tramo(tl, 1.6, 3.2));\n      viaje(cam, [1.3, 1.42, 0.25], [1.55, 1.42, 0.0], [0.72, 1.3, -0.8], [1.4, 1.3, -2.3], v);\n      pintar3d(g, sala, cam, { foco: v < 0.5 ? nitido(0.72, 1.3, -0.8) : nitido(1.4, 1.3, -2.3), desenfoque: 0.25 });\n    } },\n    { desde: 'Julio', ficha: ['Julio de 1945', 'Ámsterdam'], dibujar: (g, t, tl, p) => { // la hoja de junio cae: julio de 1945\n      base(t); luces(0.6, 1.3); lienzo({ pintado: 0, gota: 1 });\n      guardia.pose({ expresion: 'serio', pose: 'brazos_cruzados', mira: -0.5 }, tl);\n      cal(0, tramo(tl, 0.3, 1.1));\n      viaje(cam, [0.62, 1.82, -1.75], [0.56, 1.8, -2.2], [0.55, 1.8, -2.96], [0.55, 1.8, -2.96], salida(p));\n      pintar3d(g, sala, cam, { foco: nitido(0.55, 1.8, -2.96), desenfoque: 0.2 });\n    } },\n    { desde: 'Un', dibujar: (g, t, tl, p) => { // la sala entera: guardia, caballete y pincel\n      base(t); lienzo({ pintado: 0.06 * tramo(p, 0.4, 1), gota: 1 });\n      pin(-0.38 + 0.05 * tramo(p, 0.4, 1), 1.35, -0.93, 0.3, t);\n      han.pose({ expresion: 'serio', pose: 'senala', mira: -0.5 }, tl);\n      guardia.pose({ expresion: tl < 2.2 ? 'serio' : 'enojado', pose: 'brazos_cruzados', mira: -0.7 }, tl);\n      viaje(cam, [0.4, 1.75, 3.8], [0.35, 1.55, 2.8], [0.3, 1.15, -1.4], [0.35, 1.15, -1.4], salida(p));\n      pintar3d(g, sala, cam, { foco: nitido(0.3, 1.2, -1), desenfoque: 0.18 });\n    } },\n    { desde: 'Pintó', dibujar: (g, t, tl, p) => { // el pincel recorre la tela y aparecen Jesús y los doctores\n      base(t); luces(1.25, 0.7); han.visible = false;\n      const a = 0.1 + 0.88 * salida(p); lienzo({ pintado: a, gota: 1 });\n      const bx = -0.415 + 0.83 * Math.min(1, a * 1.05);\n      pin(bx, 1.33 + 0.18 * Math.sin(tl * 7), -0.925, 0, t);\n      viaje(cam, [bx * 0.5 - 0.1, 1.36, -0.05], [bx * 0.6, 1.33, -0.25], [bx * 0.6, 1.33, -0.94], [bx * 0.7, 1.33, -0.94], p);\n      pintar3d(g, sala, cam, { foco: nitido(bx * 0.6, 1.33, -0.94), desenfoque: 0.2 });\n    } },\n    { desde: 'con', dibujar: (g, t, tl, p) => { // el testigo no le quita los ojos de encima\n      base(t); lienzo({ pintado: 1 }); han.visible = false;\n      guardia.pose({ expresion: 'serio', pose: tl < 1.8 ? 'brazos_cruzados' : 'manos_cadera', mira: -0.8 }, tl);\n      viaje(cam, [1.15, 1.48, -0.9], [1.3, 1.46, -1.3], [1.4, 1.35, -2.3], [1.4, 1.38, -2.3], salida(p));\n      pintar3d(g, sala, cam, { foco: nitido(1.4, 1.35, -2.3), desenfoque: 0.3 });\n    } },\n    { desde: 'Preparó', dibujar: (g, t, tl, p) => { // el mortero bajo la lámpara: azul molido\n      base(t); luces(1.2, 0.6); lienzo({ pintado: 1 }); han.position.set(-1.3, 0, -1.15);\n      han.pose({ expresion: 'pensativo', pose: 'parado', mira: 0.3 }, tl);\n      mano.rotation.y = t * 5;\n      viaje(cam, [-0.98, 1.08, -0.12], [-1.06, 1.0, -0.28], [-1.15, 0.84, -0.5], [-1.15, 0.83, -0.5], salida(p));\n      pintar3d(g, sala, cam, { foco: nitido(-1.15, 0.84, -0.5), desenfoque: 0.3 });\n    } },\n    { desde: 'los', dibujar: (g, t, tl, p) => { // él en la mesa, entre frascos de pigmento\n      base(t); luces(1.1, 0.7); lienzo({ pintado: 1 }); han.position.set(-1.3, 0, -1.15);\n      han.pose({ expresion: tl < 1.6 ? 'pensativo' : 'picaro', pose: 'parado', habla: false, mira: 0.2 }, tl);\n      mano.rotation.y = t * 5; pastaMat.color.set('#2f4fb0').lerp(new THREE.Color('#1d2f78'), p);\n      viaje(cam, [-0.5, 1.5, 1.4], [-0.75, 1.42, 0.9], [-1.3, 1.0, -0.7], [-1.3, 1.0, -0.7], salida(p));\n      pintar3d(g, sala, cam, { foco: nitido(-1.25, 1.0, -0.7), desenfoque: 0.2 });\n    } },\n    { desde: 'sintética', dibujar: (g, t, tl, p) => { // la resina moderna cae en el mortero y el azul se vuelve brillante\n      base(t); luces(1.2, 0.6); lienzo({ pintado: 1 }); han.visible = false;\n      const v = tramo(tl, 0.2, 0.9); botella.rotation.z = 1.2 * v; chorro.visible = v > 0.95;\n      pastaMat.color.set('#1d2f78'); pastaMat.roughness = 0.95 - 0.75 * tramo(tl, 0.9, 1.8);\n      viaje(cam, [-0.8, 1.0, -0.22], [-0.86, 0.96, -0.3], [-1.02, 0.86, -0.58], [-1.08, 0.85, -0.56], p);\n      pintar3d(g, sala, cam, { foco: nitido(-1.02, 0.86, -0.58), desenfoque: 0.3 });\n    } },\n    { desde: 'Pero', transicion: 'latigo', dibujar: (g, t, tl, p) => { // los dos cuadros, uno al lado del otro\n      base(t); luces(1 - 0.3 * p, 1); han.visible = guardia.visible = false; vermeer.visible = true; vermeer.position.set(0.95, 0, -1.2);\n      lienzo({ pintado: 1, apagado: tramo(p, 0.3, 0.8) }); poner(vermeer.tela, V, { grietas: 0 });\n      viaje(cam, [0.4, 1.5, 3.4], [0.4, 1.42, 2.6], [0.4, 1.3, -1.1], [0.4, 1.3, -1.1], salida(p));\n      pintar3d(g, sala, cam, { foco: nitido(0.4, 1.3, -1.1), desenfoque: 0.15 });\n    } },\n    { desde: 'como', dibujar: (g, t, tl, p) => { // del Cristo opaco al Vermeer luminoso\n      base(t); luces(0.7, 1); han.visible = guardia.visible = false; vermeer.visible = true; vermeer.position.set(0.95, 0, -1.2);\n      lienzo({ pintado: 1, apagado: 0.8 }); poner(vermeer.tela, V, { grietas: 0 });\n      const v = salida(tramo(p, 0.15, 0.9));\n      viaje(cam, [0.05, 1.36, 0.2], [0.9, 1.32, 0.05], [0, 1.33, -0.94], [0.95, 1.28, -1.14], v);\n      pintar3d(g, sala, cam, { foco: 1.1, desenfoque: 0.2 });\n    } },\n    { desde: 'Aun', dibujar: (g, t, tl, p) => { // el oficial mira el lienzo y asiente\n      base(t); han.visible = false; lienzo({ pintado: 1, apagado: 0.8 });\n      guardia.position.set(0.8, 0.02 * Math.max(0, Math.sin(tl * 6)) * tramo(tl, 0.8, 1.2) * (1 - tramo(tl, 2.2, 2.5)), -0.55);\n      guardia.pose({ expresion: tl < 0.9 ? 'serio' : 'sorprendido', pose: 'parado', mira: -0.9 }, tl);\n      viaje(cam, [0.95, 1.42, 1.4], [0.75, 1.4, 0.95], [0.4, 1.3, -0.8], [0.45, 1.32, -0.75], salida(p));\n      pintar3d(g, sala, cam, { foco: nitido(0.8, 1.3, -0.55), desenfoque: 0.22 });\n    } },\n    { desde: 'que', dibujar: (g, t, tl, p) => { // él deja el pincel y se cruza de brazos\n      base(t); lienzo({ pintado: 1, apagado: 0.8 }); pin(0.25, 0.99, -0.92);\n      han.pose({ expresion: 'picaro', pose: tl < 0.8 ? 'parado' : 'brazos_cruzados', mira: 0 }, tl);\n      guardia.position.set(-0.8, 0, -0.9); guardia.pose({ expresion: 'serio', pose: 'parado', mira: 0.7 }, tl);\n      const a = -0.3 + 0.35 * p;\n      viaje(cam, [Math.sin(a) * 3.1, 1.5, -0.9 + Math.cos(a) * 3.1], [Math.sin(a + 0.02) * 3.0, 1.48, -0.9 + Math.cos(a + 0.02) * 3.0], [0, 1.15, -0.9], [0, 1.15, -0.9], p);\n      pintar3d(g, sala, cam, { foco: nitido(0, 1.2, -0.9), desenfoque: 0.15 });\n    } },\n    { desde: 'Después,', sello: 'FALSO', dibujar: (g, t, tl, p) => { // la comisión: lupa sobre el Vermeer, luz fría\n      base(t); luces(0.45, 1.4); guardia.visible = false; vermeer.visible = true; vermeer.position.set(0.95, 0, -1.2);\n      han.position.set(-0.75, 0, -1.3); han.pose({ expresion: 'pensativo', pose: 'piensa', mira: 0.6 }, tl);\n      experto.visible = true; experto.position.set(1.6, 0, -0.75);\n      experto.pose({ expresion: tl < 1.6 ? 'pensativo' : 'serio', pose: 'senala', habla: true, mira: -0.8 }, tl);\n      lienzo({ pintado: 1, apagado: 0.8 }); poner(vermeer.tela, V, { grietas: 0 });\n      lupa.visible = true; lupa.position.set(0.95 + 0.08 * Math.sin(tl * 1.6), 1.3 + 0.04 * Math.cos(tl * 1.3), -1.05);\n      viaje(cam, [1.25, 1.5, 2.4], [1.25, 1.45, 1.75], [1.2, 1.2, -1.0], [1.2, 1.22, -1.0], salida(p));\n      pintar3d(g, sala, cam, { foco: nitido(1.2, 1.25, -1.0), desenfoque: 0.2 });\n    } },\n    { desde: 'cuadros.', dibujar: (g, t, tl, p) => { // bajo la lupa: grietas rojas, el engaño queda al descubierto\n      base(t); luces(0.4, 1.4); han.visible = guardia.visible = false; vermeer.visible = true; vermeer.position.set(0.95, 0, -1.2);\n      poner(vermeer.tela, V, { grietas: tramo(p, 0.15, 0.7) });\n      lupa.visible = true; lupa.position.set(0.95 + 0.06 * Math.sin(tl * 1.5), 1.3, -1.0);\n      viaje(cam, [0.95, 1.31, -0.35], [0.95, 1.3, -0.6], [0.95, 1.29, -1.14], [0.95, 1.29, -1.14], salida(p));\n      temblor(cam, t, 0.004 * tramo(p, 0.5, 0.6) * (1 - tramo(p, 0.7, 0.8)));\n      pintar3d(g, sala, cam, { foco: nitido(0.95, 1.29, -1.14), desenfoque: 0.18 });\n    } },\n    { desde: 'Y', transicion: 'flash', dibujar: (g, t, tl, p) => { // el expediente: «Colaboración» se tacha en rojo\n      base(t); luces(0.9, 0.9); han.visible = guardia.visible = false; lienzo({ pintado: 1, apagado: 0.8 });\n      poner(expediente, D, { tachado: tramo(tl, 1.4, 2.6) });\n      viaje(cam, [-1.6, 1.5, -0.1], [-1.6, 1.28, -0.24], [-1.6, 0.79, -0.43], [-1.6, 0.79, -0.43], salida(p));\n      pintar3d(g, sala, cam, { foco: nitido(-1.6, 0.79, -0.43), desenfoque: 0.2 });\n    } },\n    { desde: 'Ya', dibujar: (g, t, tl, p) => { // alivio: ya no es un traidor\n      base(t); lienzo({ pintado: 1, apagado: 0.8 }); guardia.pose({ expresion: 'serio', pose: 'brazos_cruzados', mira: -0.6 }, tl);\n      han.pose({ expresion: tl < 0.6 ? 'sorprendido' : 'feliz', pose: 'parado', mira: 0 }, tl);\n      viaje(cam, [0.78, 1.42, 0.55], [0.74, 1.4, 0.3], [0.72, 1.3, -0.8], [0.72, 1.32, -0.8], salida(p));\n      pintar3d(g, sala, cam, { foco: nitido(0.72, 1.3, -0.8), desenfoque: 0.25 });\n    } },\n    { desde: 'Noviembre', ficha: ['12 de noviembre de 1947', 'Ámsterdam'], dibujar: (g, t, tl, p) => { // pasan los meses hoja a hoja\n      base(t); luces(0.5, 1.2); lienzo({ pintado: 1, apagado: 0.8 }); guardia.visible = false;\n      const a = tramo(tl, 0.1, 1.8) * 28, k = Math.min(28, Math.floor(a) + 1);\n      cal(k, k >= 28 && a >= 27.99 ? 1 : frac(a), k === 28 ? 12 : 0);\n      viaje(cam, [0.6, 1.82, -1.8], [0.56, 1.8, -2.25], [0.55, 1.8, -2.96], [0.55, 1.8, -2.96], salida(p));\n      pintar3d(g, sala, cam, { foco: nitido(0.55, 1.8, -2.96), desenfoque: 0.2 });\n    } },\n    { desde: 'Un', dibujar: (g, t, tl, p) => { // el mazo cae sobre el expediente: un año\n      base(t); luces(0.7, 1.1); lienzo({ pintado: 1, apagado: 0.8 }); guardia.visible = false;\n      han.position.set(-1.3, 0, -1.2); han.pose({ expresion: 'serio', pose: 'parado', mira: 0 }, tl);\n      mazo.rotation.z = -0.9 * (1 - tramo(tl, 0.3, 0.42));\n      viaje(cam, [-0.9, 1.28, 0.65], [-1.0, 1.22, 0.4], [-1.3, 1.0, -0.6], [-1.3, 1.0, -0.6], salida(p));\n      temblor(cam, t, 0.02 * tramo(tl, 0.4, 0.45) * (1 - tramo(tl, 0.45, 0.8)));\n      pintar3d(g, sala, cam, { foco: nitido(-1.3, 0.95, -0.45), desenfoque: 0.18 });\n      cifra(g, '1', 'año de cárcel', tl - 0.6);\n    } },\n    { desde: 'No', dibujar: (g, t, tl, p) => { // la sonrisa cansada del que engañó a todos\n      base(t); luces(0.9, 0.6); lienzo({ pintado: 1, apagado: 0.8 });\n      guardia.pose({ expresion: 'serio', pose: 'brazos_cruzados', mira: -0.6 }, tl);\n      han.pose({ expresion: tl < 2 ? 'serio' : 'picaro', pose: 'parado', habla: false, mira: tl < 2 ? 0.3 : 0 }, tl);\n      viaje(cam, [0.72, 1.44, 0.7], [0.72, 1.4, 0.2], [0.72, 1.32, -0.8], [0.72, 1.32, -0.8], p);\n      pintar3d(g, sala, cam, { foco: nitido(0.72, 1.32, -0.8), desenfoque: 0.3 });\n    } },\n    { desde: 'Nunca', dibujar: (g, t, tl, p) => { // el caballete solo, nieve en la ventana\n      base(t); luces(0.4, 1.5); han.visible = guardia.visible = false; nieve.visible = true; nieve.mover(t);\n      lienzo({ pintado: 0 }); pin(0.25, 0.99, -0.92);\n      viaje(cam, [1.4, 1.5, 1.6], [1.2, 1.45, 1.15], [-0.5, 1.3, -1.5], [-0.5, 1.3, -1.5], salida(p));\n      pintar3d(g, sala, cam, { foco: nitido(0, 1.3, -1), desenfoque: 0.22 });\n    } },\n    { desde: 'de', dibujar: (g, t, tl, p) => { // el foco cálido se apaga poco a poco\n      base(t); luces(0.4 * (1 - 0.6 * p), 1.5); han.visible = guardia.visible = false; nieve.visible = true; nieve.mover(t);\n      lienzo({ pintado: 0 }); pin(0.25, 0.99, -0.92);\n      viaje(cam, [0.75, 1.36, 0.55], [0.4, 1.36, 0.7], [-0.6, 1.4, -2.0], [-0.6, 1.4, -2.0], p);\n      pintar3d(g, sala, cam, { foco: nitido(0, 1.33, -0.94), desenfoque: 0.25 });\n    } },\n    { desde: 'Engañó', transicion: 'zoom', dibujar: (g, t, tl, p) => { // el lienzo se ilumina; entran el laurel y el sello\n      base(t); lente(52); han.visible = guardia.visible = false;\n      const luz = tramo(tl, 0.2, 1.5); luces(0.3 + luz, 0.8); lienzo({ pintado: 0, luz });\n      silLaurel.visible = true; silLaurel.position.set(-1.7 + 0.88 * salida(tramo(tl, 0.3, 1.2)), 0, -1.1);\n      silSello.visible = tl > 1.7; silSello.position.set(1.7 - 0.88 * salida(tramo(tl, 1.7, 2.6)), 0, -1.1);\n      viaje(cam, [0, 1.45, 4.0], [0, 1.4, 3.3], [0, 1.15, -1], [0, 1.15, -1], salida(p));\n      pintar3d(g, sala, cam, { foco: nitido(0, 1.2, -1), desenfoque: 0.15, brillo: 1.4 });\n    } },\n    { desde: '¿Era', dibujar: (g, t, tl, p) => { // vuelve al primer encuadre: pincel temblando ante la tela en blanco\n      base(t); han.visible = guardia.visible = false; luces(1.3, 0.8); lienzo({ pintado: 0, luz: 1 });\n      silLaurel.visible = silSello.visible = true; silLaurel.position.set(-0.82, 0, -1.1); silSello.position.set(0.82, 0, -1.1);\n      pin(0.2, 1.27, -0.92, 1, t);\n      const v = salida(tramo(tl, 0, 2.2));\n      viaje(cam, [0.1, 1.42, 2.4], [0.55, 1.32, 0.0], [0, 1.2, -1], [0.45, 1.3, -1.6], v);\n      pintar3d(g, sala, cam, { foco: nitido(0.2, 1.27, -0.93), desenfoque: 0.28, brillo: 1.4 });\n    } },\n  ],\n});\n",
+  "info": {
+   "titulo": "El pintor que le pintó un Vermeer falso a Göring (Parte 2)",
+   "descripcion": "Lo vigilaron mientras pintaba para probar que era falsificador y no traidor. Su condena fue muy distinta de lo que se temía. ¿Héroe o estafador?\n\n¿Héroe que engañó a Göring o estafador que engañó a todos? Cuéntanos qué piensas.",
+   "hashtags": [
+    "#HanVanMeegeren",
+    "#Vermeer",
+    "#FalsificadorDeArte",
+    "#HistoriaOculta",
+    "#Göring"
+   ],
+   "duracion": 83.59,
+   "tema": "Lo que pasó cuando pintó «Jesús entre los doctores» bajo vigilancia y cómo se resolvió el juicio.",
+   "tendencia": "",
+   "serie": {
+    "titulo": "El Vermeer falso que lo salvó",
+    "parte": 2,
+    "total": 2
+   },
+   "subtema": "casos criminales históricos (de hace más de 50 años) contados como caso de detective o misterio",
+   "nicho_origen": "",
+   "estructura": "HISTORIA EN PARTES: un caso histórico, un misterio o un lugar con una historia real contada en 2 partes; la parte 1 corta en el momento de más tensión (la pista, la puerta, el hallazgo) y la parte 2 revela qué pasó",
+   "paleta": "marca",
+   "tipo_gancho": "secreto de marca («El logo de esta marca esconde algo que nunca viste»)",
+   "tipo_gancho_b": "",
+   "ganchos": {
+    "A": "Si no demuestras que esto es una falsificación, puede costarte la vida. Él lo pintó con guardia.",
+    "B": ""
+   },
+   "nota_media": null,
+   "viralidad": {
+    "total": 56,
+    "partes": {
+     "tema": 5.0,
+     "gancho": 6.2,
+     "ritmo": 8.8,
+     "duracion": 0.0,
+     "formula": 4.0,
+     "calidad": 7.0
+    },
+    "flojas": [
+     "duracion",
+     "formula"
+    ],
+    "motivos": {
+     "gancho": "no habla al espectador ni hace pregunta, la imagen no cambia hasta el segundo 4.4",
+     "ritmo": "3.0 cortes cada 10 s (los virales: 3.5)"
+    }
+   },
+   "medidas": {
+    "duracion": 83.5,
+    "brillo": 121.3,
+    "contraste": 63.2,
+    "oscuro": 18.5,
+    "movimiento": 6.99,
+    "cambio_cada": 0.34,
+    "max_sin_cambio": 2.25,
+    "cortes_por_10s": 5.9,
+    "cortes_por_tramo": {
+     "0-3": 10.0,
+     "3-10": 10.0,
+     "10-30": 7.0,
+     "30-fin": 4.7
+    },
+    "energia_audio": 7.04
+   },
+   "creado": "2026-12-04T14:55:40+00:00",
+   "id": "20261204-1338"
+  },
+  "intentos": 0,
+  "creado": "2026-12-04T14:56:51+00:00"
+ }
+]
