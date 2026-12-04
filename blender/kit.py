@@ -41,7 +41,10 @@ def _argumentos() -> dict:
 
 
 def _color(hex_: str, alfa: float = 1.0):
-    h = hex_.lstrip("#")
+    h = str(hex_).strip().lstrip("#")
+    if len(h) in (3, 4):  # '#222' → '#222222'
+        h = "".join(ch * 2 for ch in h[:3])
+    h = (h + "000000")[:6]
     r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
     lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in (r, g, b)]
     return (*lin, alfa)

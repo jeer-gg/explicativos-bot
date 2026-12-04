@@ -83,13 +83,29 @@ def mat(tipo: str = "plastico", color: str | None = None, nombre: str | None = N
 
 # ---------------------------------------------------------------- piezas
 def _suave(o, niveles: int = 2):
-    bpy.context.view_layer.objects.active = o
-    o.select_set(True)
+    _activar(o)
     bpy.ops.object.shade_smooth()
     if niveles:
         s = o.modifiers.new("suave", "SUBSURF")
         s.levels = s.render_levels = niveles
     return o
+
+
+def _activar(o):
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+
+
+def _normales_afuera(o, modificador: str | None = None):
+    """Aplica el modificador y deja todas las caras mirando hacia afuera."""
+    _activar(o)
+    if modificador:
+        bpy.ops.object.modifier_apply(modifier=modificador)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
 
 
 def bloque(tam=(1, 1, 1), pos=(0, 0, 0), m=None, redondeo: float = 0.15, giro=(0, 0, 0)):
@@ -103,7 +119,8 @@ def bloque(tam=(1, 1, 1), pos=(0, 0, 0), m=None, redondeo: float = 0.15, giro=(0
         b.width = min(redondeo, min(tam) * 0.45)
         b.segments = 4
         b.limit_method = "ANGLE"
-    _suave(o, 0)
+        b.harden_normals = True   # caras planas limpias y bordes suaves (sin manchas de sombreado)
+        _suave(o, 0)
     o.rotation_euler = tuple(math.radians(x) for x in giro)
     if m:
         pintar(o, m)
@@ -130,6 +147,7 @@ def capsula(radio: float = 0.2, largo: float = 1.0, pos=(0, 0, 0), m=None, giro=
         bpy.ops.mesh.primitive_uv_sphere_add(radius=radio, location=(0, 0, z), segments=32, ring_count=16)
         tapas.append(bpy.context.object)
     o = unir_mallas([cil] + tapas, "capsula")
+    _normales_afuera(o)
     o.location = pos
     o.rotation_euler = tuple(math.radians(x) for x in giro)
     _suave(o, 1)
@@ -151,6 +169,7 @@ def torno(perfil, m=None, pos=(0, 0, 0), pasos: int = 48, giro=(0, 0, 0)):
     s.steps = s.render_steps = pasos
     s.use_merge_vertices = True
     s.use_smooth_shade = True
+    _normales_afuera(o, "giro")
     _suave(o, 1)
     o.location = pos
     o.rotation_euler = tuple(math.radians(x) for x in giro)
@@ -196,7 +215,8 @@ def extruir(contorno2d, grosor: float = 0.2, m=None, pos=(0, 0, 0), giro=(90, 0,
     if redondeo:
         b = o.modifiers.new("redondeo", "BEVEL")
         b.width, b.segments, b.limit_method = redondeo, 3, "ANGLE"
-    _suave(o, 0)
+        b.harden_normals = True
+        _suave(o, 0)
     o.location = pos
     o.rotation_euler = tuple(math.radians(x) for x in giro)
     if m:
@@ -239,6 +259,9 @@ def agrupar(nombre: str, piezas, pos=(0, 0, 0)):
 _CONTORNO = None
 
 
+_SIN_CONTORNO = ("brillo", "pupila", "boca", "ceja", "parpado", "lente", "rizo")
+
+
 def contorno(obj, grosor: float = 0.015, color: str = "#141418"):
     """Línea de dibujo alrededor del objeto (casco invertido; funciona en Cycles). Barato de renderizar."""
     global _CONTORNO
@@ -259,7 +282,7 @@ def contorno(obj, grosor: float = 0.015, color: str = "#141418"):
         nt.links.new(mez.outputs[0], sal.inputs["Surface"])
         _CONTORNO = m
     for o in [obj] + list(obj.children_recursive):
-        if o.type != "MESH":
+        if o.type != "MESH" or o.name.split("_")[0] in _SIN_CONTORNO or not o.data.materials:
             continue
         o.data.materials.append(_CONTORNO)
         s = o.modifiers.new("contorno", "SOLIDIFY")
