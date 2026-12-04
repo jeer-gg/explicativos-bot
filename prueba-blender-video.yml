@@ -1,0 +1,190 @@
+name: Prueba de video con Blender
+
+# Un video COMPLETO hecho con Blender, de prueba: el bot elige el tema, escribe el guion y graba la voz como
+# siempre; Claude escribe la escena 3D (todo modelado desde cero); se revisa con una vista previa; se
+# renderiza repartido en varias máquinas y te llega a Telegram. NO se publica en Facebook.
+# Se lanza a mano: Actions → Prueba de video con Blender → Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      pagina:
+        description: "Página (vacío = ¿Qué Pasaría Si?; curiosidades = Curiosidades Oscuras)"
+        type: string
+        default: ""
+      maquinas:
+        description: "Máquinas para el render (máximo 15, para dejar sitio a Alofoke)"
+        type: choice
+        default: "15"
+        options: ["5", "10", "15"]
+      calidad:
+        description: "Calidad del render"
+        type: choice
+        default: media
+        options: [baja, media, alta]
+
+permissions:
+  contents: read
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      tramos: ${{ steps.tramos.outputs.lista }}
+      por: ${{ steps.tramos.outputs.por }}
+      total: ${{ steps.tramos.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: ffmpeg y librerías de Blender
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null
+      - name: Dependencias de Python
+        run: pip install -r requirements.txt
+      - name: Recuperar la biblioteca (luz HDRI, mapa de la Tierra)
+        uses: actions/cache@v4
+        with:
+          path: lienzo/modelos
+          key: modelos3d-v1-${{ github.run_id }}-video
+          restore-keys: modelos3d-v1-
+      - name: Luz realista y mapa
+        run: python -m bot.modelos3d || echo "Sin biblioteca completa"
+      - name: Recuperar Blender
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-4.2-lts-v2
+      - name: Instalar Blender 4.2 LTS
+        run: |
+          if ~/blender/blender --version >/dev/null 2>&1; then echo "Blender de la caché"; else
+            rm -rf ~/blender; mkdir -p ~/blender; UA="Mozilla/5.0 (X11; Linux x86_64)"
+            for base in https://download.blender.org/release/Blender4.2 https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2 https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2; do
+              version=$(curl -sL -A "$UA" "$base/" | grep -oE 'blender-4\.2\.[0-9]+-linux-x64\.tar\.xz' | sort -uV | tail -1)
+              [ -n "$version" ] && curl -sfL -A "$UA" "$base/$version" -o /tmp/blender.tar.xz && break
+            done
+            if [ -s /tmp/blender.tar.xz ] && tar -xf /tmp/blender.tar.xz -C ~/blender --strip-components=1; then echo "Blender $version"; else
+              sudo snap install blender --classic --channel=4.2lts/stable || sudo snap install blender --classic
+              ln -sf /snap/bin/blender ~/blender/blender
+            fi
+          fi
+          ~/blender/blender --version | head -1
+      - name: Tema, guion, voz, escena de Blender y vista previa
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m bot.blender_video preparar "${{ inputs.pagina }}"
+      - id: tramos
+        run: |
+          total=$(python -c "import json; print(json.load(open('salida/blender_video/info.json'))['cuadros'])")
+          n=${{ inputs.maquinas }}
+          por=$(( (total + n - 1) / n ))
+          echo "total=$total" >> "$GITHUB_OUTPUT"
+          echo "por=$por" >> "$GITHUB_OUTPUT"
+          echo "lista=$(python -c "import json; print(json.dumps(list(range($n))))")" >> "$GITHUB_OUTPUT"
+          echo "$total cuadros, $por por máquina"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: escena
+          path: salida/blender_video
+          retention-days: 3
+
+  renderizar:
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        tramo: ${{ fromJSON(needs.preparar.outputs.tramos) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperar la biblioteca (luz HDRI, mapa de la Tierra)
+        uses: actions/cache/restore@v4
+        with:
+          path: lienzo/modelos
+          key: modelos3d-v1-${{ github.run_id }}-video
+          restore-keys: modelos3d-v1-
+      - name: Recuperar Blender
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/blender
+          key: blender-4.2-lts-v2
+      - name: Instalar Blender si no vino de la caché
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null
+          if ! ~/blender/blender --version >/dev/null 2>&1; then
+            rm -rf ~/blender; mkdir -p ~/blender; UA="Mozilla/5.0 (X11; Linux x86_64)"
+            for base in https://download.blender.org/release/Blender4.2 https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2 https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2; do
+              version=$(curl -sL -A "$UA" "$base/" | grep -oE 'blender-4\.2\.[0-9]+-linux-x64\.tar\.xz' | sort -uV | tail -1)
+              [ -n "$version" ] && curl -sfL -A "$UA" "$base/$version" -o /tmp/blender.tar.xz && break
+            done
+            if [ -s /tmp/blender.tar.xz ]; then tar -xf /tmp/blender.tar.xz -C ~/blender --strip-components=1; else
+              sudo snap install blender --classic --channel=4.2lts/stable || sudo snap install blender --classic
+              ln -sf /snap/bin/blender ~/blender/blender
+            fi
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: escena
+          path: salida/blender_video
+      - name: Renderizar mi tramo
+        run: |
+          k=${{ matrix.tramo }}; por=${{ needs.preparar.outputs.por }}; total=${{ needs.preparar.outputs.total }}
+          ini=$(( k * por + 1 )); fin=$(( ini + por - 1 )); [ $fin -gt $total ] && fin=$total
+          mkdir -p cuadros
+          if [ $ini -gt $total ]; then echo "Nada que hacer"; exit 0; fi
+          echo "Máquina $k: cuadros $ini a $fin"
+          t0=$(date +%s)
+          ~/blender/blender -b -noaudio --python-exit-code 1 -P salida/blender_video/escena.py -- \
+            --inicio $ini --fin $fin --salida cuadros --calidad ${{ inputs.calidad }} > /tmp/blender.log 2>&1 || estado=$?
+          grep -vE "^Fra:" /tmp/blender.log | tail -40
+          echo "{\"tramo\": $k, \"cuadros\": $(ls cuadros/*.jpg 2>/dev/null | wc -l), \"segundos\": $(( $(date +%s) - t0 ))}" > cuadros/tiempo_$k.json
+          exit ${estado:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cuadros-${{ matrix.tramo }}
+          path: cuadros
+          retention-days: 3
+
+  unir:
+    needs: [preparar, renderizar]
+    if: always() && needs.preparar.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q -r requirements.txt
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - uses: actions/download-artifact@v4
+        with:
+          name: escena
+          path: salida/blender_video
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cuadros-*
+          merge-multiple: true
+          path: cuadros
+      - name: Unir, subtítulos, voz y mandar a Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m bot.blender_video unir
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-blender
+          path: salida/blender_video/video.mp4
+          retention-days: 7
