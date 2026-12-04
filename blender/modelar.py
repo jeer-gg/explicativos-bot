@@ -83,13 +83,29 @@ def mat(tipo: str = "plastico", color: str | None = None, nombre: str | None = N
 
 # ---------------------------------------------------------------- piezas
 def _suave(o, niveles: int = 2):
-    bpy.context.view_layer.objects.active = o
-    o.select_set(True)
+    _activar(o)
     bpy.ops.object.shade_smooth()
     if niveles:
         s = o.modifiers.new("suave", "SUBSURF")
         s.levels = s.render_levels = niveles
     return o
+
+
+def _activar(o):
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+
+
+def _normales_afuera(o, modificador: str | None = None):
+    """Aplica el modificador y deja todas las caras mirando hacia afuera."""
+    _activar(o)
+    if modificador:
+        bpy.ops.object.modifier_apply(modifier=modificador)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
 
 
 def bloque(tam=(1, 1, 1), pos=(0, 0, 0), m=None, redondeo: float = 0.15, giro=(0, 0, 0)):
@@ -103,7 +119,8 @@ def bloque(tam=(1, 1, 1), pos=(0, 0, 0), m=None, redondeo: float = 0.15, giro=(0
         b.width = min(redondeo, min(tam) * 0.45)
         b.segments = 4
         b.limit_method = "ANGLE"
-    _suave(o, 0)
+        b.harden_normals = True   # caras planas limpias y bordes suaves (sin manchas de sombreado)
+        _suave(o, 0)
     o.rotation_euler = tuple(math.radians(x) for x in giro)
     if m:
         pintar(o, m)
@@ -130,6 +147,7 @@ def capsula(radio: float = 0.2, largo: float = 1.0, pos=(0, 0, 0), m=None, giro=
         bpy.ops.mesh.primitive_uv_sphere_add(radius=radio, location=(0, 0, z), segments=32, ring_count=16)
         tapas.append(bpy.context.object)
     o = unir_mallas([cil] + tapas, "capsula")
+    _normales_afuera(o)
     o.location = pos
     o.rotation_euler = tuple(math.radians(x) for x in giro)
     _suave(o, 1)
@@ -151,6 +169,7 @@ def torno(perfil, m=None, pos=(0, 0, 0), pasos: int = 48, giro=(0, 0, 0)):
     s.steps = s.render_steps = pasos
     s.use_merge_vertices = True
     s.use_smooth_shade = True
+    _normales_afuera(o, "giro")
     _suave(o, 1)
     o.location = pos
     o.rotation_euler = tuple(math.radians(x) for x in giro)
@@ -196,7 +215,8 @@ def extruir(contorno2d, grosor: float = 0.2, m=None, pos=(0, 0, 0), giro=(90, 0,
     if redondeo:
         b = o.modifiers.new("redondeo", "BEVEL")
         b.width, b.segments, b.limit_method = redondeo, 3, "ANGLE"
-    _suave(o, 0)
+        b.harden_normals = True
+        _suave(o, 0)
     o.location = pos
     o.rotation_euler = tuple(math.radians(x) for x in giro)
     if m:
@@ -239,6 +259,9 @@ def agrupar(nombre: str, piezas, pos=(0, 0, 0)):
 _CONTORNO = None
 
 
+_SIN_CONTORNO = ("brillo", "pupila", "boca", "ceja", "parpado", "lente", "rizo")
+
+
 def contorno(obj, grosor: float = 0.015, color: str = "#141418"):
     """Línea de dibujo alrededor del objeto (casco invertido; funciona en Cycles). Barato de renderizar."""
     global _CONTORNO
@@ -253,13 +276,15 @@ def contorno(obj, grosor: float = 0.015, color: str = "#141418"):
         trans = nt.nodes.new("ShaderNodeBsdfTransparent")
         emi = nt.nodes.new("ShaderNodeEmission")
         emi.inputs["Color"].default_value = _color(color)
+        # Casco invertido: la cara cercana del casco queda de espaldas a la cámara (normales volteadas)
+        # y debe ser INVISIBLE; solo la cara lejana, que asoma por el borde, se pinta de negro.
         nt.links.new(geo.outputs["Backfacing"], mez.inputs["Fac"])
-        nt.links.new(trans.outputs[0], mez.inputs[1])
-        nt.links.new(emi.outputs[0], mez.inputs[2])
+        nt.links.new(emi.outputs[0], mez.inputs[1])     # de frente (asoma por el borde): línea negra
+        nt.links.new(trans.outputs[0], mez.inputs[2])   # de espaldas (tapa el objeto): transparente
         nt.links.new(mez.outputs[0], sal.inputs["Surface"])
         _CONTORNO = m
     for o in [obj] + list(obj.children_recursive):
-        if o.type != "MESH":
+        if o.type != "MESH" or o.name.split("_")[0] in _SIN_CONTORNO or not o.data.materials:
             continue
         o.data.materials.append(_CONTORNO)
         s = o.modifiers.new("contorno", "SOLIDIFY")
@@ -340,12 +365,13 @@ def personaje3d(r: dict | None = None, pos=(0, 0, 0)):
     pieza("nariz", bola(0.035 * h, (0, -0.22 * h, -0.02 * h), piel, escala=(0.9, 1.0, 1.1)), cabeza)
     for lado, s in (("izq", 1), ("der", -1)):
         pieza(f"oreja_{lado}", bola(0.05 * h, (s * 0.225 * h, 0, -0.01 * h), piel, escala=(0.5, 0.9, 1.2)), cabeza)
-        pieza(f"ojo_{lado}", bola(0.055 * h, (s * 0.085 * h, -0.19 * h, 0.04 * h), mat("ojo"),
-                                        escala=(0.9, 0.6, 1.1)), cabeza)
-        pieza(f"pupila_{lado}", bola(0.028 * h, (s * 0.085 * h, -0.225 * h, 0.035 * h), mat("pupila")), cabeza)
-        pieza(f"brillo_{lado}", bola(0.009 * h, (s * 0.075 * h, -0.248 * h, 0.05 * h), mat("luz", "#ffffff")), cabeza)
-        pieza(f"parpado_{lado}", bola(0.058 * h, (s * 0.085 * h, -0.19 * h, 0.09 * h), piel, escala=(0.95, 0.65, 0.25)), cabeza)
-        pieza(f"ceja_{lado}", bloque((0.08 * h, 0.02 * h, 0.018 * h), (s * 0.09 * h, -0.215 * h, 0.115 * h),
+        # ojos grandes y blancos con pupila negra (como los personajes de los virales)
+        pieza(f"ojo_{lado}", bola(0.07 * h, (s * 0.09 * h, -0.18 * h, 0.04 * h), mat("ojo"),
+                                        escala=(0.9, 0.6, 1.15)), cabeza)
+        pieza(f"pupila_{lado}", bola(0.034 * h, (s * 0.09 * h, -0.222 * h, 0.035 * h), mat("pupila")), cabeza)
+        pieza(f"brillo_{lado}", bola(0.011 * h, (s * 0.078 * h, -0.25 * h, 0.052 * h), mat("luz", "#ffffff")), cabeza)
+        pieza(f"parpado_{lado}", bola(0.073 * h, (s * 0.09 * h, -0.18 * h, 0.1 * h), piel, escala=(0.95, 0.65, 0.25)), cabeza)
+        pieza(f"ceja_{lado}", bloque((0.08 * h, 0.02 * h, 0.018 * h), (s * 0.09 * h, -0.21 * h, 0.13 * h),
                                      mat("tela", r["color_pelo"]), redondeo=0.008 * h), cabeza)
     pieza("boca", torno([(0.0, 0.0), (0.04 * h, 0.0), (0.045 * h, 0.006 * h), (0.0, 0.012 * h)],
                         mat("plastico", "#5a1e22"), pos=(0, -0.205 * h, -0.1 * h), giro=(90, 0, 0)), cabeza)
@@ -401,12 +427,12 @@ def expresion(raiz, cual: str = "neutral", segundo: float | None = None):
     for lado, s in (("izq", 1), ("der", -1)):
         ceja = _hijo(raiz, f"ceja_{lado}")
         if ceja:
-            ceja.location.z = 0.115 * h + e["cejas"][0] * h
+            ceja.location.z = 0.13 * h + e["cejas"][0] * h
             ceja.rotation_euler = (0, math.radians(-s * e["cejas"][1]), 0)
             _clave(ceja, segundo, ("location", "rotation_euler"))
         parp = _hijo(raiz, f"parpado_{lado}")
         if parp:
-            parp.location.z = (0.09 - 0.05 * e["parpado"]) * h
+            parp.location.z = (0.1 - 0.06 * e["parpado"]) * h
             _clave(parp, segundo, ("location",))
     boca = _hijo(raiz, "boca")
     if boca:

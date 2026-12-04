@@ -65,21 +65,42 @@ jobs:
           key: modelos3d-v1-${{ github.run_id }}-blender
           restore-keys: modelos3d-v1-
       - name: Recuperar Blender
-        id: cache-blender
         uses: actions/cache@v4
         with:
           path: ~/blender
-          key: blender-4.2-lts-v1
+          key: blender-4.2-lts-v2
       - name: Instalar Blender 4.2 LTS
-        if: steps.cache-blender.outputs.cache-hit != 'true'
         run: |
-          version=$(curl -s https://download.blender.org/release/Blender4.2/ \
-            | grep -oE 'blender-4\.2\.[0-9]+-linux-x64\.tar\.xz' | sort -uV | tail -1)
-          echo "Bajando $version"
-          curl -sL "https://download.blender.org/release/Blender4.2/$version" -o /tmp/blender.tar.xz
-          mkdir -p ~/blender && tar -xf /tmp/blender.tar.xz -C ~/blender --strip-components=1
+          mkdir -p cuadros
+          registro=cuadros/registro_${{ matrix.tramo }}.txt
+          {
+            if ~/blender/blender --version >/dev/null 2>&1; then
+              echo "Blender de la caché"
+            else
+              rm -rf ~/blender; mkdir -p ~/blender
+              UA="Mozilla/5.0 (X11; Linux x86_64)"
+              for base in https://download.blender.org/release/Blender4.2 \
+                          https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2 \
+                          https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2; do
+                version=$(curl -sL -A "$UA" "$base/" | grep -oE 'blender-4\.2\.[0-9]+-linux-x64\.tar\.xz' | sort -uV | tail -1)
+                echo "Mirando $base: ${version:-sin lista}"
+                [ -n "$version" ] || continue
+                curl -sfL -A "$UA" "$base/$version" -o /tmp/blender.tar.xz && break
+              done
+              if [ -s /tmp/blender.tar.xz ] && tar -xf /tmp/blender.tar.xz -C ~/blender --strip-components=1; then
+                echo "Blender bajado: $version"
+              else
+                echo "No pude bajar el archivo; pruebo con snap"
+                sudo snap install blender --classic --channel=4.2lts/stable || sudo snap install blender --classic
+                ln -sf /snap/bin/blender ~/blender/blender
+              fi
+            fi
+            ~/blender/blender --version | head -3
+          } 2>&1 | tee -a "$registro"
       - name: Librerías del sistema que pide Blender
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null
+        run: |
+          { sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null && echo "Librerías listas"; } \
+            2>&1 | tail -5 | tee -a cuadros/registro_${{ matrix.tramo }}.txt
       - name: Renderizar mi tramo
         run: |
           total=120   # 5 s a 24 cuadros por segundo
@@ -87,14 +108,19 @@ jobs:
           k=${{ matrix.tramo }}
           por=$(( (total + n - 1) / n ))
           ini=$(( k * por + 1 )); fin=$(( ini + por - 1 )); [ $fin -gt $total ] && fin=$total
-          echo "Máquina $k: cuadros $ini a $fin"
+          echo "Máquina $k: cuadros $ini a $fin" | tee -a cuadros/registro_$k.txt
           t0=$(date +%s)
-          ~/blender/blender -b -noaudio --python-exit-code 1 -P blender/prueba.py -- --inicio $ini --fin $fin --salida cuadros --calidad ${{ inputs.calidad }} 2>&1 | grep -vE "^(Fra:|\s*$)" | tail -40
+          ~/blender/blender -b -noaudio --python-exit-code 1 -P blender/prueba.py -- --inicio $ini --fin $fin --salida cuadros --calidad ${{ inputs.calidad }} \
+            > /tmp/blender.log 2>&1 || estado=$?
+          grep -vE "^Fra:" /tmp/blender.log | tail -60 >> cuadros/registro_$k.txt
+          tail -60 cuadros/registro_$k.txt
           t1=$(date +%s)
-          hechos=$(ls cuadros | wc -l)
+          hechos=$(ls cuadros/*.jpg 2>/dev/null | wc -l)
           echo "{\"tramo\": $k, \"cuadros\": $hechos, \"segundos\": $(( t1 - t0 ))}" > cuadros/tiempo_$k.json
           cat cuadros/tiempo_$k.json
+          exit ${estado:-0}
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: cuadros-${{ matrix.tramo }}
           path: cuadros
@@ -124,6 +150,11 @@ jobs:
           import glob, json, time
           ts = [json.load(open(f)) for f in glob.glob("cuadros/tiempo_*.json")]
           cuadros = sum(t["cuadros"] for t in ts) or 1
+          if not sum(t["cuadros"] for t in ts):
+              regs = sorted(glob.glob("cuadros/registro_*.txt"))
+              fallo = open(regs[0]).read()[-1500:] if regs else "No llegó ningún registro: el render ni siquiera arrancó."
+              print("La prueba de Blender falló. Lo último que dijo la máquina 0:\n" + fallo)
+              raise SystemExit
           seg = sum(t["segundos"] for t in ts)
           por_cuadro = seg / cuadros
           lento = max((t["segundos"] for t in ts), default=0)
@@ -141,7 +172,7 @@ jobs:
               curl -s -F chat_id="$TELEGRAM_CHAT_ID" --form-string caption="$resumen" \
                 -F video=@prueba_blender.mp4 "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo" >/dev/null
             else
-              curl -s --form-string chat_id="$TELEGRAM_CHAT_ID" --form-string text="La prueba de Blender no generó video. $resumen" \
+              curl -s --form-string chat_id="$TELEGRAM_CHAT_ID" --form-string text="$resumen" \
                 "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" >/dev/null
             fi
           fi

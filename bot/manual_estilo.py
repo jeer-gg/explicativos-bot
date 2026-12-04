@@ -76,6 +76,8 @@ def actualizar(claude, cfg: dict, forzar: bool = False) -> dict:
         + f"\nMedianas medidas: gancho hablado {med('fin_gancho')} s, cambio en pantalla cada {med('cambio_cada')} s, "
           f"máximo sin cambio {med('max_sin_cambio')} s, {med('cortes_por_10s')} cortes cada 10 s, duración {med('duracion')} s."
         + propia
+        + "\n\nYa existe este manual base, estudiado a mano de otros virales del dueño (no lo repitas; "
+          "complétalo, corrígelo o contradícelo solo si estos virales lo justifican):\n" + _base("guion") + _base("animacion")
         + "\n\nEscribe el MANUAL DE ESTILO de este estudio: las reglas que comparten la mayoría de estos virales y que "
           "explican por qué funcionan, para que un estudio de Reels animados haga videos así y MEJORES. Reglas "
           "concretas y aplicables a cualquier tema (no sobre un video en particular), ordenadas de más a menos "
@@ -112,8 +114,30 @@ def actualizar(claude, cfg: dict, forzar: bool = False) -> dict:
     return manual
 
 
+def _base(area: str) -> str:
+    """Manual base estudiado a mano (bot/prompts/manual_base.md): siempre va, y el aprendido se suma."""
+    try:
+        from .config import prompt
+        texto = prompt("manual_base.md")
+    except Exception:  # noqa: BLE001
+        return ""
+    partes = {}
+    actual = None
+    for linea in texto.splitlines():
+        if linea.startswith("## "):
+            actual = linea[3:].strip().upper()
+            partes[actual] = []
+        elif actual:
+            partes[actual].append(linea)
+    grupos = ["GUION", "EVITAR"] if area == "guion" else ["ESCENAS (QUÉ SE VE)", "EDICIÓN", "EVITAR"]
+    cuerpo = "\n".join("\n".join(partes.get(g, [])).strip() for g in grupos if partes.get(g))
+    return ("\nMANUAL BASE de los virales que eligió el dueño (estudiados cuadro por cuadro):\n" + cuerpo + "\n") if cuerpo else ""
+
+
 def bloque(area: str) -> str:
-    """Texto para Claude. area: 'guion' o 'animacion' (escenas + edición). Vacío si aún no hay manual."""
+    """Texto para Claude. area: 'guion' o 'animacion' (escenas + edición). El manual base siempre va;
+    el aprendido de los virales de Telegram se suma cuando existe."""
+    base = _base(area)
     m = _leer()
     grupos = ["guion"] if area == "guion" else ["escenas", "edicion"]
     lineas = []
@@ -124,6 +148,6 @@ def bloque(area: str) -> str:
     for x in (m.get("evitar") or [])[:4]:
         lineas.append(f"- EVITAR: {x['regla']}")
     if not lineas:
-        return ""
-    return (f"\nMANUAL DE ESTILO APRENDIDO de {m.get('virales')} virales que eligió el dueño (síguelo y supéralo):\n"
-            + "\n".join(lineas) + "\n")
+        return base
+    return base + (f"\nMANUAL DE ESTILO APRENDIDO de {m.get('virales')} virales que eligió el dueño (síguelo y supéralo):\n"
+                   + "\n".join(lineas) + "\n")

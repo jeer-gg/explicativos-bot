@@ -9,7 +9,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kit import ambiente, camara, foco, mirar, mover, preparar, renderizar, suelo  # noqa: E402
+from kit import _vacio, ambiente, brillo, camara, foco, halo, mirar, mover, preparar, renderizar, suelo  # noqa: E402
 from modelar import (agrupar, bloque, contorno, expresion, extruir, mat, mirar_a, personaje3d,  # noqa: E402
                      pose, torno)
 
@@ -39,7 +39,7 @@ def deportivo(color="#d4202a", pos=(0, 0, 0)):
 
 
 preparar(segundos=5)
-ambiente("atardecer", fuerza=1.1)
+ambiente("atardecer", fuerza=1.3, fondo=False, color_cielo="#f3b98c")   # luz del HDRI, cielo liso detrás (más limpio)
 suelo("#2b2b30", rugosidad=0.6)
 asfalto, linea = mat("piedra", "#1c1c20"), mat("plastico", "#f2f2f2")
 bloque((200, 8, 0.02), (0, 0, 0.01), asfalto, redondeo=0)
@@ -47,19 +47,27 @@ for k in range(-25, 25):
     bloque((1.6, 0.15, 0.01), (k * 4, 0, 0.025), linea, redondeo=0)
 
 coche = deportivo(pos=(0, 0, 0))
-coche.rotation_euler[2] = 0.35
+coche.rotation_euler[2] = 0.5
 yo = personaje3d({"ropa": "#f39c12", "pantalon": "#2c3e66", "pelo": "corto", "gafas": True,
-                  "expresion": "sorpresa", "pose": "senala"}, pos=(-1.2, -2.6, 0))
+                  "expresion": "sorpresa", "pose": "senala"}, pos=(1.9, -2.6, 0))
 mirar_a(yo, coche)
 expresion(yo, "neutral", segundo=0.0)
 expresion(yo, "sorpresa", segundo=1.2)
 pose(yo, "parado", segundo=0.0)
 pose(yo, "senala", segundo=1.4)
 
-foco((4, -7, 5), coche, fuerza=1500, color="#fff3e0", tam=4)      # luz de frente: nada de siluetas
-foco((-6, 6, 4), coche, fuerza=700, color="#9fc4ff", tam=3)       # luz de borde azul
+# luces: principal de frente, relleno del otro lado y borde por detrás (nada queda en silueta)
+foco((5, -8, 6), coche, fuerza=2500, color="#fff3e0", tam=5)
+foco((-6, -6, 4), coche, fuerza=1200, color="#ffe2c8", tam=4)
+foco((-5, 7, 5), coche, fuerza=900, color="#9fc4ff", tam=3)
+foco((2, -6, 3), yo, fuerza=500, color="#fff3e0", tam=2)
 
-cam = camara(lente=30, desenfoque=0.25, foco_en=coche)
-mover(cam, 0, (5.5, -11, 1.8), 5, (2.8, -6.2, 1.3))
-mirar(cam, coche)
+halo((-7, 9, 4.5), color="#ffcf8a", tam=0.7, fuerza=30)   # farola detrás: halo cálido como en los virales
+brillo(0.6)
+
+objetivo = _vacio("objetivo")
+objetivo.location = (0.6, -1.2, 0.9)
+cam = camara(lente=28, desenfoque=0.2, foco_en=objetivo)
+mover(cam, 0, (6.5, -15, 2.6), 5, (3.6, -8.5, 1.7))
+mirar(cam, objetivo)
 renderizar()
