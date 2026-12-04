@@ -611,3 +611,170 @@ def _curvas(obj, suave: bool):
     for fc in _fcurves(obj):
         for k in fc.keyframe_points:
             k.interpolation = "BEZIER" if suave else "LINEAR"
+
+
+# ---------------------------------------------------------------- tomas y luz en un solo comando
+_PUNTO = {}
+
+
+def _punto_de_mira():
+    """Un punto invisible al que mira la cámara (se mueve y salta con cada toma)."""
+    if "obj" not in _PUNTO:
+        cam = bpy.context.scene.camera or camara()
+        p = _vacio("punto_de_mira")
+        mirar(cam, p)
+        if cam.data.dof.use_dof and cam.data.dof.focus_object is None:
+            cam.data.dof.focus_object = p
+        _PUNTO["obj"] = p
+    return _PUNTO["obj"]
+
+
+def _donde(x):
+    """Posición real en el mundo de un objeto (o el punto tal cual)."""
+    if hasattr(x, "matrix_world"):
+        bpy.context.view_layer.update()      # que la posición esté al día aunque se acabe de mover
+        t = tuple(x.matrix_world.translation)
+        return t if len(t) == 3 else tuple(x.location)
+    return tuple(x)
+
+
+def _clave_pos(obj, segundo: float, pos, salto: bool = True):
+    """Clave de posición al empezar una toma. Las tomas terminan un cuadro antes de la siguiente, así el
+    paso de una a otra es un corte seco y no un viaje de la cámara."""
+    obj.location = pos
+    obj.keyframe_insert("location", frame=_cuadro(segundo))
+
+
+def _fin(inicio: float, fin: float) -> int:
+    return max(_cuadro(inicio) + 1, _cuadro(fin) - 1)
+
+
+def toma(inicio: float, fin: float, movimiento: str, sujeto, distancia: float = 4.0, altura: float = 1.4,
+         lado: float = 0.0, lente: float | None = None, fuerza: float = 1.0):
+    """UNA toma completa en un comando: corta en 'inicio' y mueve la cámara hasta 'fin' mirando al sujeto.
+    movimiento:
+      'acercar'  → se acerca despacio al sujeto (el más usado en los virales)
+      'alejar'   → se aleja y descubre el lugar
+      'lateral'  → avanza de lado (travelling) manteniendo al sujeto en cuadro
+      'orbitar'  → gira alrededor del sujeto
+      'subir'    → sube mirando hacia abajo (revela la escala: multitudes, ciudades)
+      'seguir'   → acompaña al sujeto si este se mueve (úsalo con mover() del sujeto)
+      'fija'     → casi quieta, con un respiro mínimo
+    sujeto: objeto o punto (x, y, z). distancia en metros; lado en grados (0 = de frente, 90 = de lado).
+    fuerza: cuánto se mueve (0.5 suave, 1 normal, 1.5 marcado)."""
+    cam = bpy.context.scene.camera or camara()
+    p = _punto_de_mira()
+    cx, cy, cz = _donde(sujeto)
+    mira = (cx, cy, cz + altura * 0.35)
+    ang = math.radians(lado)
+
+    def pos(d, extra_ang=0.0, dz=0.0):
+        a = ang + extra_ang
+        return (cx + d * math.sin(a), cy - d * math.cos(a), cz + altura + dz)
+
+    m = movimiento
+    if m == "acercar":
+        a, b = pos(distancia * (1 + 0.35 * fuerza)), pos(distancia)
+    elif m == "alejar":
+        a, b = pos(distancia), pos(distancia * (1 + 0.5 * fuerza), dz=0.4 * fuerza)
+    elif m == "lateral":
+        a, b = pos(distancia, -0.35 * fuerza), pos(distancia, 0.35 * fuerza)
+    elif m == "orbitar":
+        pasos = 6
+        _clave_pos(cam, inicio, pos(distancia, -0.6 * fuerza), True)
+        for k in range(1, pasos + 1):
+            f = k / pasos
+            cam.location = pos(distancia, -0.6 * fuerza + 1.2 * fuerza * f)
+            cam.keyframe_insert("location", frame=_fin(inicio, fin) if k == pasos else _cuadro(inicio + (fin - inicio) * f))
+        _clave_pos(p, inicio, mira, True)
+        p.location = mira
+        p.keyframe_insert("location", frame=_fin(inicio, fin))
+        a = b = None
+    elif m == "subir":
+        a, b = pos(distancia, dz=-0.3), pos(distancia * 1.2, dz=2.5 * fuerza)
+    elif m == "seguir" and hasattr(sujeto, "location"):
+        # dónde está el sujeto al empezar y al terminar la toma (si se mueve, la cámara lo acompaña)
+        escena = bpy.context.scene
+        puntos = []
+        for f in (_cuadro(inicio), _fin(inicio, fin)):
+            escena.frame_set(f)
+            puntos.append(tuple(sujeto.matrix_world.translation))
+        escena.frame_set(1)
+        (x0, y0, z0), (x1, y1, z1) = puntos
+        off = (distancia * math.sin(ang), -distancia * math.cos(ang), altura)
+        _clave_pos(cam, inicio, (x0 + off[0], y0 + off[1], z0 + off[2]), True)
+        cam.location = (x1 + off[0] * 0.9, y1 + off[1] * 0.9, z1 + off[2])
+        cam.keyframe_insert("location", frame=_fin(inicio, fin))
+        _clave_pos(p, inicio, (x0, y0, z0 + altura * 0.35), True)
+        p.location = (x1, y1, z1 + altura * 0.35)
+        p.keyframe_insert("location", frame=_fin(inicio, fin))
+        a = b = None
+    else:  # fija
+        a, b = pos(distancia), pos(distancia * (1 - 0.04 * fuerza))
+    if a is not None:
+        _clave_pos(cam, inicio, a, True)
+        cam.location = b
+        cam.keyframe_insert("location", frame=_fin(inicio, fin))
+        _clave_pos(p, inicio, mira, True)
+        p.location = mira
+        p.keyframe_insert("location", frame=_fin(inicio, fin))
+    if lente:
+        cam.data.lens = lente
+        cam.data.keyframe_insert("lens", frame=_cuadro(inicio))
+        for fc in _fcurves(cam.data):
+            for k in fc.keyframe_points:
+                k.interpolation = "CONSTANT"   # el lente cambia de golpe en el corte
+    return cam
+
+
+def temblor(inicio: float, fin: float, fuerza: float = 0.05):
+    """Sacudida de cámara (golpes, explosiones, frenazos) entre dos segundos."""
+    cam = bpy.context.scene.camera
+    if cam is None:
+        return
+    if not cam.animation_data or not _fcurves(cam):
+        cam.keyframe_insert("location", frame=_cuadro(inicio))
+    for fc in _fcurves(cam):
+        if fc.data_path != "location":
+            continue
+        ruido = fc.modifiers.new("NOISE")
+        ruido.scale = 2.0
+        ruido.strength = fuerza * 2
+        ruido.use_restricted_range = True
+        ruido.frame_start = _cuadro(inicio)
+        ruido.frame_end = _cuadro(fin)
+        ruido.blend_in = ruido.blend_out = 2
+
+
+_ESTILOS_LUZ = {
+    # (color principal, fuerza principal, color relleno, fuerza relleno, color borde, fuerza borde)
+    "calida": ("#ffd6a0", 1.0, "#ffe9d0", 0.45, "#ffb070", 0.7),
+    "dramatica": ("#ffcf8a", 1.2, "#2a3550", 0.18, "#ffb060", 1.1),
+    "dia": ("#fff6e8", 1.0, "#cfe3ff", 0.6, "#ffffff", 0.5),
+    "noche": ("#cfdcff", 0.9, "#1c2a50", 0.3, "#7fa8ff", 1.0),
+    "misterio": ("#a8c0ff", 0.9, "#1a1830", 0.15, "#ff7a3a", 1.0),
+    "peligro": ("#ff6a4a", 1.1, "#301818", 0.2, "#ffb060", 1.0),
+}
+
+
+def iluminar(sujeto, estilo: str = "calida", fuerza: float = 1.0, distancia: float = 5.0, halo_atras: bool = True):
+    """Luz de cine en un comando (nunca siluetas): principal de frente-lado, relleno del otro lado, borde
+    por detrás y, si se pide, un halo visible detrás del sujeto como en los virales.
+    estilo: 'calida' | 'dramatica' | 'dia' | 'noche' | 'misterio' | 'peligro'."""
+    cp, fp, cr, fr, cb, fb = _ESTILOS_LUZ.get(estilo, _ESTILOS_LUZ["calida"])
+    if not hasattr(sujeto, "matrix_world"):  # un punto: se crea un objetivo invisible ahí
+        punto = _vacio("luz_objetivo")
+        punto.location = tuple(sujeto)
+        sujeto = punto
+    x, y, z = _donde(sujeto)
+    d = distancia
+    base = 220 * d * d * fuerza            # fuerza que llega igual sin importar la distancia
+    luces = [
+        foco((x + 0.6 * d, y - 0.9 * d, z + 0.8 * d), sujeto, fuerza=base * fp, color=cp, tam=d * 0.6),
+        foco((x - 0.9 * d, y - 0.5 * d, z + 0.4 * d), sujeto, fuerza=base * fr, color=cr, tam=d * 0.8),
+        foco((x - 0.3 * d, y + 0.9 * d, z + 0.7 * d), sujeto, fuerza=base * fb, color=cb, tam=d * 0.4),
+    ]
+    if halo_atras:
+        luces.append(halo((x + 0.15 * d, y + 1.6 * d, z + 0.55 * d), color=cb, tam=0.25 * d, fuerza=20 * fuerza))
+    return luces
+
