@@ -48,24 +48,23 @@ def revisar_telegram():
 
 def revisar_meta():
     from . import config
-    _revisar_pagina("", "Facebook")
-    for canal in config.canales()[1:]:
-        sufijo = "_" + canal.upper()
-        if os.environ.get("META_PAGE_ID" + sufijo) or os.environ.get("META_PAGE_TOKEN" + sufijo):
-            _revisar_pagina(sufijo, f"Facebook ({canal})")
-        else:
-            informar(f"Facebook ({canal})", True, f"sin conectar todavía (faltan META_PAGE_ID{sufijo} y META_PAGE_TOKEN{sufijo}); esta página no trabaja hasta que los agregues")
+    try:
+        for canal in config.canales():
+            pagina, token = config.credenciales_pagina(canal)
+            nombre = f"Facebook ({canal})"
+            if not pagina or not token:
+                informar(nombre, False, "faltan credenciales de esta página en FB_PAGINAS (o secretos anteriores)")
+                continue
+            _revisar_pagina(pagina, token, nombre)
+    except RuntimeError as e:
+        informar("Facebook", False, str(e))
 
 
-def _revisar_pagina(sufijo: str, nombre: str):
-    pagina = os.environ.get("META_PAGE_ID" + sufijo, "")
-    token = os.environ.get("META_PAGE_TOKEN" + sufijo, "")
-    if not pagina or not token:
-        return informar(nombre, False, f"faltan META_PAGE_ID{sufijo} o META_PAGE_TOKEN{sufijo}")
+def _revisar_pagina(pagina: str, token: str, nombre: str):
     r = requests.get(f"{GRAPH}/{pagina}", params={"fields": "name,followers_count", "access_token": token},
                      timeout=30)
     if not r.ok:
-        return informar(nombre, False, f"el token o el id de la página no sirven: {r.text[:300]}")
+        return informar(nombre, False, f"el token o el id de la página no sirven (HTTP {r.status_code})")
     datos = r.json()
     informar(nombre, True, f"página «{datos.get('name')}» ({datos.get('followers_count', '?')} seguidores)")
     r = requests.get(f"{GRAPH}/me/permissions", params={"access_token": token}, timeout=30)

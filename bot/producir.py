@@ -385,8 +385,6 @@ def producir():
     try:
         from . import virales
         virales.preparar(cfg, claude=claude)  # estudia (video completo) los virales que mandaste por Telegram
-        from . import manual_estilo
-        manual_estilo.actualizar(claude, cfg)  # junta lo aprendido de todos tus virales en un manual
     except Exception as e:  # noqa: BLE001
         print("No pude preparar los virales enviados:", e)
     id_video = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
@@ -1261,6 +1259,10 @@ def ejecutar(esperar=time.sleep):
     cfg = cargar_config(config.PRINCIPAL)
     if MODO_PRUEBA:
         return ejecutar_prueba()
+    if os.environ.get("FB_PAGINAS", "").strip():
+        faltan = [c for c in config.canales() if not config.canal_listo(c)]
+        if faltan:
+            raise RuntimeError("FB_PAGINAS: faltan credenciales de " + ", ".join(faltan))
     if cfg["produccion"].get("pausado"):
         print("El bot está en pausa (produccion.pausado: true): no hago videos en los turnos.")
         return
