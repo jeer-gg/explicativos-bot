@@ -110,15 +110,6 @@ def _vistas(n: int) -> str:
     return f"{n / 1e6:.1f} M".replace(".", ",") if n >= 1e6 else f"{n:,}".replace(",", ".")
 
 
-def normal(url: str) -> str:
-    """El mismo video aunque el enlace traiga otro código de rastreo (?igsh=..., ?mibextid=...)."""
-    u = (url or "").strip()
-    if "youtube.com/watch" in u:
-        m = re.search(r"[?&]v=([\w-]+)", u)
-        return f"https://www.youtube.com/watch?v={m.group(1)}" if m else u
-    return u.split("?")[0].split("#")[0].rstrip("/").lower()
-
-
 def recibir(texto: str) -> bool:
     """Un mensaje de texto del dueño. Devuelve True si era para esto (enlace o tema pedido)."""
     texto = (texto or "").strip()
@@ -137,12 +128,7 @@ def recibir(texto: str) -> bool:
         return True
     enlace = url.group(0).rstrip(").,")
     nota = (texto[:url.start()] + " " + texto[url.end():]).strip()[:300]
-    clave = hashlib.sha1(normal(enlace).encode()).hexdigest()[:10]
-    ya = [c for c in config.canales() if any(normal(x.get("url", "")) == normal(enlace) for x in lista(c))]
-    if ya:
-        telegram.mensaje("Ese video ya lo tengo guardado (no hace falta mandarlo otra vez): el bot lo estudia "
-                         "completo, con sus escenas y su edición, en las próximas producciones.")
-        return True
+    clave = hashlib.sha1(enlace.encode()).hexdigest()[:10]
     datos = {"url": enlace, "plataforma": plataforma(enlace), "nota": nota,
              "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"), **leer_enlace(enlace)}
     pendientes = _por_asignar()
@@ -189,7 +175,7 @@ def asignar(clave: str, destino: str) -> str:
     d.pop("esperando_tema", None)
     for canal in elegidas:
         items = lista(canal)
-        if any(normal(x.get("url", "")) == normal(d["url"]) for x in items):
+        if any(x.get("url") == d["url"] for x in items):
             continue
         items.append(dict(d))
         _guardar(_ruta_pagina(canal), items)

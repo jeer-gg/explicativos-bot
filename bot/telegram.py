@@ -1,7 +1,5 @@
 """Bot de Telegram para aprobar videos y recibir avisos."""
 import json
-import os
-import re
 
 import requests
 
@@ -31,24 +29,8 @@ def _pagina() -> str:
     return f"[{nombre}] "
 
 
-_SECRETOS = ("GEMINI_API_KEY", "TELEGRAM_BOT_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY",
-             "OPENAI_API_KEY", "GH_TOKEN", "GITHUB_TOKEN")
-_PARECE_CLAVE = re.compile(r"(AIza[0-9A-Za-z_\-]{20,}|AQ\.[0-9A-Za-z_\-.]{20,}|sk-[0-9A-Za-z_\-]{20,}"
-                           r"|EAA[0-9A-Za-z]{30,}|ya29\.[0-9A-Za-z_\-.]{20,})")
-
-
-def tapar(texto: str) -> str:
-    """Nunca manda claves ni tokens por Telegram, aunque vengan dentro de un error."""
-    texto = str(texto)
-    for nombre in list(_SECRETOS) + [k for k in os.environ if k.startswith("FB_") or "TOKEN" in k or "KEY" in k]:
-        for trozo in re.split(r"[\s,;]+", os.environ.get(nombre) or ""):
-            if len(trozo) >= 12:
-                texto = texto.replace(trozo, "[oculto]")
-    return _PARECE_CLAVE.sub("[oculto]", texto)
-
-
 def mensaje(texto: str, botones: list | None = None):
-    datos = {"chat_id": _chat(), "text": tapar(_pagina() + texto)[:4000]}
+    datos = {"chat_id": _chat(), "text": (_pagina() + texto)[:4000]}
     if botones:
         datos["reply_markup"] = json.dumps({"inline_keyboard": botones})
     r = requests.post(_url("sendMessage"), data=datos, timeout=60)
@@ -56,7 +38,7 @@ def mensaje(texto: str, botones: list | None = None):
 
 
 def video(ruta, texto: str, botones: list | None = None):
-    datos = {"chat_id": _chat(), "caption": tapar(_pagina() + texto)[:1000], "supports_streaming": "true"}
+    datos = {"chat_id": _chat(), "caption": (_pagina() + texto)[:1000], "supports_streaming": "true"}
     if botones:
         datos["reply_markup"] = json.dumps({"inline_keyboard": botones})
     with open(ruta, "rb") as f:
@@ -65,17 +47,9 @@ def video(ruta, texto: str, botones: list | None = None):
         mensaje(f"No pude enviar el video por Telegram ({r.status_code}). {texto}", botones)
 
 
-def foto(ruta, texto: str = ""):
-    with open(ruta, "rb") as f:
-        r = requests.post(_url("sendPhoto"), data={"chat_id": _chat(), "caption": tapar(_pagina() + texto)[:1000]},
-                          files={"photo": f}, timeout=120)
-    if not r.ok:
-        mensaje(texto)
-
-
 def audio(ruta, texto: str):
     with open(ruta, "rb") as f:
-        r = requests.post(_url("sendAudio"), data={"chat_id": _chat(), "caption": tapar(_pagina() + texto)[:1000]},
+        r = requests.post(_url("sendAudio"), data={"chat_id": _chat(), "caption": (_pagina() + texto)[:1000]},
                           files={"audio": f}, timeout=300)
     if not r.ok:
         mensaje(f"No pude enviar el audio ({r.status_code}). {texto}")

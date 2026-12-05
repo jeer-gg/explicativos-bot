@@ -6,6 +6,8 @@ datos en data/<nombre>/ y sus secretos de Facebook con el nombre de la página a
 (META_PAGE_ID_HISTORIAS, META_PAGE_TOKEN_HISTORIAS). Claude, Gemini y Telegram son los mismos.
 """
 import os
+import json
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -22,6 +24,58 @@ DATOS_PRINCIPAL = RAIZ / "data"
 
 # Secretos que cambian según la página
 _SECRETOS_DE_PAGINA = ("META_PAGE_ID", "META_PAGE_TOKEN")
+
+
+# Identidades fijas: nunca elegir una página por posición ni por nombre visible.
+_IDS_FACEBOOK = {
+    "explicativos": "176994016286303",
+    "whatif": "507906459374348",
+    "curiosidades": "1386437561228990",
+    "darkfacts": "504182599758043",
+}
+
+
+@lru_cache(maxsize=4)
+def _leer_paginas(crudo: str) -> dict:
+    try:
+        datos = json.loads(crudo.lstrip("\ufeff").translate(str.maketrans({"“": '"', "”": '"'})))
+        if isinstance(datos, dict):
+            datos = datos.get("data")
+        if not isinstance(datos, list):
+            raise ValueError()
+        paginas = {}
+        for item in datos:
+            if not isinstance(item, dict):
+                raise ValueError()
+            pid = str(item.get("id", "")).strip()
+            if pid not in _IDS_FACEBOOK.values():
+                continue
+            token = item.get("token") or item.get("access_token")
+            if not isinstance(token, str) or not token.strip() or pid in paginas:
+                raise ValueError()
+            token = token.strip()
+            if any(c.isspace() for c in token):
+                raise ValueError()
+            paginas[pid] = token
+        if len(set(paginas.values())) != len(paginas):
+            raise ValueError()
+        if os.getenv("GITHUB_ACTIONS"):
+            for token in paginas.values():
+                print(f"::add-mask::{token}")
+        return paginas
+    except (ValueError, TypeError):
+        raise RuntimeError("FB_PAGINAS inválido: revisa el JSON, los tokens y los IDs duplicados.") from None
+
+
+def credenciales_pagina(canal: str) -> tuple[str, str]:
+    crudo = os.environ.get("FB_PAGINAS", "").strip()
+    if crudo:
+        pid = _IDS_FACEBOOK.get(canal, "")
+        token = _leer_paginas(crudo).get(pid, "")
+        return (pid, token) if token else ("", "")
+    # Compatibilidad temporal: solo si no se configuró FB_PAGINAS.
+    sufijo = "" if canal == PRINCIPAL else "_" + canal.upper()
+    return tuple(os.environ.get(s + sufijo, "").strip() for s in _SECRETOS_DE_PAGINA)
 
 
 def ruta_datos(canal: str) -> Path:
@@ -78,10 +132,9 @@ def canales() -> list[str]:
 
 def canal_listo(canal: str) -> bool:
     """Una página extra solo trabaja si tiene sus secretos de Facebook."""
-    if canal == PRINCIPAL:
-        return True
-    sufijo = canal.upper()
-    return all(os.environ.get(f"{s}_{sufijo}", "").strip() for s in _SECRETOS_DE_PAGINA)
+    if canal == PRINCIPAL and not os.environ.get("FB_PAGINAS", "").strip():
+        return True  # comportamiento anterior
+    return all(credenciales_pagina(canal))
 
 
 def produce_propios(canal: str) -> bool:
@@ -158,7 +211,12 @@ def codigo_idioma(cfg: dict) -> str:
 
 def secreto(nombre: str, obligatorio: bool = True) -> str:
     clave = f"{nombre}_{CANAL.upper()}" if CANAL != PRINCIPAL and nombre in _SECRETOS_DE_PAGINA else nombre
-    valor = os.environ.get(clave, "").strip()
+    if nombre in _SECRETOS_DE_PAGINA:
+        valor = credenciales_pagina(CANAL)[_SECRETOS_DE_PAGINA.index(nombre)]
+        if os.environ.get("FB_PAGINAS", "").strip():
+            clave = f"FB_PAGINAS ({CANAL})"
+    else:
+        valor = os.environ.get(clave, "").strip()
     if obligatorio and not valor:
         raise RuntimeError(f"Falta el secreto {clave}. Agrégalo en GitHub > Settings > Secrets.")
     return valor

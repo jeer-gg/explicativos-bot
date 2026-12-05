@@ -1,3 +1,12 @@
+## Nuevo secreto único FB_PAGINAS
+
+Crea `FB_PAGINAS` en GitHub Actions Secrets. Pega la respuesta JSON completa de `me/accounts`
+(con `data` y `paging`), o una lista con `nombre`, `id`, `token` como en Alofoke.
+El bot identifica sus cuatro páginas por ID fijo, sin depender del orden o nombre. Ignora las demás.
+Incluye las cuatro páginas; si falta alguna, la producción normal se detiene antes de generar videos.
+Los ocho secretos anteriores son opcionales y solo se usan cuando FB_PAGINAS está vacío.
+No guardes tokens en archivos del repositorio. Actualiza también `.github/workflows/bot.yml`.
+
 ## Páginas (diciembre de 2026)
 
 | Página | Archivo | Idioma | Secretos de Facebook |

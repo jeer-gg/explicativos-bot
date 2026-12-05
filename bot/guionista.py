@@ -23,13 +23,7 @@ def manual_guion(cfg: dict | None = None) -> str:
 
 def _reglas_guion() -> str:
     from .autocontrol import texto_reglas
-    try:
-        from .manual_estilo import bloque
-        manual = bloque("guion")
-    except Exception as e:  # noqa: BLE001
-        print("Sin manual de estilo:", e)
-        manual = ""
-    return manual + texto_reglas("guion")
+    return texto_reglas("guion")
 
 
 def _bloque_serie(tema: dict, estilo: dict, cfg: dict | None = None) -> str:
