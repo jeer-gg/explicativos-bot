@@ -1,33 +1,6 @@
 {
   "telegram_offset": 249267192,
-  "pendientes": {
-    "20261201-2307": {
-      "titulo": "60 segundos para escapar de la Tierra",
-      "descripcion": "El Sol se apaga y tienes sesenta segundos para huir. Corres... pero lo que pasa de verdad te va a sorprender.\n\nSi el Sol se apagara hoy y tuvieras ocho minutos, ¿qué harías con ellos?",
-      "hashtags": [
-        "#ElSol",
-        "#Astronomía",
-        "#VelocidadDeLaLuz",
-        "#Gravedad",
-        "#QuéPasaríaSi"
-      ],
-      "duracion": 69.9,
-      "tema": "¿Qué pasaría si tuvieras 60 segundos para salir de la Tierra antes de que el Sol se apague?",
-      "tendencia": "",
-      "serie": null,
-      "subtema": "el planeta y el universo cambian",
-      "estructura": "MINI HISTORIA ANIMADA CON GIRO: fórmula probada en 6 videos de 6 creadores (mediana 1.4 M vistas). GANCHO: Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).. PASOS: Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible. CIERRE: Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.. VISUAL: Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.. POR QUÉ FUNCIONA: La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «The Spider and The Butterfly - Animated Short» (102.8 M); «What If The Other Half Got Snapped? | Alternate Endgame Animated Short» (6.4 M); «Why You Should NEVER Take a Break / Funny animated short film» (2.0 M)",
-      "paleta": "marca",
-      "tipo_gancho": "pregunta en segunda persona con límite («¿Qué pasaría si tuvieras 60 segundos para salir de aquí?»)",
-      "tipo_gancho_b": "",
-      "ganchos": {
-        "A": "¿Y si el Sol se apagó y todavía no lo sabes?",
-        "B": ""
-      },
-      "nota_media": null,
-      "creado": "2026-12-01T23:35:45+00:00"
-    }
-  },
+  "pendientes": {},
   "latido": "2026-12-06T21:35:44+00:00",
   "turno_hecho": "curiosidades@2026-12-04T13:38",
   "avisado_limite": "2026-12-07T02:05:00+00:00",
