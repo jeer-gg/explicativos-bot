@@ -353,6 +353,9 @@ def sintetizar(texto: str, cfg: dict, destino: Path, partes: list | None = None)
         except (ClavesNoDisponibles, requests.RequestException):
             if sesion is not None:
                 _olvidar_voz_invalida(clave, voz, url, modelo)
+                ambito = url + "#" + modelo if url.endswith("/interactions") else url
+                if _gestor.bloqueo_narracion(clave, [ambito]):
+                    raise NarracionClaveFallida("Clave bloqueada; se reinicia el guion con otra credencial autorizada") from None
             errores.append(f"{modelo}: no disponible; ver diagnóstico en Actions o Telegram")
             continue
         if r.status_code != 200:
@@ -893,8 +896,8 @@ def narrar_guion_gemini(guion: dict, cfg: dict, carpeta_trabajo: Path, publico: 
                    if _acepta_metadata(m) else URL.format(modelo=m) for m in modelos]
         for ambito in ambitos:
             _gestor._restaurar([clave], ambito)
-        if ambitos and all(_gestor._bloqueadas.get((clave, a), (0, ""))[0] > time.monotonic()
-                           for a in ambitos):
+        if _gestor.bloqueo_narracion(clave, ambitos + [URL_VOCES]) or (ambitos and all(
+                _gestor.bloqueo(clave, a) for a in ambitos)):
             print(f"Gemini: clave {numero} en espera para todos los modelos de voz", flush=True)
             continue
         try:
@@ -925,4 +928,5 @@ def narrar_guion_gemini(guion: dict, cfg: dict, carpeta_trabajo: Path, publico: 
             print(f"Gemini: clave {numero} no pudo terminar; se descarta el intento completo", flush=True)
             # El administrador común conserva la pausa aleatoria al enviar con otra clave.
             continue
+    _gestor._avisar("narracion:resumen", f"Gemini: ninguna de las {len(lista)} claves pudo completar el guion o estaba disponible. Se conserva el trabajo.")
     raise NarracionClaveFallida("Gemini: ninguna clave pudo completar la narración; se conserva el guion para reintentar.")
