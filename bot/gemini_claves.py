@@ -29,6 +29,8 @@ _ultima_clave = None
 _ultimo_fin = None
 AVISO_REPETIDO = 1800
 MAX_ESPERA = 180
+_AMBITO_AUTH = "credencial:autenticacion"
+_AMBITO_VOZ = "narracion:cuota-diaria"
 _ultimo_aviso = {}
 
 
@@ -50,6 +52,8 @@ def _motivo(r):
         return 'credencial inválida o vencida'
     if any(s in cuerpo for s in ('billing_disabled', 'billing_not_enabled', 'billing is not enabled', 'enable billing', 'billing account is disabled')):
         return 'facturación no habilitada'
+    if codigo == 402:
+        return 'límite de gasto o saldo (HTTP 402)'
     if codigo == 429:
         if any(x in cuerpo for x in ('spend cap', 'spending limit', 'prepay', 'insufficient balance', 'billing limit', 'spend rate', 'spend-based', 'spend_cap')):
             return 'límite de gasto o saldo (HTTP 429)'
@@ -163,7 +167,7 @@ def _restaurar(lista, ambito):
         for clave in lista:
             v = datos.get(_huella(clave, ambito), {})
             espera = float(v.get('hasta', 0)) - time.time()
-            if espera > 0 and (clave, ambito) not in _bloqueadas:
+            if espera > 0 and _bloqueadas.get((clave, ambito), (0, ""))[0] <= time.monotonic():
                 _bloqueadas[(clave, ambito)] = (time.monotonic() + espera, v['motivo'])
                 _fallos[(clave, ambito)] = int(v.get('fallos', 1))
     except (OSError, ValueError, TypeError, KeyError):
@@ -193,6 +197,40 @@ def _persistir(clave, ambito, espera=0, motivo='', fallos=0):
         print('Gemini: no se pudo conservar el estado de cuotas', flush=True)
 
 
+def _es_voz(ambito):
+    return 'tts' in ambito.lower() or ambito.endswith('/voices')
+
+
+def bloqueo(clave, ambito):
+    """Consulta también bloqueos compartidos de autenticación y narración."""
+    ambitos = [ambito, _AMBITO_AUTH]
+    if _es_voz(ambito):
+        ambitos.append(_AMBITO_VOZ)
+    vigentes = []
+    for a in ambitos:
+        _restaurar([clave], a)
+        b = _bloqueadas.get((clave, a))
+        if b and b[0] > time.monotonic():
+            vigentes.append(b)
+    return max(vigentes, default=None, key=lambda b: b[0])
+
+
+def bloqueo_narracion(clave, ambitos):
+    """Migra también bloqueos diarios de versiones anteriores por modelo."""
+    for a in ambitos:
+        _restaurar([clave], a)
+        b = _bloqueadas.get((clave, a))
+        if b and b[0] > time.monotonic() and 'cuota diaria' in b[1]:
+            vigente = _bloqueadas.get((clave, _AMBITO_VOZ), (0, ''))
+            if b[0] > vigente[0]:
+                _bloqueadas[(clave, _AMBITO_VOZ)] = b
+                _persistir(clave, _AMBITO_VOZ, b[0] - time.monotonic(), b[1], 1)
+    _restaurar([clave], _AMBITO_VOZ)
+    _restaurar([clave], _AMBITO_AUTH)
+    return any(_bloqueadas.get((clave, a), (0, ''))[0] > time.monotonic()
+               for a in (_AMBITO_VOZ, _AMBITO_AUTH))
+
+
 def post(url, *, json, timeout, solo=None, preparar=None, reparar=None):
     # Si todos están temporalmente limitados, espera una vez cuando la renovación es próxima.
     return _post(url, json=json, timeout=timeout, reintentar=2, solo=solo, preparar=preparar, reparar=reparar)
@@ -214,10 +252,14 @@ def _post(url, *, json, timeout, reintentar, solo=None, preparar=None, reparar=N
     esperas = []
     for clave in lista:
         i = todas.index(clave) + 1
-        bloqueo = _bloqueadas.get((clave, ambito))
-        if bloqueo and bloqueo[0] > time.monotonic():
-            esperas.append(bloqueo[0] - time.monotonic())
-            estados.append(f'Clave {i}: {bloqueo[1]} (espera {max(1, int(esperas[-1]))} s).')
+        bloqueo_actual = bloqueo(clave, ambito)
+        if bloqueo_actual:
+            bloqueo_info = bloqueo_actual
+            esperas.append(bloqueo_info[0] - time.monotonic())
+            if bloqueo_info[1] in ("credencial inválida o vencida", "autenticación rechazada (HTTP 401)", "formato inválido"):
+                estados.append(f"Clave {i}: {bloqueo_info[1]}; sustituir credencial.")
+            else:
+                estados.append(f'Clave {i}: {bloqueo_info[1]} (espera {max(1, int(esperas[-1]))} s).')
             continue
         identificador = (clave, ambito)
         fallos = _fallos.get(identificador, 0) + 1
@@ -255,15 +297,32 @@ def _post(url, *, json, timeout, reintentar, solo=None, preparar=None, reparar=N
                 _avisar(ambito, encabezado + '\n' + '\n'.join(estados) + '\nRevisar parámetros de la solicitud.')
                 return r
         _fallos[identificador] = fallos
-        estados.append(f'Clave {i}: {motivo}; espera {int(espera)} s.')
         _bloqueadas[(clave, ambito)] = (time.monotonic() + espera, motivo)
         _persistir(clave, ambito, espera, motivo, fallos)
         esperas.append(espera)
+        # La credencial inválida se descarta para todos los modelos hasta sustituirla.
+        # Un día agotado en TTS pausa conservadoramente la narración con esa clave.
+        compartido = None
+        if 'credencial inválida' in motivo or 'autenticación rechazada' in motivo or motivo == 'formato inválido':
+            compartido = _AMBITO_AUTH
+            espera = max(espera, 100 * 365 * 86400)
+        elif 'cuota diaria' in motivo and _es_voz(ambito):
+            compartido = _AMBITO_VOZ
+        if compartido:
+            _bloqueadas[(clave, compartido)] = (time.monotonic() + espera, motivo)
+            _persistir(clave, compartido, espera, motivo, fallos)
+        if compartido == _AMBITO_AUTH:
+            estados.append(f"Clave {i}: {motivo}; bloqueada hasta sustituir la credencial.")
+        else:
+            estados.append(f"Clave {i}: {motivo}; espera {int(espera)} s.")
     # Recalcular al final: durante la rotación ya pudieron vencer algunos bloqueos.
-    restantes = [max(0, _bloqueadas[(k, ambito)][0] - time.monotonic())
-                 for k in lista if (k, ambito) in _bloqueadas]
+    restantes = [max(0, b[0] - time.monotonic()) for k in lista
+                 if (b := bloqueo(k, ambito)) is not None]
     if reintentar and restantes and min(restantes) <= MAX_ESPERA:
         time.sleep(max(1, min(restantes)) + 1)
         return _post(url, json=json, timeout=timeout, reintentar=reintentar - 1, solo=solo, preparar=preparar, reparar=reparar)
-    _avisar(ambito, encabezado + '\n' + '\n'.join(estados) + '\nNinguna clave disponible para esta operación.')
-    raise ClavesNoDisponibles('Gemini: ninguna clave disponible; diagnóstico individual registrado en Actions.')
+    cierre = ('La clave seleccionada no está disponible; el gestor del guion evaluará las restantes.'
+              if solo is not None else 'Ninguna clave disponible para esta operación.')
+    _avisar(ambito, encabezado + '\n' + '\n'.join(estados) + '\n' + cierre)
+    raise ClavesNoDisponibles('Gemini: clave seleccionada no disponible.' if solo is not None else
+                              'Gemini: ninguna clave disponible; diagnóstico individual registrado en Actions.')
