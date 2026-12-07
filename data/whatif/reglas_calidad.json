@@ -1,6 +1,62 @@
 {
   "reglas": [
     {
+      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-07T18:09:27+00:00",
+      "clave": "contraluz frente nunca objeto principal siempre siluetas",
+      "ejemplo": "tomas oscuras o a contraluz"
+    },
+    {
+      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-07T18:09:27+00:00",
+      "clave": "cuadro cámara entre héroe pegado tapando",
+      "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-07T18:09:27+00:00",
+      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
+      "ejemplo": "objeto principal irreconocible"
+    },
+    {
+      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
+      "area": "edicion",
+      "veces": 2,
+      "ultima": "2026-12-07T18:09:27+00:00",
+      "clave": "dentro grandes pantalla rótulos",
+      "ejemplo": "rótulos cortados o ilegibles"
+    },
+    {
+      "regla": "Cada protagonista (Luna, Tierra, ISS, persona) lleva luz de borde cálida desde la fuente de luz y una sombra de contacto suave. Sin eso se ve plano, como un adhesivo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T18:09:27+00:00",
+      "clave": "adhesivo borde contacto cálida desde fuente lleva persona plano protagonista sombra suave tierra",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los materiales llevan textura propia: cráteres de la Luna con borde iluminado y sombra interior, nubes y continentes con relieve en la Tierra, tela con pliegues en la ropa. Nada es un color liso.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T18:09:27+00:00",
+      "clave": "borde color continentes cráteres iluminado interior llevan materiales nubes pliegues propia relieve sombra textura tierra",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada toma usa tres planos de profundidad: primer plano desenfocado u oscuro, protagonista nítido en el medio y fondo con niebla o gradiente. Se usa un solo color de acento (el amarillo) para lo importante, y los rótulos ",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T18:09:27+00:00",
+      "clave": "acento amarillo color desenfocado fondo gradiente importante medio niebla nítido oscuro plano planos primer profundidad protagonista rótulos",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
       "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
       "area": "escenas",
       "veces": 1,
@@ -31,38 +87,6 @@
       "ultima": "2026-12-07T13:37:10+00:00",
       "clave": "acento apagados añadir beige bruma calor color dejar desenfocado fondo medio naranja nítido plano primer profundidad resto",
       "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T13:37:10+00:00",
-      "clave": "contraluz frente nunca objeto principal siempre siluetas",
-      "ejemplo": "tomas oscuras o a contraluz"
-    },
-    {
-      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T13:37:10+00:00",
-      "clave": "cuadro cámara entre héroe pegado tapando",
-      "ejemplo": "objetos que tapan el cuadro"
-    },
-    {
-      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T13:37:10+00:00",
-      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
-      "ejemplo": "objeto principal irreconocible"
-    },
-    {
-      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-12-07T13:37:10+00:00",
-      "clave": "dentro grandes pantalla rótulos",
-      "ejemplo": "rótulos cortados o ilegibles"
     }
   ]
 }

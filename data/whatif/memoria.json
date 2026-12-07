@@ -382,5 +382,62 @@
     "duracion": 67.83,
     "video_fb": "2795599770855460",
     "metricas": {}
+  },
+  {
+    "id": "20261207-1728",
+    "fecha": "2026-12-07",
+    "publicado_en": "2026-12-08T17:09:00+00:00",
+    "programado": true,
+    "titulo": "What If the Moon Hovered 250 Miles Up?",
+    "tema": "What if the Moon were as close as the International Space Station?",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "el planeta y el universo cambian",
+    "nicho_origen": "escalas",
+    "estructura": "CATACLISMO PLANETARIO A ESCALA: fórmula probada en 8 videos de 5 creadores (mediana 5.0 M vistas). GANCHO: «¿Y si [cuerpo celeste o fuerza de la Tierra] cambiara/chocara/desapareciera/se detuviera?» con una imagen enorme y visualmente imposible en el primer plano.. PASOS: Pregunta con premisa extrema → primer efecto inmediato y visible (lo que verías en el cielo o el suelo) → cadena de consecuencias que escala (mareas, clima, atmósfera, vida) → un dato real de comparación de tamaño o energía que dé dimensión → el efecto más devastador o inesperado → desenlace para la Tierra y para los humanos.. CIERRE: Resultado final contundente (la Tierra queda así) o giro inesperado, con invitación a comentar otro escenario.. VISUAL: Animación del sistema solar y la Tierra con planos de zoom out/zoom in, comparaciones de tamaño, texto de cifras, música de tensión creciente, transiciones rápidas entre consecuencias.. POR QUÉ FUNCIONA: Cada consecuencia supera a la anterior, y la escala imposible genera asombro y ganas de compartir.. Ejemplos reales (no copiarlos, solo la fórmula): «What If We Nuked a Hurricane? #Shorts #Hurricane #NaturalDisaster #Earth» (901 mil); «What If We Swapped Our Moon With Other Moons in the Solar System? #Shorts #Moon #SolarSystem #Space» (725 mil); «What If Earth Collided With Mars? #Shorts #Earth #Mars #Space #Science» (411 mil)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "elige ya («Dos puertas. Una te salva. Tienes 10 segundos»)",
+    "gancho": "Don't look up. The Moon just dropped to two hundred fifty miles.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 73,
+      "partes": {
+        "tema": 7.8,
+        "gancho": 5.6,
+        "ritmo": 8.9,
+        "duracion": 3.7,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion",
+        "gancho"
+      ],
+      "motivos": {
+        "gancho": "no habla al espectador ni hace pregunta, la imagen no cambia hasta el segundo 4.9",
+        "ritmo": "3.1 cortes cada 10 s (los virales: 3.5), un plano de 5.2 s"
+      }
+    },
+    "medidas": {
+      "duracion": 68.5,
+      "brillo": 99.6,
+      "contraste": 41.2,
+      "oscuro": 7.3,
+      "movimiento": 6.88,
+      "cambio_cada": 0.27,
+      "max_sin_cambio": 1.0,
+      "cortes_por_10s": 3.6,
+      "cortes_por_tramo": {
+        "0-3": 0.0,
+        "3-10": 7.1,
+        "10-30": 2.5,
+        "30-fin": 3.9
+      },
+      "energia_audio": 6.36
+    },
+    "duracion": 68.61,
+    "video_fb": "2046262256062456",
+    "metricas": {}
   }
 ]

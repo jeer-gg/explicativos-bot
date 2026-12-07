@@ -2,9 +2,8 @@
   "telegram_offset": 249267192,
   "pendientes": {},
   "latido": "2026-12-07T17:28:00+00:00",
-  "turno_hecho": "explicativos@2026-12-07T13:38",
+  "turno_hecho": "whatif@2026-12-07T17:28",
   "avisado_limite": "2026-12-07T17:25:00+00:00",
   "vigilante": "2026-11-23T14:23:01+00:00",
-  "gemelo_turno": 3,
-  "reintentar_desde": "2026-12-07T17:25:00+00:00"
+  "gemelo_turno": 3
 }
