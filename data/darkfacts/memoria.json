@@ -203,5 +203,61 @@
     "duracion": 71.73,
     "video_fb": "2223619054886022",
     "metricas": {}
+  },
+  {
+    "id": "20261207-1826",
+    "fecha": "2026-12-07",
+    "publicado_en": "2026-12-08T17:49:00+00:00",
+    "programado": true,
+    "titulo": "The Elevator Button That May Do Nothing",
+    "tema": "The elevator 'close door' button that may do nothing",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "hidden tricks in public places (airports, hotels, elevators, subways, theme parks, Las Vegas casinos)",
+    "nicho_origen": "dark-facts-en",
+    "estructura": "CASO RESUELTO CON GIRO: fórmula probada en 7 videos de 5 creadores (mediana 8.4 M vistas). GANCHO: Frase que promete un desenlace imposible o un detalle ínfimo que lo cambió todo («Un detalle mínimo resolvió/arruinó todo») sin revelar cuál.. PASOS: Promesa del resultado en 1 línea → Contexto de la víctima o persona normal y el lugar → Primer hecho extraño que no cuadra → Pista pequeña que todos pasaron por alto → Escalada: la pista conecta con algo mayor → Revelación del detalle clave → Consecuencia final. CIERRE: Remate que muestra cómo ese detalle diminuto lo cambió todo, con una frase corta tipo «y todo por eso».. VISUAL: Ilustración animada oscura con planos fijos y zoom lento al objeto clave, subtítulos grandes palabra por palabra, narración con pausas dramáticas y música tensa; corte cada 2-3 segundos.. POR QUÉ FUNCIONA: Abre un bucle de curiosidad en el título/primer segundo y solo lo cierra al final, así que la gente ve hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «How He Solved An 11-Year Cold Case....» (8.4 M); «How This One Small Thing RUINED His Life» (4.3 M); «The Almost Perfect Murder (True Crime Documentary) | Real Stories» (14.7 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "la razón que nadie imagina («Los aviones no tienen fila 13. Y no es por superstición»)",
+    "gancho": "You've pressed it a thousand times. In many elevators, none of it counted.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 79,
+      "partes": {
+        "tema": 8.0,
+        "gancho": 9.7,
+        "ritmo": 9.4,
+        "duracion": 2.2,
+        "formula": 8.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "la imagen no cambia hasta el segundo 2.8",
+        "ritmo": "3.2 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "medidas": {
+      "duracion": 74.2,
+      "brillo": 79.6,
+      "contraste": 51.9,
+      "oscuro": 28.6,
+      "movimiento": 6.12,
+      "cambio_cada": 0.27,
+      "max_sin_cambio": 0.75,
+      "cortes_por_10s": 3.8,
+      "cortes_por_tramo": {
+        "0-3": 3.3,
+        "3-10": 1.4,
+        "10-30": 5.0,
+        "30-fin": 3.6
+      },
+      "energia_audio": 8.55
+    },
+    "duracion": 74.2,
+    "video_fb": "2676687086105006",
+    "metricas": {}
   }
 ]

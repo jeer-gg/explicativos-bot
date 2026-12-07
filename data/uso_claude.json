@@ -2,58 +2,58 @@
  "dias": {
   "2026-12-07": {
    "elegir tema": {
-    "llamadas": 5,
-    "entrada": 100209,
-    "salida": 26270,
-    "rondas": 5,
+    "llamadas": 6,
+    "entrada": 117246,
+    "salida": 32765,
+    "rondas": 6,
     "modelos": {
-     "sonnet": 5
+     "sonnet": 6
     }
    },
    "jurado de ganchos": {
-    "llamadas": 5,
-    "entrada": 57639,
-    "salida": 1884,
-    "rondas": 5,
+    "llamadas": 6,
+    "entrada": 69051,
+    "salida": 2311,
+    "rondas": 6,
     "modelos": {
-     "sonnet": 5
+     "sonnet": 6
     }
    },
    "guion": {
-    "llamadas": 5,
-    "entrada": 327643,
-    "salida": 48214,
-    "rondas": 13,
+    "llamadas": 6,
+    "entrada": 428755,
+    "salida": 55480,
+    "rondas": 17,
     "modelos": {
-     "sonnet": 5
+     "sonnet": 6
     }
    },
    "pulir y verificar": {
-    "llamadas": 10,
-    "entrada": 340336,
-    "salida": 60097,
-    "rondas": 18,
+    "llamadas": 12,
+    "entrada": 462284,
+    "salida": 71504,
+    "rondas": 24,
     "modelos": {
-     "sonnet": 10
+     "sonnet": 12
     }
    },
    "escenas": {
-    "llamadas": 6,
-    "entrada": 257878,
-    "salida": 512851,
-    "rondas": 6,
+    "llamadas": 7,
+    "entrada": 285928,
+    "salida": 609443,
+    "rondas": 7,
     "modelos": {
-     "opus": 6
+     "opus": 7
     }
    },
    "revisión de calidad": {
-    "llamadas": 4,
-    "entrada": 232149,
-    "salida": 15754,
-    "rondas": 9,
+    "llamadas": 6,
+    "entrada": 388080,
+    "salida": 22365,
+    "rondas": 13,
     "modelos": {
-     "sonnet": 3,
-     "opus": 1
+     "sonnet": 4,
+     "opus": 2
     }
    },
    "fórmulas ganadoras": {
