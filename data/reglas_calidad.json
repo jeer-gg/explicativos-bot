@@ -11,8 +11,8 @@
     {
       "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
       "area": "escenas",
-      "veces": 3,
-      "ultima": "2026-12-07T11:17:36+00:00",
+      "veces": 4,
+      "ultima": "2026-12-07T14:13:59+00:00",
       "clave": "cambio claro elemento encuadre nueva segundos visual",
       "ejemplo": "8.6 s sin un cambio claro de imagen desde el segundo 31.4"
     },
@@ -63,6 +63,30 @@
       "ultima": "2026-12-07T05:00:30+00:00",
       "clave": "dibujo empieza negro ninguna pantalla siempre termina",
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
+      "regla": "Cada protagonista lleva sombra de contacto oscura y nítida bajo los pies, y una luz de borde cálida del lado del sol. Sin esa sombra los personajes flotan sobre el suelo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T14:13:39+00:00",
+      "clave": "borde contacto cálida flotan lleva nítida oscura personajes protagonista sobre sombra suelo",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada objeto grande (termómetro, garrafón, furgoneta) lleva una textura propia del material: reflejos especulares en el vidrio, marcas de uso y suciedad. Sin eso se ve como un icono plano.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T14:13:39+00:00",
+      "clave": "especulares furgoneta garrafón grande icono lleva marcas material objeto plano propia reflejos suciedad termómetro textura vidrio",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Usar un solo color de acento (naranja para el calor) y dejar el resto en azul y beige apagados. Añadir una capa de profundidad: primer plano desenfocado, plano medio nítido y fondo con bruma.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T14:13:39+00:00",
+      "clave": "acento apagados añadir beige bruma calor color dejar desenfocado fondo medio naranja nítido plano primer profundidad resto",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cada toma necesita un único sujeto reconocible, grande y bien iluminado. Con ambiente() añade luz principal de frente, relleno y un fondo con degradado o niebla. Evita el negro total.",
@@ -215,30 +239,6 @@
       "ultima": "2026-11-24T02:09:48+00:00",
       "clave": "bordes cifras clave completo dentro encuadra gancho lejos mantén objeto principal segura texto",
       "ejemplo": "En el fotograma 1 (el gancho) el texto «¿error?» queda cortado por el borde superior. El panel con el «60%» queda cortado en el borde derecho, por lo que la cifra clave del gancho no se ve entera."
-    },
-    {
-      "regla": "La imagen de cada frase debe mostrar el objeto y la acción que la voz nombra en ese momento. No se adelanta un elemento de una sección posterior, como el refrigerador del mito uno. Para explicar por dónde sale el calor se dibuja el objeto con flechas de calor saliendo por las partes citadas.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-11-23T15:11:48+00:00",
-      "clave": "acción adelanta calor citadas dibuja dónde elemento explicar flechas frase imagen momento mostrar nombra objeto partes posterior refrigerador saliendo sección",
-      "ejemplo": "Fotograma 3: la voz dice que el celular no tiene ventilador y suelta el calor por el marco, la tapa y la pantalla. La imagen muestra el celular dentro de un refrigerador abierto, que es el mito uno y todavía no toca. No se ve cómo sale el calor por el marco."
-    },
-    {
-      "regla": "El objeto principal de la frase debe ocupar el centro del plano y verse completo. Los subtítulos y rótulos deben reproducir palabras de la narración de ese momento. No se muestra una palabra suelta sin sentido ni se deja el objeto protagonista como decorado cortado.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-11-23T15:11:48+00:00",
-      "clave": "centro completo cortado deben decorado frase momento muestra narración objeto ocupar palabra palabras plano principal protagonista reproducir rótulos sentido subtítulos suelta verse",
-      "ejemplo": "Fotograma 4: la voz dice «Mito uno: el refrigerador», pero el refrigerador aparece diminuto, cortado y tapado a la izquierda, con una X roja encima. El celular ocupa el centro sin relación con el frío. El rótulo «APARECE» no corresponde a ninguna frase y no se entiende."
-    },
-    {
-      "regla": "Cada mito o concepto nombrado debe tener su objeto claramente dibujado y visible, en este caso el sol sobre el celular. No se arrastran elementos del mito anterior, como la funda o las tarjetas previas.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-11-23T15:11:48+00:00",
-      "clave": "anterior arrastran celular claramente concepto dibujado elementos funda nombrado objeto previas sobre tarjetas tener visible",
-      "ejemplo": "Fotograma 6: la voz habla del mito del sol, pero no se ve ningún sol. El celular sigue con la funda morada y las tarjetas de refrigerador y funda. La X roja suelta queda en una esquina. El mito no se entiende visualmente."
     }
   ]
 }

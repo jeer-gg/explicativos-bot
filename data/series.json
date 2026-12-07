@@ -1,8 +1,22 @@
 {
-  "pendientes": [],
+  "pendientes": [
+    {
+      "serie": "¿Y si la Tierra se frenara en seco? Estás en el ecuador",
+      "parte": 2,
+      "total": 2,
+      "secuela": true,
+      "tema": "Continuación de «¿Y si la Tierra se frenara en seco? Estás en el ecuador» (tema: ¿Qué pasaría si la Tierra se detuviera en seco y tú estuvieras en el ecuador?): otra pregunta o misterio hermano que la misma gente querría ver",
+      "angulo": "lo que quedó por contar o lo más sorprendente relacionado",
+      "subtema": "el planeta y el universo cambian",
+      "estructura": "PREGUNTA IMPOSIBLE EN 2ª PERSONA: fórmula probada en 6 videos de 2 creadores (mediana 1.4 M vistas). GANCHO: Pregunta «¿Qué pasaría si…?» con un escenario extremo y cósmico o físico, planteado sobre el espectador («tú»), con una promesa implícita de que la respuesta es peor o más rara de lo que imagina.. PASOS: Pregunta extrema en pantalla y voz → Establecer la situación con una cifra real (distancia, temperatura, tiempo) → Primera consecuencia inmediata y visible → Escalada: cada consecuencia es más grave o extraña que la anterior, con un dato científico por paso → Punto límite en que ya nada se puede hacer → Resultado final para el planeta o para ti. CIERRE: Remate contundente con la consecuencia final, o giro que contradice lo que el espectador suponía; a veces una pregunta que invita a comentar el siguiente escenario.. VISUAL: Animación o simulación 2D/3D de planetas, Tierra, océanos y cuerpos celestes; texto grande con la pregunta al inicio; cifras en pantalla al nombrar datos; zoom de lo cósmico a lo personal; ritmo de un cambio de plano cada 3 a 5 s.. POR QUÉ FUNCIONA: Combina curiosidad por lo imposible con escalada constante de consecuencias, por lo que cada dato obliga a seguir viendo el siguiente.. Ejemplos reales (no copiarlos, solo la fórmula): «¿Qué pasaría si la Tierra fuera succionada por un agujero negro?» (7.4 M); «¿Y si un agujero negro pasara cerca de la Tierra a la velocidad de la luz?» (3.0 M); «¿Qué pasaría si la Antártida se derritiera por completo?» (1.5 M)",
+      "tendencia": "",
+      "anterior": "¿Qué pasaría si la Tierra se detuviera en seco y tú estuvieras en el ecuador?"
+    }
+  ],
   "secuelas": [
     "1040710192382092",
-    "1660052975818264"
+    "1660052975818264",
+    "1135198212617674"
   ],
   "ultima_parte_fecha": "2026-12-07"
 }

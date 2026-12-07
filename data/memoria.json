@@ -18,9 +18,9 @@
     "duracion": 75.7,
     "video_fb": "1135198212617674",
     "metricas": {
-      "blue_reels_play_count": 5791,
-      "fb_reels_total_plays": 6196,
-      "post_video_avg_time_watched": 11413,
+      "blue_reels_play_count": 5793,
+      "fb_reels_total_plays": 6199,
+      "post_video_avg_time_watched": 11410,
       "post_video_followers": 7
     }
   },
@@ -106,9 +106,9 @@
     "duracion": 69.6,
     "video_fb": "1660052975818264",
     "metricas": {
-      "blue_reels_play_count": 7988,
-      "fb_reels_total_plays": 8701,
-      "post_video_avg_time_watched": 13759,
+      "blue_reels_play_count": 7990,
+      "fb_reels_total_plays": 8703,
+      "post_video_avg_time_watched": 13757,
       "post_video_followers": 15
     }
   },
@@ -421,6 +421,63 @@
     },
     "duracion": 61.39,
     "video_fb": "1508644464576390",
+    "metricas": {}
+  },
+  {
+    "id": "20261207-1339",
+    "fecha": "2026-12-07",
+    "publicado_en": "2026-12-08T17:58:00+00:00",
+    "programado": true,
+    "titulo": "Tienes hasta el anochecer para subir un bloque",
+    "tema": "¿Qué pasaría si fueras obrero de la Gran Pirámide y tuvieras que subir un bloque antes del anochecer?",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "un día en otra época o lugar extremo",
+    "nicho_origen": "que-pasaria-si",
+    "estructura": "PREGUNTA IMPOSIBLE EN 2ª PERSONA: fórmula probada en 6 videos de 2 creadores (mediana 1.4 M vistas). GANCHO: Pregunta «¿Qué pasaría si…?» con un escenario extremo y cósmico o físico, planteado sobre el espectador («tú»), con una promesa implícita de que la respuesta es peor o más rara de lo que imagina.. PASOS: Pregunta extrema en pantalla y voz → Establecer la situación con una cifra real (distancia, temperatura, tiempo) → Primera consecuencia inmediata y visible → Escalada: cada consecuencia es más grave o extraña que la anterior, con un dato científico por paso → Punto límite en que ya nada se puede hacer → Resultado final para el planeta o para ti. CIERRE: Remate contundente con la consecuencia final, o giro que contradice lo que el espectador suponía; a veces una pregunta que invita a comentar el siguiente escenario.. VISUAL: Animación o simulación 2D/3D de planetas, Tierra, océanos y cuerpos celestes; texto grande con la pregunta al inicio; cifras en pantalla al nombrar datos; zoom de lo cósmico a lo personal; ritmo de un cambio de plano cada 3 a 5 s.. POR QUÉ FUNCIONA: Combina curiosidad por lo imposible con escalada constante de consecuencias, por lo que cada dato obliga a seguir viendo el siguiente.. Ejemplos reales (no copiarlos, solo la fórmula): «¿Qué pasaría si la Tierra fuera succionada por un agujero negro?» (7.4 M); «¿Y si un agujero negro pasara cerca de la Tierra a la velocidad de la luz?» (3.0 M); «¿Qué pasaría si la Antártida se derritiera por completo?» (1.5 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "pregunta en segunda persona con límite («¿Qué pasaría si tuvieras 60 segundos para salir de aquí?»)",
+    "gancho": "Te cuentan que los esclavos levantaron la pirámide. Mentira.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 65,
+      "partes": {
+        "tema": 7.9,
+        "gancho": 8.4,
+        "ritmo": 2.3,
+        "duracion": 5.6,
+        "formula": 7.7,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "ritmo",
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "la imagen no cambia hasta el segundo 3.8",
+        "ritmo": "1.5 cortes cada 10 s (los virales: 3.5), un plano de 22.6 s"
+      }
+    },
+    "medidas": {
+      "duracion": 61.5,
+      "brillo": 178.9,
+      "contraste": 36.6,
+      "oscuro": 0.4,
+      "movimiento": 6.75,
+      "cambio_cada": 0.26,
+      "max_sin_cambio": 0.5,
+      "cortes_por_10s": 1.1,
+      "cortes_por_tramo": {
+        "0-3": 0.0,
+        "3-10": 2.9,
+        "10-30": 1.5,
+        "30-fin": 0.6
+      },
+      "energia_audio": 6.82
+    },
+    "duracion": 61.47,
+    "video_fb": "1974451457265125",
     "metricas": {}
   }
 ]

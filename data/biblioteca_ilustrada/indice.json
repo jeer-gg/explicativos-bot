@@ -155,6 +155,370 @@
    "videos": [
     "ejemplo"
    ]
+  },
+  "fondo-cielo-guiza-amanecer": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 141,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "amanecer",
+    "anochecer",
+    "bloque",
+    "cielo",
+    "fondo",
+    "guiza",
+    "hasta",
+    "para",
+    "subir",
+    "tienes"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "piramide-guiza-en-obra": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 443,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "anochecer",
+    "bloque",
+    "guiza",
+    "hasta",
+    "obra",
+    "para",
+    "piramide",
+    "subir",
+    "tienes"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "frente-arena-roca-bloque": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 40,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "anochecer",
+    "arena",
+    "bloque",
+    "frente",
+    "hasta",
+    "para",
+    "roca",
+    "subir",
+    "tienes"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "obrero-egipcio-tu-pano-naranja": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 117,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "400x760",
+   "palabras": [
+    "anochecer",
+    "bloque",
+    "egipcio",
+    "hasta",
+    "naranja",
+    "obrero",
+    "pano",
+    "para",
+    "subir",
+    "tienes"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "cuadrilla-obreros-bandera": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 413,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "920x780",
+   "palabras": [
+    "anochecer",
+    "bandera",
+    "bloque",
+    "cuadrilla",
+    "hasta",
+    "obreros",
+    "para",
+    "subir",
+    "tienes"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "bloque-caliza-trineo-cuerdas": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 65,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "560x420",
+   "palabras": [
+    "anochecer",
+    "bloque",
+    "caliza",
+    "cuerdas",
+    "hasta",
+    "para",
+    "subir",
+    "tienes",
+    "trineo"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "pan-redondo-jarra-cerveza": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 86,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "640x480",
+   "palabras": [
+    "anochecer",
+    "bloque",
+    "cerveza",
+    "hasta",
+    "jarra",
+    "para",
+    "redondo",
+    "subir",
+    "tienes"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "latigo-de-cuero-mito": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 32,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "380x160",
+   "palabras": [
+    "anochecer",
+    "bloque",
+    "cuero",
+    "hasta",
+    "latigo",
+    "mito",
+    "para",
+    "subir",
+    "tienes"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "mapa-egipto-nilo-guiza": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 84,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "anochecer",
+    "bloque",
+    "egipto",
+    "guiza",
+    "hasta",
+    "mapa",
+    "nilo",
+    "para",
+    "subir",
+    "tienes"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "aldea-obreros-hornos": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 204,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "aldea",
+    "anochecer",
+    "bloque",
+    "hasta",
+    "hornos",
+    "obreros",
+    "para",
+    "subir",
+    "tienes"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "tumba-obrero-adobe-cupula": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 136,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "600x520",
+   "palabras": [
+    "adobe",
+    "anochecer",
+    "bloque",
+    "cupula",
+    "hasta",
+    "obrero",
+    "para",
+    "subir",
+    "tienes",
+    "tumba"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "papiro-diario-de-merer": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 160,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "900x620",
+   "palabras": [
+    "anochecer",
+    "bloque",
+    "diario",
+    "hasta",
+    "merer",
+    "papiro",
+    "para",
+    "subir",
+    "tienes"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "barco-nilo-bloques-caliza": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 105,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1500x600",
+   "palabras": [
+    "anochecer",
+    "barco",
+    "bloque",
+    "bloques",
+    "caliza",
+    "hasta",
+    "nilo",
+    "para",
+    "subir",
+    "tienes"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "calendario-ostracon-dias": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 147,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "860x640",
+   "palabras": [
+    "anochecer",
+    "bloque",
+    "calendario",
+    "dias",
+    "hasta",
+    "ostracon",
+    "para",
+    "subir",
+    "tienes"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
+  },
+  "balanza-bloque-dos-autos": {
+   "tema": "Tienes hasta el anochecer para subir un bloque",
+   "video": "20261207-1339",
+   "fecha": "2026-12-07",
+   "riqueza": 81,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1000x760",
+   "palabras": [
+    "anochecer",
+    "autos",
+    "balanza",
+    "bloque",
+    "hasta",
+    "para",
+    "subir",
+    "tienes"
+   ],
+   "videos": [
+    "20261207-1339"
+   ]
   }
  }
 }
