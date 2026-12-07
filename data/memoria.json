@@ -18,9 +18,9 @@
     "duracion": 75.7,
     "video_fb": "1135198212617674",
     "metricas": {
-      "blue_reels_play_count": 5753,
-      "fb_reels_total_plays": 6152,
-      "post_video_avg_time_watched": 11437,
+      "blue_reels_play_count": 5791,
+      "fb_reels_total_plays": 6196,
+      "post_video_avg_time_watched": 11413,
       "post_video_followers": 7
     }
   },
@@ -63,9 +63,9 @@
     "duracion": 63.21,
     "video_fb": "2238365043559909",
     "metricas": {
-      "blue_reels_play_count": 338,
-      "fb_reels_total_plays": 364,
-      "post_video_avg_time_watched": 8731,
+      "blue_reels_play_count": 339,
+      "fb_reels_total_plays": 365,
+      "post_video_avg_time_watched": 8712,
       "post_video_followers": 1
     }
   },
@@ -105,7 +105,12 @@
     },
     "duracion": 69.6,
     "video_fb": "1660052975818264",
-    "metricas": {}
+    "metricas": {
+      "blue_reels_play_count": 7988,
+      "fb_reels_total_plays": 8701,
+      "post_video_avg_time_watched": 13759,
+      "post_video_followers": 15
+    }
   },
   {
     "id": "20261203-1855",
@@ -144,7 +149,12 @@
     },
     "duracion": 87.52,
     "video_fb": "1031989465877599",
-    "metricas": {}
+    "metricas": {
+      "blue_reels_play_count": 570,
+      "fb_reels_total_plays": 650,
+      "post_video_avg_time_watched": 15632,
+      "post_video_followers": 0
+    }
   },
   {
     "id": "20261203-2112",
@@ -183,7 +193,12 @@
     },
     "duracion": 69.77,
     "video_fb": "1040710192382092",
-    "metricas": {}
+    "metricas": {
+      "blue_reels_play_count": 5648,
+      "fb_reels_total_plays": 6204,
+      "post_video_avg_time_watched": 12655,
+      "post_video_followers": 9
+    }
   },
   {
     "id": "20261204-0318",
@@ -221,7 +236,12 @@
     },
     "duracion": 65.12,
     "video_fb": "1682312999948930",
-    "metricas": {}
+    "metricas": {
+      "blue_reels_play_count": 249,
+      "fb_reels_total_plays": 269,
+      "post_video_avg_time_watched": 5969,
+      "post_video_followers": 2
+    }
   },
   {
     "id": "20261204-0810",
@@ -275,6 +295,71 @@
     },
     "duracion": 52.72,
     "video_fb": "1014889338359032",
+    "metricas": {
+      "blue_reels_play_count": 294,
+      "fb_reels_total_plays": 332,
+      "post_video_avg_time_watched": 12394,
+      "post_video_followers": 0
+    }
+  },
+  {
+    "id": "20261207-0328",
+    "fecha": "2026-12-07",
+    "publicado_en": "2026-12-07T18:21:00+00:00",
+    "programado": true,
+    "titulo": "Lamborghini: el truco del polo que no cuenta (Parte 2)",
+    "tema": "Continuación de «Dos puertas, un Lamborghini y la vuelta al mundo» (tema: ¿Qué pasaría si tuvieras que dar la vuelta a la Tierra en un Lamborghini sin parar y solo te dieran dos puertas para elegir la ruta?): otra pregunta o misterio hermano que la misma gente querría ver",
+    "tendencia": "",
+    "serie": {
+      "titulo": "Dos puertas, un Lamborghini y la vuelta al mundo",
+      "parte": 2,
+      "total": 2
+    },
+    "subtema": "supervivencia extrema en segunda persona",
+    "nicho_origen": "",
+    "estructura": "MINI HISTORIA ANIMADA CON GIRO: fórmula probada en 6 videos de 6 creadores (mediana 1.4 M vistas). GANCHO: Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).. PASOS: Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible. CIERRE: Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.. VISUAL: Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.. POR QUÉ FUNCIONA: La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «The Spider and The Butterfly - Animated Short» (102.8 M); «What If The Other Half Got Snapped? | Alternate Endgame Animated Short» (6.4 M); «Why You Should NEVER Take a Break / Funny animated short film» (2.0 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "despiertas en un lugar imposible («Despiertas y estás en la Luna. Tienes una hora de oxígeno»)",
+    "gancho": "Das la vuelta al mundo en un minuto. Y no vale.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 73,
+      "partes": {
+        "tema": 5.0,
+        "gancho": 8.5,
+        "ritmo": 8.3,
+        "duracion": 7.5,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "tema"
+      ],
+      "motivos": {
+        "gancho": "no habla al espectador ni hace pregunta",
+        "ritmo": "4.2 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "medidas": {
+      "duracion": 54.5,
+      "brillo": 106.1,
+      "contraste": 56.0,
+      "oscuro": 26.5,
+      "movimiento": 9.1,
+      "cambio_cada": 0.27,
+      "max_sin_cambio": 2.75,
+      "cortes_por_10s": 7.5,
+      "cortes_por_tramo": {
+        "0-3": 10.0,
+        "3-10": 7.1,
+        "10-30": 6.5,
+        "30-fin": 8.2
+      },
+      "energia_audio": 6.7
+    },
+    "duracion": 54.41,
+    "video_fb": "1879964029672144",
     "metricas": {}
   }
 ]

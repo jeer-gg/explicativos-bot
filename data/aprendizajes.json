@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-12-07T03:28:33+00:00",
+  "videos_analizados": 7,
+  "lecciones": [
+    "Los videos sobre la Tierra/planeta en movimiento o frenado son los únicos que rindieron: 9,5, 13,4 y 9,5 veces lo normal (3 de 3 videos). Los otros 4 videos, sin ese tema, quedaron entre 0,4 y 1,0. Con 7 videos es una señal fuerte pero no es un patrón confirmado.",
+    "Los ganchos que prometen una consecuencia física sorprendente o una paradoja sobre la Tierra funcionaron mejor: «el mar saldría disparado hacia ti» (9,5), «la Tierra se fuera sin ti un minuto» (13,4) y «el ecuador es el camino fácil. Error.» (9,5). Los ganchos de decisión o de situación personal sin un dato concreto rindieron mal: «Tus setenta kilos…» (0,56), «¿Abres la trampilla?» (1,0) y «Tú, no» (0,41).",
+    "El tipo de gancho de la plantilla no explica los resultados. «Reto de supervivencia con número» dio 9,5 y 0,51, y «elige ya» dio 9,5 y 0,41. Lo que cambia el resultado es el tema y la primera frase real, así que conviene dejar de optimizar por la etiqueta del gancho.",
+    "El formato no separa ganadores de perdedores. «Mini historia con giro» dio 13,4, 9,5, 1,0, 0,56 y 0,51, y «Pregunta imposible» dio 9,5 y 0,41. El tema pesa más que el formato. Hipótesis a probar: el mismo tema de planeta en los dos formatos.",
+    "El porcentaje visto es bajo en todos (9–24%), incluso en los virales (15–20%). El video con más retención, la pulga (24%, 52 s, el más corto), casi no tuvo vistas. La retención parece un problema general y no explica el alcance. Los 9 a 15 segundos iniciales y el ritmo necesitan revisión. Con 7 videos, la duración (52–88 s) no muestra relación clara.",
+    "Temas de humanidad o sociedad («el único hombre del planeta», 0,41), de física personal («Luna o Júpiter», 0,56) y de animales («pulga», 0,51) fallaron. Los de búnker (1,0) quedaron en lo normal. Hipótesis: la página gana con escala planetaria y datos concretos, y pierde con dilemas abstractos o de identidad.",
+    "Las horas no muestran patrón: los éxitos salieron a las 23:00, 13:46 y 00:57 UTC, y los fracasos a las 18:00, 17:40 y 01:07. Con tan pocos videos puede ser casualidad (y quizá el algoritmo), así que no hay que sacar conclusiones sobre el horario.",
+    "PROBAR la próxima semana: 3 o 4 videos de escala planetaria (rotación, ecuador, velocidad de la Tierra) con una primera frase de consecuencia física concreta, y 1 video de control de otro tema con ese mismo estilo de gancho. Así se verá si el efecto es del tema o del gancho. Mantén el formato y la hora fijos para aislar la variable, y prueba un corte más rápido en los primeros 10 segundos para subir el porcentaje visto."
+  ]
+}

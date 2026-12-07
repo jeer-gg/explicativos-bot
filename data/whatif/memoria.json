@@ -266,5 +266,65 @@
     "duracion": 62.53,
     "video_fb": "3381869905534336",
     "metricas": {}
+  },
+  {
+    "id": "20261207-0328-whatif",
+    "fecha": "2026-12-07",
+    "publicado_en": "2026-12-07T17:02:00+00:00",
+    "programado": true,
+    "titulo": "Lamborghini: the Pole Trick That Doesn't Count (Part 2)",
+    "tema": "Continuación de «Dos puertas, un Lamborghini y la vuelta al mundo» (tema: ¿Qué pasaría si tuvieras que dar la vuelta a la Tierra en un Lamborghini sin parar y solo te dieran dos puertas para elegir la ruta?): otra pregunta o misterio hermano que la misma gente querría ver",
+    "tendencia": "",
+    "serie": {
+      "titulo": "Dos puertas, un Lamborghini y la vuelta al mundo",
+      "parte": 2,
+      "total": 2
+    },
+    "subtema": "supervivencia extrema en segunda persona",
+    "nicho_origen": "",
+    "estructura": "MINI HISTORIA ANIMADA CON GIRO: fórmula probada en 6 videos de 6 creadores (mediana 1.4 M vistas). GANCHO: Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).. PASOS: Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible. CIERRE: Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.. VISUAL: Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.. POR QUÉ FUNCIONA: La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «The Spider and The Butterfly - Animated Short» (102.8 M); «What If The Other Half Got Snapped? | Alternate Endgame Animated Short» (6.4 M); «Why You Should NEVER Take a Break / Funny animated short film» (2.0 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "despiertas en un lugar imposible («Despiertas y estás en la Luna. Tienes una hora de oxígeno»)",
+    "gancho": "One minute. That's all it takes to circle the planet. But it's a lie.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 73,
+      "partes": {
+        "tema": 5.0,
+        "gancho": 8.5,
+        "ritmo": 8.3,
+        "duracion": 7.5,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "tema"
+      ],
+      "motivos": {
+        "gancho": "no habla al espectador ni hace pregunta",
+        "ritmo": "4.2 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "medidas": {
+      "duracion": 54.5,
+      "brillo": 106.1,
+      "contraste": 56.0,
+      "oscuro": 26.5,
+      "movimiento": 9.1,
+      "cambio_cada": 0.27,
+      "max_sin_cambio": 2.75,
+      "cortes_por_10s": 7.5,
+      "cortes_por_tramo": {
+        "0-3": 10.0,
+        "3-10": 7.1,
+        "10-30": 6.5,
+        "30-fin": 8.2
+      },
+      "energia_audio": 6.7
+    },
+    "duracion": 65.6,
+    "video_fb": "1042863318111617",
+    "metricas": {}
   }
 ]

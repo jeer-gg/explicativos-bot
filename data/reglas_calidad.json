@@ -17,6 +17,14 @@
       "ejemplo": "solo se entiende el 50 % del guion en el audio"
     },
     {
+      "regla": "Ninguna toma empieza ni termina en negro: siempre hay dibujo en pantalla.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-07T05:00:30+00:00",
+      "clave": "dibujo empieza negro ninguna pantalla siempre termina",
+      "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
       "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
       "area": "escenas",
       "veces": 2,
@@ -25,12 +33,60 @@
       "ejemplo": "8.6 s sin un cambio claro de imagen desde el segundo 31.4"
     },
     {
-      "regla": "Ninguna toma empieza ni termina en negro: siempre hay dibujo en pantalla.",
+      "regla": "Iluminar cada escena con ambiente(): una luz principal cálida de lado y otra de relleno fría, con niebla de profundidad y partículas de polvo como en la referencia. Nunca usar fondo negro ni luces quemadas.",
       "area": "escenas",
       "veces": 1,
-      "ultima": "2026-12-01T18:54:59+00:00",
-      "clave": "dibujo empieza negro ninguna pantalla siempre termina",
-      "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+      "ultima": "2026-12-07T05:00:20+00:00",
+      "clave": "ambiente cálida escena fondo iluminar luces negro niebla nunca partículas polvo principal profundidad quemadas referencia relleno",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Variar la cámara con planos abiertos, medios y contrapicados. No repetir el mismo primer plano de personaje en tomas seguidas; si dos tomas se ven iguales, unirlas o cambiar el ángulo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T05:00:20+00:00",
+      "clave": "abiertos cambiar contrapicados cámara iguales medios mismo personaje plano planos primer repetir seguidas tomas unirlas variar ángulo",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Reservar los objetos principales para el centro y dejar libres los bordes. Los objetos y rótulos grandes no deben tapar media pantalla y tienen que cumplir con las zonas seguras del celular.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T05:00:20+00:00",
+      "clave": "bordes celular centro cumplir deben dejar grandes libres media objetos pantalla principales reservar rótulos seguras tapar tienen zonas",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T05:00:20+00:00",
+      "clave": "contraluz frente nunca objeto principal siempre siluetas",
+      "ejemplo": "tomas oscuras o a contraluz"
+    },
+    {
+      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T05:00:20+00:00",
+      "clave": "cuadro cámara entre héroe pegado tapando",
+      "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T05:00:20+00:00",
+      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
+      "ejemplo": "objeto principal irreconocible"
+    },
+    {
+      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
+      "area": "edicion",
+      "veces": 1,
+      "ultima": "2026-12-07T05:00:20+00:00",
+      "clave": "dentro grandes pantalla rótulos",
+      "ejemplo": "rótulos cortados o ilegibles"
     },
     {
       "regla": "Si la narración del gancho nombra un objeto o metáfora concreta (camión, caja, etc.), la escena debe mostrarlo de forma clara y completa en el primer fotograma, sin cortarlo por el borde.",
@@ -183,62 +239,6 @@
       "ultima": "2026-11-23T15:11:48+00:00",
       "clave": "bordes completo cortan dentro encuadre etiquetas margen pantalla quedar respecto segura texto vertical",
       "ejemplo": "Fotogramas 1, 2 y 5: las etiquetas «grabando», «procesador» y «funda» están cortadas por el borde izquierdo de la pantalla."
-    },
-    {
-      "regla": "Las tarjetas de resumen no deben aparecer antes de explicar lo que resumen. Tampoco deben cubrir la parte importante del objeto que se está explicando.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-11-23T15:11:48+00:00",
-      "clave": "antes aparecer cubrir deben explicando explicar importante objeto parte resumen tampoco tarjetas",
-      "ejemplo": "Fotograma 5: aparecen las tarjetas «refrigerador», «funda» y «sol directo» con X antes de que se explique el sol. Tapan el cuerpo y la cara del celular y se superponen a las flechas de calor."
-    },
-    {
-      "regla": "Las tarjetas de datos deben mostrar solo la cifra que dice la voz en ese momento, con el texto completo y sin cortes. No deben tapar el objeto principal ni adelantar datos de escenas posteriores.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-11-23T04:55:28+00:00",
-      "clave": "adelantar cifra completo cortes datos deben escenas momento mostrar objeto posteriores principal tapar tarjetas texto",
-      "ejemplo": "Fotograma 4: la tarjeta de datos muestra «80 %» para el fluorescente y tiene el texto «calo» cortado (debería decir «calor»). La voz habla del filamento y del 90 %, no del fluorescente. La tarjeta tapa el árbol y el fotograma no enseña el filamento al rojo vivo, solo un mesa vacía."
-    },
-    {
-      "regla": "Las tarjetas de datos deben ser opacas, tener un tamaño legible (texto grande) y mostrar valores reales. No pueden salir vacías, con 0 % ni en estado de animación a medias. Deben quedar fuera de la zona del objeto que se explica.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-11-23T04:55:28+00:00",
-      "clave": "animación datos deben estado explica fuera grande legible medias mostrar objeto opacas pueden quedar reales salir tamaño tarjetas tener texto vacías valores",
-      "ejemplo": "Fotograma 7: la tarjeta de datos aparece translúcida, minúscula e ilegible («0 %», «0 %»). Tapa el centro del árbol y no se ve ningún LED ni chip, que es lo que dice la voz."
-    },
-    {
-      "regla": "Cuando la voz nombra un objeto nuevo (como un LED o un chip), la escena debe mostrarlo grande y reconocible en el centro, no solo un fondo con una mesa vacía.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-11-23T04:55:28+00:00",
-      "clave": "centro cuando escena fondo grande mostrarlo nombra nuevo objeto reconocible vacía",
-      "ejemplo": "Fotograma 7: la escena no muestra el LED ni un chip. Solo se ve el árbol con una mesa vacía, así que la imagen no corresponde a lo que dice la voz."
-    },
-    {
-      "regla": "Los subtítulos y títulos deben quedar completos dentro del encuadre, sin cortes ni duplicados. No debe haber dos textos que digan lo mismo a la vez, ni texto sobre el objeto principal.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-11-23T04:55:28+00:00",
-      "clave": "completos cortes deben dentro digan duplicados encuadre haber mismo objeto principal quedar sobre subtítulos texto textos títulos",
-      "ejemplo": "Fotograma 5: el subtítulo «perdiciada» aparece cortado en el borde superior izquierdo y se duplica con el título «ENERGÍA DESPERDICIADA». El texto en pantalla tapa el foco. La escena no muestra que el 90 % salga como calor."
-    },
-    {
-      "regla": "Los objetos deben dibujarse en funcionamiento (encendidos, con la acción que se describe) y con una forma fiel y reconocible. Los soportes y accesorios deben tener sentido.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-11-23T04:55:28+00:00",
-      "clave": "accesorios acción deben describe dibujarse encendidos forma funcionamiento objetos reconocible sentido soportes tener",
-      "ejemplo": "Fotograma 6: la voz habla de una descarga eléctrica que excita un gas, pero el tubo fluorescente aparece en horizontal sobre unos soportes raros, apagado y sin brillo ni descarga visible. La mesa blanca está en primer plano y el árbol, de fondo, no tiene relación con la acción."
-    },
-    {
-      "regla": "El título de portada debe resumir la frase del gancho y la escena inicial debe mostrar los objetos que ésta nombra. Debe verse el árbol y la fogata, no solo uno de ellos.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-11-23T04:55:28+00:00",
-      "clave": "ellos escena fogata frase gancho inicial mostrar nombra objetos portada resumir título verse árbol",
-      "ejemplo": "Fotograma 1: el gancho dice que el árbol esconde la misma idea que una fogata, pero la imagen solo muestra el árbol, sin fogata. El título «FOGATA DISFRAZADA» está encima del árbol y no es lo que dice la voz."
     }
   ]
 }
