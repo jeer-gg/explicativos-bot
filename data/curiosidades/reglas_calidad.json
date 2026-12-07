@@ -1,6 +1,30 @@
 {
   "reglas": [
     {
+      "regla": "Los materiales llevan textura visible: metal con cepillado y rayas, madera con vetas, papel con fibras. Añade sombra de contacto oscura bajo cada objeto y luz de borde en el canto que mira a la luz.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T19:28:27+00:00",
+      "clave": "añade borde canto cepillado contacto fibras llevan madera materiales metal objeto oscura papel rayas sombra textura vetas visible",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los personajes no pueden ser un busto genérico repetido: dales cuerpo, ropa con pliegues y costuras, y una pose o gesto que cuente la acción. Cada plano necesita al menos un detalle de acento (luz cálida, objeto de color",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T19:28:27+00:00",
+      "clave": "acción acento busto color costuras cuente cuerpo cálida dales detalle genérico gesto menos necesita objeto personajes plano pliegues pueden repetido",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los rótulos y burbujas deben quedar completos dentro del cuadro y sin tapar el protagonista, con un cuerpo mayor a 28 px. Nada de etiquetas diminutas.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T19:28:27+00:00",
+      "clave": "burbujas completos cuadro cuerpo deben dentro diminutas etiquetas mayor protagonista quedar rótulos tapar",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
       "regla": "Toda toma necesita un plano con perspectiva y un punto de vista bajo o inclinado, como en la referencia. Evitar el objeto centrado y frontal con el fondo vacío. Variar el plano entre tomas consecutivas, de general a deta",
       "area": "escenas",
       "veces": 1,

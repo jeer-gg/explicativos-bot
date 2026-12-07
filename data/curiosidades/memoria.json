@@ -290,5 +290,61 @@
     "duracion": 85.42,
     "video_fb": "4227971087502590",
     "metricas": {}
+  },
+  {
+    "id": "20261207-1903",
+    "fecha": "2026-12-07",
+    "publicado_en": "2026-12-08T19:25:00+00:00",
+    "programado": true,
+    "titulo": "El botón de cerrar puertas te está mintiendo",
+    "tema": "Soy el botón de «cerrar puertas» del ascensor y casi nunca hago nada",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "trucos y mecanismos escondidos en lugares públicos (aeropuertos, hoteles, ascensores, metros)",
+    "nicho_origen": "curiosidades-oscuras",
+    "estructura": "PERSONIFICACIÓN ABSURDA QUE EXPLICA: fórmula probada en 10 videos de 1 creadores (mediana 15.0 M vistas). GANCHO: Un personaje animado (objeto, organismo o concepto con cara y voz) habla en primera persona con una queja o confesión cómica: «Soy el…», «Cuando bebo…», «Es difícil ser…».. PASOS: El personaje se presenta con una queja o confesión en primera persona → muestra su «día a día» con humor mientras revela cómo funciona o qué le ocurre en realidad → escalada: cada línea añade un dato más extraño o perturbador disfrazado de chiste → la verdad incómoda que el personaje admite sin querer. Para el nicho: un objeto, lugar o marca que cuenta su lado oscuro como si fuera un secreto.. CIERRE: Remate cómico-oscuro dicho por el personaje, o un giro donde el personaje cae en su propio destino.. VISUAL: Personaje animado estilo caricatura con expresiones exageradas, fondo simple, diálogo breve subtitulado, cortes cada 3 a 5 segundos, gestos que ilustran el dato.. POR QUÉ FUNCIONA: El humor baja la guardia y el dato real se queda grabado porque lo cuenta un personaje con el que se empatiza.. Ejemplos reales (no copiarlos, solo la fórmula): «El Óvulo Picky» (51.0 M); «Placenta y Bebé» (34.0 M); «Cuando bebo café» (28.0 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "la razón que nadie imagina («Los aviones no tienen fila 13. Y no es por superstición»)",
+    "gancho": "Llevas años apretando un botón que muchas veces no hace nada.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 74,
+      "partes": {
+        "tema": 7.0,
+        "gancho": 8.3,
+        "ritmo": 9.7,
+        "duracion": 0.0,
+        "formula": 9.5,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "no habla al espectador ni hace pregunta, la imagen no cambia hasta el segundo 2.7",
+        "ritmo": "3.4 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "medidas": {
+      "duracion": 83.5,
+      "brillo": 105.3,
+      "contraste": 47.6,
+      "oscuro": 8.0,
+      "movimiento": 6.8,
+      "cambio_cada": 0.26,
+      "max_sin_cambio": 0.75,
+      "cortes_por_10s": 4.4,
+      "cortes_por_tramo": {
+        "0-3": 3.3,
+        "3-10": 2.9,
+        "10-30": 4.5,
+        "30-fin": 4.7
+      },
+      "energia_audio": 7.51
+    },
+    "duracion": 83.44,
+    "video_fb": "1615383233964425",
+    "metricas": {}
   }
 ]
