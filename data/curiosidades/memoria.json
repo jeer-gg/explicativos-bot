@@ -233,5 +233,62 @@
     "duracion": 72.78,
     "video_fb": "1480869910913688",
     "metricas": {}
+  },
+  {
+    "id": "20261207-1227",
+    "fecha": "2026-12-07",
+    "publicado_en": "2026-12-08T02:29:00+00:00",
+    "programado": true,
+    "titulo": "El reloj atado por fuera del Trieste a 10.900 m",
+    "tema": "El reloj que Rolex ató por fuera a un batiscafo y bajó a 10.900 m",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "leyendas y secretos de marcas y productos famosos (verificados)",
+    "nicho_origen": "oceano-profundo",
+    "estructura": "ELIGE UNA OPCIÓN: fórmula probada en 4 videos de 3 creadores (mediana 2.6 M vistas). GANCHO: Pregunta de preferencia con dos o más opciones visibles desde el segundo cero («¿Cuál te gusta más?», «¿Qué elegirías?»), con las alternativas ya dibujadas en pantalla.. PASOS: Pregunta de elección con opciones visibles → presentación rápida de cada opción con un detalle llamativo → comparación que revela que una opción esconde algo inquietante o inesperado → revelación de la verdad detrás de la opción más elegida. Para el nicho: dos objetos o marcas cotidianas y se revela el dato oscuro de cada uno.. CIERRE: Vuelta a la pregunta inicial, ahora con otro peso, o una pregunta final que invita a comentar qué opción elegirías sabiendo la verdad.. VISUAL: Pantalla dividida o dos elementos lado a lado, colores contrastados, texto corto sobre cada opción, zoom al revelar el detalle oscuro.. POR QUÉ FUNCIONA: Elegir es un acto mínimo que compromete al espectador, y la revelación convierte su elección en algo con consecuencias.. Ejemplos reales (no copiarlos, solo la fórmula): «¿Cuál te gusta más?» (119.0 M); «World's WORST Playgrounds! 🙄» (3.5 M); «Would you take the road less traveled? #shorts» (566 mil)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "lo que nunca te contaron («En los hoteles hay una habitación que nunca te van a dar»)",
+    "gancho": "Elegiste mal: ninguno de esos dos relojes bajó al abismo.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 71,
+      "partes": {
+        "tema": 7.8,
+        "gancho": 6.4,
+        "ritmo": 8.7,
+        "duracion": 0.0,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion",
+        "gancho"
+      ],
+      "motivos": {
+        "gancho": "no habla al espectador ni hace pregunta, la imagen no cambia hasta el segundo 4.3",
+        "ritmo": "2.9 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "medidas": {
+      "duracion": 85.5,
+      "brillo": 62.4,
+      "contraste": 48.9,
+      "oscuro": 42.1,
+      "movimiento": 5.68,
+      "cambio_cada": 0.3,
+      "max_sin_cambio": 1.75,
+      "cortes_por_10s": 2.0,
+      "cortes_por_tramo": {
+        "0-3": 0.0,
+        "3-10": 1.4,
+        "10-30": 2.5,
+        "30-fin": 2.0
+      },
+      "energia_audio": 8.58
+    },
+    "duracion": 85.42,
+    "video_fb": "4227971087502590",
+    "metricas": {}
   }
 ]

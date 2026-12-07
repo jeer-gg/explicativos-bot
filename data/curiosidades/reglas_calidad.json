@@ -1,3 +1,84 @@
 {
-  "reglas": []
+  "reglas": [
+    {
+      "regla": "Toda toma necesita un plano con perspectiva y un punto de vista bajo o inclinado, como en la referencia. Evitar el objeto centrado y frontal con el fondo vacío. Variar el plano entre tomas consecutivas, de general a deta",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T12:56:08+00:00",
+      "clave": "centrado consecutivas entre evitar fondo frontal general inclinado necesita objeto perspectiva plano punto referencia tomas vacío variar vista",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Cada escena lleva una luz principal cálida o fría contra una de relleno de color opuesto, más niebla y viñeta para dar profundidad. El objeto principal debe ocupar al menos el 50 % del alto y no quedar nunca en negro ni ",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T12:56:08+00:00",
+      "clave": "color contra cálida escena lleva menos negro niebla nunca objeto ocupar opuesto principal profundidad quedar relleno viñeta",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Prohibido el elemento suelto sin significado, como líneas finas o manchas de brillo blancas. Todo objeto auxiliar debe ser reconocible. Un cartel o escena por toma, con rótulos grandes y completos dentro del cuadro.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T12:56:08+00:00",
+      "clave": "auxiliar blancas brillo cartel completos cuadro dentro elemento escena finas grandes líneas manchas objeto prohibido reconocible rótulos significado suelto",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "La esfera del reloj lleva cristal con reflejo diagonal suave y no una mancha blanca. Añade bisel con degradado metálico y luz de borde en el canto. Las agujas llevan sombra propia sobre la esfera, y los índices, material",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T12:56:08+00:00",
+      "clave": "agujas añade bisel blanca borde canto cristal degradado diagonal esfera lleva llevan mancha material metálico propia reflejo reloj sobre sombra suave índices",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Todo objeto apoyado o atado proyecta una sombra de contacto oscura y blanda, con oclusión ambiental en las uniones. El correaje y los remaches de la correa tienen costuras, textura de cuero o nailon y desgaste en los bor",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T12:56:08+00:00",
+      "clave": "ambiental apoyado atado blanda contacto correa correaje costuras cuero desgaste nailon objeto oclusión oscura proyecta remaches sombra textura tienen uniones",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada escena tiene un color de acento cálido (dorado o naranja) para el protagonista contra un fondo frío. Añadir textura de grano o ruido sobre las superficies grandes, como el casco, el fondo marino y el papel, y rayos ",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T12:56:08+00:00",
+      "clave": "acento añadir casco color contra cálido dorado escena fondo grandes grano marino naranja papel protagonista rayos ruido sobre superficies textura tiene",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T12:56:08+00:00",
+      "clave": "contraluz frente nunca objeto principal siempre siluetas",
+      "ejemplo": "tomas oscuras o a contraluz"
+    },
+    {
+      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T12:56:08+00:00",
+      "clave": "cuadro cámara entre héroe pegado tapando",
+      "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T12:56:08+00:00",
+      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
+      "ejemplo": "objeto principal irreconocible"
+    },
+    {
+      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
+      "area": "edicion",
+      "veces": 1,
+      "ultima": "2026-12-07T12:56:08+00:00",
+      "clave": "dentro grandes pantalla rótulos",
+      "ejemplo": "rótulos cortados o ilegibles"
+    }
+  ]
 }
