@@ -2,39 +2,39 @@
  "dias": {
   "2026-12-07": {
    "elegir tema": {
-    "llamadas": 4,
-    "entrada": 83018,
-    "salida": 20615,
-    "rondas": 4,
+    "llamadas": 5,
+    "entrada": 100209,
+    "salida": 26270,
+    "rondas": 5,
     "modelos": {
-     "sonnet": 4
+     "sonnet": 5
     }
    },
    "jurado de ganchos": {
-    "llamadas": 4,
-    "entrada": 46256,
-    "salida": 1522,
-    "rondas": 4,
+    "llamadas": 5,
+    "entrada": 57639,
+    "salida": 1884,
+    "rondas": 5,
     "modelos": {
-     "sonnet": 4
+     "sonnet": 5
     }
    },
    "guion": {
-    "llamadas": 4,
-    "entrada": 185352,
-    "salida": 39356,
-    "rondas": 7,
+    "llamadas": 5,
+    "entrada": 327643,
+    "salida": 48214,
+    "rondas": 13,
     "modelos": {
-     "sonnet": 4
+     "sonnet": 5
     }
    },
    "pulir y verificar": {
-    "llamadas": 8,
-    "entrada": 296224,
-    "salida": 49226,
-    "rondas": 16,
+    "llamadas": 10,
+    "entrada": 340336,
+    "salida": 60097,
+    "rondas": 18,
     "modelos": {
-     "sonnet": 8
+     "sonnet": 10
     }
    },
    "escenas": {
@@ -57,21 +57,21 @@
     }
    },
    "fórmulas ganadoras": {
-    "llamadas": 1,
-    "entrada": 12413,
-    "salida": 1713,
-    "rondas": 1,
+    "llamadas": 2,
+    "entrada": 24769,
+    "salida": 3621,
+    "rondas": 2,
     "modelos": {
-     "sonnet": 1
+     "sonnet": 2
     }
    },
    "banco de temas": {
-    "llamadas": 1,
-    "entrada": 67579,
-    "salida": 7777,
-    "rondas": 4,
+    "llamadas": 2,
+    "entrada": 133469,
+    "salida": 20466,
+    "rondas": 8,
     "modelos": {
-     "sonnet": 1
+     "sonnet": 2
     }
    }
   }

@@ -1,0 +1,147 @@
+{
+ "fecha": "2026-12-07T18:12:55+00:00",
+ "formulas": [
+  {
+   "nombre": "ABISMO Y ESCALA ATERRADORA",
+   "gancho": "Dato de escala que desafía la intuición («Es mucho más profundo/grande de lo que crees») con una comparación cotidiana.",
+   "estructura": "Afirmación que contradice lo obvio → Punto de referencia familiar (un edificio, un avión) → Descenso o zoom progresivo por niveles con el dato de cada nivel → Cambio de tono: aparece algo inquietante (criaturas, silencio, oscuridad) → Dato final que hace sentir pequeño al espectador",
+   "cierre": "Frase de impacto sobre lo poco que sabemos o pregunta abierta sobre qué más hay ahí abajo o allá afuera.",
+   "duracion": "40 a 70 segundos",
+   "visual": "Animación de descenso o zoom vertical continuo con marcadores de profundidad o distancia en pantalla, el color pasa de claro a negro, sonidos graves cada vez más fuertes.",
+   "por_que": "El movimiento continuo y las cifras crecientes dan sensación de progreso y vértigo, y el miedo a lo desconocido remata.",
+   "videos": 9,
+   "creadores": 9,
+   "vistas_mediana": 17359151,
+   "ejemplos": [
+    {
+     "titulo": "This Incredible Animation Shows How Deep The Ocean Really Is",
+     "vistas": 83832811,
+     "canal": "Insider Tech"
+    },
+    {
+     "titulo": "The Ocean is Way Deeper Than You Think",
+     "vistas": 50518168,
+     "canal": "RealLifeLore"
+    },
+    {
+     "titulo": "What’s Hiding at the Most Solitary Place on Earth? The Deep Sea",
+     "vistas": 25864747,
+     "canal": "Kurzgesagt – In a Nutshell"
+    },
+    {
+     "titulo": "Mariana Trench | In Pursuit of the Abyss",
+     "vistas": 22629119,
+     "canal": "Natural World Facts"
+    }
+   ],
+   "evidencia": 57.92
+  },
+  {
+   "nombre": "MISTERIO SIN RESOLVER EN LISTA",
+   "gancho": "Promesa de casos que nadie ha explicado («Casos inquietantes sin resolver con evidencia real»).",
+   "estructura": "Gancho con la cantidad de casos y la palabra «sin resolver» → Caso A: qué se sabe y la grabación o prueba → Caso B: la teoría más aceptada y su fallo → Caso C: el dato que desmonta la teoría → Quién puede haberlo hecho o qué lo explica, sin resolverlo",
+   "cierre": "Pregunta abierta al público («¿cuál es tu teoría?») o un último detalle sin explicación.",
+   "duracion": "50 a 70 segundos",
+   "visual": "Animación oscura con estética de archivo o cámara de seguridad, textos de fecha y lugar en pantalla, congelados de imagen en la pista clave.",
+   "por_que": "El misterio sin cerrar genera debate en los comentarios y ganas de compartir la teoría propia.",
+   "videos": 6,
+   "creadores": 6,
+   "vistas_mediana": 10662434,
+   "ejemplos": [
+    {
+     "titulo": "The Almost Perfect Murder (True Crime Documentary) | Real Stories",
+     "vistas": 14746026,
+     "canal": "Real Stories"
+    },
+    {
+     "titulo": "The Proof Is Out There: Top 7 TERRIFYING Unexplained Phenomena | History",
+     "vistas": 12740274,
+     "canal": "HISTORY"
+    },
+    {
+     "titulo": "The Chilling Mystery Of The Black Dahlia",
+     "vistas": 12503185,
+     "canal": "BuzzFeed Unsolved Network"
+    },
+    {
+     "titulo": "6 Disturbing Unsolved Cases With Video Footage",
+     "vistas": 8821684,
+     "canal": "SIRIUS"
+    }
+   ],
+   "evidencia": 31.98
+  },
+  {
+   "nombre": "CASO RESUELTO CON GIRO",
+   "gancho": "Frase que promete un desenlace imposible o un detalle ínfimo que lo cambió todo («Un detalle mínimo resolvió/arruinó todo») sin revelar cuál.",
+   "estructura": "Promesa del resultado en 1 línea → Contexto de la víctima o persona normal y el lugar → Primer hecho extraño que no cuadra → Pista pequeña que todos pasaron por alto → Escalada: la pista conecta con algo mayor → Revelación del detalle clave → Consecuencia final",
+   "cierre": "Remate que muestra cómo ese detalle diminuto lo cambió todo, con una frase corta tipo «y todo por eso».",
+   "duracion": "50 a 70 segundos",
+   "visual": "Ilustración animada oscura con planos fijos y zoom lento al objeto clave, subtítulos grandes palabra por palabra, narración con pausas dramáticas y música tensa; corte cada 2-3 segundos.",
+   "por_que": "Abre un bucle de curiosidad en el título/primer segundo y solo lo cierra al final, así que la gente ve hasta el último segundo.",
+   "videos": 7,
+   "creadores": 5,
+   "vistas_mediana": 8400000,
+   "ejemplos": [
+    {
+     "titulo": "How He Solved An 11-Year Cold Case....",
+     "vistas": 8400000,
+     "canal": "MrBallen"
+    },
+    {
+     "titulo": "How This One Small Thing RUINED His Life",
+     "vistas": 4300000,
+     "canal": "MrBallen"
+    },
+    {
+     "titulo": "The Almost Perfect Murder (True Crime Documentary) | Real Stories",
+     "vistas": 14746026,
+     "canal": "Real Stories"
+    },
+    {
+     "titulo": "The Chilling Mystery Of The Black Dahlia",
+     "vistas": 12503185,
+     "canal": "BuzzFeed Unsolved Network"
+    }
+   ],
+   "evidencia": 29.08
+  },
+  {
+   "nombre": "LISTA DE LUGARES O CASOS PROHIBIDOS",
+   "gancho": "Número + categoría inquietante con una regla rota («3 lugares donde NO puedes entrar… y gente que fue igual»).",
+   "estructura": "Gancho con el número y la prohibición → Elemento 1 con un dato impactante en una frase → Elemento 2 más extraño o peligroso → Elemento 3 el más perturbador, con la historia de quien desobedeció → Dato sorpresa sobre por qué está prohibido",
+   "cierre": "Dejar el mejor elemento para el final y una pregunta al espectador («¿irías tú?») o invitación a una parte 2.",
+   "duracion": "45 a 65 segundos",
+   "visual": "Mapas, siluetas o ilustraciones de cada lugar con título numerado en pantalla, transiciones rápidas, subida de intensidad en la música de un elemento al siguiente.",
+   "por_que": "La estructura de ranking promete un final mejor y lo prohibido activa la curiosidad morbosa, por lo que se ve completo.",
+   "videos": 6,
+   "creadores": 5,
+   "vistas_mediana": 8460428,
+   "ejemplos": [
+    {
+     "titulo": "The Proof Is Out There: Top 7 TERRIFYING Unexplained Phenomena | History",
+     "vistas": 12740274,
+     "canal": "HISTORY"
+    },
+    {
+     "titulo": "TOP 15 Forbidden Places You’re Not Allowed to Visit",
+     "vistas": 11612537,
+     "canal": "Top Fives"
+    },
+    {
+     "titulo": "6 Disturbing Unsolved Cases With Video Footage",
+     "vistas": 8821684,
+     "canal": "SIRIUS"
+    },
+    {
+     "titulo": "Top 3 UNSOLVABLE mysteries | Unsolvable Mysteries Part 1",
+     "vistas": 8099172,
+     "canal": "MrBallen"
+    }
+   ],
+   "evidencia": 27.02
+  }
+ ],
+ "videos_analizados": 30,
+ "con_subtitulos": 0
+}
