@@ -121,6 +121,14 @@ canal:
     probado: 4
 
 produccion:
+  ilustrado:
+    guia: >
+      Protagonista «TÚ» en TODOS los videos: adulto joven de caricatura amable (cabeza grande), pelo corto
+      castaño oscuro, camiseta naranja #FF7A1A (la marca de la página), jeans azul oscuro, zapatillas
+      blancas. Si va al espacio, traje naranja con casco transparente: siempre reconocible. Un solo lugar
+      por video, pintado con detalle (la Luna, una isla, una ciudad, el océano, la Tierra desde la órbita).
+      Paleta según el tema; acento amarillo #FFD34D. Planos medios de «TÚ» reaccionando, con la cabeza a no
+      más de medio ancho de pantalla, y planos de detalle del fenómeno.
   # Los virales de este nicho rinden mejor entre 35 y 60 s; pasado el minuto la retención cae.
   duracion_min: 35
   duracion_max: 58
@@ -208,8 +216,11 @@ publicacion:
   hashtags: ["#quepasariasi", "#curiosidades", "#ciencia", "#sabiasque"]
 
 gemelo:
-  activo: true
+  activo: false   # ya no se traduce: la página en inglés hace sus propios videos
   pagina: "whatif"
   orden: "mismo_dia"
   variar: true
   giro_color: 14
+
+claude:
+  busqueda_al_escribir: false   # escenarios de ciencia: los datos se verifican con búsqueda después de escribir

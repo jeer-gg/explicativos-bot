@@ -91,6 +91,20 @@ def medir(video: Path, cortes: list[float] | None = None) -> dict | None:
     }
 
 
+def _es_pared(img: np.ndarray) -> bool:
+    """Cuadro casi vacío: una superficie lisa (pared, columna, tabla) llena la pantalla. Pasa cuando la
+    cámara queda dentro o pegada a un objeto, o algo se le pone delante. Medido en videos del bot: los
+    cuadros buenos dejan menos del 60 % de la imagen sin detalle; los tapados, más del 65 % y casi todo
+    de un mismo tono. Los cielos oscuros (noche, espacio) no cuentan."""
+    from PIL import Image
+    a = np.asarray(Image.fromarray(img.astype(np.uint8)).resize((90, 160)), dtype=np.float32)
+    detalle = np.abs(np.diff(a, axis=1))[:-1, :] + np.abs(np.diff(a, axis=0))[:, :-1]
+    liso = float((detalle < 3).mean())
+    mediana = float(np.median(a))
+    uniforme = float((np.abs(a - mediana) < 12).mean())
+    return liso >= 0.65 and uniforme >= 0.40 and mediana >= 45
+
+
 def por_tomas(cuadros: Path, tomas: list[dict], duracion: float, fps: int = 30) -> list[dict]:
     """Medidas de cada toma a partir de los cuadros ya grabados (f00000.jpg...), sin volver a dibujar."""
     from PIL import Image
@@ -117,8 +131,20 @@ def por_tomas(cuadros: Path, tomas: list[dict], duracion: float, fps: int = 30) 
         medio = imgs[len(imgs) // 2]
         huella = np.asarray(Image.fromarray(medio.astype(np.uint8)).resize((18, 32)), dtype=np.float32)
         huella = (huella - huella.mean()) / (huella.std() + 1e-3)
+        # Barrido fino (cada 0,25 s): momentos en blanco o tapados que las 3 muestras no ven
+        seg_pared = seg_negro = 0.0
+        paso = 0.25
+        t = ini + 0.05
+        while t < fin - 0.05:
+            img = gris(t)
+            if img is not None:
+                if _es_pared(img):
+                    seg_pared += paso
+                elif float((img < 25).mean()) >= 0.92:
+                    seg_negro += paso
+            t += paso
         salida.append({"toma": k, "inicio": round(ini, 2), "duracion": round(largo, 2),
-                       "huella": huella,
+                       "huella": huella, "seg_pared": round(seg_pared, 2), "seg_negro": round(seg_negro, 2),
                        "medio": round(ini + largo / 2, 2),
                        "brillo": round(float(centro.mean()), 1),
                        "contraste": round(float(centro.std(axis=(1, 2)).mean()), 1),

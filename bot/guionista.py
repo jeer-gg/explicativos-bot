@@ -319,7 +319,13 @@ Devuelve JSON:
    "tono_visual": "uno de: {", ".join(_estilos(cfg).keys()) or "libre"} (el tratamiento visual que mejor va con ESTE tema{(": " + tema['tono_visual']) if tema.get('tono_visual') else ""})"
  }}
 }}"""
-    guion = claude.json(system, usuario, max_tokens=12000, web=True)
+    # Búsqueda web al ESCRIBIR solo donde cambia el guion: historias reales y temas de tendencia. En los
+    # escenarios de ciencia («qué pasaría si») los datos se comprueban igual, con búsqueda, al verificar.
+    buscar = bool(cfg["claude"].get("busqueda_al_escribir", True)) or historia or bool(tema.get("tendencia"))
+    if not buscar:
+        system = system.replace(" Investiga antes de escribir.",
+                                " Usa solo datos que conozcas con certeza: después se comprueban uno por uno con búsqueda web.")
+    guion = claude.json(system, usuario, max_tokens=12000, web=buscar)
     # El tono visual elegido viaja con su descripción a cada escena (va en la dirección de arte).
     arte = guion.get("direccion_arte")
     estilos = _estilos(cfg)

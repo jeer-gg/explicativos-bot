@@ -564,6 +564,21 @@ def producir():
                 if type(e).__name__ == "LimiteDeSuscripcion":
                     raise
                 print("Calidad visual: revisión omitida:", str(e)[:200])
+        # 6a-bis. Estilo ilustrado: las láminas de un video que salió bien entran a la biblioteca (o
+        # reemplazan a la versión vieja si vienen con más detalle); así cada video dibuja mejor y gasta menos
+        if lienzo.modo_ilustrado(cfg) and not avance.get("biblioteca_hecha"):
+            try:
+                from . import biblioteca_ilustrada
+                datos_lz = lienzo.datos_voz(tiempos["A"])
+                lienzo.probar(datos_lz, codigo_video)      # lee las láminas de la versión final
+                malas = len((locals().get("rv") or {}).get("malas") or {})
+                if malas <= max(1, len(lienzo.ULTIMAS_TOMAS) // 4):
+                    n = biblioteca_ilustrada.cosechar(dict(lienzo.ULTIMAS_LAMINAS), list(lienzo.ULTIMAS_USADAS),
+                                                      guion, str(id_video))
+                    print(f"Biblioteca ilustrada: {n} lámina(s) nuevas o mejoradas")
+                avance["biblioteca_hecha"] = True
+            except Exception as e:  # noqa: BLE001
+                print("Biblioteca ilustrada: no se pudo guardar:", str(e)[:200])
     else:
         # 4. Estudio: una escena por llamada
         n = len(guion["escenas"])
@@ -1347,6 +1362,11 @@ def ejecutar(esperar=time.sleep):
 
 
 if __name__ == "__main__":
+    try:
+        from . import uso_claude
+        uso_claude.reporte_semanal()   # una vez por semana: gasto de Claude por paso y videos publicados
+    except Exception as _e:  # noqa: BLE001
+        print("Sin reporte de uso:", _e)
     try:
         ejecutar()
     except Exception:

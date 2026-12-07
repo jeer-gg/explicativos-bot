@@ -1,51 +1,284 @@
-# PÁGINA EN INGLÉS de "¿Qué pasaría si…?" (gemela de la principal). No hace videos propios: recibe
-# la versión en inglés de cada video de la principal, con ligeras variaciones, al día siguiente.
-# Secretos: META_PAGE_ID_WHATIF y META_PAGE_TOKEN_WHATIF.
+# PÁGINA EN INGLÉS «What If…?» para el público de ESTADOS UNIDOS. Hace sus PROPIOS videos: ya no recibe
+# traducciones de la página en español (Facebook las veía como duplicados y no las recomendaba).
+# Temas sacados de los Shorts que más rinden en canales que ve el público estadounidense
+# (canal.referencias.canales), distintos de los de la página en español (evitar_temas_de), en inglés
+# americano y con millas, pies, libras y °F. Las instrucciones para Claude pueden seguir en español.
+# Secretos: META_PAGE_ID_WHATIF y META_PAGE_TOKEN_WHATIF. La versión gemela anterior: canales/archivo/.
 
 canal:
-  etiqueta: "What If (EN)"
-  nicho_id: "what-if-en"
-  nombre: "What If…?"
-  nicho: "What if…? in second person: survival, science and impossible situations, with real facts"
-  idioma: "natural American English, energetic and gripping, talking directly to the viewer (you)"
-  codigo_idioma: "en"
-  solo_gemelo: true
-  publico: "teens and adults 16 to 45 in the United States, Canada, the United Kingdom and Australia"
+  etiqueta: What If (EN)
+  nicho_id: what-if-en
+  formato: explicativo
+  rol: 'second-person ''what if…?'' scenarios for an American audience: survival, science and impossible situations
+    explained with real facts'
+  nicho: 'What if…? in second person: survival, science and impossible situations, with real facts'
+  nombre: What If…?
+  idioma: 'natural American English, energetic and gripping, talking directly to the viewer (you). Use the units
+    Americans use: miles, feet, pounds and °F (metric only in parentheses if it helps).'
+  publico: teens and adults 16 to 45 in the United States
+  ejemplo_tema: '"what if you were stuck on the Moon with 1 hour of oxygen?" instead of "Moon facts"'
+  subtemas:
+  - extreme survival in second person (Death Valley, the open ocean, Alaska in winter, a tornado, space)
+  - the planet and the universe change (Earth stops spinning, the Moon disappears, the Sun turns off)
+  - you with an impossible change (ant-sized, no gravity, in another era)
+  - the world without something everyday (no internet, no power grid, no friction) for a while
+  - physics and scale pushed to the extreme (falling through a tunnel through Earth, holding a lightning bolt)
+  - American places and moments taken to the extreme (Yellowstone erupts, a day inside Area 51, the Grand Canyon
+    fills with water, Niagara Falls freezes)
+  - animals and nature from your point of view (the strength of an ant, a shark's senses, a grizzly attack)
+  prohibidos:
+  - consejos médicos, dosis o tratamientos
+  - política partidista
+  - religión
+  - 'salud: lo que es bueno o malo para el cuerpo, comida y bacterias, dietas, enfermedades, riesgos'
+  - 'dinero: precios, ofertas, compras, inflación, intereses, inversiones, bolsa, criptomonedas'
+  - muertes mostradas, sangre, heridas, violencia contra personas o animales, gore
+  - tragedias reales con víctimas
   tendencias:
     activo: false
-    paises: ["the United States", "the United Kingdom", "Canada", "Australia"]
+    paises:
+    - the United States
     google:
-      paises: ["US", "GB", "CA", "AU"]
+      paises:
+      - US
   referencias:
-    busquedas: ["what if shorts animation", "what would you do shorts", "could you survive shorts", "what if stickman shorts"]
-
+    activo: true
+    descubrir: true
+    canales:
+    - '@WhatIfScienceShow'
+    - '@zackdfilms'
+    - '@TheInfographicsShow'
+    - '@hoog-youtube'
+    - '@kurzgesagt'
+    busquedas:
+    - what if shorts animation
+    - what would happen if shorts
+    - could you survive shorts
+    - what happens to your body if shorts
+  nichos_hermanos:
+  - id: cuerpo-extremo
+    nombre: ¿Qué le pasa a tu cuerpo si…? (en situaciones extremas)
+    busquedas:
+    - what happens to your body if shorts
+    - qué le pasa a tu cuerpo si shorts
+    - what happens if you never sleep shorts
+    adaptar: '«¿Qué pasaría si te quedaras sin dormir 11 días?», «¿Qué pasaría si salieras al espacio sin traje?»:
+      tu cuerpo en una situación física extrema (espacio, frío, profundidad, altura, gravedad, días sin dormir),
+      contado con escalada por tiempo (al minuto, a la hora, al día, a la semana) y cada paso peor. Nunca consejos
+      de salud, comida, dietas, enfermedades ni dosis: es física y supervivencia.'
+  - id: sobrevivirias
+    nombre: ¿Podrías sobrevivir…?
+    busquedas:
+    - could you survive shorts
+    - podrías sobrevivir shorts
+    - how long could you survive shorts
+    adaptar: '«¿Qué pasaría si te soltaran en la fosa de las Marianas?»: un lugar o momento extremo con un límite
+      claro (aire, frío, tiempo) y una cuenta atrás; el final responde si sobrevivirías y por qué, con datos reales.'
+  - id: historia-alternativa
+    nombre: Historia alternativa y otras épocas
+    busquedas:
+    - what if you were raised by shorts
+    - what if you lived in ancient shorts
+    - y si vivieras en la antigua shorts
+    adaptar: '«¿Qué pasaría si despertaras como soldado espartano?», «¿Y si los dinosaurios no se hubieran extinguido?»:
+      tú metido en otra época o la historia cambiada, con detalles reales de esa época (comida, reglas, peligros)
+      y sin violencia mostrada.'
+  - id: escalas
+    nombre: Escalas y cambios imposibles del planeta
+    busquedas:
+    - what if earth was shorts
+    - y si la tierra fuera shorts
+    - what if the moon disappeared shorts
+    adaptar: '«¿Qué pasaría si la Luna estuviera a la distancia de la Estación Espacial?»: algo enorme cambia de
+      tamaño, distancia o velocidad, y se muestra el efecto en tu día a día paso a paso, con física real.'
+  - id: espacio-extremo
+    nombre: Espacio extremo
+    busquedas:
+    - what happens if you fall into a black hole shorts
+    - qué pasaría si el sol shorts
+    - what if you fell on jupiter shorts
+    adaptar: '«¿Qué pasaría si cayeras en Júpiter?»: tú frente a un fenómeno del espacio, segundo a segundo, con
+      lo que la ciencia sabe de verdad y una escala que el espectador entiende.'
+  receta:
+  - 'Gancho de UNA línea en segunda persona y sin introducción: «¿Qué pasaría si mañana despertaras en la Luna con
+    una hora de oxígeno?».'
+  - 'Las reglas en una frase: qué tienes, qué te falta y cuánto tienes que aguantar.'
+  - 'Escala la tensión en 3 a 6 golpes: primero la necesidad, luego la amenaza, luego el giro.'
+  - 'Momentos de elección: dos opciones dichas en voz alta y en pantalla, con una pausa corta («¿Sales o te quedas?»).'
+  - El desenlace se apoya en un dato REAL verificado (física, biología de animales, historia), nunca inventado.
+  - Cierra con una pregunta directa para los comentarios («¿Tú qué habrías elegido?»).
+  guia:
+    emocion_objetivo: tensión y curiosidad de «¿y yo qué haría?», con el alivio de entender qué pasaría de verdad
+    temas_virales:
+    - supervivencia con un límite claro (tiempo, oxígeno, agua, temperatura)
+    - catástrofes del planeta o del espacio explicadas con física real
+    - cambios imposibles en ti (tamaño, fuerza, época) con consecuencias sorprendentes
+    - el mundo sin algo cotidiano durante un tiempo concreto
+    temas_flojos:
+    - escenarios sin reglas ni límite (no hay tensión)
+    - especulación sin un solo dato real
+    - listas de 'qué pasaría si' sin una historia
+    gancho:
+    - la primera frase es la pregunta en segunda persona con un detalle concreto (lugar, tiempo, número)
+    - en el primer segundo ya estás en la situación (el personaje «tú» en el lugar)
+    - nada de presentación ni «hoy veremos»
+    retencion:
+    - cuenta atrás visible (oxígeno, tiempo, temperatura) que baja durante el video
+    - 'cada golpe empeora la situación: necesidad, amenaza, giro'
+    - las elecciones se muestran como dos tarjetas grandes; el espectador elige antes de que se diga
+    - 'el dato real del final es el pago: lo que de verdad pasaría'
+    ritmo: 'rápido y con tensión: un cambio visual cada 1,5 a 2,5 segundos, frases cortas, pausa breve en cada elección'
+    evitar:
+    - mostrar muertes, sangre o heridas (si algo sale mal, se dice y se corta a negro o al dato)
+    - datos inventados o exagerados
+    - finales sin respuesta
+    estilos_por_tema:
+      supervivencia: el personaje «tú» en el lugar extremo, con un indicador grande (oxígeno, agua, frío) que baja
+      planeta: la Tierra o el cielo en corte o desde el espacio, con flechas de fuerzas y un mapa real
+      escala: el personaje junto a objetos conocidos para mostrar el tamaño; zoom que cambia de escala
+      eleccion: dos tarjetas grandes lado a lado con la opción A y la B; la elegida se ilumina
+  pesos_virales:
+    curiosidad: 3
+    emocion: 3
+    compartir: 2
+    utilidad: 0
+    universal: 2
+    visual: 3
+    verificable: 2
+    probado: 4
+  codigo_idioma: en
+  solo_gemelo: false
+  evitar_temas_de:
+  - explicativos
 produccion:
-  voz: "en-US-GuyNeural"     # voz de respaldo (Edge)
-  voz_gemini: "Fenrir"       # voz fija de reserva de Gemini (hombre, enérgica)
-  actuacion_voz: >
-    A young man telling a friend a wild "what if" as if it were happening right now. Urgent and
-    gripping at the start, speeding up as things get worse, dropping his voice and pausing briefly
-    before every twist, hitting the key number of each sentence, then calm and sure for the final answer.
+  ilustrado:
+    guia: >
+      Protagonista «YOU» en TODOS los videos: adulto joven de caricatura amable (cabeza grande), pelo corto
+      castaño oscuro, camiseta naranja #FF7A1A, jeans azul oscuro, zapatillas blancas; en el espacio, traje
+      naranja con casco transparente. Lugares de Estados Unidos cuando el tema lo permita (desiertos, grandes
+      ciudades, parques nacionales). Un solo lugar por video, con detalle. Acento amarillo #FFD34D.
+  duracion_min: 35
+  duracion_max: 58
+  voz: en-US-GuyNeural
+  voz_gemini: Fenrir
   voz_marca:
     activa: true
-    nombre: "What If narrator"
-    genero: "male"
-    idioma: "en-US"
-    acento: "Neutral General American English"
+    nombre: What If narrator
+    genero: male
+    tono: medium
+    idioma: en-US
+    acento: Neutral General American English
+    persona: Energetic what-if storyteller in his late twenties
+    contexto: Narration for short viral 'what if' videos told in second person
     elegir_escuchando: false
-    descripcion: >
-      An energetic, clear and confident male narrator in his late twenties speaking neutral General
-      American English, talking directly to the viewer ("you"). Gripping and slightly urgent, like
-      narrating a survival challenge as it happens. Medium pitch, crisp diction, quick pace in tense
-      moments and a short pause before each choice and the final reveal. Never shouting.
-  estilo_voz_gemini: >
-    Narrate like a viral "what if" creator in natural American English, talking directly to the
-    viewer: energetic and tense, as if it were happening right now. Pause briefly before each choice
-    and before the final fact. Read exactly this text, without adding or removing words:
+    descripcion: 'An energetic, clear and confident male narrator in his late twenties speaking neutral General
+      American English, talking directly to the viewer ("you"). Gripping and slightly urgent, like narrating a survival
+      challenge as it happens. Medium pitch, crisp diction, quick pace in tense moments and a short pause before
+      each choice and the final reveal. Never shouting.
 
+      '
+  actuacion_voz: 'A young man telling a friend a wild "what if" as if it were happening right now. Urgent and gripping
+    at the start, speeding up as things get worse, dropping his voice and pausing briefly before every twist, hitting
+    the key number of each sentence, then calm and sure for the final answer.
+
+    '
+  palabras_por_segundo: 2.7
+  cine3d:
+    activo: true
+    guia: 'Cielo preferido: atardecer o noche (o espacio si el escenario lo pide). El protagonista «TÚ» es personaje2d({pelo:
+      ''corto'', colorPelo: ''#2B1B12'', ropa: ''#FF7A1A'', pantalon: ''#2C3E66''}) en TODOS los videos (la camiseta
+      naranja ''#FF7A1A'' es la marca de la página); los demás personajes, 2D con otros colores. Si «TÚ» va al espacio
+      sigue siendo el mismo, con camiseta naranja y accesorio ''casco'': nunca otro personaje. Cada video tiene
+      UN escenario (la Luna con terreno ''luna'' y la Tierra al fondo, una isla con terreno ''playa'' y agua, una
+      ciudad con la biblioteca de ciudad, la Tierra vista desde la órbita) y todo el video pasa ahí. Planos medios
+      de «TÚ» reaccionando, con la cabeza a no más de medio ancho de pantalla.
+
+      '
+  estilo_voz_gemini: 'Narrate like a viral "what if" creator in natural American English, talking directly to the
+    viewer: energetic and tense, as if it were happening right now. Pause briefly before each choice and before
+    the final fact. Read exactly this text, without adding or removing words:
+
+    '
+estilo:
+  acabado: cine3d
+  descripcion_3d: 'Estilo de marca de la página: animación 3D de cine como los virales de "¿qué pasaría si…?": mundos
+    3D reales con luz de atardecer o noche, niebla suave, luces que brillan, fondo desenfocado y cámara cercana
+    que se mueve (tomas bajas, seguimientos, órbitas). El protagonista es «TÚ»: el personaje 2D de caricatura con
+    camiseta naranja dentro del mundo 3D. El lugar cambia con cada escenario (la Luna, una isla, el fondo del mar,
+    una ciudad sin luz) y es un mundo 3D con modelos detallados. Indicadores y cifras en cápsulas; las elecciones
+    como dos objetos o caminos en la escena. Sin emojis, sin sangre ni heridas.
+
+    '
+  escenarios:
+    cielo:
+      fondo: '#1F3B73'
+      suelo: '#2F6B3A'
+      foco: '#FFF1C9'
+      tinta: '#FFFFFF'
+      degradado: 'linear-gradient(180deg, #13244D 0%, #1F3B73 45%, #3E6FB0 85%, #7FB2E5 100%)'
+    exterior:
+      fondo: '#F2E6CF'
+      suelo: '#C9A66B'
+      foco: '#FFF6DD'
+      tinta: '#1B1B1F'
+      degradado: 'linear-gradient(180deg, #8FD3F4 0%, #C7ECFA 55%, #F2E6CF 100%)'
+    interior:
+      fondo: '#22252E'
+      suelo: '#33363F'
+      foco: '#FFE3A8'
+      tinta: '#F4F1EA'
+      degradado: 'radial-gradient(ellipse 70% 55% at 50% 35%, #3B3F4C 0%, #22252E 60%, #121318 100%)'
+    estudio:
+      fondo: '#1A1C24'
+      suelo: '#262934'
+      foco: '#FFE3A8'
+      tinta: '#F4F1EA'
+  guia_escenas: 'Esta página cuenta escenarios «¿QUÉ PASARÍA SI…?» en segunda persona, en 3D de cine. El protagonista
+    es «TÚ» (personaje 2D de caricatura con camiseta naranja), cerca de cámara y actuando con la cara. Lo que está
+    en juego se ve en la escena (el oxígeno, el agua, el frío, la distancia) y la cifra clave en una cápsula. Si
+    el escenario ocurre en un lugar real, ese lugar en 3D (la Tierra desde el espacio, la Luna, el océano). Nada
+    de sangre, heridas ni muertes mostradas.
+
+    '
+  paletas_3d:
+    marca:
+    - '#14161D'
+    - '#F4F1EA'
+    - '#FF7A1A'
+    - '#8C93A6'
+    - '#3FC1FF'
+    - '#FFD23F'
+    - '#1E2029'
+ganchos:
+  tipos:
+  - pregunta en segunda persona con límite («¿Qué pasaría si tuvieras 60 segundos para salir de aquí?»)
+  - despiertas en un lugar imposible («Despiertas y estás en la Luna. Tienes una hora de oxígeno»)
+  - cambio imposible en ti («Mañana amaneces del tamaño de una hormiga»)
+  - el mundo cambia de golpe («La Tierra deja de girar. Durante un segundo»)
+  - elige ya («Dos puertas. Una te salva. Tienes 10 segundos»)
+  - reto de supervivencia con número («Sobrevive 7 días en esta isla con solo 3 objetos»)
+  estructuras:
+  - 'SOBREVIVE: tú en un lugar extremo con un límite claro; reglas, tres golpes que empeoran todo, dos elecciones
+    dichas en voz alta y el desenlace con un dato real; cierra preguntando qué habrías elegido'
+  - 'EL PLANETA CAMBIA: algo imposible le pasa a la Tierra o al cielo; qué notas en el primer segundo, en la primera
+    hora y al día siguiente, cada paso con física real, y el giro final'
+  - 'TÚ, PERO DISTINTO: un cambio imposible en ti (tamaño, fuerza, época); lo bueno, lo malo y lo que nadie piensa,
+    con escalas y objetos conocidos'
+  - 'UN DÍA SIN: el mundo pierde algo cotidiano durante un tiempo concreto; hora a hora qué deja de funcionar y
+    el dato real que lo explica'
+  - 'ELIGE: dos opciones extremas lado a lado; cada una se juega hasta el final con datos reales y el espectador
+    decide en los comentarios'
 publicacion:
-  horarios: ["13:00", "20:00"]   # hora de RD: mediodía y 7 p. m. en Nueva York (2 al día)
-  hashtags: ["#whatif", "#survival", "#science", "#didyouknow"]
-
+  horarios:
+  - '13:00'
+  - '20:00'
+  hashtags:
+  - '#whatif'
+  - '#survival'
+  - '#science'
+  - '#didyouknow'
 gemelo:
   activo: false
+
+claude:
+  busqueda_al_escribir: false   # escenarios de ciencia: los datos se verifican con búsqueda después de escribir

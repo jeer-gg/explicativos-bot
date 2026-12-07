@@ -8,6 +8,21 @@ from .memoria import guardar_recuento, memoria, recuento, resumen_para_director
 from .equipo import profesional
 
 
+def _temas_de_otras(cfg: dict, maximo: int = 150) -> list[str]:
+    """Temas ya publicados en las páginas de canal.evitar_temas_de (por ejemplo, la página en español
+    para la de inglés): así cada página tiene videos propios y Facebook no los ve como duplicados."""
+    import json as _json
+    from . import config as _config
+    temas = []
+    for otra in cfg["canal"].get("evitar_temas_de") or []:
+        try:
+            items = _json.loads((_config.ruta_datos(otra) / "memoria.json").read_text(encoding="utf-8"))
+            temas += [m.get("tema", "") for m in items if m.get("tema")]
+        except Exception:  # noqa: BLE001
+            continue
+    return temas[-maximo:]
+
+
 def sortear_estilo(cfg: dict) -> dict:
     """Elige paleta, gancho y estructura sin repetir combinaciones recientes."""
     recientes = {
@@ -236,11 +251,12 @@ def banco_de_temas(claude: Claude, cfg: dict, forzar: bool = False) -> dict:
     libres = [x for x in datos.get("temas", []) if not x.get("usado")]
     hoy = datetime.now(timezone.utc)
     fecha = datos.get("fecha")
-    viejo = not fecha or (hoy - datetime.fromisoformat(fecha)).days >= DIAS_BANCO
+    cada = int(cfg["produccion"].get("banco_cada_dias", DIAS_BANCO) or DIAS_BANCO)
+    viejo = not fecha or (hoy - datetime.fromisoformat(fecha)).days >= cada
     if not forzar and libres and len(libres) >= 8 and not viejo:
         return datos
     canal = cfg["canal"]
-    usados = [m.get("tema", "") for m in memoria()][-120:]
+    usados = ([m.get("tema", "") for m in memoria()] + _temas_de_otras(cfg))[-200:]
     system = (profesional("investigador") + f"Eres el investigador de contenido de una página de {canal.get('rol') or 'videos explicativos animados'} "
               f"en {canal['idioma']} para {canal['publico']}. Tu trabajo es encontrar los temas con más "
               "potencial de hacerse virales en ESTE nicho, con evidencia, no por intuición.")
@@ -459,7 +475,7 @@ def elegir_tema(claude: Claude, cfg: dict, estilo: dict) -> dict:
                                 f"fuente: {t.get('fuente', '')} | por qué: {t.get('evidencia', '')}"
                                 + (f" | fecha clave: {t['fecha_clave']}" if t.get("fecha_clave") else "") + "\n"
                                 for t in opciones))
-    usados = [m.get("tema", "") for m in memoria()]
+    usados = [m.get("tema", "") for m in memoria()] + _temas_de_otras(cfg)
     lista_ganadores = ganadores.opciones(cfg) if ganadores.activo(cfg) else []
     bloque_ganadores = ganadores.bloque(cfg, lista_ganadores)
     if lista_ganadores:

@@ -1,51 +1,299 @@
-# PÁGINA EN INGLÉS de "Curiosidades oscuras" (gemela de canales/curiosidades.yaml). No hace videos
-# propios: recibe la versión en inglés de cada video, con ligeras variaciones, al día siguiente.
-# Secretos: META_PAGE_ID_DARKFACTS y META_PAGE_TOKEN_DARKFACTS.
+# PÁGINA EN INGLÉS «Dark Facts» para el público de ESTADOS UNIDOS. Hace sus PROPIOS videos: ya no recibe
+# traducciones de Curiosidades Oscuras (Facebook las veía como duplicados y no las recomendaba).
+# Temas sacados de los Shorts que más rinden en canales que ve el público estadounidense, distintos
+# de los de la página en español, en inglés americano y con millas, pies, libras y °F.
+# (UCHpGOTBGfltnrLqxfJn6zog = MrBallen Shorts.) Secretos: META_PAGE_ID_DARKFACTS y META_PAGE_TOKEN_DARKFACTS.
 
 canal:
-  etiqueta: "Dark Facts (EN)"
-  nicho_id: "dark-facts-en"
-  nombre: "Dark Facts"
-  nicho: "dark curiosities: the unsettling truth behind objects, places, brands and real stories"
-  idioma: "natural American English, calm and captivating, like a mystery narrator at night"
-  codigo_idioma: "en"
-  solo_gemelo: true
-  publico: "teens and adults 16 to 50 in the United States, Canada, the United Kingdom and Australia"
+  etiqueta: Dark Facts (EN)
+  nicho_id: dark-facts-en
+  formato: explicativo
+  rol: 'dark and unsettling facts for an American audience: the truth behind real objects, places, brands and stories,
+    in one minute'
+  nicho: 'dark curiosities: the unsettling truth behind objects, places, brands and real stories'
+  nombre: Dark Facts
+  idioma: 'natural American English, calm and captivating, like a mystery narrator at night. Use the units Americans
+    use: miles, feet, pounds and °F (metric only in parentheses if it helps).'
+  publico: teens and adults 16 to 50 in the United States
+  ejemplo_tema: '"why most planes skip row 13" instead of "superstitions around the world"'
+  subtemas:
+  - the dark or unexpected reason behind an everyday American object (what it was really for)
+  - real forbidden, strange or unsettling places, many in the US (Area 51, Centralia, abandoned asylums, the Body
+    Farm)
+  - verified secrets and legends of famous American brands and products
+  - inventions and customs with an origin nobody imagines
+  - nature and space phenomena that give you chills (explained)
+  - hidden tricks in public places (airports, hotels, elevators, subways, theme parks, Las Vegas casinos)
+  - strange true stories with an unexpected ending, without victims
+  - historical cases (over 50 years old) told as a mystery to solve
+  prohibidos:
+  - consejos médicos, dosis, tratamientos o procedimientos médicos
+  - política partidista
+  - religión
+  - 'salud: lo que es bueno o malo para el cuerpo, comida y bacterias, dietas, enfermedades, riesgos'
+  - 'dinero: precios, ofertas, compras, inflación, intereses, inversiones, bolsa, criptomonedas'
+  - crímenes, muertes o tragedias de los últimos 50 años (solo se cuentan casos históricos más antiguos)
+  - niños o menores como víctimas, en cualquier época
+  - 'contar un crimen con detalle morboso: cómo sufrió la víctima, cómo se cometió paso a paso o el arma en primer
+    plano'
+  - hacer del criminal un héroe o algo admirable
+  - sangre, heridas, gore o imágenes morbosas
+  - ficción o leyendas urbanas contadas como si fueran hechos
   tendencias:
     activo: false
-    paises: ["the United States", "the United Kingdom", "Canada", "Australia"]
+    paises:
+    - the United States
     google:
-      paises: ["US", "GB", "CA", "AU"]
+      paises:
+      - US
   referencias:
-    busquedas: ["the dark truth behind shorts", "the real reason why shorts", "creepy facts animated shorts", "things you didn't know shorts"]
-
+    activo: true
+    descubrir: true
+    canales:
+    - '@zackdfilms'
+    - '@MrBallen'
+    - UCHpGOTBGfltnrLqxfJn6zog
+    - '@TheInfographicsShow'
+    - '@WeirdHistory'
+    busquedas:
+    - the dark truth behind shorts
+    - creepy facts animated shorts
+    - things you didn't know shorts
+    - the real reason why shorts
+  nichos_hermanos:
+  - id: misterios
+    nombre: Misterios sin resolver (sin víctimas)
+    busquedas:
+    - unsolved mysteries shorts
+    - misterios sin resolver shorts
+    - unexplained mystery shorts
+    adaptar: 'Un misterio real que la ciencia aún no explica (una señal, un objeto, un manuscrito, un sonido), sin
+      crímenes ni muertes como centro: lo que se sabe, lo raro y la teoría más aceptada; si no tiene respuesta,
+      se dice y se cierra con una pregunta para los comentarios.'
+  - id: lugares-prohibidos
+    nombre: Lugares prohibidos y abandonados
+    busquedas:
+    - forbidden places shorts
+    - lugares prohibidos shorts
+    - abandoned places dark history shorts
+    adaptar: 'Un lugar real al que no puedes entrar o que quedó abandonado: por qué está cerrado y el detalle inquietante,
+      mostrado como si entraras tú con la cámara.'
+  - id: oceano-profundo
+    nombre: Miedo al océano profundo
+    busquedas:
+    - deep sea facts shorts
+    - datos del océano profundo shorts
+    - scariest things in the ocean shorts
+    adaptar: Criaturas, lugares o fenómenos reales del fondo del mar contados bajando en profundidad (a 200 m, a
+      1000 m, a 4000 m…), cada nivel más oscuro y más raro.
+  - id: espacio-inquietante
+    nombre: El espacio da miedo
+    busquedas:
+    - creepy space facts shorts
+    - datos aterradores del espacio shorts
+    - scary space facts shorts
+    adaptar: Un hecho real del espacio que inquieta (un sonido, un planeta, algo que se acerca), explicado con datos
+      y una escala que se entienda.
+  - id: casos-historicos
+    nombre: Casos criminales históricos (más de 50 años)
+    busquedas:
+    - historical true crime shorts
+    - casos históricos sin resolver shorts
+    - famous historical mystery case shorts
+    adaptar: 'Un caso real de hace más de 50 años contado como caso de detective: la pista rara, cómo se investigó
+      con lo que había en esa época y el giro o la teoría que lo resolvió (o por qué sigue abierto). Nada de sangre,
+      armas en primer plano ni sufrimiento de la víctima: se muestran los lugares, los objetos y las pistas. Nunca
+      con niños como víctimas.'
+  - id: origen-oscuro
+    nombre: Origen oscuro de cosas cotidianas
+    busquedas:
+    - dark origin of shorts
+    - el oscuro origen de shorts
+    - dark history of everyday things shorts
+    adaptar: 'Algo que todos usan y su origen inesperado u oscuro, verificado, contado como detective: lo que crees,
+      la pista, la verdad.'
+  receta:
+  - UNA sola pregunta por video, dicha en la primera frase como un hecho que inquieta («Las filas 13 de los aviones
+    no existen. Y no es por mala suerte»).
+  - En los primeros 2 segundos ya se ve el objeto o lugar del que se habla, grande y con luz de suspenso.
+  - 'Explica en pasos cortos: lo que todos creen, lo que de verdad pasa, y el detalle que lo vuelve oscuro o sorprendente.'
+  - Cada dato, nombre y fecha se verifica con la búsqueda web; si algo es leyenda, se dice que es leyenda.
+  - 'Termina justo cuando la curiosidad queda resuelta: sin resumen, sin despedida, con un remate que invite a verlo
+    otra vez.'
+  - 'Duración corta: de 30 a 50 segundos.'
+  guia:
+    emocion_objetivo: curiosidad inquietante («¿en serio es por eso?»), un pequeño escalofrío y el gusto de saberlo
+    temas_virales:
+    - por qué algo cotidiano es como es, con una razón que nadie imagina
+    - lugares reales donde no se puede entrar o que esconden algo
+    - el secreto detrás de una marca, un logo o un producto famoso
+    - mecanismos escondidos en lugares públicos que vigilan, protegen o engañan
+    - fenómenos reales que parecen sobrenaturales y tienen explicación
+    temas_flojos:
+    - listas («5 datos oscuros») sin una pregunta central
+    - leyendas sin ninguna base real
+    - temas que solo se pueden contar con morbo
+    - crímenes sin misterio ni giro (un caso histórico entra solo si tiene enigma, pista o final inesperado)
+    gancho:
+    - la primera frase es una afirmación inquietante y concreta, no una pregunta genérica
+    - el objeto o lugar se ve grande desde el primer cuadro, con luz baja y un foco
+    - nada de presentación
+    retencion:
+    - 'una sola pregunta, respondida al final: el espectador se queda para saber el porqué'
+    - a mitad del video, el detalle que lo vuelve más extraño («pero hay algo peor»)
+    - el remate conecta con la primera imagen para que se repita
+    ritmo: 'tenso y fluido: un cambio visual cada 2 a 3 segundos, pausas cortas antes de cada revelación'
+    evitar:
+    - imágenes gráficas o morbosas
+    - afirmar leyendas como hechos
+    - explicar de más después de la respuesta
+    estilos_por_tema:
+      objeto: el objeto grande en corte o con rayos X, la pieza clave se ilumina con un foco
+      lugar: maqueta del lugar real con niebla y luz baja; la cámara entra despacio
+      marca: el producto como objeto 3D grande, con el detalle escondido señalado por una flecha
+      fenomeno: el cielo, el mar o la naturaleza de noche, con el fenómeno destacado con luz
+  pesos_virales:
+    curiosidad: 4
+    emocion: 3
+    compartir: 2
+    utilidad: 0
+    universal: 2
+    visual: 3
+    verificable: 3
+    probado: 4
+  codigo_idioma: en
+  solo_gemelo: false
+  evitar_temas_de:
+  - curiosidades
 produccion:
-  voz: "en-US-ChristopherNeural"   # voz de respaldo (Edge)
-  voz_gemini: "Algenib"            # voz fija de reserva de Gemini (hombre, grave)
-  actuacion_voz: >
-    A calm, deep-voiced man revealing a secret at night. Low and steady, never rushed, a short silence
-    before each reveal, slightly slower and quieter right before the darkest detail, then a firm,
-    confident final line. Calmly authoritative, never theatrical or spooky.
+  ilustrado:
+    guia: >
+      Tono de misterio: paletas oscuras (azul petróleo, verde botella, marrón antiguo) con UN acento cálido
+      (ámbar #FFB020 o rojo #E0463C) en lo que se revela. Lugares, marcas y objetos de Estados Unidos
+      pintados con detalle (sin logotipos reales: formas reconocibles, nombres inventados). Personas como
+      personajes de caricatura seria. Nada de sangre ni violencia gráfica: lo inquietante se sugiere con luz.
+  palabras_por_segundo: 2.5
+  cine3d:
+    activo: true
+    guia: 'Cielo preferido: ''noche'' o ''interior'' (o ''tormenta''), niebla 0,03 a 0,05, pocas luces y un foco
+      cálido (bombilla con luz: true) sobre el objeto principal. Colores del detalle inquietante: ''#E0352B''. Cámara
+      lenta y cercana: entra hacia el objeto, lo rodea y termina en un primer plano del detalle. Las personas, si
+      aparecen, son personajes 2D (personaje2d) en segundo plano.
+
+      '
+  duracion_min: 30
+  duracion_max: 55
+  escenas_min: 10
+  escenas_max: 15
+  voz: en-US-ChristopherNeural
+  velocidad_voz: +4%
+  voz_gemini: Algenib
+  actuacion_voz: 'A calm, deep-voiced man revealing a secret at night. Low and steady, never rushed, a short silence
+    before each reveal, slightly slower and quieter right before the darkest detail, then a firm, confident final
+    line. Calmly authoritative, never theatrical or spooky.
+
+    '
   voz_marca:
     activa: true
-    nombre: "Dark Facts narrator"
-    genero: "male"
-    tono: "low"
-    idioma: "en-US"
-    acento: "Neutral General American English"
+    nombre: Dark Facts narrator
+    genero: male
+    tono: low
+    idioma: en-US
+    acento: Neutral General American English
+    persona: Calm mystery narrator in his thirties
+    contexto: Narration for short viral videos about dark and unsettling real curiosities
     elegir_escuchando: false
-    descripcion: >
-      A calm, deep and captivating male narrator in his thirties speaking neutral General American
-      English. Confident and a little unsettling, like revealing a secret at night. Low pitch, clear
-      diction, steady pace with short dramatic pauses before each reveal. Never theatrical.
-  estilo_voz_gemini: >
-    Narrate like a viral dark-facts creator in natural American English: calm, confident and a bit
-    unsettling, like revealing a secret at night. Pause briefly before each reveal. Read exactly this
-    text, without adding or removing words:
+    descripcion: 'A calm, deep and captivating male narrator in his thirties speaking neutral General American English.
+      Confident and a little unsettling, like revealing a secret at night. Low pitch, clear diction, steady pace
+      with short dramatic pauses before each reveal. Never theatrical.
 
+      '
+  estilo_voz_gemini: 'Narrate like a viral dark-facts creator in natural American English: calm, confident and a
+    bit unsettling, like revealing a secret at night. Pause briefly before each reveal. Read exactly this text,
+    without adding or removing words:
+
+    '
+estilo:
+  acabado: cine3d
+  descripcion_3d: 'Estilo de marca de la página: animación 3D de cine oscuro. Objetos y lugares reales como modelos
+    3D detallados, de noche o en interiores con luz baja, niebla y un foco cálido que señala lo importante; el detalle
+    inquietante brilla en rojo. Cámara que entra despacio, órbitas lentas alrededor del objeto y primeros planos
+    con el fondo desenfocado. Las personas son personajes 2D de caricatura dentro del mundo 3D. Cada fotograma lleno
+    y bonito. Sin emojis, sin sangre ni nada morboso.
+
+    '
+  escenarios:
+    cielo:
+      fondo: '#141A2B'
+      suelo: '#1E2A22'
+      foco: '#FFE0B0'
+      tinta: '#F2EFE9'
+      degradado: 'linear-gradient(180deg, #090D18 0%, #141A2B 45%, #2A3550 85%, #3E3A52 100%)'
+    exterior:
+      fondo: '#1A1B24'
+      suelo: '#26262C'
+      foco: '#FFD9A0'
+      tinta: '#F2EFE9'
+      degradado: 'linear-gradient(180deg, #101119 0%, #1F2030 45%, #3A2E3A 85%, #553A38 100%)'
+    interior:
+      fondo: '#1A1613'
+      suelo: '#28201A'
+      foco: '#FFD49A'
+      tinta: '#F2EFE9'
+      degradado: 'radial-gradient(ellipse 70% 55% at 45% 35%, #3E2E22 0%, #1A1613 60%, #0A0807 100%)'
+    estudio:
+      fondo: '#121318'
+      suelo: '#1D1E25'
+      foco: '#FFE0B0'
+      tinta: '#F2EFE9'
+  guia_escenas: 'Esta página cuenta CURIOSIDADES OSCURAS reales en 3D de cine. El protagonista es el objeto o el
+    lugar: un modelo 3D grande, nítido y bien iluminado por un foco cálido sobre un fondo oscuro con niebla. El
+    detalle inquietante se señala con una luz roja (bombilla o linea3d roja). Datos, fechas y nombres en cápsulas
+    cortas. Nada de sangre, heridas ni morbo.
+
+    '
+  paletas_3d:
+    marca:
+    - '#101116'
+    - '#F2EFE9'
+    - '#E0352B'
+    - '#8A8D99'
+    - '#F0B44C'
+    - '#5A7BD9'
+    - '#1A1B22'
+ganchos:
+  tipos:
+  - afirmación inquietante con un objeto cotidiano («Ese agujero en la ventana del avión no está para respirar»)
+  - esto existe de verdad («Hay un lugar en el mundo donde está prohibido morir»)
+  - la razón que nadie imagina («Los aviones no tienen fila 13. Y no es por superstición»)
+  - secreto de marca («El logo de esta marca esconde algo que nunca viste»)
+  - lo que nunca te contaron («En los hoteles hay una habitación que nunca te van a dar»)
+  estructuras:
+  - 'LA VERDAD DETRÁS: un objeto o costumbre cotidiana; lo que todos creen, la razón real (oscura o sorprendente)
+    y el remate que vuelve al inicio'
+  - 'LUGAR PROHIBIDO: un lugar real donde no se puede entrar o que esconde algo; dónde está, qué hay y por qué,
+    con el dato que da escalofrío al final'
+  - 'EL SECRETO DE LA MARCA: un producto o marca famosa; el detalle escondido, su origen real verificado y por qué
+    casi nadie lo sabe'
+  - 'NO ES MAGIA: un fenómeno real que parece sobrenatural; cómo se ve, lo que la gente creía y la explicación científica'
+  - 'EL MECANISMO ESCONDIDO: algo en un lugar público que vigila, protege o engaña sin que lo notes; se muestra,
+    se entra en corte y se revela cómo funciona'
+series:
+  historias_en_partes: true
+  probabilidad: 0.33
+  final_abierto: true
+  misma_jornada: true
+  dias_entre_series: 1
+  como: un caso histórico, un misterio o un lugar con una historia real contada en 2 partes; la parte 1 corta en
+    el momento de más tensión (la pista, la puerta, el hallazgo) y la parte 2 revela qué pasó
 publicacion:
-  horarios: ["13:30", "22:00"]   # hora de RD = 12:30 y 21:00 en Nueva York (lo oscuro rinde de noche)
-  hashtags: ["#darkfacts", "#didyouknow", "#creepy", "#facts"]
-
+  horarios:
+  - '13:30'
+  - '22:00'
+  hashtags:
+  - '#darkfacts'
+  - '#didyouknow'
+  - '#creepy'
+  - '#facts'
 gemelo:
   activo: false

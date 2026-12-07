@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920"><defs>
+  <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feOffset dx="14" dy="30"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="o" cx="35%" cy="18%" r="85%"><stop offset="0" stop-color="#5fc3ff"/><stop offset="0.35" stop-color="#1f74d1"/><stop offset="0.75" stop-color="#0b3a8a"/><stop offset="1" stop-color="#051a45"/></radialGradient>
+  <clipPath id="t"><circle cx="540" cy="2520" r="1320"/></clipPath></defs>
+  <circle cx="540" cy="2520" r="1380" fill="#5fc3ff" opacity="0.35" filter="url(#b30)"/>
+  <g filter="url(#sombra)"><circle cx="540" cy="2520" r="1320" fill="url(#o)"/>
+  <g clip-path="url(#t)">
+    <ellipse cx="230" cy="1330" rx="170" ry="70" fill="#5fae4c" filter="url(#b4)"/><ellipse cx="860" cy="1360" rx="200" ry="85" fill="#4f9a44" filter="url(#b4)"/>
+    <ellipse cx="380" cy="1470" rx="140" ry="60" fill="#c9b06a" filter="url(#b4)"/><ellipse cx="700" cy="1520" rx="230" ry="90" fill="#5aa84a" filter="url(#b4)"/>
+    <g fill="#fff" opacity="0.85" filter="url(#b4)"><ellipse cx="300" cy="1300" rx="120" ry="14"/><ellipse cx="760" cy="1420" rx="150" ry="16"/><ellipse cx="500" cy="1560" rx="110" ry="12"/></g>
+    <circle cx="900" cy="2620" r="1320" fill="#020818" opacity="0.55" filter="url(#b30)"/></g>
+  <circle cx="540" cy="2520" r="1320" fill="none" stroke="#9fe3ff" stroke-width="26" opacity="0.75" filter="url(#b8)"/>
+  <circle cx="540" cy="2520" r="1332" fill="none" stroke="#bff0ff" stroke-width="6"/></g></svg>

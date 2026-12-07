@@ -79,7 +79,10 @@ class Claude:
         if imagenes:
             partes.insert(0, "Antes de responder, abre y mira con la herramienta Read cada imagen "
                              "indicada como [Imagen: ruta]. Son fotogramas reales del video.")
-        herramientas = ["Read"]
+        # Herramientas solo cuando hacen falta: Read para mirar imágenes y la búsqueda para verificar.
+        # Sin ellas, Claude responde en una sola ronda y no se pone a leer archivos del bot (eso gastaba
+        # límite sin mejorar nada).
+        herramientas = ["Read"] if imagenes else []
         if web and self.busqueda_web:
             herramientas += ["WebSearch", "WebFetch"]
         comando = [
@@ -87,10 +90,14 @@ class Claude:
             "--model", modelo,
             "--system-prompt", system,
             "--output-format", "json",
-            "--max-turns", "20",
-            "--allowedTools", ",".join(herramientas),
-            "--add-dir", str(RAIZ),
         ]
+        if herramientas:
+            comando += ["--max-turns", "20", "--allowedTools", ",".join(herramientas)]
+            if imagenes:
+                comando += ["--add-dir", str(RAIZ)]
+        else:
+            comando += ["--max-turns", "3", "--disallowedTools",
+                        "Read,Glob,Grep,Bash,Edit,Write,NotebookEdit,WebSearch,WebFetch,Task,TodoWrite"]
         entorno = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
         entorno["CLAUDE_CODE_OAUTH_TOKEN"] = self.clave
         SALIDA.mkdir(parents=True, exist_ok=True)
@@ -105,8 +112,18 @@ class Claude:
             texto = datos.get("result", "") or ""
             error = proc.stderr[-1500:] + " " + (texto if datos.get("is_error") else "")
             if proc.returncode == 0 and not datos.get("is_error") and texto:
+                try:
+                    from . import uso_claude
+                    uso_claude.anotar(modelo, datos.get("usage") or {}, datos.get("num_turns"))
+                except Exception as e:  # noqa: BLE001
+                    print("Contador de uso:", e)
                 return texto
             if re.search(r"usage limit|limit reached|hit your .{0,20}limit|rate.?limit|l[ií]mite", error, re.I):
+                try:
+                    from . import uso_claude
+                    uso_claude.anotar_limite()
+                except Exception:  # noqa: BLE001
+                    pass
                 raise LimiteDeSuscripcion(
                     "Se agotó el límite de uso de tu suscripción de Claude. [" + error.strip()[-200:] + "]")
             if re.search(r"invalid|unauthori|expired|401|authentication", error, re.I):
@@ -128,6 +145,13 @@ class Claude:
         for intento in range(4):
             try:
                 resp = self.cliente.messages.create(**args)
+                try:
+                    from . import uso_claude
+                    u = getattr(resp, "usage", None)
+                    uso_claude.anotar(modelo, {"input_tokens": getattr(u, "input_tokens", 0),
+                                               "output_tokens": getattr(u, "output_tokens", 0)} if u else {}, 1)
+                except Exception as e:  # noqa: BLE001
+                    print("Contador de uso:", e)
                 return "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
             except anthropic.BadRequestError as e:
                 # Si la búsqueda web no está disponible, seguimos sin ella.

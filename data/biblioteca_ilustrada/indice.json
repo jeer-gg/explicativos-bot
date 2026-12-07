@@ -1,0 +1,160 @@
+{
+ "piezas": {
+  "fondo-espacio-sol": {
+   "tema": "Ejemplo: por qué el cielo es azul",
+   "video": "ejemplo",
+   "fecha": "2026-12-07",
+   "riqueza": 110,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "azul",
+    "cielo",
+    "espacio",
+    "fondo"
+   ],
+   "videos": [
+    "ejemplo"
+   ]
+  },
+  "tierra-desde-el-espacio": {
+   "tema": "Ejemplo: por qué el cielo es azul",
+   "video": "ejemplo",
+   "fecha": "2026-12-07",
+   "riqueza": 24,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "azul",
+    "cielo",
+    "desde",
+    "espacio",
+    "tierra"
+   ],
+   "videos": [
+    "ejemplo"
+   ]
+  },
+  "fondo-aire-azul": {
+   "tema": "Ejemplo: por qué el cielo es azul",
+   "video": "ejemplo",
+   "fecha": "2026-12-07",
+   "riqueza": 13,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "aire",
+    "azul",
+    "cielo",
+    "fondo"
+   ],
+   "videos": [
+    "ejemplo"
+   ]
+  },
+  "molecula-de-aire": {
+   "tema": "Ejemplo: por qué el cielo es azul",
+   "video": "ejemplo",
+   "fecha": "2026-12-07",
+   "riqueza": 17,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "220x160",
+   "palabras": [
+    "aire",
+    "azul",
+    "cielo",
+    "molecula"
+   ],
+   "videos": [
+    "ejemplo"
+   ]
+  },
+  "fondo-cielo-montanas": {
+   "tema": "Ejemplo: por qué el cielo es azul",
+   "video": "ejemplo",
+   "fecha": "2026-12-07",
+   "riqueza": 21,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "azul",
+    "cielo",
+    "fondo",
+    "montanas"
+   ],
+   "videos": [
+    "ejemplo"
+   ]
+  },
+  "nube-blanda": {
+   "tema": "Ejemplo: por qué el cielo es azul",
+   "video": "ejemplo",
+   "fecha": "2026-12-07",
+   "riqueza": 17,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "400x260",
+   "palabras": [
+    "azul",
+    "blanda",
+    "cielo",
+    "nube"
+   ],
+   "videos": [
+    "ejemplo"
+   ]
+  },
+  "colina-casa-arbol-nino": {
+   "tema": "Ejemplo: por qué el cielo es azul",
+   "video": "ejemplo",
+   "fecha": "2026-12-07",
+   "riqueza": 31,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "arbol",
+    "azul",
+    "casa",
+    "cielo",
+    "colina",
+    "nino"
+   ],
+   "videos": [
+    "ejemplo"
+   ]
+  },
+  "frente-pasto-flores": {
+   "tema": "Ejemplo: por qué el cielo es azul",
+   "video": "ejemplo",
+   "fecha": "2026-12-07",
+   "riqueza": 13,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "azul",
+    "cielo",
+    "flores",
+    "frente",
+    "pasto"
+   ],
+   "videos": [
+    "ejemplo"
+   ]
+  }
+ }
+}

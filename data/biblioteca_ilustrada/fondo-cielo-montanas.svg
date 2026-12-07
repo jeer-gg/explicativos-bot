@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920"><defs>
+  <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feOffset dx="14" dy="30"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f62c9"/><stop offset="0.45" stop-color="#4f9bea"/><stop offset="0.75" stop-color="#9fd2fb"/><stop offset="1" stop-color="#d9f0ff"/></linearGradient>
+  <radialGradient id="s" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset="0.25" stop-color="#fffbe0"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb8e6"/><stop offset="1" stop-color="#b9d8f5"/></linearGradient></defs>
+  <rect width="1080" height="1920" fill="url(#c)"/><circle cx="850" cy="520" r="230" fill="url(#s)"/><circle cx="850" cy="520" r="70" fill="#fffef2"/>
+  <path d="M-20 1260 L 60 1020 L 230 1140 L 430 930 L 640 1120 L 820 980 L 1100 1180 L 1100 1400 L -20 1400 Z" fill="url(#m)" filter="url(#b4)"/></svg>
