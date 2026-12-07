@@ -1,1 +1,685 @@
-[]
+[
+ {
+  "id": "20261207-0850",
+  "canal": "explicativos",
+  "pagina": "whatif",
+  "cuando_original": "2026-12-07T21:07:00-04:00",
+  "guion": {
+   "titulo": "PARTE 2: ¿Quieto respecto a qué? Nunca paras",
+   "descripcion": "Crees que estás quieto, pero vas a una velocidad que no te cabe en la cabeza. Mira por qué nunca has estado quieto de verdad.",
+   "portada": "TU SILLÓN ES UN COHETE",
+   "pregunta_comentarios": "¿Habías pensado alguna vez que nunca estás quieto? ¿Cuál de las tres velocidades te dejó más loco?",
+   "hashtags": [
+    "#movimientodelaTierra",
+    "#astronomia",
+    "#galaxia",
+    "#Galileo",
+    "#cienciaanimada"
+   ],
+   "historia_ancla": {
+    "quien": "Galileo Galilei",
+    "cuando": "1632",
+    "donde": "Italia, en su libro Diálogo sobre los dos máximos sistemas del mundo",
+    "que_paso": "Explicó con un camarote de barco que dentro de un lugar que se mueve parejo todo se comporta igual que si estuviera parado, así que el movimiento no se siente.",
+    "fuente": "https://en.wikipedia.org/wiki/Dialogue_Concerning_the_Two_Chief_World_Systems"
+   },
+   "datos_clave": [
+    {
+     "dato": "En el ecuador, la superficie de la Tierra gira a unos 1.670 km/h.",
+     "escala_humana": "Más rápido que un avión comercial, y ni se nota.",
+     "fuente": "https://science.nasa.gov/earth/facts/"
+    },
+    {
+     "dato": "La Tierra orbita alrededor del Sol a unos 107.000 km/h, unos 30 km/s.",
+     "escala_humana": "Unas mil veces más rápido que un coche en carretera.",
+     "fuente": "https://science.nasa.gov/earth/facts/"
+    },
+    {
+     "dato": "El Sistema Solar gira alrededor de la galaxia a unos 720.000 km/h, unas 450.000 millas por hora según la NASA.",
+     "escala_humana": "De Ciudad de México a Buenos Aires en menos de un minuto.",
+     "fuente": "https://spaceplace.nasa.gov/galaxy/en/"
+    }
+   ],
+   "escenas": [
+    {
+     "voz": "Cuidado: tu sillón va mucho más rápido que un cohete.",
+     "visual": "Fotograma 0: el sillón rojo con Mateo sentado sale disparado hacia delante dejando una estela de fuego sobre la colina. Mateo sostiene el refresco sin derramar nada, con cara tranquila.",
+     "rotulo": "TU SILLÓN",
+     "palabra_clave": "sillón",
+     "concepto": "Más rápido que un cohete",
+     "mundo": "Colina nocturna, Mateo en su sillón, estrellas en movimiento.",
+     "corte": false,
+     "tono_voz": "leaning in, deadpan, then a sly smile",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Estás",
+       "tipo": "personaje",
+       "encuadre": "medio",
+       "luz": "noche",
+       "ve": "Mateo relajado en el sillón, las estrellas se estiran detrás.",
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "y vas",
+       "tipo": "detalle",
+       "encuadre": "cerca",
+       "luz": "misterio",
+       "ve": "Su cara tranquila mientras el pelo apenas se mueve y las estrellas pasan como líneas.",
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "El Sistema Solar se mueve a unos 720.000 km/h alrededor de la galaxia.",
+       "fuente": "https://spaceplace.nasa.gov/galaxy/en/"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "En la parte anterior, la Tierra se iba sin ti un minuto. Eso fue solo el principio.",
+     "visual": "Mateo se levanta del sillón y la colina, como un disco, se desliza bajo sus pies mientras él queda flotando un instante, asustado, y vuelve a caer en su sitio.",
+     "rotulo": "PARTE 2",
+     "palabra_clave": "minuto",
+     "concepto": "SOLO EL PRINCIPIO",
+     "mundo": "Misma colina, Mateo de pie y alerta.",
+     "corte": false,
+     "tono_voz": "quick recap, a bit ominous",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "En",
+       "tipo": "accion",
+       "encuadre": "general",
+       "luz": "noche",
+       "ve": "El suelo se desliza bajo los pies de Mateo y él queda un segundo en el aire.",
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Eso",
+       "tipo": "reaccion",
+       "encuadre": "cerca",
+       "luz": "misterio",
+       "ve": "Mateo con ojos enormes mirando hacia abajo.",
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "Mira. Lanzas una pelota hacia arriba. Cae en tu mano, no detrás de ti. Ella viaja contigo.",
+     "visual": "Mateo lanza una pelota roja recta hacia arriba; sube y baja a su mano mientras el paisaje de estrellas corre detrás. Una línea punteada muestra que la pelota avanza con él.",
+     "rotulo": "LA PELOTA",
+     "palabra_clave": "pelota",
+     "concepto": "ELLA VIAJA CONTIGO",
+     "mundo": "Colina, Mateo y la pelota roja que cae en su mano.",
+     "corte": false,
+     "tono_voz": "curious, demonstrating, friendly",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Mira.",
+       "tipo": "accion",
+       "encuadre": "lateral",
+       "luz": "noche",
+       "ve": "La pelota roja sube recto y se ve su trayectoria punteada avanzando con Mateo.",
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Cae",
+       "tipo": "detalle",
+       "encuadre": "detalle",
+       "luz": "normal",
+       "ve": "La pelota aterriza en la palma abierta de Mateo.",
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "Primero, giras a mil seiscientos setenta por hora, si estás en el ecuador. Pero eso es lo de menos.",
+     "visual": "Sobre la colina aparece un globo terráqueo grande que gira lento, con un punto brillante en el ecuador. Un contador sube hasta mil seiscientos setenta.",
+     "rotulo": "1.670 KM/H",
+     "palabra_clave": "ecuador",
+     "concepto": "GIRAS EN EL ECUADOR",
+     "mundo": "Colina con un globo terráqueo girando junto a Mateo, contador en 1.670.",
+     "corte": false,
+     "tono_voz": "matter-of-fact, then teasing",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": {
+      "tipo": "contador",
+      "valor": 1670,
+      "etiqueta": "km/h"
+     },
+     "tomas": [
+      {
+       "desde": "Primero",
+       "tipo": "accion",
+       "encuadre": "general",
+       "luz": "normal",
+       "ve": "El globo gira y el punto del ecuador deja una estela.",
+       "ficha": null,
+       "sello": "",
+       "3d": true
+      },
+      {
+       "desde": "Pero",
+       "tipo": "reaccion",
+       "encuadre": "cerca",
+       "luz": "normal",
+       "ve": "Mateo se encoge de hombros, sin notar nada.",
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "La rotación en el ecuador es de unos 1.670 km/h.",
+       "fuente": "https://science.nasa.gov/earth/facts/"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "La Tierra rodea al Sol a más de cien mil por hora. Unas mil veces más rápido que un coche en carretera.",
+     "visual": "El globo viaja en círculo alrededor de un sol amarillo; junto a él un cochecito diminuto avanza en una carretera lentísimo. Mateo sigue en su sillón sobre el globo.",
+     "rotulo": "107.000 KM/H",
+     "palabra_clave": "Sol",
+     "concepto": "ALREDEDOR DEL SOL",
+     "mundo": "Colina de Mateo sobre la Tierra que orbita un sol.",
+     "corte": false,
+     "tono_voz": "building amazement, faster",
+     "lugar": "mundo",
+     "plano": "comparacion",
+     "ambiente": "",
+     "grafico": {
+      "tipo": "barras",
+      "items": [
+       {
+        "etiqueta": "un coche",
+        "valor": 100,
+        "unidad": "km/h"
+       },
+       {
+        "etiqueta": "la Tierra",
+        "valor": 107000,
+        "unidad": "km/h"
+       }
+      ]
+     },
+     "tomas": [
+      {
+       "desde": "La",
+       "tipo": "accion",
+       "encuadre": "general",
+       "luz": "dorada",
+       "ve": "La Tierra, con la colina encima, orbita al sol.",
+       "ficha": null,
+       "sello": "",
+       "3d": true
+      },
+      {
+       "desde": "Unas",
+       "tipo": "detalle",
+       "encuadre": "lateral",
+       "luz": "normal",
+       "ve": "Un cochecito minúsculo junto a una estela enorme de la Tierra.",
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "La Tierra orbita el Sol a unos 107.000 km/h.",
+       "fuente": "https://science.nasa.gov/earth/facts/"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Y aquí se complica. El Sol arrastra todo el sistema alrededor de la galaxia. Unos setecientos mil por hora.",
+     "visual": "La cámara se aleja y se ve el sol con la Tierra girando dentro de una galaxia espiral gigante, que deja una estela brillante en su camino. Mateo queda diminuto, sorprendido.",
+     "rotulo": "720.000 KM/H",
+     "palabra_clave": "galaxia",
+     "concepto": "ALREDEDOR DE LA GALAXIA",
+     "mundo": "Sol, Tierra y colina moviéndose por una galaxia espiral.",
+     "corte": false,
+     "tono_voz": "awestruck, quiet then rising",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": {
+      "tipo": "contador",
+      "valor": 720000,
+      "etiqueta": "km/h"
+     },
+     "tomas": [
+      {
+       "desde": "Y",
+       "tipo": "lugar",
+       "encuadre": "general",
+       "luz": "misterio",
+       "ve": "Galaxia espiral con el sol y la Tierra avanzando en su brazo.",
+       "ficha": null,
+       "sello": "",
+       "3d": true
+      },
+      {
+       "desde": "Unos",
+       "tipo": "contador",
+       "encuadre": "cerca",
+       "luz": "misterio",
+       "ve": "Contador que sube hasta setecientos veinte mil.",
+       "inserto": {
+        "desde": "0",
+        "hasta": "720000",
+        "etiqueta": "km/h",
+        "icono": "punto"
+       },
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "El Sistema Solar viaja a unas 450.000 millas por hora alrededor de la galaxia, unos 720.000 km/h.",
+       "fuente": "https://spaceplace.nasa.gov/galaxy/en/"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Con esa velocidad, cruzarías de Ciudad de México a Buenos Aires en menos de un minuto.",
+     "visual": "Un mapa de América a la vista; una línea brillante cruza de México a Argentina en un parpadeo mientras un cronómetro marca menos de sesenta segundos.",
+     "rotulo": "MENOS DE UN MINUTO",
+     "palabra_clave": "minuto",
+     "concepto": "MÉXICO A ARGENTINA",
+     "mundo": "Mapa de América sobre la colina, con una estela cruzándolo.",
+     "corte": false,
+     "tono_voz": "playful, wide-eyed",
+     "lugar": "mundo",
+     "plano": "comparacion",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Con",
+       "tipo": "mapa",
+       "encuadre": "general",
+       "luz": "normal",
+       "ve": "Ruta de Ciudad de México a Buenos Aires recorrida por una luz rápida.",
+       "inserto": {
+        "lugares": [
+         "Ciudad de México",
+         "Buenos Aires"
+        ]
+       },
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "La distancia en línea recta es de unos 7.400 km; a 200 km/s (720.000 km/h) se cruza en unos 37 segundos.",
+       "fuente": "https://spaceplace.nasa.gov/galaxy/en/ (velocidad); cálculo de distancia geodésica"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Entonces, ¿cuándo estás quieto de verdad? Nunca. Quieto siempre es respecto a algo.",
+     "visual": "Mateo sentado de nuevo, rodeado de tres flechas: Tierra, Sol, galaxia. Una a una se cruzan con una X roja al decir nunca.",
+     "rotulo": "NUNCA QUIETO",
+     "palabra_clave": "Nunca",
+     "concepto": "NUNCA ESTÁS QUIETO",
+     "mundo": "Colina; Mateo con tres flechas de movimiento a su alrededor.",
+     "corte": false,
+     "tono_voz": "thoughtful, then firm on 'Nunca'",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": {
+      "tipo": "mitos",
+      "items": [
+       "Quieto",
+       "Parado",
+       "Detenido"
+      ]
+     },
+     "tomas": [
+      {
+       "desde": "Entonces",
+       "tipo": "personaje",
+       "encuadre": "medio",
+       "luz": "misterio",
+       "ve": "Mateo mira las flechas que lo rodean.",
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Nunca.",
+       "tipo": "detalle",
+       "encuadre": "detalle",
+       "luz": "misterio",
+       "ve": "Se tacha la palabra quieto con una X roja.",
+       "ficha": null,
+       "sello": "FALSO",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "En mil seiscientos treinta y dos, Galileo lo explicó con un barco. Dentro del camarote, ni las mariposas notan si avanza.",
+     "visual": "Dibujo de época: camarote de un barco con mariposas volando y gotas cayendo a una vasija, igual con el barco quieto que avanzando. Mateo asoma como pasajero.",
+     "rotulo": "GALILEO 1632",
+     "palabra_clave": "barco",
+     "concepto": "EL BARCO DE GALILEO",
+     "mundo": "Diorama de camarote de barco que sustituye brevemente la colina.",
+     "corte": true,
+     "tono_voz": "storyteller, warm and amused",
+     "lugar": "mundo",
+     "plano": "historia",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "En",
+       "tipo": "lugar",
+       "encuadre": "general",
+       "luz": "calida",
+       "ve": "Camarote de madera con mariposas y una vasija con gotas, el barco en movimiento.",
+       "ficha": {
+        "titulo": "Galileo Galilei",
+        "sub": "Diálogo, 1632"
+       },
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "Dentro",
+       "tipo": "detalle",
+       "encuadre": "detalle",
+       "luz": "calida",
+       "ve": "Una mariposa vuela tranquila, igual en cualquier dirección.",
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [
+      {
+       "afirmacion": "Galileo describió en 1632 el experimento mental del camarote de un barco en su Diálogo.",
+       "fuente": "https://en.wikipedia.org/wiki/Dialogue_Concerning_the_Two_Chief_World_Systems"
+      }
+     ],
+     "aparte": false
+    },
+    {
+     "voz": "Por eso tu quieto solo vale contra la Tierra. Contra el universo, nunca paras.",
+     "visual": "Vuelve la colina nocturna. Mateo vuelve a lanzar la pelota; esta vez la pelota y él dejan una estela larga por el cielo, como un cometa pequeño.",
+     "rotulo": "NUNCA PARAS",
+     "palabra_clave": "universo",
+     "concepto": "NUNCA PARAS",
+     "mundo": "Colina nocturna; Mateo y la pelota dejan una estela de cometa.",
+     "corte": true,
+     "tono_voz": "warm, satisfied, smiling",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Por",
+       "tipo": "accion",
+       "encuadre": "general",
+       "luz": "noche",
+       "ve": "Mateo lanza la pelota y ambos dejan estela de luz.",
+       "ficha": null,
+       "sello": "CIERTO",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    },
+    {
+     "voz": "Así que sí, estás quieto... y vas a unos setecientos mil por hora. ¿Lo sentías?",
+     "visual": "Mateo mira a cámara con una media sonrisa en su sillón; la pelota cae en su mano y las estrellas siguen pasando en rayas, igual que al inicio.",
+     "rotulo": "¿LO SENTÍAS?",
+     "palabra_clave": "sentías",
+     "concepto": "¿LO SENTÍAS?",
+     "mundo": "Colina, Mateo en su sillón con la pelota, igual que al inicio.",
+     "corte": false,
+     "tono_voz": "playful, with a wink",
+     "lugar": "mundo",
+     "plano": "general",
+     "ambiente": "",
+     "grafico": null,
+     "tomas": [
+      {
+       "desde": "Así",
+       "tipo": "personaje",
+       "encuadre": "medio",
+       "luz": "noche",
+       "ve": "Mateo en el sillón, la pelota en su mano, estrellas pasando en rayas.",
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      },
+      {
+       "desde": "¿Lo",
+       "tipo": "reaccion",
+       "encuadre": "cerca",
+       "luz": "misterio",
+       "ve": "Mateo guiña un ojo a cámara.",
+       "ficha": null,
+       "sello": "",
+       "3d": false
+      }
+     ],
+     "datos": [],
+     "aparte": false
+    }
+   ],
+   "fondos": [
+    {
+     "id": "colina_noche",
+     "descripcion": "Colina de pasto en una noche despejada con cielo lleno de estrellas y una Vía Láctea tenue, un sillón de tela rojo en el centro, luz azul fría y suave de luna.",
+     "cielo": [
+      "#0b1030",
+      "#2a2f6e"
+     ],
+     "suelo": true,
+     "luz": "fría de noche estrellada"
+    }
+   ],
+   "personajes": [
+    {
+     "nombre": "Mateo",
+     "rol": "protagonista",
+     "pelo": "corto",
+     "colorPelo": "#2b1b12",
+     "piel": "#e0b48a",
+     "ropa": "#e8553a",
+     "pantalon": "#2c3e6b",
+     "accesorio": "ninguno"
+    }
+   ],
+   "objeto_recurrente": "una pelota roja que Mateo lanza y cae siempre en su mano",
+   "direccion_arte": {
+    "protagonista": "Mateo, joven de pelo corto castaño oscuro, piel morena clara, camiseta roja anaranjada y pantalón azul marino, expresivo y de gestos exagerados.",
+    "secundarios": "Una pelota roja pequeña; un globo terráqueo y un sol amarillo como piezas que aparecen en la escala.",
+    "ambiente": "Colina de pasto de noche con estrellas y un sillón rojo.",
+    "escenario": "exterior",
+    "partes": "La pelota roja con su trayectoria punteada, el globo terráqueo con el punto del ecuador, las flechas de Tierra, Sol y galaxia.",
+    "metafora": "Mateo en su sillón mientras el universo corre a toda velocidad detrás de él: está quieto y a la vez disparado.",
+    "tono_visual": "planeta: la Tierra o el cielo en corte o desde el espacio, con flechas de fuerzas y un mapa real"
+   },
+   "verificacion": {
+    "cambios": [
+     "Escena 1: «más rápido que cualquier cohete» pasa a «mucho más rápido que un cohete». La velocidad depende del punto de referencia, y sondas como la Parker Solar Probe (unos 690.000 km/h respecto al Sol) casi igualan los 720.000 km/h. «Cualquier cohete» no se sostiene.",
+     "Escenas 5 y 9: «Setecientos mil por hora» pasa a «Unos setecientos mil por hora». La cifra de la NASA (720.000 km/h) es un valor aproximado y otras estimaciones dan algo más.",
+     "Escena 6: la distancia Ciudad de México–Buenos Aires se corrige de unos 7.300 km a unos 7.400 km (línea recta, unos 7.380 km). El tiempo pasa de 36 s a unos 37 s. La conclusión «menos de un minuto» no cambia.",
+     "Nota de método: la verificación se hizo con conocimiento previo de las fuentes citadas (NASA, Wikipedia). No se hicieron búsquedas web nuevas en esta pasada."
+    ],
+    "afirmaciones": [
+     {
+      "texto": "Galileo publicó el Diálogo sobre los dos máximos sistemas del mundo en 1632, en Florencia (Italia).",
+      "veredicto": "cierta",
+      "fuente": "https://en.wikipedia.org/wiki/Dialogue_Concerning_the_Two_Chief_World_Systems"
+     },
+     {
+      "texto": "Galileo describió un camarote bajo cubierta con mariposas, gotas cayendo y peces, donde todo ocurre igual con el barco quieto o avanzando parejo.",
+      "veredicto": "cierta",
+      "fuente": "https://en.wikipedia.org/wiki/Dialogue_Concerning_the_Two_Chief_World_Systems"
+     },
+     {
+      "texto": "En el ecuador la superficie terrestre gira a unos 1.670 km/h (1.037 mph).",
+      "veredicto": "cierta",
+      "fuente": "https://science.nasa.gov/earth/facts/"
+     },
+     {
+      "texto": "1.670 km/h es más rápido que un avión comercial (unos 900 km/h).",
+      "veredicto": "cierta",
+      "fuente": "Velocidad de crucero típica de aviación comercial"
+     },
+     {
+      "texto": "La Tierra orbita el Sol a unos 107.000 km/h (unos 30 km/s).",
+      "veredicto": "cierta",
+      "fuente": "https://science.nasa.gov/earth/facts/"
+     },
+     {
+      "texto": "107.000 km/h es unas mil veces la velocidad de un coche en carretera (100 km/h).",
+      "veredicto": "cierta",
+      "fuente": "Cálculo: 107.000 / 100 ≈ 1.070"
+     },
+     {
+      "texto": "El Sistema Solar se mueve alrededor de la galaxia a unas 450.000 mph (720.000 km/h).",
+      "veredicto": "cierta",
+      "fuente": "https://spaceplace.nasa.gov/galaxy/en/"
+     },
+     {
+      "texto": "Con esa velocidad se cruza de Ciudad de México a Buenos Aires (unos 7.400 km) en unos 37 segundos.",
+      "veredicto": "cierta",
+      "fuente": "Cálculo: 7.400 km / 200 km/s ≈ 37 s"
+     },
+     {
+      "texto": "Una pelota lanzada hacia arriba cae en tu mano porque comparte tu movimiento (relatividad galileana).",
+      "veredicto": "cierta",
+      "fuente": "https://en.wikipedia.org/wiki/Galilean_invariance"
+     },
+     {
+      "texto": "Tu sillón va más rápido que cualquier cohete.",
+      "veredicto": "exagerada",
+      "fuente": "La velocidad depende del sistema de referencia. Reescrita como «mucho más rápido que un cohete»."
+     }
+    ],
+    "confianza": "media"
+   }
+  },
+  "codigo": "// «PARTE 2: ¿Quieto respecto a qué? Nunca paras». Decorado: la colina de noche con el sillón rojo de Mateo\n// (con un lago al pie, donde navega el barco de Galileo). Segundo mundo: el espacio (Tierra real, Sol y galaxia).\nimport { armar, tramo, salida } from './engine.js';\nimport { ambiente, escena, modelo, faros, bombilla, planeta, tierraReal, linea3d, particulas, personaje2d,\n  ilustracion2d, agua, camara, viaje, temblor, pintar3d, cifra, THREE } from './cine.js';\n\nconst V = (x, y, z) => new THREE.Vector3(x, y, z);\nconst fmt = (n) => String(Math.round(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.');\nconst rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };\nconst MATEO = { pelo: 'corto', colorPelo: '#2B1B12', piel: '#e0b48a', ropa: '#FF7A1A', pantalon: '#2C3E66' };\n// punto suave y redondo (para estrellas, galaxia y halos)\nconst DOT = (() => { const n = 64, d = new Uint8Array(n * n * 4); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const r = Math.hypot(x - n / 2 + 0.5, y - n / 2 + 0.5) / (n / 2), a = Math.max(0, 1 - r), i = (y * n + x) * 4; d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = Math.round(255 * a * a); } const tx = new THREE.DataTexture(d, n, n); tx.needsUpdate = true; return tx; })();\nconst halo = (color, s, o) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); sp.scale.setScalar(s); return sp; };\n\n// ---------- el sillón rojo (tela acolchada, brazos enrollados, botones y patas de madera) ----------\nfunction cojin(w, h, d, r, mat) {\n  const s = new THREE.Shape(), a = w / 2 - r, b = h / 2 - r, q = r * 0.6;\n  s.moveTo(-a + q, -b); s.lineTo(a - q, -b); s.quadraticCurveTo(a, -b, a, -b + q); s.lineTo(a, b - q);\n  s.quadraticCurveTo(a, b, a - q, b); s.lineTo(-a + q, b); s.quadraticCurveTo(-a, b, -a, b - q); s.lineTo(-a, -b + q); s.quadraticCurveTo(-a, -b, -a + q, -b);\n  const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * r, bevelEnabled: true, bevelSize: r, bevelThickness: r, bevelSegments: 5, curveSegments: 10 });\n  g.translate(0, 0, -(d - 2 * r) / 2);\n  const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m;\n}\nfunction sillon() {\n  const g = new THREE.Group();\n  const tela = new THREE.MeshStandardMaterial({ color: '#c62a33', roughness: 0.82 });\n  const oscura = new THREE.MeshStandardMaterial({ color: '#8e1a22', roughness: 0.9 });\n  const madera = new THREE.MeshStandardMaterial({ color: '#4a2a17', roughness: 0.45, metalness: 0.15 });\n  const base = cojin(0.46, 0.09, 0.3, 0.02, oscura); base.position.set(0, 0.075, 0);\n  const asiento = cojin(0.34, 0.05, 0.27, 0.02, tela); asiento.position.set(0, 0.14, 0.015);\n  const respaldo = cojin(0.44, 0.3, 0.08, 0.03, tela); respaldo.position.set(0, 0.26, -0.12); respaldo.rotation.x = -0.12;\n  g.add(base, asiento, respaldo);\n  for (const s of [-1, 1]) {\n    const brazo = cojin(0.07, 0.15, 0.3, 0.025, tela); brazo.position.set(s * 0.205, 0.17, 0);\n    const rollo = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.3, 24), tela); rollo.rotation.x = Math.PI / 2; rollo.position.set(s * 0.205, 0.245, 0);\n    g.add(brazo, rollo);\n    for (const z of [-1, 1]) { const pata = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.008, 0.04, 10), madera); pata.position.set(s * 0.2, 0.02, z * 0.12); g.add(pata); }\n  }\n  for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.009, 10, 8), oscura); b.position.set((k - 1) * 0.12, 0.31, -0.075); g.add(b); }\n  return g;\n}\nfunction mariposa(c, x, y, s, fase, color) {\n  const ab = 0.3 + 0.7 * Math.abs(Math.sin(fase));\n  c.save(); c.translate(x, y); c.lineWidth = s * 0.08; c.strokeStyle = '#1B1B1F';\n  for (const lado of [-1, 1]) {\n    c.save(); c.scale(lado * ab, 1); c.beginPath(); c.moveTo(0, 0);\n    c.bezierCurveTo(s * 0.6, -s * 1.1, s * 1.3, -s * 0.6, s * 0.9, 0); c.bezierCurveTo(s * 1.1, s * 0.5, s * 0.5, s * 0.9, 0, s * 0.1);\n    c.fillStyle = color; c.fill(); c.stroke();\n    c.beginPath(); c.arc(s * 0.6, -s * 0.3, s * 0.15, 0, 7); c.fillStyle = '#1B1B1F'; c.fill(); c.restore();\n  }\n  c.beginPath(); c.ellipse(0, s * 0.1, s * 0.08, s * 0.45, 0, 0, 7); c.fillStyle = '#1B1B1F'; c.fill(); c.restore();\n}\n\n// ---------- mundo 1: la colina de noche ----------\nconst R = 12, PASO = 0.25;\nconst colinaMundo = escena({ cielo: { arriba: '#0b1030', medio: '#2a2f6e', horizonte: '#4b4f8c' }, niebla: 0.03, suelo: false, lucesLejanas: 900, estrellas: true, sombras: true });\nawait ambiente(colinaMundo, 'noche', { fuerza: 1.0 });\nconst luna = new THREE.DirectionalLight('#c4d2ff', 1.9); luna.position.set(1.2, 2.5, 3); luna.castShadow = true; colinaMundo.add(luna);\nconst llano = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: '#16261f', roughness: 1 }));\nllano.rotation.x = -Math.PI / 2; llano.position.y = -2.5; colinaMundo.add(llano);\nconst colina = colinaMundo.add(new THREE.Group()); colina.position.set(0, -R, 0);\nconst loma = new THREE.Mesh(new THREE.SphereGeometry(R, 180, 120), new THREE.MeshStandardMaterial({ color: '#2d4c36', roughness: 0.95 }));\nloma.receiveShadow = true; colina.add(loma);\nfunction enLoma(obj, a, z, padre) {\n  const gz = new THREE.Group(), gx = new THREE.Group(); gz.rotation.z = -a; gx.rotation.x = Math.asin(z / R);\n  obj.position.set(0, R, 0); gx.add(obj); gz.add(gx); padre.add(gz); return gz;\n}\nconst zs = [-1.6, -0.9, -0.45, 0.35, 0.7, -1.2, -2.2, 0.5, -0.6];\nconst piedraMat = new THREE.MeshStandardMaterial({ color: '#4b5160', roughness: 0.9 });\nfor (let c = -4; c <= 4; c++) {\n  for (let i = 0; i < 9; i++) {\n    const mata = await modelo(i % 3 === 0 ? 'plataformas/grass' : 'plataformas/grass-small', { alto: i % 3 === 0 ? 0.09 : 0.06, color: '#3f7a46' });\n    enLoma(mata, c * PASO + i * 0.0277 + ((i * 7) % 5) * 0.004, zs[i], colina);\n  }\n  const piedra = new THREE.Mesh(new THREE.DodecahedronGeometry(0.035 + (c & 1) * 0.02), piedraMat); piedra.castShadow = true;\n  enLoma(piedra, c * PASO + 0.13, c % 2 ? -0.8 : 0.55, colina);\n}\nconst sofa = colinaMundo.add(sillon());\nconst mateo = colinaMundo.add(personaje2d(MATEO, { alto: 0.45 }));\nconst farol = bombilla('#ffb066', 0.03, { luz: true, fuerza: 2, alcance: 2 }); farol.position.set(-0.34, 0.13, 0.24); colinaMundo.add(farol);\n// la pelota roja y sus puntos de trayectoria\nconst bola = colinaMundo.add(new THREE.Group());\nconst pelota = new THREE.Mesh(new THREE.SphereGeometry(0.03, 24, 16), new THREE.MeshStandardMaterial({ color: '#e0242c', roughness: 0.35, emissive: '#3a0000' }));\nconst franja = new THREE.Mesh(new THREE.TorusGeometry(0.0302, 0.004, 8, 32), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.4 }));\npelota.castShadow = true; bola.add(pelota, franja);\nconst puntos = Array.from({ length: 16 }, () => colinaMundo.add(new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 8), new THREE.MeshBasicMaterial({ color: '#FFD23F', fog: false }))));\n// estrellas que se estiran en rayas (la velocidad)\nconst matRaya = new THREE.MeshBasicMaterial({ color: '#dfe8ff', transparent: true, opacity: 0.85, fog: false, depthWrite: false, blending: THREE.AdditiveBlending });\nconst rayas = Array.from({ length: 110 }, (_, i) => {\n  const m = colinaMundo.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 0.05), matRaya));\n  m.userData = { x0: (i * 7.37) % 26, y: 1 + (i * 5.31) % 9, z: -20 - (i * 3.7) % 9, k: 0.6 + (i * 0.37) % 0.8 }; return m;\n});\nfunction correr(t, v) { for (const m of rayas) { const u = m.userData; m.position.set((((u.x0 - t * v * 7 * u.k) % 26) + 26) % 26 - 13, u.y, u.z); m.scale.x = 0.06 + v * 1.8 * u.k; } }\n// fuego del sillón cohete\nconst fuego = colinaMundo.add(new THREE.Group());\nconst mf = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });\nfor (const z of [-0.07, 0.07]) {\n  for (const c of [new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.55, 20, 1, true), mf('#ff7a1a', 0.85)), new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.3, 16, 1, true), mf('#ffe9a8', 0.95))]) {\n    c.rotation.z = Math.PI / 2; c.position.set(-0.24 - c.geometry.parameters.height / 2, 0.1, z); fuego.add(c);\n  }\n}\nconst llama = bombilla('#ff8a30', 0.05, { luz: true, fuerza: 3, alcance: 2.5 }); llama.position.set(-0.3, 0.1, 0); fuego.add(llama);\nconst chispas = colinaMundo.add(particulas({ tipo: 'chispas', n: 220, area: [1.4, 0.25, 0.3], centro: [-0.95, 0.1, 0] }));\nconst polvo = colinaMundo.add(particulas({ tipo: 'polvo', n: 300, area: [4, 1.5, 4], centro: [0, 0.6, 0] }));\n// la carretera con el camión lentísimo y la estela enorme de la Tierra en el cielo\nconst via = colinaMundo.add(new THREE.Group()); via.position.set(0, -R, 0);\nfor (let s = -3; s <= 3; s++) { const tile = await modelo('ciudad-basica/road-straight'); tile.rotation.y = Math.PI / 2; enLoma(tile, s / R, -1.2, via); }\nconst camion = faros(await modelo('carreras/vehicle-truck-yellow', { largo: 0.55 })); camion.rotation.y = Math.PI / 2;\nconst camionPiv = enLoma(camion, 0, -1.05, via);\nconst rayo = colinaMundo.add(linea3d(Array.from({ length: 30 }, (_, k) => [-14 + k, 1 + k * 0.014, -7]), { color: '#3FC1FF', grosor: 0.22 }));\n// el cartel QUIETO (se tacha y le cae el sello FALSO en la esquina)\nlet tachar = 0;\nconst cartel = colinaMundo.add(ilustracion2d((c, w, h) => {\n  const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#9a6a3a'); gr.addColorStop(1, '#6e4524');\n  rr(c, 8, 8, w - 16, h - 16, 24); c.fillStyle = gr; c.fill(); c.lineWidth = 12; c.strokeStyle = '#1B1B1F'; c.stroke();\n  c.fillStyle = '#F4F1EA'; c.font = `900 ${h * 0.48}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('QUIETO', w / 2, h * 0.5);\n  c.lineCap = 'round';\n  const raya = (x1, y1, x2, y2, q) => { if (q <= 0) return; for (const [col, lw] of [['#1B1B1F', h * 0.13], ['#ff2d2d', h * 0.08]]) { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 + (x2 - x1) * q, y1 + (y2 - y1) * q); c.stroke(); } };\n  raya(w * 0.1, h * 0.2, w * 0.78, h * 0.8, Math.min(1, tachar * 2)); raya(w * 0.78, h * 0.2, w * 0.1, h * 0.8, Math.max(0, Math.min(1, tachar * 2 - 1)));\n  const s = tramo(tachar, 1, 1.3);\n  if (s > 0) { c.save(); c.translate(w * 0.84, h * 0.78); c.rotate(-0.25); c.scale(s, s); rr(c, -w * 0.13, -h * 0.13, w * 0.26, h * 0.26, 10); c.fillStyle = '#F4F1EA'; c.fill(); c.lineWidth = 8; c.strokeStyle = '#d81f26'; c.stroke(); c.fillStyle = '#d81f26'; c.font = `900 ${h * 0.15}px sans-serif`; c.fillText('FALSO', 0, h * 0.01); c.restore(); }\n}, { alto: 0.21, proporcion: 2.4, sombra: false }));\nconst estaca = colinaMundo.add(new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.012, 0.22, 8), new THREE.MeshStandardMaterial({ color: '#5a3a1e', roughness: 0.8 })));\nestaca.position.set(0.58, 0.11, 0.2); cartel.position.set(0.58, 0.25, 0.205);\n// el lago al pie de la colina y el galeón de Galileo\nconst lago = colinaMundo.add(agua({ tam: 40, color: '#1c3a5a', claro: 0.4 })); lago.position.set(0, -2.42, -14);\nconst barco = colinaMundo.add(ilustracion2d((c, w, h, t) => {\n  const O = '#1B1B1F'; c.lineJoin = 'round'; c.lineCap = 'round';\n  c.strokeStyle = 'rgba(30,20,10,0.8)'; c.lineWidth = w * 0.004;\n  for (const [x1, y1, x2, y2] of [[0.05, 0.58, 0.28, 0.14], [0.28, 0.14, 0.52, 0.03], [0.52, 0.03, 0.76, 0.18], [0.76, 0.18, 0.95, 0.48]]) { c.beginPath(); c.moveTo(w * x1, h * y1); c.lineTo(w * x2, h * y2); c.stroke(); }\n  c.strokeStyle = '#3a2412'; c.lineWidth = w * 0.02;\n  for (const [x, y0] of [[0.28, 0.14], [0.52, 0.03], [0.76, 0.18]]) { c.beginPath(); c.moveTo(w * x, h * 0.62); c.lineTo(w * x, h * y0); c.stroke(); }\n  const vela = (x, y, sw, sh) => {\n    const a = w * (x - sw / 2), b = w * (x + sw / 2), y1 = h * y, y2 = h * (y + sh), cx = w * x;\n    c.beginPath(); c.moveTo(a, y1); c.quadraticCurveTo(cx, y1 - h * 0.02, b, y1); c.quadraticCurveTo(b + w * 0.03, (y1 + y2) / 2, b, y2);\n    c.quadraticCurveTo(cx, y2 + h * 0.03, a, y2); c.quadraticCurveTo(a + w * 0.03, (y1 + y2) / 2, a, y1);\n    const gr = c.createLinearGradient(a, 0, b, 0); gr.addColorStop(0, '#f6e8c6'); gr.addColorStop(1, '#c9ad7c'); c.fillStyle = gr; c.fill(); c.lineWidth = w * 0.008; c.strokeStyle = O; c.stroke();\n  };\n  vela(0.28, 0.17, 0.2, 0.17); vela(0.28, 0.38, 0.24, 0.17); vela(0.52, 0.07, 0.22, 0.17); vela(0.52, 0.28, 0.3, 0.25); vela(0.76, 0.21, 0.18, 0.2);\n  c.fillStyle = '#7a2a12'; c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.font = `900 ${h * 0.05}px serif`; c.fillText('GALILEO', w * 0.52, h * 0.37); c.font = `900 ${h * 0.075}px serif`; c.fillText('1632', w * 0.52, h * 0.45);\n  c.fillStyle = '#c62a33'; c.beginPath(); c.moveTo(w * 0.52, h * 0.03); c.lineTo(w * (0.63 + 0.015 * Math.sin(t * 4)), h * 0.05); c.lineTo(w * 0.52, h * 0.075); c.fill(); c.lineWidth = w * 0.005; c.strokeStyle = O; c.stroke();\n  c.beginPath(); c.moveTo(w * 0.03, h * 0.57); c.lineTo(w * 0.8, h * 0.6); c.lineTo(w * 0.82, h * 0.5); c.lineTo(w * 0.97, h * 0.47);\n  c.bezierCurveTo(w * 0.97, h * 0.7, w * 0.9, h * 0.86, w * 0.76, h * 0.9); c.lineTo(w * 0.22, h * 0.9); c.bezierCurveTo(w * 0.1, h * 0.85, w * 0.05, h * 0.72, w * 0.03, h * 0.57); c.closePath();\n  const cg = c.createLinearGradient(0, h * 0.5, 0, h * 0.9); cg.addColorStop(0, '#9a5e2e'); cg.addColorStop(1, '#3e220f'); c.fillStyle = cg; c.fill();\n  c.save(); c.clip(); c.strokeStyle = 'rgba(20,10,4,0.45)'; c.lineWidth = w * 0.004;\n  for (let k = 1; k < 6; k++) { c.beginPath(); c.moveTo(0, h * (0.6 + k * 0.055)); c.quadraticCurveTo(w * 0.5, h * (0.63 + k * 0.055), w, h * (0.56 + k * 0.05)); c.stroke(); }\n  c.fillStyle = '#e0b040'; c.fillRect(0, h * 0.64, w, h * 0.016);\n  for (let k = 0; k < 7; k++) { c.fillStyle = '#1f1209'; c.fillRect(w * (0.13 + k * 0.085), h * 0.69, w * 0.035, h * 0.035); }\n  c.restore(); c.lineWidth = w * 0.01; c.strokeStyle = O; c.stroke();\n  const fl = 0.8 + 0.2 * Math.sin(t * 9);\n  c.shadowColor = '#ffb040'; c.shadowBlur = w * 0.04;\n  for (let k = 0; k < 3; k++) { rr(c, w * (0.83 + k * 0.042), h * 0.53, w * 0.03, h * 0.05, w * 0.006); c.fillStyle = `rgba(255,${200 + k * 10},110,${fl})`; c.fill(); }\n  c.beginPath(); c.arc(w * 0.95, h * 0.43, w * 0.018, 0, 7); c.fillStyle = `rgba(255,220,120,${fl})`; c.fill(); c.shadowBlur = 0;\n}, { alto: 1.0, proporcion: 1.1, sombra: false }));\nbarco.position.set(0.6, -2.42, -11);\nconst linterna = bombilla('#ffb050', 0.04, { luz: true, fuerza: 3.5, alcance: 5 }); linterna.position.set(1.3, -1.6, -10.2); colinaMundo.add(linterna);\n// el camarote por dentro (madera, ojo de buey con el mar pasando, lámpara, vasija con gotas y mariposas)\nconst C0 = V(40, 0, 0), cabina = colinaMundo.add(new THREE.Group()); cabina.position.copy(C0);\nconst madC = (c, e) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, emissive: e, side: THREE.BackSide });\nconst pared = madC('#7a4a26', '#2a1306');\nconst cuarto = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.9, 1.4), [pared, pared, madC('#3a2412', '#120804'), madC('#5a3519', '#1f0e05'), pared, madC('#8a5530', '#2e1608')]);\ncuarto.position.y = 0.45; cuarto.receiveShadow = true; cabina.add(cuarto);\nconst viga = new THREE.MeshStandardMaterial({ color: '#3e2412', roughness: 0.6 });\nfor (let k = -2; k <= 2; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.9, 0.04), viga); b.position.set(k * 0.36, 0.45, -0.68); cabina.add(b); }\nfor (let k = -1; k <= 1; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.04, 0.05), viga); b.position.set(0, 0.88, k * 0.4); cabina.add(b); }\nconst ojoBuey = ilustracion2d((c, w, h, t) => {\n  const r = w * 0.42; c.save(); c.beginPath(); c.arc(w / 2, h / 2, r, 0, 7); c.clip();\n  const cielo = c.createLinearGradient(0, 0, 0, h); cielo.addColorStop(0, '#f2a65a'); cielo.addColorStop(0.55, '#ffd8a0'); cielo.addColorStop(0.56, '#2f6a8e'); cielo.addColorStop(1, '#173d57');\n  c.fillStyle = cielo; c.fillRect(0, 0, w, h); c.strokeStyle = '#d8eef8'; c.lineWidth = w * 0.015;\n  for (let k = 0; k < 10; k++) { const x = (((k * 0.23 - t * 0.12) % 1.2) + 1.2) % 1.2 * w * 1.1 - w * 0.05; c.beginPath(); c.arc(x, h * (0.66 + (k % 3) * 0.09), w * 0.04, Math.PI, 0); c.stroke(); }\n  c.restore(); c.lineWidth = w * 0.09; c.strokeStyle = '#c99a3a'; c.beginPath(); c.arc(w / 2, h / 2, r, 0, 7); c.stroke();\n  c.lineWidth = w * 0.02; c.strokeStyle = '#1B1B1F'; c.beginPath(); c.arc(w / 2, h / 2, r + w * 0.045, 0, 7); c.stroke();\n}, { alto: 0.3, proporcion: 1, mirarCamara: false, sombra: false });\nojoBuey.position.set(-0.38, 0.48, -0.68); cabina.add(ojoBuey);\nconst gotero = ilustracion2d((c, w, h, t) => {\n  const bx = w / 2; c.strokeStyle = '#3a2410'; c.lineWidth = 5; c.beginPath(); c.moveTo(bx, 0); c.lineTo(bx, h * 0.12); c.stroke();\n  c.beginPath(); c.moveTo(bx - w * 0.08, h * 0.12); c.lineTo(bx + w * 0.08, h * 0.12); c.lineTo(bx + w * 0.18, h * 0.3); c.lineTo(bx - w * 0.18, h * 0.3); c.closePath();\n  c.fillStyle = '#5f8f6a'; c.fill(); c.lineWidth = 8; c.strokeStyle = '#1B1B1F'; c.stroke();\n  for (let k = 0; k < 3; k++) { const q = (t * 0.8 + k / 3) % 1; c.beginPath(); c.ellipse(bx, h * (0.33 + q * 0.4), w * 0.03, h * 0.02, 0, 0, 7); c.fillStyle = '#7fc4ff'; c.fill(); }\n  c.beginPath(); c.moveTo(bx - w * 0.3, h * 0.74); c.bezierCurveTo(bx - w * 0.42, h * 0.95, bx - w * 0.2, h, bx, h * 0.99); c.bezierCurveTo(bx + w * 0.2, h, bx + w * 0.42, h * 0.95, bx + w * 0.3, h * 0.74); c.closePath();\n  c.fillStyle = '#b5652e'; c.fill(); c.lineWidth = 8; c.strokeStyle = '#1B1B1F'; c.stroke();\n}, { alto: 0.55, proporcion: 0.45, mirarCamara: false, sombra: false });\ngotero.position.set(0.36, 0, -0.5); cabina.add(gotero);\nconst lampara = bombilla('#ffb45a', 0.035, { luz: true, fuerza: 2.5, alcance: 2.5 }); lampara.position.set(0.42, 0.68, 0.15); cabina.add(lampara);\nconst cadena = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.2, 6), viga); cadena.position.set(0.42, 0.8, 0.15); cabina.add(cadena);\nconst mariposas = ['#e9b73a', '#7fa7d8', '#e9782f'].map((col, k) => { const m = ilustracion2d((c, w, h, t) => mariposa(c, w / 2, h * 0.55, w * 0.28, t * (7 + k), col), { alto: 0.09, proporcion: 1, sombra: false }); cabina.add(m); return m; });\n\n// ---------- mundo 2: el espacio (Tierra real, Sol y galaxia) ----------\nconst espacio = escena({ cielo: 'espacio', suelo: false, niebla: 0, estrellas: true });\nawait ambiente(espacio, 'noche', { fuerza: 0.9 });\nespacio.add(new THREE.HemisphereLight('#6f8cff', '#1a1030', 0.5));\nconst clave = new THREE.DirectionalLight('#fff4e6', 1.6); espacio.add(clave, clave.target);\nconst nE = 2500, ep = new Float32Array(nE * 3);\nfor (let i = 0; i < nE; i++) { const y = 1 - 2 * (i + 0.5) / nE, r = Math.sqrt(1 - y * y), a = i * 2.39996; ep.set([Math.cos(a) * r * 400, y * 400, Math.sin(a) * r * 400], i * 3); }\nconst eGeo = new THREE.BufferGeometry(); eGeo.setAttribute('position', new THREE.BufferAttribute(ep, 3));\nespacio.add(new THREE.Points(eGeo, new THREE.PointsMaterial({ size: 3, sizeAttenuation: false, map: DOT, transparent: true, depthWrite: false, color: '#dfe8ff' })));\nconst sistema = espacio.add(new THREE.Group());\nconst sol = planeta('sol', 1.8), luzSol = new THREE.PointLight('#ffe2a8', 2.5, 0, 0), haloSol = halo('#FFD23F', 6, 0.8);\nconst tierra = await tierraReal(1);\nconst orbita = linea3d(Array.from({ length: 73 }, (_, k) => [7 * Math.cos(k / 72 * Math.PI * 2), 0, -7 * Math.sin(k / 72 * Math.PI * 2)]), { color: '#FFD23F', grosor: 0.05 });\nconst cometa = linea3d(Array.from({ length: 145 }, (_, k) => [7 * Math.cos(k / 144 * Math.PI * 2), 0, -7 * Math.sin(k / 144 * Math.PI * 2)]), { color: '#3FC1FF', grosor: 0.16 });\nconst setE = new THREE.Group(), mateoE = personaje2d(MATEO, { alto: 0.45 }); mateoE.position.set(0, -0.025, 0.04); setE.add(sillon(), mateoE); setE.scale.setScalar(0.7);\nsistema.add(sol, luzSol, haloSol, tierra, orbita, cometa, setE);\nconst posT = (a) => V(7 * Math.cos(a), 0, -7 * Math.sin(a));\nconst ecuador = tierra.ruta([[0, -150], [0, -115], [0, -78]], { color: '#FFD23F', grosor: 0.025 });\nconst marcaEc = tierra.marca(0, -78, '#FFD23F');\nconst MX = [19.43, -99.13], BA = [-34.6, -58.38];\nconst ruta = tierra.ruta([MX, BA], { color: '#3FC1FF', grosor: 0.02 });\nconst marcas = [tierra.marca(...MX, '#FF7A1A'), tierra.marca(...BA, '#FF7A1A')];\nconst chispa = bombilla('#ffffff', 0.035, { fuerza: 6 }); tierra.add(chispa);\nlet panelTxt = '', panelSub = '';\nconst panel = espacio.add(ilustracion2d((c, w, h) => {\n  rr(c, 8, 8, w - 16, h - 16, h * 0.22); c.fillStyle = 'rgba(20,22,29,0.92)'; c.fill(); c.lineWidth = 10; c.strokeStyle = '#3FC1FF'; c.stroke();\n  c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillStyle = '#F4F1EA'; c.font = `900 ${h * 0.42}px sans-serif`; c.fillText(panelTxt, w / 2, h * 0.42);\n  c.fillStyle = '#FFD23F'; c.font = `bold ${h * 0.17}px sans-serif`; c.fillText(panelSub, w / 2, h * 0.77);\n}, { alto: 0.35, proporcion: 2.4, sombra: false }));\nfunction flecha(texto, color, dir) {\n  return ilustracion2d((c, w, h) => {\n    c.save(); if (dir < 0) { c.translate(w, 0); c.scale(-1, 1); }\n    c.shadowColor = 'rgba(0,0,0,0.6)'; c.shadowBlur = 18; c.shadowOffsetY = 8;\n    c.beginPath(); c.moveTo(12, h * 0.28); c.lineTo(w * 0.74, h * 0.28); c.lineTo(w * 0.74, h * 0.06); c.lineTo(w - 12, h * 0.5);\n    c.lineTo(w * 0.74, h * 0.94); c.lineTo(w * 0.74, h * 0.72); c.lineTo(12, h * 0.72); c.closePath();\n    c.fillStyle = color; c.fill(); c.shadowColor = 'transparent'; c.lineWidth = 12; c.strokeStyle = '#1B1B1F'; c.stroke(); c.restore();\n    c.fillStyle = '#1B1B1F'; c.font = `900 ${h * 0.36}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText(texto, dir > 0 ? w * 0.4 : w * 0.6, h * 0.52);\n  }, { alto: 0.12, proporcion: 3.2, sombra: false });\n}\nconst flechas = [flecha('TIERRA', '#3FC1FF', -1), flecha('SOL', '#FFD23F', 1), flecha('GALAXIA', '#c9a6ff', -1)];\nespacio.add(...flechas);\n// galaxia espiral con puntos suaves, nebulosas y núcleo brillante\nconst G = V(-35, 0, 0), nG = 14000, gp = new Float32Array(nG * 3), gc = new Float32Array(nG * 3);\nconst fr = (x) => x - Math.floor(x), cA = new THREE.Color('#ffe2a8'), cB = new THREE.Color('#8fb6ff'), cC = new THREE.Color('#c9a6ff'), cx = new THREE.Color();\nfor (let i = 0; i < nG; i++) {\n  const r = 2 + Math.pow(fr(i * 0.6180339887), 0.8) * 60, j = fr(Math.sin(i * 12.9898) * 43758.5453) - 0.5, j2 = fr(Math.sin(i * 78.233) * 12345.678) - 0.5;\n  const a = (i % 4) * Math.PI / 2 + r * 0.075 + j * (0.5 + 6 / r);\n  gp.set([Math.cos(a) * r, j2 * (1 + 8 / (r * 0.3 + 1)), Math.sin(a) * r], i * 3);\n  cx.copy(cA).lerp(i % 3 ? cB : cC, Math.min(1, r / 30)); gc.set([cx.r, cx.g, cx.b], i * 3);\n}\nconst gGeo = new THREE.BufferGeometry(); gGeo.setAttribute('position', new THREE.BufferAttribute(gp, 3)); gGeo.setAttribute('color', new THREE.BufferAttribute(gc, 3));\nconst galaxia = espacio.add(new THREE.Group()); galaxia.position.copy(G);\ngalaxia.add(new THREE.Points(gGeo, new THREE.PointsMaterial({ size: 0.4, map: DOT, vertexColors: true, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending })));\nfor (let k = 0; k < 14; k++) { const r = 10 + k * 3.5, n = halo(['#6a4cff', '#2f7dff', '#c04cff'][k % 3], 30 + (k % 4) * 10, 0.16); n.position.set(Math.cos(k * 2.4) * r, ((k % 3) - 1) * 2, Math.sin(k * 2.4) * r); galaxia.add(n); }\ngalaxia.add(halo('#ffd9a0', 30, 0.9), halo('#fff2d8', 10, 1));\nconst posS = (a) => V(G.x + 35 * Math.cos(a), 0, 35 * Math.sin(a));\nconst caminoSol = espacio.add(linea3d(Array.from({ length: 40 }, (_, k) => { const p = posS(-0.9 + k * 1.05 / 39); return [p.x, p.y, p.z]; }), { color: '#FFD23F', grosor: 0.4 }));\n\nconst cam = camara(38);\n\n// ---------- ayudas por toma ----------\nconst MANO = V(0.41, 0.2, 0.09), MANO_SENTADO = V(0.2, 0.32, 0.1);\nconst altura = (tl, t0, dur, h) => { const u = (tl - t0) / dur; return u > 0 && u < 1 ? 4 * h * u * (1 - u) : 0; };\nconst sentar = () => mateo.position.set(0, -0.025, 0.04), parar = () => mateo.position.set(0.3, 0, 0.06);\nfunction colinaBase(t, ang, v) {\n  colina.rotation.z = ((ang % PASO) + PASO) % PASO; correr(t, v);\n  sofa.position.set(0, 0, 0); sofa.rotation.set(0, 0, 0); sentar(); mateo.espejo = false; bola.scale.setScalar(1);\n  for (const o of [fuego, chispas, bola, via, rayo, cartel, estaca, lago, barco, linterna, cabina, ...puntos]) o.visible = false;\n  polvo.visible = true; polvo.mover(t);\n}\nfunction cohete(t) { fuego.visible = chispas.visible = true; fuego.scale.set(0.85 + 0.25 * Math.abs(Math.sin(t * 37)), 1, 1); chispas.mover(t * 3); }\nfunction lanzar(tl, t0, dur, h, vel, mano) {  // sube y cae en la mano; los puntos muestran que avanzó contigo\n  bola.visible = true; bola.position.copy(mano).add(V(0, altura(tl, t0, dur, h), 0));\n  puntos.forEach((d, k) => { const ts = t0 + k * dur / (puntos.length - 1); d.visible = vel > 0 && tl >= ts; d.position.set(mano.x - (tl - ts) * vel, mano.y + altura(ts, t0, dur, h), mano.z); });\n}\nfunction espacioBase() {\n  sistema.position.set(0, 0, 0); haloSol.scale.setScalar(6); panel.scale.setScalar(1);\n  for (const o of [ecuador, marcaEc, ruta, chispa, panel, setE, caminoSol, cometa, ...marcas, ...flechas]) o.visible = false;\n  orbita.visible = true; orbita.progreso(1);\n}\nfunction luzClave(obj) { clave.position.copy(cam.position).add(V(2.5, 1.5, 0)); clave.target.position.copy(obj); }\nconst enfoque = (v) => cam.position.distanceTo(v);\nfunction sobreTierra(E, tl, pose) { setE.visible = true; setE.position.copy(E).add(V(0, 0.985, 0)); setE.rotation.y = Math.atan2(cam.position.x - E.x, cam.position.z - E.z); mateoE.pose(pose, tl); }\n\nexport default armar({\n  frases: ['Cuidado: tu sillón va mucho más rápido que un cohete.', 'En la parte anterior, la Tierra se iba sin ti un minuto. Eso fue solo el principio.', 'Mira. Lanzas una pelota hacia arriba. Cae en tu mano, no detrás de ti. Ella viaja contigo.', 'Primero, giras a mil seiscientos setenta por hora, si estás en el ecuador. Pero eso es lo de menos.', 'La Tierra rodea al Sol a más de cien mil por hora. Unas mil veces más rápido que un coche en carretera.', 'Y aquí se complica. El Sol arrastra todo el sistema alrededor de la galaxia. Unos setecientos mil por hora.', 'Con esa velocidad, cruzarías de Ciudad de México a Buenos Aires en menos de un minuto.', 'Entonces, ¿cuándo estás quieto de verdad? Nunca. Quieto siempre es respecto a algo.', 'En mil seiscientos treinta y dos, Galileo lo explicó con un barco. Dentro del camarote, ni las mariposas notan si avanza.', 'Por eso tu quieto solo vale contra la Tierra. Contra el universo, nunca paras.', 'Así que sí, estás quieto... y vas a unos setecientos mil por hora. ¿Lo sentías?'],\n  subtitulos: { modo: 'cine', resalte: '#FF7A1A' },\n  tomas: [\n    { t: 0, dibujar: (g, t, tl, p) => { // GANCHO: el sillón cohete ya va disparado; la cámara llega hasta su cara tranquila\n      colinaBase(t, t * 0.25, 1); cohete(t);\n      mateo.pose({ expresion: tl < 1.8 ? 'feliz' : 'picaro', pose: 'brazos_cruzados', mira: tl < 1.8 ? 0 : 0.2 }, tl);\n      viaje(cam, [1.2, 0.45, 1.9], [0.3, 0.4, 1.0], [0, 0.25, 0], [0, 0.33, 0], salida(p)); temblor(cam, t, 0.008 * (1 - p * 0.5));\n      pintar3d(g, colinaMundo, cam, { foco: enfoque(mateo.position), desenfoque: 0.25, brillo: 1.3 });\n    } },\n    { desde: 'En', dibujar: (g, t, tl, p) => { // el suelo se desliza y Mateo queda en el aire\n      const salto = tramo(p, 0.15, 0.85);\n      colinaBase(t, t * 0.08 + 1.4 * tramo(p, 0.1, 0.85), 0.4 + 0.6 * Math.sin(Math.PI * salto));\n      parar(); mateo.position.y = 0.28 * Math.sin(Math.PI * salto);\n      mateo.pose({ expresion: salto > 0.05 && salto < 0.95 ? 'asustado' : 'sorprendido', pose: 'parado' }, tl);\n      viaje(cam, [1.4, 0.6, 2.6], [1.1, 0.5, 2.1], [0.1, 0.3, 0], [0.15, 0.32, 0], p); temblor(cam, t, 0.01 * Math.sin(Math.PI * salto));\n      pintar3d(g, colinaMundo, cam, { foco: enfoque(mateo.position), desenfoque: 0.2 });\n    } },\n    { desde: 'Eso', dibujar: (g, t, tl, p) => { // picado: Mateo mira cómo el pasto sigue corriendo bajo sus pies\n      colinaBase(t, t * 0.35, 0.6); parar();\n      mateo.pose({ expresion: tl < 0.6 ? 'sorprendido' : 'asustado', pose: 'parado', mira: -0.3 }, tl);\n      viaje(cam, [0.85, 0.75, 1.0], [0.7, 0.68, 0.85], [0.3, 0.18, 0.06], [0.3, 0.2, 0.06], salida(p));\n      pintar3d(g, colinaMundo, cam, { foco: enfoque(mateo.position), desenfoque: 0.25 });\n    } },\n    { desde: 'Mira', dibujar: (g, t, tl, p) => { // a ras del pasto: la pelota grande sube recto y sus puntos avanzan contigo\n      colinaBase(t, t * 0.03, 0.6); parar(); bola.scale.setScalar(1.5);\n      lanzar(tl, 0.3, 1.5, 0.34, 0.3, MANO);\n      mateo.pose({ expresion: 'feliz', pose: 'parado', mira: 0.3 }, tl);\n      viaje(cam, [1.15, 0.16, 0.85], [1.0, 0.18, 0.7], [0.3, 0.38, 0.05], [0.28, 0.4, 0.05], p);\n      pintar3d(g, colinaMundo, cam, { foco: enfoque(bola.position), desenfoque: 0.25 });\n    } },\n    { desde: 'Cae', dibujar: (g, t, tl, p) => { // la pelota cae justo en la palma\n      colinaBase(t, t * 0.03, 0.6); parar(); bola.scale.setScalar(1.5);\n      if (tl < 1.4) lanzar(tl, -0.7, 1.4, 0.34, 0, MANO); else lanzar(tl, 1.5, 1.3, 0.3, 0.3, MANO);\n      mateo.pose({ expresion: tl > 0.7 && tl < 1.5 ? 'feliz' : 'pensativo', pose: 'parado', mira: 0.4 }, tl);\n      viaje(cam, [0.62, 0.24, 0.45], [0.3, 0.4, 2.0], [0.4, 0.24, 0.09], [0.15, 0.38, 0], tramo(tl, 1.3, 2.6));\n      pintar3d(g, colinaMundo, cam, { foco: enfoque(bola.position), desenfoque: 0.25 });\n    } },\n    { desde: 'Primero', transicion: 'latigo', dibujar: (g, t, tl, p) => { // la Tierra real gira; el punto del ecuador deja su estela\n      espacioBase(); const E = posT(0); tierra.position.copy(E); tierra.mirar(4, -40 - p * 40);\n      ecuador.visible = marcaEc.visible = true; ecuador.progreso(tramo(p, 0.05, 0.9));\n      panel.visible = true; panel.scale.setScalar(0.75); panel.position.set(E.x, -1.1, E.z + 0.9);\n      panelTxt = fmt(1670 * tramo(tl, 0.5, 2.6)) + ' km/h'; panelSub = 'girando en el ecuador'; panel.dibujar(t);\n      viaje(cam, [E.x + 0.6, 0.4, 4.6], [E.x + 0.2, 0.2, 4.1], [E.x, -0.3, 0], [E.x, -0.35, 0], salida(p)); luzClave(E);\n      pintar3d(g, espacio, cam, { foco: 4, desenfoque: 0.15, brillo: 1.4 });\n    } },\n    { desde: 'Pero', dibujar: (g, t, tl, p) => { // Mateo, en su sillón sobre la Tierra que gira, ni se entera\n      espacioBase(); const E = posT(0.2); tierra.position.copy(E); tierra.rotation.set(0.2, t * 0.5, 0);\n      viaje(cam, [E.x + 0.4, 1.3, E.z + 1.05], [E.x + 0.25, 1.25, E.z + 0.9], [E.x, 1.1, E.z], [E.x, 1.12, E.z], p); luzClave(E);\n      sobreTierra(E, tl, { expresion: 'aburrido', pose: 'manos_cadera', mira: 0.2 });\n      pintar3d(g, espacio, cam, { foco: enfoque(setE.position), desenfoque: 0.25, brillo: 1.3 });\n    } },\n    { desde: 'La', transicion: 'latigo', dibujar: (g, t, tl, p) => { // la Tierra, con Mateo encima, rodea al Sol\n      espacioBase(); const a = 0.4 + tl * 0.12, E = posT(a); tierra.position.copy(E); tierra.rotation.set(0.4, tl * 0.4, 0);\n      const fuera = E.clone().normalize(), tang = V(-fuera.z, 0, fuera.x);\n      cam.position.copy(E).addScaledVector(fuera, 4.6 - p * 0.8).addScaledVector(tang, 1.2).add(V(0, 2, 0));\n      cam.lookAt(E.clone().multiplyScalar(0.55).add(V(0, 0.4, 0))); luzClave(E);\n      sobreTierra(E, tl, { expresion: 'feliz', pose: 'parado' });\n      pintar3d(g, espacio, cam, { foco: enfoque(E), desenfoque: 0.2, brillo: 1.4 });\n      cifra(g, '100.000', 'km/h', tl - 0.5);\n    } },\n    { desde: 'Unas', transicion: 'latigo', dibujar: (g, t, tl, p) => { // el camión lentísimo y la estela enorme de la Tierra\n      colinaBase(t, 0.1, 0.5); via.visible = rayo.visible = true;\n      camionPiv.rotation.z = -(-0.25 + tl * 0.04) / R; rayo.progreso(tramo(tl, 0.5, 0.9));\n      viaje(cam, [0.95, 0.22, 0.25], [0.8, 0.2, 0.1], [0.05, 0.14, -1.2], [0.1, 0.16, -1.2], p);\n      pintar3d(g, colinaMundo, cam, { foco: enfoque(camion.getWorldPosition(V(0, 0, 0))), desenfoque: 0.25, brillo: 1.4 });\n    } },\n    { desde: 'Y', transicion: 'flash', dibujar: (g, t, tl, p) => { // la cámara se aleja: el Sol arrastra todo por la galaxia\n      espacioBase(); const a = p * 0.15, S = posS(a); sistema.position.copy(S);\n      tierra.position.copy(posT(tl * 0.5)); caminoSol.visible = true; caminoSol.progreso((a + 0.9) / 1.05);\n      const q = salida(tramo(tl, 0, 3.4)); haloSol.scale.setScalar(6 + q * 24); galaxia.rotation.y = t * 0.01;\n      viaje(cam, [S.x + 3, 3, S.z + 14], [S.x + 18 + p * 6, 48, S.z + 52], [S.x, 0, S.z], S.clone().lerp(G, 0.3).toArray(), q); luzClave(S);\n      pintar3d(g, espacio, cam, { foco: enfoque(S), desenfoque: 0.15, brillo: 1.4 });\n      if (tl > 4.1) cifra(g, fmt(720000 * salida(tramo(tl, 4.2, 5.6))), 'km/h', tl - 4.2);\n    } },\n    { desde: 'Con', transicion: 'zoom', dibujar: (g, t, tl, p) => { // de Ciudad de México a Buenos Aires en 37 segundos\n      espacioBase(); orbita.visible = false; const E = posT(0.7); tierra.position.copy(E); tierra.mirar(-8, -80);\n      ruta.visible = chispa.visible = true; for (const m of marcas) m.visible = true;\n      const q = tramo(tl, 0.5, 2.2); ruta.progreso(q);\n      const a = tierra.punto(...MX).normalize(), b = tierra.punto(...BA).normalize();\n      chispa.position.copy(a.lerp(b, q).normalize().multiplyScalar(1.03));\n      panel.visible = true; panel.scale.setScalar(0.6); panel.position.set(E.x + 0.3, -0.75, E.z + 1.1);\n      panelTxt = '0:' + String(Math.round(37 * q)).padStart(2, '0'); panelSub = q < 1 ? 'Ciudad de México → Buenos Aires' : 'menos de 1 minuto'; panel.dibujar(t);\n      viaje(cam, [E.x - 0.5, 0.2, E.z + 3.1], [E.x + 0.3, 0.05, E.z + 2.7], [E.x, -0.05, E.z], [E.x, -0.1, E.z], salida(p)); luzClave(E);\n      pintar3d(g, espacio, cam, { foco: 2.4, desenfoque: 0.1, brillo: 1.4 });\n    } },\n    { desde: 'Entonces', dibujar: (g, t, tl, p) => { // Tierra, Sol y galaxia: tres flechas aparecen sobre Mateo\n      espacioBase(); const E = posT(1.2); tierra.position.copy(E); tierra.rotation.set(0.3, t * 0.2, 0);\n      const fuera = E.clone().normalize(), tang = V(-fuera.z, 0, fuera.x), base = E.clone().add(V(0, 0.985, 0));\n      const ojo = base.clone().addScaledVector(fuera, 1.8).addScaledVector(tang, -0.4 + p * 0.5).add(V(0, 0.35, 0)), mira = base.clone().add(V(0, 0.42, 0));\n      cam.position.copy(ojo); cam.lookAt(mira); luzClave(base);\n      sobreTierra(E, tl, { expresion: 'pensativo', pose: 'piensa', mira: Math.sin(tl * 1.5) });\n      const der = mira.clone().sub(ojo).cross(V(0, 1, 0)).normalize();\n      flechas.forEach((f, k) => { const s = salida(tramo(tl, 0.3 + k * 0.6, 0.6 + k * 0.6)); f.visible = s > 0.01; f.scale.setScalar(Math.max(0.01, s)); f.position.copy(base).add(V(0, 0.4 + k * 0.14, 0)).addScaledVector(der, (k - 1) * 0.06); });\n      pintar3d(g, espacio, cam, { foco: enfoque(base), desenfoque: 0.2, brillo: 1.3 });\n    } },\n    { desde: 'Nunca', transicion: 'flash', dibujar: (g, t, tl, p) => { // QUIETO, tachado, con su sello FALSO\n      colinaBase(t, t * 0.05, 0.5); cartel.visible = estaca.visible = true; parar(); mateo.position.set(0.3, 0, 0.14);\n      tachar = tramo(tl, 0.15, 1.2) * 1.3; cartel.dibujar(t);\n      mateo.pose({ expresion: tl < 0.8 ? 'sorprendido' : 'picaro', pose: 'senala', mira: 0.7 }, tl);\n      viaje(cam, [0.7, 0.32, 1.35], [0.62, 0.3, 1.1], [0.48, 0.24, 0.15], [0.48, 0.24, 0.15], salida(p));\n      pintar3d(g, colinaMundo, cam, { foco: enfoque(cartel.position), desenfoque: 0.25 });\n    } },\n    { desde: 'En', transicion: 'latigo', dibujar: (g, t, tl, p) => { // el galeón de Galileo en el lago, con su farol\n      colinaBase(t, 0, 0); lago.visible = barco.visible = linterna.visible = true; lago.mover(t); barco.dibujar(t);\n      barco.position.y = -2.42 + 0.02 * Math.sin(t * 1.5);\n      viaje(cam, [1.6, -1.5, -6.2], [1.0, -1.72, -7.7], [0.6, -1.85, -11], [0.75, -1.85, -11], salida(p));\n      pintar3d(g, colinaMundo, cam, { foco: enfoque(V(0.6, -1.9, -11)), desenfoque: 0.2, brillo: 1.3 });\n    } },\n    { desde: 'Dentro', transicion: 'zoom', dibujar: (g, t, tl, p) => { // dentro del camarote: las mariposas vuelan igual\n      colinaBase(t, 0, 0); cabina.visible = true; sofa.position.set(0, 0, 40);\n      ojoBuey.dibujar(t); gotero.dibujar(t);\n      mariposas.forEach((m, k) => { m.dibujar(t); m.position.set(-0.15 + 0.22 * Math.sin(tl * (0.9 + k * 0.3) + k * 2), 0.42 + 0.1 * Math.sin(tl * (1.4 + k * 0.4) + k), -0.15 + 0.12 * Math.cos(tl * 0.8 + k)); });\n      mateo.position.set(C0.x - 0.5, 0, -0.3); mateo.espejo = false; mateo.pose({ expresion: 'feliz', pose: 'senala', mira: 0.6 }, tl);\n      viaje(cam, [C0.x - 0.1, 0.36, 0.62], [C0.x + 0.05, 0.4, 0.45], [C0.x - 0.15, 0.38, -0.3], [C0.x - 0.12, 0.42, -0.3], p);\n      pintar3d(g, colinaMundo, cam, { foco: 0.75, desenfoque: 0.3, brillo: 1.3 });\n    } },\n    { desde: 'Por', transicion: 'zoom', dibujar: (g, t, tl, p) => { // contra la Tierra, quieto: estrellas quietas, la pelota sube hacia ti\n      colinaBase(t, 0.05, 0); parar(); bola.scale.setScalar(1.4);\n      lanzar(tl, 0.3, 1.6, 0.48, 0, MANO);\n      mateo.pose({ expresion: 'feliz', pose: 'parado', mira: 0.3 }, tl);\n      viaje(cam, [0.85, 0.95, 1.0], [0.75, 0.9, 0.9], [0.32, 0.3, 0.06], [0.33, 0.33, 0.06], p);\n      pintar3d(g, colinaMundo, cam, { foco: enfoque(mateo.position), desenfoque: 0.25 });\n    } },\n    { desde: 'universo', dibujar: (g, t, tl, p) => { // contra el universo: la Tierra, con Mateo, deja una estela de cometa\n      espacioBase(); orbita.visible = false; const a = 0.9 + tl * 0.25, E = posT(a); tierra.position.copy(E); tierra.rotation.set(0.3, t * 0.3, 0);\n      cometa.visible = true; cometa.progreso(a / (Math.PI * 2));\n      const fuera = E.clone().normalize(), tang = V(-Math.sin(a), 0, -Math.cos(a));\n      cam.position.copy(E).addScaledVector(tang, 2.6 - p * 0.4).addScaledVector(fuera, 1.6).add(V(0, 1.0, 0));\n      cam.lookAt(E.clone().addScaledVector(tang, -1).add(V(0, 0.5, 0))); luzClave(E);\n      sobreTierra(E, tl, { expresion: 'picaro', pose: 'saluda' });\n      pintar3d(g, espacio, cam, { foco: enfoque(E), desenfoque: 0.2, brillo: 1.3 });\n    } },\n    { desde: 'Así', transicion: 'latigo', dibujar: (g, t, tl, p) => { // vuelve el encuadre del inicio: quieto... y disparado\n      colinaBase(t, t * 0.25, 1); cohete(t);\n      lanzar(tl, 0.4, 1.2, 0.3, 0, MANO_SENTADO);\n      mateo.pose({ expresion: 'feliz', pose: 'parado' }, tl);\n      viaje(cam, [1.2, 0.45, 1.9], [0.5, 0.32, 1.25], [0, 0.25, 0], [0, 0.27, 0], salida(p)); temblor(cam, t, 0.006);\n      pintar3d(g, colinaMundo, cam, { foco: enfoque(sofa.position), desenfoque: 0.25, brillo: 1.3 });\n    } },\n    { desde: 'mil', dibujar: (g, t, tl, p) => {\n      colinaBase(t, t * 0.25, 1); cohete(t);\n      lanzar(tl, 9, 1, 0, 0, MANO_SENTADO);\n      mateo.pose({ expresion: 'picaro', pose: 'parado', mira: 0 }, tl);\n      viaje(cam, [0.4, 0.42, 1.15], [0.25, 0.4, 1.0], [0.05, 0.32, 0], [0.05, 0.34, 0], p); temblor(cam, t, 0.004);\n      pintar3d(g, colinaMundo, cam, { foco: 1, desenfoque: 0.3, brillo: 1.3 });\n    } },\n  ],\n});\n",
+  "info": {
+   "titulo": "PARTE 2: ¿Quieto respecto a qué? Nunca paras",
+   "descripcion": "Crees que estás quieto, pero vas a una velocidad que no te cabe en la cabeza. Mira por qué nunca has estado quieto de verdad.\n\n¿Habías pensado alguna vez que nunca estás quieto? ¿Cuál de las tres velocidades te dejó más loco?",
+   "hashtags": [
+    "#movimientodelaTierra",
+    "#astronomia",
+    "#galaxia",
+    "#Galileo",
+    "#cienciaanimada"
+   ],
+   "duracion": 61.39,
+   "tema": "Continuación de «Quédate quieto 60 segundos y la Tierra se va sin ti» (tema: ¿Qué pasaría si dejaras de moverte con la Tierra durante 60 segundos?): otra pregunta o misterio hermano que la misma gente querría ver",
+   "tendencia": "",
+   "serie": {
+    "titulo": "Quédate quieto 60 segundos y la Tierra se va sin ti",
+    "parte": 2,
+    "total": 2
+   },
+   "subtema": "el planeta se mueve",
+   "nicho_origen": "",
+   "estructura": "MINI HISTORIA ANIMADA CON GIRO: fórmula probada en 6 videos de 6 creadores (mediana 1.4 M vistas). GANCHO: Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).. PASOS: Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible. CIERRE: Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.. VISUAL: Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.. POR QUÉ FUNCIONA: La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «The Spider and The Butterfly - Animated Short» (102.8 M); «What If The Other Half Got Snapped? | Alternate Endgame Animated Short» (6.4 M); «Why You Should NEVER Take a Break / Funny animated short film» (2.0 M)",
+   "paleta": "marca",
+   "tipo_gancho": "elige ya («Dos puertas. Una te salva. Tienes 10 segundos»)",
+   "tipo_gancho_b": "",
+   "ganchos": {
+    "A": "Cuidado: tu sillón va mucho más rápido que un cohete.",
+    "B": ""
+   },
+   "nota_media": null,
+   "viralidad": {
+    "total": 71,
+    "partes": {
+     "tema": 5.0,
+     "gancho": 8.6,
+     "ritmo": 8.1,
+     "duracion": 5.6,
+     "formula": 10.0,
+     "calidad": 7.0
+    },
+    "flojas": [
+     "tema",
+     "duracion"
+    ],
+    "motivos": {
+     "gancho": "la imagen no cambia hasta el segundo 3.7",
+     "ritmo": "3.1 cortes cada 10 s (los virales: 3.5), un plano de 6.6 s"
+    }
+   },
+   "medidas": {
+    "duracion": 61.5,
+    "brillo": 76.0,
+    "contraste": 53.7,
+    "oscuro": 35.6,
+    "movimiento": 8.25,
+    "cambio_cada": 0.27,
+    "max_sin_cambio": 1.5,
+    "cortes_por_10s": 3.9,
+    "cortes_por_tramo": {
+     "0-3": 0.0,
+     "3-10": 5.7,
+     "10-30": 5.5,
+     "30-fin": 2.9
+    },
+    "energia_audio": 7.71
+   },
+   "creado": "2026-12-07T11:17:46+00:00",
+   "id": "20261207-0850"
+  },
+  "intentos": 0,
+  "creado": "2026-12-07T11:18:38+00:00"
+ }
+]

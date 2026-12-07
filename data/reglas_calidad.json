@@ -9,12 +9,52 @@
       "ejemplo": "1 silencio(s) largos dentro de la narración"
     },
     {
+      "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
+      "area": "escenas",
+      "veces": 3,
+      "ultima": "2026-12-07T11:17:36+00:00",
+      "clave": "cambio claro elemento encuadre nueva segundos visual",
+      "ejemplo": "8.6 s sin un cambio claro de imagen desde el segundo 31.4"
+    },
+    {
       "regla": "Frases cortas y fáciles de pronunciar; números escritos como se dicen.",
       "area": "voz",
       "veces": 3,
       "ultima": "2026-11-22T19:50:12+00:00",
       "clave": "cortas dicen escritos frases fáciles números pronunciar",
       "ejemplo": "solo se entiende el 50 % del guion en el audio"
+    },
+    {
+      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-07T11:17:23+00:00",
+      "clave": "contraluz frente nunca objeto principal siempre siluetas",
+      "ejemplo": "tomas oscuras o a contraluz"
+    },
+    {
+      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-07T11:17:23+00:00",
+      "clave": "cuadro cámara entre héroe pegado tapando",
+      "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-07T11:17:23+00:00",
+      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
+      "ejemplo": "objeto principal irreconocible"
+    },
+    {
+      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
+      "area": "edicion",
+      "veces": 2,
+      "ultima": "2026-12-07T11:17:23+00:00",
+      "clave": "dentro grandes pantalla rótulos",
+      "ejemplo": "rótulos cortados o ilegibles"
     },
     {
       "regla": "Ninguna toma empieza ni termina en negro: siempre hay dibujo en pantalla.",
@@ -25,12 +65,28 @@
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
     },
     {
-      "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
+      "regla": "Cada toma necesita un único sujeto reconocible, grande y bien iluminado. Con ambiente() añade luz principal de frente, relleno y un fondo con degradado o niebla. Evita el negro total.",
       "area": "escenas",
-      "veces": 2,
-      "ultima": "2026-12-04T09:10:45+00:00",
-      "clave": "cambio claro elemento encuadre nueva segundos visual",
-      "ejemplo": "8.6 s sin un cambio claro de imagen desde el segundo 31.4"
+      "veces": 1,
+      "ultima": "2026-12-07T11:17:23+00:00",
+      "clave": "ambiente añade degradado evita fondo frente grande iluminado necesita negro niebla principal reconocible relleno sujeto total único",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Cámara con profundidad: primer plano desenfocado o con una silueta, plano medio con el sujeto y fondo con detalle. Nunca dejes un objeto pegado al lente tapando media pantalla.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T11:17:23+00:00",
+      "clave": "cámara dejes desenfocado detalle fondo lente media medio nunca objeto pantalla pegado plano primer profundidad silueta sujeto tapando",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Controla el brillo (bloom) y los efectos: ni barras blancas quemadas ni nubes de puntos o cubos sueltos. Los sellos y rótulos deben ser más pequeños que el sujeto y caber enteros en pantalla.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T11:17:23+00:00",
+      "clave": "barras blancas bloom brillo caber controla cubos deben efectos enteros nubes pantalla pequeños puntos quemadas rótulos sellos sueltos sujeto",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
     },
     {
       "regla": "Iluminar cada escena con ambiente(): una luz principal cálida de lado y otra de relleno fría, con niebla de profundidad y partículas de polvo como en la referencia. Nunca usar fondo negro ni luces quemadas.",
@@ -55,38 +111,6 @@
       "ultima": "2026-12-07T05:00:20+00:00",
       "clave": "bordes celular centro cumplir deben dejar grandes libres media objetos pantalla principales reservar rótulos seguras tapar tienen zonas",
       "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T05:00:20+00:00",
-      "clave": "contraluz frente nunca objeto principal siempre siluetas",
-      "ejemplo": "tomas oscuras o a contraluz"
-    },
-    {
-      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T05:00:20+00:00",
-      "clave": "cuadro cámara entre héroe pegado tapando",
-      "ejemplo": "objetos que tapan el cuadro"
-    },
-    {
-      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T05:00:20+00:00",
-      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
-      "ejemplo": "objeto principal irreconocible"
-    },
-    {
-      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-12-07T05:00:20+00:00",
-      "clave": "dentro grandes pantalla rótulos",
-      "ejemplo": "rótulos cortados o ilegibles"
     },
     {
       "regla": "Si la narración del gancho nombra un objeto o metáfora concreta (camión, caja, etc.), la escena debe mostrarlo de forma clara y completa en el primer fotograma, sin cortarlo por el borde.",
@@ -215,30 +239,6 @@
       "ultima": "2026-11-23T15:11:48+00:00",
       "clave": "anterior arrastran celular claramente concepto dibujado elementos funda nombrado objeto previas sobre tarjetas tener visible",
       "ejemplo": "Fotograma 6: la voz habla del mito del sol, pero no se ve ningún sol. El celular sigue con la funda morada y las tarjetas de refrigerador y funda. La X roja suelta queda en una esquina. El mito no se entiende visualmente."
-    },
-    {
-      "regla": "Los títulos y rótulos en pantalla deben coincidir con la frase que suena en ese momento, no con una posterior. Los rótulos no deben quedar tapados por objetos ni cortados por el borde.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-11-23T15:11:48+00:00",
-      "clave": "borde coincidir cortados deben frase momento objetos pantalla posterior quedar rótulos suena tapados títulos",
-      "ejemplo": "Fotograma 7: la voz dice «sombra, y quitarle la funda», pero el título dice «BAJA EL BRILLO», que se dice después. La sombrilla tapa parte del celular y las etiquetas laterales quedan cortadas o tapadas."
-    },
-    {
-      "regla": "La escena de la solución debe mostrar solo la acción recomendada y limpia, sin los objetos de los mitos ni objetos sobrantes. Cada frase debe llevar su subtítulo.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-11-23T15:11:48+00:00",
-      "clave": "acción escena frase limpia llevar mitos mostrar objetos recomendada sobrantes solución subtítulo",
-      "ejemplo": "Fotograma 8: la voz dice «déjalo reposar unos minutos». La imagen muestra un sol, un refrigerador, un celular morado pequeño y un tercer aparato. Es confuso y contradice el consejo, porque el sol era el mito. No hay subtítulo ni idea clara de reposo."
-    },
-    {
-      "regla": "Todo texto en pantalla debe quedar completo dentro de la zona segura, con margen respecto a los bordes del encuadre vertical. No se cortan etiquetas.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-11-23T15:11:48+00:00",
-      "clave": "bordes completo cortan dentro encuadre etiquetas margen pantalla quedar respecto segura texto vertical",
-      "ejemplo": "Fotogramas 1, 2 y 5: las etiquetas «grabando», «procesador» y «funda» están cortadas por el borde izquierdo de la pantalla."
     }
   ]
 }

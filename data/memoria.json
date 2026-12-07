@@ -194,9 +194,9 @@
     "duracion": 69.77,
     "video_fb": "1040710192382092",
     "metricas": {
-      "blue_reels_play_count": 5648,
-      "fb_reels_total_plays": 6204,
-      "post_video_avg_time_watched": 12655,
+      "blue_reels_play_count": 5649,
+      "fb_reels_total_plays": 6205,
+      "post_video_avg_time_watched": 12653,
       "post_video_followers": 9
     }
   },
@@ -237,9 +237,9 @@
     "duracion": 65.12,
     "video_fb": "1682312999948930",
     "metricas": {
-      "blue_reels_play_count": 249,
-      "fb_reels_total_plays": 269,
-      "post_video_avg_time_watched": 5969,
+      "blue_reels_play_count": 250,
+      "fb_reels_total_plays": 270,
+      "post_video_avg_time_watched": 5949,
       "post_video_followers": 2
     }
   },
@@ -360,6 +360,67 @@
     },
     "duracion": 54.41,
     "video_fb": "1879964029672144",
+    "metricas": {}
+  },
+  {
+    "id": "20261207-0850",
+    "fecha": "2026-12-07",
+    "publicado_en": "2026-12-08T01:07:00+00:00",
+    "programado": true,
+    "titulo": "PARTE 2: ¿Quieto respecto a qué? Nunca paras",
+    "tema": "Continuación de «Quédate quieto 60 segundos y la Tierra se va sin ti» (tema: ¿Qué pasaría si dejaras de moverte con la Tierra durante 60 segundos?): otra pregunta o misterio hermano que la misma gente querría ver",
+    "tendencia": "",
+    "serie": {
+      "titulo": "Quédate quieto 60 segundos y la Tierra se va sin ti",
+      "parte": 2,
+      "total": 2
+    },
+    "subtema": "el planeta se mueve",
+    "nicho_origen": "",
+    "estructura": "MINI HISTORIA ANIMADA CON GIRO: fórmula probada en 6 videos de 6 creadores (mediana 1.4 M vistas). GANCHO: Personaje simpático o vulnerable en una situación cotidiana o de peligro, sin diálogo explicativo, que plantea de inmediato una pregunta («¿qué le va a pasar?»).. PASOS: Presentar al personaje y su deseo o problema → Obstáculo o amenaza que escala → Intento de solución que empeora todo o lo complica → Giro inesperado (cómico o emotivo) → Consecuencia final visible. CIERRE: Remate visual con giro: el chiste, la ironía o el cambio de sentido ocurre en el último segundo y deja una moraleja implícita o una vuelta al inicio.. VISUAL: Animación de estilo definido y consistente, pocos personajes, expresión corporal exagerada, poco o ningún texto, música y efectos de sonido marcando cada beat, cortes ágiles.. POR QUÉ FUNCIONA: La historia se entiende sin sonido ni explicaciones, y el giro final recompensa quedarse hasta el último segundo.. Ejemplos reales (no copiarlos, solo la fórmula): «The Spider and The Butterfly - Animated Short» (102.8 M); «What If The Other Half Got Snapped? | Alternate Endgame Animated Short» (6.4 M); «Why You Should NEVER Take a Break / Funny animated short film» (2.0 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "elige ya («Dos puertas. Una te salva. Tienes 10 segundos»)",
+    "gancho": "Cuidado: tu sillón va mucho más rápido que un cohete.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 71,
+      "partes": {
+        "tema": 5.0,
+        "gancho": 8.6,
+        "ritmo": 8.1,
+        "duracion": 5.6,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "tema",
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "la imagen no cambia hasta el segundo 3.7",
+        "ritmo": "3.1 cortes cada 10 s (los virales: 3.5), un plano de 6.6 s"
+      }
+    },
+    "medidas": {
+      "duracion": 61.5,
+      "brillo": 76.0,
+      "contraste": 53.7,
+      "oscuro": 35.6,
+      "movimiento": 8.25,
+      "cambio_cada": 0.27,
+      "max_sin_cambio": 1.5,
+      "cortes_por_10s": 3.9,
+      "cortes_por_tramo": {
+        "0-3": 0.0,
+        "3-10": 5.7,
+        "10-30": 5.5,
+        "30-fin": 2.9
+      },
+      "energia_audio": 7.71
+    },
+    "duracion": 61.39,
+    "video_fb": "1508644464576390",
     "metricas": {}
   }
 ]
