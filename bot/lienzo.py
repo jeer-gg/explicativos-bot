@@ -410,6 +410,28 @@ def unir(cuadros: Path, voz: Path, tomas: list, destino: Path, duracion: float, 
 
 
 # ---------- todo el paso ----------
+def corregir(claude: Claude, cfg: dict, guion: dict, codigo: str, error: str) -> str | None:
+    """Arregla un fallo de dibujo con PARCHES (buscar → reemplazar) en vez de reescribir el archivo.
+    Mismo modelo y mismas instrucciones que al escribirlo; solo cambia que Claude devuelve las líneas
+    a cambiar y no el archivo entero. Si los parches no encajan, devuelve None."""
+    from .calidad_visual import _aplicar
+    cine = modo_cine(cfg)
+    system = _system_cine(cfg, guion) if cine else \
+        profesional("director_arte") + prompt("lienzo.md").replace("{ejemplo}", _ejemplo(cfg))
+    usuario = (f"Este archivo del video falla al dibujarse:\n```js\n{codigo}\n```\nError:\n{error[-2500:]}\n\n"
+               "Arréglalo con cambios pequeños de buscar y reemplazar: `buscar` es un trozo EXACTO del archivo "
+               "(cópialo tal cual, con sus espacios, y que aparezca una sola vez) y `reemplazar` lo que va en su "
+               "lugar. Cambia solo lo necesario para que funcione; no toques lo que está bien.\n"
+               'JSON: {"cambios": [{"buscar": "...", "reemplazar": "..."}]}')
+    try:
+        respuesta = claude.json(system, usuario, modelo=claude.modelo_escenas, max_tokens=6000)
+    except Exception as e:  # noqa: BLE001
+        print("Sin parches para el fallo:", str(e)[:200])
+        return None
+    nuevo, aplicados = _aplicar(codigo, respuesta.get("cambios") or [])
+    return nuevo if aplicados and nuevo != codigo else None
+
+
 def hacer_codigo(claude: Claude, cfg: dict, guion: dict, plan: dict, estilo: dict, datos: dict,
                  guardado: str = "", al_escribir=None) -> str:
     """Pide el archivo del video y lo prueba; si falla, Claude lo corrige (máximo 2 veces).
@@ -419,10 +441,18 @@ def hacer_codigo(claude: Claude, cfg: dict, guion: dict, plan: dict, estilo: dic
     nota(codigo)
     error = probar(datos, codigo)
     intentos = int(cfg["produccion"].get("lienzo_correcciones", 2))
-    for _ in range(intentos):
+    for k in range(intentos):
         if not error:
             break
         print("El video no se dibuja bien; lo corrijo:", error[:300])
+        # primero con parches (mucho más barato); el último intento, si los parches no bastan, reescribe
+        parchado = corregir(claude, cfg, guion, codigo, error)
+        if parchado:
+            error_parche = probar(datos, parchado)
+            if not error_parche or k < intentos - 1:
+                codigo, error = parchado, error_parche
+                nota(codigo)
+                continue
         codigo = escribir(claude, cfg, guion, plan, estilo, error=error, previo=codigo)
         nota(codigo)
         error = probar(datos, codigo)

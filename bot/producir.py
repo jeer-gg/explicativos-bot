@@ -1348,6 +1348,11 @@ def ejecutar(esperar=time.sleep):
 
 if __name__ == "__main__":
     try:
+        from . import uso_claude
+        uso_claude.reporte_semanal()   # una vez por semana: gasto de Claude por paso y videos publicados
+    except Exception as _e:  # noqa: BLE001
+        print("Sin reporte de uso:", _e)
+    try:
         ejecutar()
     except Exception:
         error = traceback.format_exc()

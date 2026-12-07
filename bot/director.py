@@ -251,7 +251,8 @@ def banco_de_temas(claude: Claude, cfg: dict, forzar: bool = False) -> dict:
     libres = [x for x in datos.get("temas", []) if not x.get("usado")]
     hoy = datetime.now(timezone.utc)
     fecha = datos.get("fecha")
-    viejo = not fecha or (hoy - datetime.fromisoformat(fecha)).days >= DIAS_BANCO
+    cada = int(cfg["produccion"].get("banco_cada_dias", DIAS_BANCO) or DIAS_BANCO)
+    viejo = not fecha or (hoy - datetime.fromisoformat(fecha)).days >= cada
     if not forzar and libres and len(libres) >= 8 and not viejo:
         return datos
     canal = cfg["canal"]

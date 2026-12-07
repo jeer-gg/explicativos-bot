@@ -273,3 +273,6 @@ publicacion:
   - '#didyouknow'
 gemelo:
   activo: false
+
+claude:
+  busqueda_al_escribir: false   # escenarios de ciencia: los datos se verifican con búsqueda después de escribir

@@ -193,7 +193,8 @@ produccion:
   mundo_continuo: true
   voz_por_partes: true         # Gemini graba el guion en partes cortas (no se corta ni mete silencios largos)
   solo_gemini: true            # nunca publicar con otra voz: si Gemini falla, el video espera y se reintenta
-  banco_temas: true            # investiga cada semana qué temas funcionan en el nicho y elige de ahí
+  banco_temas: true            # investiga qué temas funcionan en el nicho y elige de ahí
+  banco_cada_dias: 14          # cada 2 semanas (antes 7); si quedan menos de 8 temas, investiga antes
   jurado_temas: true           # tres espectadores simulados votan los ganchos antes de elegir
   viajes_maximos: 3            # escenas que viajan (sin cortar) a otro lugar o escala: por dentro, microscópico, la historia
   cortes_maximos: 2          # cambios de lugar o época entre escenas (con destello)
@@ -350,7 +351,7 @@ ganchos:
 formulas:
   activo: true
   solo_probadas: true        # true = el formato de cada video sale solo de estas fórmulas (si hay)
-  cada_dias: 7
+  cada_dias: 14              # cada 2 semanas (antes 7): las fórmulas cambian despacio
   vistas_minimas: 100000     # cada video de ejemplo debe tener al menos esto
   min_videos: 3              # una fórmula debe aparecer en al menos 3 videos ganadores...
   min_creadores: 2           # ...de 2 creadores distintos (o 5 del mismo)
@@ -424,7 +425,7 @@ claude:
   # Un video que sale roto (escenas vacías, nota del revisor por debajo de esto) no se publica:
   # se descarta y se hace otro para ese horario.
   nota_para_descartar: 3   # solo se descarta lo roto (escenas vacías); con 4.5 o 5 se publica igual
-  descartes_por_dia: 2   # como mucho se rehacen 2 videos descartados por día (cuida el límite de Claude)
+  descartes_por_dia: 1   # como mucho se rehace 1 video descartado por día (cuida el límite de Claude)
   # Si el control final encuentra un error grave (voz que empieza tarde, dato falso, texto tapado),
   # el bot lo arregla solo: rehace la voz o las escenas afectadas, vuelve a revisar y publica.
   intentos_arreglo: 2
