@@ -475,11 +475,18 @@ def hacer(claude, cfg: dict, guion: dict, codigo: str, info: dict, trabajo: Path
         from . import horarios, meta
         if cuando <= datetime.now(timezone.utc) + timedelta(minutes=12):
             cuando = None
+        if not telegram.video(final, f"Vista previa de versión gemela: «{guion2['titulo']}»", avisar_fallo=False):
+            from .publicador import subir_pendiente
+            subir_pendiente(id2, [final], guion2["titulo"])
+            telegram.mensaje(f"No pude entregar la vista previa de «{guion2['titulo']}». No lo publiqué. "
+                             "El original está guardado; decide si autorizas publicarlo sin vista previa.",
+                             [[{"text": "Publicar", "callback_data": f"pub:{id2}:A"},
+                               {"text": "Descartar", "callback_data": f"descartar:{id2}"}]])
+            return {"pagina": pagina, "titulo": guion2["titulo"], "cuando": None, "video_fb": None}
         video_fb = publicar(id2, "A", final, cuando)
         programado = bool(meta.ULTIMA.get("programado"))
         aviso = (f"[{etiqueta}] Versión gemela " + (f"programada para {horarios.texto(cuando)}" if programado and cuando
                                                     else "publicada ya") + f": «{guion2['titulo']}»")
-        telegram.video(final, aviso)
         telegram.mensaje(aviso + "\nSi no te gusta, puedes cancelarla:",
                          [[{"text": "Cancelar publicación", "callback_data": f"borrar:{video_fb}"}]])
     return {"pagina": pagina, "titulo": guion2["titulo"], "cuando": cuando, "video_fb": video_fb}

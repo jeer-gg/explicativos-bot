@@ -908,13 +908,26 @@ def producir():
         info_gemelo = {**estado()["pendientes"][id_video], "id": id_video}
         if cuando <= datetime.now(timezone.utc) + timedelta(minutes=12):
             cuando = None
+        if not telegram.video(videos[0], f"Vista previa: «{guion['titulo']}»", avisar_fallo=False):
+            # No publicar a ciegas: guardar el original y usar la aprobación existente.
+            subir_pendiente(id_video, videos, guion["titulo"])
+            if plan_gemelo:
+                e = estado()
+                e["pendientes"][id_video]["gemelo_al_aprobar"] = {"guion": guion, "codigo": codigo_video,
+                                                                  "info": info_gemelo}
+                guardar_estado(e)
+            reanudar.terminar()
+            telegram.mensaje(f"No pude entregar la vista previa de «{guion['titulo']}». No lo publiqué. "
+                             "El original está guardado; decide si autorizas publicarlo sin vista previa.",
+                             [[{"text": "Publicar", "callback_data": f"pub:{id_video}:A"},
+                               {"text": "Descartar", "callback_data": f"descartar:{id_video}"}]])
+            return
         try:
             video_fb = publicar(id_video, "A", videos[0], cuando)
         except Exception as e:  # noqa: BLE001  (sin conexión, token vencido...): el video no se pierde
             print("No se pudo publicar:", e)
             reanudar.terminar()
             subir_pendiente(id_video, videos, guion["titulo"])
-            telegram.video(videos[0], f"«{guion['titulo']}»")
             telegram.mensaje(f"No pude publicar «{guion['titulo']}» en Facebook: {str(e)[:400]}\n"
                              "Lo dejé guardado. Cuando esté resuelto, toca Publicar.",
                              [[{"text": "Publicar", "callback_data": f"pub:{id_video}:A"}],
@@ -931,7 +944,6 @@ def producir():
             aviso = f"Publicado ya (Facebook no aceptó programarlo): «{guion['titulo']}»"
         nota = ((f"\nNota del revisor: {nota_media}" if nota_media is not None else "")
                 + (f" · {revisor.ULTIMO_COMENTARIO}" if revisor.ULTIMO_COMENTARIO else ""))
-        telegram.video(videos[0], aviso)
         telegram.mensaje(aviso + nota + texto_viral + "\n\nSi no te gusta, puedes cancelarlo:",
                          [[{"text": "Cancelar publicación", "callback_data": f"borrar:{video_fb}"}]])
         if plan_gemelo:

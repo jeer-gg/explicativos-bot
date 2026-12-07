@@ -1,5 +1,9 @@
 """Bot de Telegram para aprobar videos y recibir avisos."""
 import json
+import math
+import subprocess
+import tempfile
+from pathlib import Path
 
 import requests
 
@@ -37,14 +41,77 @@ def mensaje(texto: str, botones: list | None = None):
     r.raise_for_status()
 
 
-def video(ruta, texto: str, botones: list | None = None):
+MAX_VIDEO = 45_000_000
+
+
+def _duracion(ruta):
+    datos = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
+                                    "format=duration:stream=codec_type", "-of", "json", str(ruta)], timeout=30)
+    info = json.loads(datos)
+    dur = float(info["format"]["duration"])
+    tipos = {s["codec_type"] for s in info["streams"]}
+    if not math.isfinite(dur) or dur <= 0 or "video" not in tipos:
+        raise ValueError("video inválido")
+    return dur, tipos
+
+
+def _comprimir(ruta, destino, limite, altura):
+    dur, tipos = _duracion(ruta)
+    kbps = int(limite * 8 * 0.90 / dur / 1000) - 96
+    if kbps < 80:
+        return False
+    filtro = f"scale=w='min(iw,{altura})':h='min(ih,{altura * 16 // 9})':force_original_aspect_ratio=decrease:force_divisible_by=2"
+    base = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", str(ruta),
+            "-map", "0:v:0", "-vf", filtro, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "fast",
+            "-b:v", f"{min(kbps, 3500)}k", "-passlogfile", str(destino) + ".pass"]
+    subprocess.run(base + ["-pass", "1", "-an", "-f", "null", "-"], check=True, timeout=900, capture_output=True)
+    subprocess.run(base + ["-pass", "2", "-map", "0:a:0?", "-c:a", "aac", "-b:a", "96k",
+                           "-movflags", "+faststart", str(destino)], check=True, timeout=900, capture_output=True)
+    nueva, nuevos = _duracion(destino)
+    return (destino.stat().st_size <= limite and abs(nueva - dur) <= 0.5
+            and ("audio" not in tipos or "audio" in nuevos))
+
+
+def video(ruta, texto: str, botones: list | None = None, avisar_fallo=True) -> bool:
+    """Entrega el original o una copia temporal; nunca modifica el original."""
     datos = {"chat_id": _chat(), "caption": (_pagina() + texto)[:1000], "supports_streaming": "true"}
     if botones:
         datos["reply_markup"] = json.dumps({"inline_keyboard": botones})
-    with open(ruta, "rb") as f:
-        r = requests.post(_url("sendVideo"), data=datos, files={"video": f}, timeout=600)
-    if not r.ok:  # por ejemplo, si pesa más de 50 MB
-        mensaje(f"No pude enviar el video por Telegram ({r.status_code}). {texto}", botones)
+    ruta = Path(ruta)
+    motivo = "archivo demasiado grande"
+
+    def enviar(archivo):
+        with archivo.open("rb") as f:
+            return requests.post(_url("sendVideo"), data=datos, files={"video": ("video.mp4", f, "video/mp4")}, timeout=600)
+
+    try:
+        if ruta.stat().st_size <= MAX_VIDEO:
+            r = enviar(ruta)
+            if r.ok and r.json().get("ok"):
+                return True
+            motivo = f"HTTP {r.status_code}"
+            if r.status_code != 413:
+                raise ValueError("envío rechazado")
+        with tempfile.TemporaryDirectory(prefix="telegram-preview-") as tmp:
+            for limite, altura in [(MAX_VIDEO, 720), (30_000_000, 540), (15_000_000, 360)]:
+                destino = Path(tmp) / "preview.mp4"
+                if not _comprimir(ruta, destino, limite, altura):
+                    continue
+                r = enviar(destino)
+                if r.ok and r.json().get("ok"):
+                    return True
+                motivo = f"HTTP {r.status_code}"
+                if r.status_code != 413:
+                    break
+    except Exception as e:
+        # No imprimir excepciones de requests: podrían contener el token del bot.
+        motivo = f"{motivo}; {type(e).__name__}"
+    if avisar_fallo:
+        try:
+            mensaje(f"No pude enviar la vista previa ({motivo}). {texto}", botones)
+        except Exception:
+            print("Telegram: tampoco se pudo enviar el aviso de vista previa")
+    return False
 
 
 def audio(ruta, texto: str):

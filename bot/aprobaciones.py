@@ -137,7 +137,12 @@ def _procesar(espera: int, caducar: bool):
             telegram.responder_boton(cb["id"], f"Publicando versión {variante}...")
             try:
                 ruta = descargar_pendiente(id_video, variante, SALIDA / "descargas" / id_video)
+                gemelo_pend = estado()["pendientes"][id_video].get("gemelo_al_aprobar")
                 video_fb = publicar(id_video, variante, Path(ruta))
+                if gemelo_pend:
+                    from . import gemelo
+                    gemelo.encolar(config.cargar_config(), gemelo_pend["guion"], gemelo_pend["codigo"],
+                                   gemelo_pend["info"])
                 telegram.mensaje(f"Publicado en Facebook (versión {variante}). ID: {video_fb}")
             except Exception as e:  # noqa: BLE001
                 telegram.aviso_seguro(f"No pude publicar: {str(e)[-1200:]}\nEl video sigue pendiente; toca el botón otra vez para reintentar.")
