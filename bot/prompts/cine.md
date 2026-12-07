@@ -44,6 +44,11 @@ rompe. Las tomas cambian rápido, pero siempre es el mismo lugar, la misma luz y
 - Luz principal de FRENTE o de lado al sujeto (luzSol/foco apuntando a él) aunque el cielo sea de
   atardecer o noche: nada de siluetas negras a contraluz. El fondo puede ser oscuro; el sujeto, nunca.
 - Entre la cámara y el sujeto no hay nada: ningún pilar, poste o pieza pegada al lente tapando el cuadro.
+- La cámara NUNCA dentro ni pegada a un objeto: a más de 0,5 m de cualquier pared, columna o mueble, y
+  mirando al sujeto, no a una superficie lisa. Si la toma es un detalle (un gancho, un resorte), la
+  cámara se acerca a ESE detalle con el resto del objeto alrededor, no a una tabla vacía.
+- El sujeto entero dentro del cuadro: ni cabezas ni carteles cortados por el borde, y sus letreros 3D
+  se leen completos. Final con los personajes de cerca (medio cuerpo), nunca diminutos a lo lejos.
 - Lo que se dice, se ve TAL CUAL: si la voz dice «puerta», hay una puerta; «ruta», una línea sobre el
   mapa; «tanque lleno», un indicador de gasolina. Nada de metáforas abstractas.
 - Menos cortes, mejor armados: una toma por idea (unos 2,5 a 4 s), y DENTRO de cada toma la cámara se
@@ -126,8 +131,10 @@ rompe. Las tomas cambian rápido, pero siempre es el mismo lugar, la misma luz y
 - camara(lente) (38 normal, 30 tele, 55 gran angular). viaje(cam, desde, hasta, mirarDesde,
   mirarHasta, p) mueve la cámara de un punto a otro; orbitar(cam, centro, radio, altura, angulo);
   seguir(cam, objeto, [dx, dy, dz], [mirar]); temblor(cam, t, fuerza) en impactos.
-- pintar3d(g, mundo, cam, {foco: metros hasta lo nítido, desenfoque: 0 a 1, brillo: 1 a 2}) pinta la
-  escena en la toma. Pon foco = distancia de la cámara al héroe de la toma.
+- pintar3d(g, mundo, cam, {sujeto: objeto, foco, desenfoque: 0 a 1, brillo: 1 a 2}) pinta la escena en
+  la toma. Pasa SIEMPRE sujeto = el héroe de la toma (el objeto o personaje del que habla la voz): el
+  motor enfoca en él y vuelve casi transparente lo que quede entre la cámara y él (pilares, paredes,
+  rieles). Sin sujeto, foco = distancia de la cámara al héroe.
 - cifra(g, '1.670', 'km/h', tl - retraso) → cápsula con la cifra (después de pintar3d).
 - THREE (three.js completo) para lo que no esté en la biblioteca: geometrías, materiales, grupos.
 

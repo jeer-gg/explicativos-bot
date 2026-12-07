@@ -713,7 +713,66 @@ export function temblor(cam, t, fuerza = 0.03) {
  * Pinta la escena en el lienzo de la toma. foco: distancia (metros) a lo que está nítido (por defecto,
  * lo que mira la cámara a 3 m); desenfoque: 0 a 1; brillo: fuerza del resplandor de las luces.
  */
-export function pintar3d(g, mundo, cam, { foco: distFoco = null, rango = null, desenfoque = 1, brillo: fuerzaBrillo = 1.5 } = {}) {
+// ---------------------------------------------------------------- nada tapa al sujeto
+// Lo que queda entre la cámara y el sujeto de la toma (un pilar, una pared, un riel pegado al lente) se
+// vuelve casi transparente SOLO en ese cuadro; y si la cámara quedó dentro o pegada a un objeto (la
+// pantalla se llena de una pared lisa), ese objeto también. Así nunca sale un cuadro tapado o en blanco.
+const _rayo = new THREE.Raycaster();
+const _fantasmas = new WeakMap();
+function _fantasma(m) {
+  if (!_fantasmas.has(m)) {
+    const f = m.clone();
+    f.transparent = true;
+    f.opacity = 0.12;
+    f.depthWrite = false;
+    _fantasmas.set(m, f);
+  }
+  return _fantasmas.get(m);
+}
+function _esFondo(o) {
+  const n = (o.name || '').toLowerCase();
+  if (o.userData?.fondo || /suelo|terreno|cielo|domo|agua|piso|fondo/.test(n)) return true;
+  if (!o.geometry) return true;
+  if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+  const e = o.getWorldScale(new THREE.Vector3());
+  return o.geometry.boundingSphere.radius * Math.max(e.x, e.y, e.z) > 25;   // suelos, cielos, montañas
+}
+function _dentroDe(o, raiz) {
+  for (let p = o; p; p = p.parent) if (p === raiz) return true;
+  return false;
+}
+function _esPersonaje(o) {
+  for (let p = o; p; p = p.parent) if (p.mirarCamara || p.userData?.personaje) return true;
+  return false;
+}
+function despejar(sc, cam, sujeto) {
+  const cambiados = [];
+  const vistos = new Set();
+  let hasta = 0.45;                                   // sin sujeto: solo lo que está pegado al lente
+  if (sujeto) {
+    const caja = new THREE.Box3().setFromObject(sujeto);
+    const centro = caja.getCenter(new THREE.Vector3());
+    hasta = Math.max(0.45, cam.position.distanceTo(centro) - caja.getSize(new THREE.Vector3()).length() * 0.35);
+  }
+  const puntos = [[0, 0], [0, 0.22], [0, -0.22], [0.2, 0], [-0.2, 0], [0.2, 0.3], [-0.2, -0.3], [0, 0.45], [0, -0.45]];
+  for (const [px, py] of puntos) {
+    _rayo.setFromCamera({ x: px, y: py }, cam);
+    _rayo.near = 0;
+    _rayo.far = hasta;
+    for (const h of _rayo.intersectObjects(sc.children, true)) {
+      const o = h.object;
+      if (!o.isMesh || !o.visible || vistos.has(o)) continue;
+      if (sujeto && _dentroDe(o, sujeto)) continue;
+      if (_esFondo(o) || (_esPersonaje(o) && h.distance > 0.45)) continue;
+      vistos.add(o);
+      cambiados.push([o, o.material]);
+      o.material = Array.isArray(o.material) ? o.material.map(_fantasma) : _fantasma(o.material);
+    }
+  }
+  return () => { for (const [o, m] of cambiados) o.material = m; };
+}
+
+export function pintar3d(g, mundo, cam, { foco: distFoco = null, rango = null, desenfoque = 1, brillo: fuerzaBrillo = 1.5, sujeto = null } = {}) {
   const sc = mundo.escena || mundo;
   // los personajes 2D giran para mirar siempre a la cámara (solo sobre el eje vertical)
   cam.updateMatrixWorld();
@@ -726,12 +785,17 @@ export function pintar3d(g, mundo, cam, { foco: distFoco = null, rango = null, d
   pase.mainScene = sc;
   pase.mainCamera = cam;
   efectos.mainCamera = cam;
-  const d = distFoco ?? 3;
+  let d = distFoco;
+  if (d == null && sujeto) d = cam.position.distanceTo(new THREE.Box3().setFromObject(sujeto).getCenter(new THREE.Vector3()));
+  d = d ?? 3;
+  let restaurar = () => {};
+  try { restaurar = despejar(sc, cam, sujeto); } catch (e) { /* si algo falla, se pinta igual */ }
   foco.cocMaterial.worldFocusDistance = d;
   foco.cocMaterial.worldFocusRange = rango ?? d * 0.7;
   foco.bokehScale = 3 * desenfoque;
   brillo.intensity = fuerzaBrillo;
   composer.render();
+  restaurar();
   g.drawImage(lienzo3d, 0, 0, W, H);
 }
 

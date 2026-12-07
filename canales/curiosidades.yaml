@@ -229,7 +229,7 @@ publicacion:
   hashtags: ["#curiosidades", "#sabiasque", "#datososcuros", "#misterio"]
 
 gemelo:
-  activo: true
+  activo: false   # ya no se traduce: la página en inglés hace sus propios videos
   pagina: "darkfacts"
   orden: "mismo_dia"
   variar: true

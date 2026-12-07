@@ -73,7 +73,7 @@ export default armar({
         polvo.mover(1 + tl * 3);
         viaje(cam, [0.1, 0.2, 1.35], [0.06, 0.2, 0.9], [0, 0.32, -1.5], [0, 0.34, -1.5], p);
         temblor(cam, t, 0.025);
-        pintar3d(g, calle, cam, { foco: cam.position.distanceTo(tu.position) });
+        pintar3d(g, calle, cam, { sujeto: tu });
       },
     },
     { // plano alto: la ciudad entera girando con el planeta; la cifra en su cápsula

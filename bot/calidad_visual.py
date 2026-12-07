@@ -45,6 +45,13 @@ def chequeos_gratis(medidas: list[dict]) -> dict[int, list[str]]:
                      "objeto y evita el contraluz")
         elif m["contraste"] <= PLANA_CONTRASTE:
             p.append("imagen plana y lavada: separa el objeto del fondo con luz y color")
+        if m.get("seg_pared", 0) >= 0.5:
+            p.append(f"TAPADA {m['seg_pared']:.1f} s: una superficie lisa (pared, columna, tabla) llena la pantalla; "
+                     "la cámara quedó dentro o pegada a un objeto. Aléjala a más de 0,5 m, que mire al sujeto y "
+                     "pasa sujeto: en pintar3d")
+        if m.get("seg_negro", 0) >= 0.5:
+            p.append(f"pantalla negra {m['seg_negro']:.1f} s: la toma se queda sin imagen; que siempre haya algo "
+                     "iluminado en cuadro")
         if m["duracion"] >= 2.0 and m["movimiento"] <= QUIETA_MOVIMIENTO:
             p.append(f"quieta {m['duracion']:.1f} s: que la cámara avance o algo se mueva durante la toma")
         if m["duracion"] >= TOMA_LARGA:
@@ -232,7 +239,8 @@ def revisar(claude, cfg: dict, guion: dict, datos: dict, codigo: str, cuadros: P
             # Claude decide cuáles confunden de verdad (una noche bien iluminada no es error); de las
             # medidas solo se quedan sin su visto bueno las extremas (casi todo negro o ráfagas)
             graves = {k: v for k, v in gratis.items()
-                      if any("ráfaga" in x for x in v) or por_toma[k]["oscuro"] >= 88}
+                      if any(("ráfaga" in x or x.startswith("TAPADA") or x.startswith("pantalla negra")) for x in v)
+                      or por_toma[k]["oscuro"] >= 88}
             malas = dict(graves)
             for k, v in vistas.items():
                 malas.setdefault(k, []).extend(gratis.get(k, []) if k not in graves else [])

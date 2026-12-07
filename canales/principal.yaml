@@ -208,7 +208,7 @@ publicacion:
   hashtags: ["#quepasariasi", "#curiosidades", "#ciencia", "#sabiasque"]
 
 gemelo:
-  activo: true
+  activo: false   # ya no se traduce: la página en inglés hace sus propios videos
   pagina: "whatif"
   orden: "mismo_dia"
   variar: true
