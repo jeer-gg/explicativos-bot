@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160"><defs>
+  <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feOffset dx="14" dy="30"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="m" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="0.35" stop-color="#cfe2ff"/><stop offset="0.8" stop-color="#6f8fd0"/><stop offset="1" stop-color="#3b5596"/></radialGradient></defs>
+  <ellipse cx="114" cy="128" rx="80" ry="14" fill="#020814" opacity="0.35" filter="url(#b8)"/>
+  <circle cx="78" cy="78" r="44" fill="url(#m)"/><circle cx="142" cy="82" r="44" fill="url(#m)"/>
+  <circle cx="64" cy="62" r="11" fill="#fff" opacity="0.85"/><circle cx="128" cy="66" r="11" fill="#fff" opacity="0.85"/>
+  <circle cx="110" cy="80" r="76" fill="none" stroke="#9ff0ff" stroke-width="3" opacity="0.3"/></svg>

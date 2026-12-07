@@ -24,4 +24,23 @@ def actualizar(dias: int = 7):
                 cambios += 1
     if cambios:
         guardar_memoria(items)
+        _puntuar_laminas(items)
     print(f"Métricas actualizadas: {cambios}")
+
+
+def _puntuar_laminas(items):
+    """Las láminas del estilo ilustrado que salieron en videos que retienen más suben en la biblioteca."""
+    import statistics
+    tiempos = {it.get("id"): float((it.get("metricas") or {}).get("post_video_avg_time_watched") or 0)
+               for it in items if it.get("id")}
+    validos = [v for v in tiempos.values() if v > 0]
+    if len(validos) < 4:
+        return
+    mediana = statistics.median(validos)
+    try:
+        from .biblioteca_ilustrada import puntuar
+        for vid, v in tiempos.items():
+            if v > 0:
+                puntuar(vid, v / mediana)
+    except Exception as e:  # noqa: BLE001
+        print("Biblioteca ilustrada: sin puntuar:", e)

@@ -166,6 +166,12 @@ canal:
   evitar_temas_de:
   - curiosidades
 produccion:
+  ilustrado:
+    guia: >
+      Tono de misterio: paletas oscuras (azul petróleo, verde botella, marrón antiguo) con UN acento cálido
+      (ámbar #FFB020 o rojo #E0463C) en lo que se revela. Lugares, marcas y objetos de Estados Unidos
+      pintados con detalle (sin logotipos reales: formas reconocibles, nombres inventados). Personas como
+      personajes de caricatura seria. Nada de sangre ni violencia gráfica: lo inquietante se sugiere con luz.
   palabras_por_segundo: 2.5
   cine3d:
     activo: true

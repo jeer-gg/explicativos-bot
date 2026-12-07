@@ -123,7 +123,8 @@ def _referencia() -> Path | None:
     return None
 
 
-def mirar(claude, guion: dict, datos: dict, medidas: list[dict], hoja: Path, gratis: dict) -> dict[int, list[str]]:
+def mirar(claude, guion: dict, datos: dict, medidas: list[dict], hoja: Path, gratis: dict,
+          ilustrado: bool = False) -> dict[int, list[str]]:
     """Una llamada corta: Claude mira la lámina y dice qué tomas no se entienden. Si hay un viral tuyo
     estudiado, lo ve al lado y dice qué tomas quedan por debajo de su nivel gráfico y cómo acercarlas."""
     from .claude import imagen
@@ -155,9 +156,17 @@ def mirar(claude, guion: dict, datos: dict, medidas: list[dict], hoja: Path, gra
                 "\"graficos\" deja de 1 a 3 reglas generales de gráficos que sirvan para TODOS los videos.")},
             imagen(ref),
         ]
+    if ilustrado:
+        contenido.append({"type": "text", "text": (
+            "Son ilustraciones pintadas en SVG. Además, como director de arte exigente: ¿qué le falta al ACABADO "
+            "para parecer una ilustración de libro de divulgación de primer nivel? (detalle del protagonista, "
+            "textura del material, luz de borde, sombra de contacto, profundidad, color de acento). En \"detalle\" "
+            "deja de 1 a 3 reglas concretas y reutilizables para pintar mejor TODOS los próximos videos "
+            "(por ejemplo: «los ojos llevan iris con fibras radiales y dos reflejos»), no comentarios sueltos.")})
     contenido.append({"type": "text", "text": ('JSON: {"malas": [{"toma": 3, "problema": "corto y concreto", '
                                                '"arreglo": "qué cambiar en esa toma (cámara, luz, objeto, rótulo)"}]'
-                                               + (', "graficos": ["regla general de gráficos"]' if ref else "") + '}')})
+                                               + (', "graficos": ["regla general de gráficos"]' if ref else "")
+                                               + (', "detalle": ["regla de acabado"]' if ilustrado else "") + '}')})
     try:
         r = claude.json("Eres el director de fotografía de un estudio de Reels animados. Exigente y breve.",
                         contenido, max_tokens=1500)
@@ -166,6 +175,8 @@ def mirar(claude, guion: dict, datos: dict, medidas: list[dict], hoja: Path, gra
         return {}
     APRENDIDO_GRAFICOS[:] = [{"area": "escenas", "grave": False, "problema": "nivel gráfico por debajo del viral de referencia",
                               "regla": str(g)[:220]} for g in (r.get("graficos") or [])[:3] if str(g).strip()]
+    APRENDIDO_GRAFICOS.extend({"area": "escenas", "grave": False, "problema": "acabado de las ilustraciones",
+                               "regla": str(g)[:220]} for g in (r.get("detalle") or [])[:3] if str(g).strip())
     malas: dict[int, list[str]] = {}
     for x in r.get("malas") or []:
         try:
@@ -235,7 +246,8 @@ def revisar(claude, cfg: dict, guion: dict, datos: dict, codigo: str, cuadros: P
     if a["mirar"] and claude is not None:
         hoja = lamina(cuadros, medidas, trabajo / "lamina_tomas.jpg")
         if hoja:
-            vistas = mirar(claude, guion, datos, medidas, hoja, gratis)
+            from .lienzo import modo_ilustrado
+            vistas = mirar(claude, guion, datos, medidas, hoja, gratis, ilustrado=modo_ilustrado(cfg))
             # Claude decide cuáles confunden de verdad (una noche bien iluminada no es error); de las
             # medidas solo se quedan sin su visto bueno las extremas (casi todo negro o ráfagas)
             graves = {k: v for k, v in gratis.items()

@@ -151,6 +151,12 @@ canal:
   evitar_temas_de:
   - explicativos
 produccion:
+  ilustrado:
+    guia: >
+      Protagonista «YOU» en TODOS los videos: adulto joven de caricatura amable (cabeza grande), pelo corto
+      castaño oscuro, camiseta naranja #FF7A1A, jeans azul oscuro, zapatillas blancas; en el espacio, traje
+      naranja con casco transparente. Lugares de Estados Unidos cuando el tema lo permita (desiertos, grandes
+      ciudades, parques nacionales). Un solo lugar por video, con detalle. Acento amarillo #FFD34D.
   duracion_min: 35
   duracion_max: 58
   voz: en-US-GuyNeural

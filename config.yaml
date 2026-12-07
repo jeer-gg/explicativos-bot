@@ -187,6 +187,10 @@ produccion:
   # "lienzo": el video entero se dibuja en un canvas 2D (como las muestras: personajes con cara,
   # insertos, cortes rápidos; un solo pedido a Claude por video). "3d": el motor anterior con Remotion.
   motor: "lienzo"
+  # Estilo visual del motor lienzo: "ilustrado" = cada toma es una ilustración pintada en SVG por capas
+  # (bot/prompts/ilustrado.md) que el motor anima, y las láminas buenas se guardan en una biblioteca que
+  # se reutiliza y mejora sola. Vacío = el modo de antes (cine 3D si la página lo tiene activo).
+  estilo_visual: "ilustrado"
   lienzo_correcciones: 2       # si el archivo del video falla al dibujarse, Claude lo corrige hasta 2 veces
   # true = todo el video pasa en UN mundo que evoluciona (el objeto se arma, se llena, falla,
   # se arregla), como los Reels 3D con millones de vistas. false = un escenario por escena.

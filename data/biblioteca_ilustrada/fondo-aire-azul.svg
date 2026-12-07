@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920"><defs>
+  <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feOffset dx="14" dy="30"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="a" cx="35%" cy="25%" r="95%"><stop offset="0" stop-color="#1d4f9e"/><stop offset="0.55" stop-color="#0e2c66"/><stop offset="1" stop-color="#06143a"/></radialGradient></defs>
+  <rect width="1080" height="1920" fill="url(#a)"/><circle cx="420" cy="760" r="520" fill="#6fe3ff" opacity="0.18" filter="url(#b30)"/></svg>

@@ -133,6 +133,12 @@ canal:
     probado: 4
 
 produccion:
+  ilustrado:
+    guia: >
+      Tono de misterio: paletas oscuras (azul petróleo, verde botella, marrón antiguo) con UN acento cálido
+      (ámbar #FFB020 o rojo #E0463C) en lo que se revela. Objetos, lugares y documentos reales pintados con
+      detalle (vetas de madera, metal oxidado, papel envejecido). Personas como personajes de caricatura seria
+      (ojos grandes, gesto contenido). Nada de sangre ni violencia gráfica: lo inquietante se sugiere con luz.
   palabras_por_segundo: 2.5
   cine3d:
     activo: true

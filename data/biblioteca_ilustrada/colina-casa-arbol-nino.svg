@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920"><defs>
+  <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feOffset dx="14" dy="30"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="h" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#8fd46a"/><stop offset="0.5" stop-color="#4fa64a"/><stop offset="1" stop-color="#2c6e3a"/></linearGradient>
+  <radialGradient id="a" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#9fe07a"/><stop offset="0.5" stop-color="#3f9a45"/><stop offset="1" stop-color="#1c5a2c"/></radialGradient></defs>
+  <path d="M-20 1380 Q 200 1200 560 1320 T 1100 1300 L 1100 1920 L -20 1920 Z" fill="url(#h)"/>
+  <g filter="url(#sombra)"><rect x="610" y="1210" width="190" height="130" fill="#f6e4c8"/><polygon points="590,1215 705,1125 820,1215" fill="#d8513a"/>
+  <rect x="650" y="1250" width="44" height="44" rx="4" fill="#8fd3ff" stroke="#7a5a3a" stroke-width="4"/><rect x="725" y="1265" width="44" height="75" rx="4" fill="#8a5a36"/></g>
+  <rect x="318" y="1170" width="34" height="150" rx="10" fill="#7a4e2c"/>
+  <g filter="url(#sombra)"><circle cx="335" cy="1130" r="105" fill="url(#a)"/><circle cx="270" cy="1170" r="70" fill="url(#a)"/><circle cx="400" cy="1175" r="72" fill="url(#a)"/></g>
+  <g filter="url(#sombra)" transform="translate(-150 -175) scale(1.05)">
+    <rect x="505" y="1560" width="26" height="100" rx="12" fill="#2d3e66"/><rect x="545" y="1560" width="26" height="100" rx="12" fill="#2d3e66"/>
+    <path d="M490 1470 Q 538 1440 588 1470 L 592 1580 Q 538 1596 486 1580 Z" fill="#ffb020"/>
+    <path d="M585 1482 Q 640 1420 660 1340" stroke="#ffb020" stroke-width="30" stroke-linecap="round" fill="none"/><circle cx="664" cy="1326" r="18" fill="#c98a62"/>
+    <ellipse cx="487" cy="1418" rx="10" ry="15" fill="#c98a62"/><ellipse cx="589" cy="1418" rx="10" ry="15" fill="#c98a62"/><circle cx="538" cy="1410" r="52" fill="#2b1b14"/></g></svg>

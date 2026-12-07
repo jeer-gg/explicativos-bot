@@ -226,6 +226,25 @@ def cine_disponible() -> bool:
         (base / "postprocessing" / "build" / "index.js").exists() and (CARPETA / "modelos" / "catalogo.json").exists()
 
 
+ULTIMAS_LAMINAS: dict = {}   # láminas SVG del último video probado (para la biblioteca ilustrada)
+ULTIMAS_USADAS: list = []
+
+
+def modo_ilustrado(cfg: dict) -> bool:
+    """Estilo ilustrado: cada toma es una ilustración SVG pintada por capas que el motor anima."""
+    return str((cfg.get("produccion") or {}).get("estilo_visual", "")).lower() == "ilustrado"
+
+
+def _system_ilustrado(cfg: dict, guion: dict | None = None) -> str:
+    from .biblioteca_ilustrada import bloque
+    texto = prompt("ilustrado.md").replace("{biblioteca}", bloque(guion or {})) \
+        .replace("{ejemplo}", (CARPETA / "ejemplos" / "ilustrado.js").read_text(encoding="utf-8"))
+    guia = ((cfg.get("produccion") or {}).get("ilustrado") or {}).get("guia")
+    if guia:
+        texto += "\n## Estilo de ESTA página\n" + str(guia).strip() + "\n"
+    return profesional("director_arte") + texto
+
+
 def modo_cine(cfg: dict) -> bool:
     pedido_cine = bool(((cfg.get("produccion") or {}).get("cine3d") or {}).get("activo"))
     if pedido_cine and not cine_disponible():
@@ -250,10 +269,11 @@ def _system_cine(cfg: dict, guion: dict | None = None) -> str:
 
 def escribir(claude: Claude, cfg: dict, guion: dict, plan: dict, estilo: dict, error: str = "",
              previo: str = "", revision: str = "") -> str:
-    cine = modo_cine(cfg)
-    system = _system_cine(cfg, guion) if cine else \
+    ilustrado = modo_ilustrado(cfg)
+    cine = not ilustrado and modo_cine(cfg)
+    system = _system_ilustrado(cfg, guion) if ilustrado else _system_cine(cfg, guion) if cine else \
         profesional("director_arte") + prompt("lienzo.md").replace("{ejemplo}", _ejemplo(cfg))
-    extra = "" if cine else bloque_extras(cfg)
+    extra = "" if (cine or ilustrado) else bloque_extras(cfg)
     if extra:
         system = system.replace("\n## Partes 3D", extra + "\n## Partes 3D", 1) if "\n## Partes 3D" in system \
             else system + extra
@@ -268,7 +288,8 @@ def escribir(claude: Claude, cfg: dict, guion: dict, plan: dict, estilo: dict, e
     # siempre importa del motor del estudio
     codigo = re.sub(r"from\s+['\"]\.?/?extras(\.js)?['\"]", "from './extras.js'", codigo)
     codigo = re.sub(r"from\s+['\"]\.?/?cine(\.js)?['\"]", "from './cine.js'", codigo)
-    if cine:  # subtítulos arriba, como los Reels de referencia: nunca tapan al héroe
+    codigo = re.sub(r"from\s+['\"]\.?/?ilustrado(\.js)?['\"]", "from './ilustrado.js'", codigo)
+    if cine or ilustrado:  # subtítulos arriba, como los Reels de referencia: nunca tapan al héroe
         codigo = re.sub(r"modo:\s*['\"]viral['\"]", "modo: 'cine'", codigo)
     return re.sub(r"from\s+['\"]\.?/?engine(\.js)?['\"]", "from './engine.js'", codigo)
 
@@ -301,6 +322,11 @@ def _chrome():
 
 def _con_pagina(datos: dict, codigo: str, fn):
     from playwright.sync_api import sync_playwright
+    try:
+        from .biblioteca_ilustrada import preparar
+        preparar()
+    except Exception as e:  # noqa: BLE001
+        print("Biblioteca ilustrada no disponible:", e)
     (CARPETA / "datos.json").write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
     (CARPETA / "video.js").write_text(codigo, encoding="utf-8")
     with _Servidor() as srv, sync_playwright() as p:
@@ -333,6 +359,12 @@ def probar(datos: dict, codigo: str) -> str:
         for t in muestras:
             pg.evaluate(f"window.cuadro({t})")
         propios = pg.evaluate("window.ERRORES || []")
+        try:   # láminas del estilo ilustrado, para guardarlas en la biblioteca si el video sale bien
+            ULTIMAS_LAMINAS.clear()
+            ULTIMAS_LAMINAS.update(pg.evaluate("window.LAMINAS || {}") or {})
+            ULTIMAS_USADAS[:] = list(pg.evaluate("window.USADAS || []") or [])
+        except Exception:  # noqa: BLE001
+            pass
         graves = (errores + list(propios))[:8]
         # íconos o países que no existen: Claude los corrige si puede, pero nunca tumban el video
         avisos = sorted(set(pg.evaluate("window.AVISOS_EXTRAS || []")))[:6]
@@ -415,8 +447,8 @@ def corregir(claude: Claude, cfg: dict, guion: dict, codigo: str, error: str) ->
     Mismo modelo y mismas instrucciones que al escribirlo; solo cambia que Claude devuelve las líneas
     a cambiar y no el archivo entero. Si los parches no encajan, devuelve None."""
     from .calidad_visual import _aplicar
-    cine = modo_cine(cfg)
-    system = _system_cine(cfg, guion) if cine else \
+    cine = not modo_ilustrado(cfg) and modo_cine(cfg)
+    system = _system_ilustrado(cfg, guion) if modo_ilustrado(cfg) else _system_cine(cfg, guion) if cine else \
         profesional("director_arte") + prompt("lienzo.md").replace("{ejemplo}", _ejemplo(cfg))
     usuario = (f"Este archivo del video falla al dibujarse:\n```js\n{codigo}\n```\nError:\n{error[-2500:]}\n\n"
                "Arréglalo con cambios pequeños de buscar y reemplazar: `buscar` es un trozo EXACTO del archivo "
