@@ -479,5 +479,61 @@
     "duracion": 61.47,
     "video_fb": "1974451457265125",
     "metricas": {}
+  },
+  {
+    "id": "20261207-2228",
+    "fecha": "2026-12-07",
+    "publicado_en": "2026-12-09T01:19:00+00:00",
+    "programado": true,
+    "titulo": "16 amaneceres en un solo día: así es la Estación Espacial",
+    "tema": "¿Qué pasaría si vivieras un día en la Estación Espacial y vieras 16 amaneceres?",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "un día en otra época o lugar extremo",
+    "nicho_origen": "espacio-extremo",
+    "estructura": "DILEMA MORAL ¿TÚ QUÉ HARÍAS?: fórmula probada en 7 videos de 1 creadores (mediana 13.8 M vistas). GANCHO: Una situación injusta o incómoda ya en marcha desde el segundo 1 (un abuso, una discriminación, un peligro) que obliga a preguntarse «¿yo qué haría?».. PASOS: Escena injusta o de riesgo ya en curso → Aparecen testigos o terceros y se ve quién duda → Tensión creciente: la situación empeora y alguien decide intervenir o callar → Punto de quiebre: alguien actúa o la víctima reacciona → Resolución con la reacción de los demás. CIERRE: Remate emocional: la reacción inesperada de alguien que defiende a la víctima, o una reflexión final que devuelve la pregunta al espectador («¿tú habrías intervenido?»).. VISUAL: Planos cortos de personajes y sus caras, primeros planos de gestos de duda o enojo, subtítulos grandes con los diálogos clave, música que sube con la tensión; en animación, personajes expresivos con una sola escena y un solo conflicto.. POR QUÉ FUNCIONA: Activa la empatía y la identificación: el espectador se pone en el lugar del testigo y quiere saber cómo reacciona la gente.. Ejemplos reales (no copiarlos, solo la fórmula): «What Would You Do: Mother Uses Harsh Punishments on Son | What Would You Do? | WWYD» (38.7 M); «Cashier shames customer for not having enough food stamps l What Would You Do?» (22.6 M); «What Would You Do: Waitress discriminates against Muslim family | WWYD» (20.6 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "cambio imposible en ti («Mañana amaneces del tamaño de una hormiga»)",
+    "gancho": "Vas a 28.000 km/h y el Sol no para de salir.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 82,
+      "partes": {
+        "tema": 7.7,
+        "gancho": 9.9,
+        "ritmo": 9.4,
+        "duracion": 5.8,
+        "formula": 7.4,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "la imagen no cambia hasta el segundo 2.6",
+        "ritmo": "3.6 cortes cada 10 s (los virales: 3.5), un plano de 5.6 s"
+      }
+    },
+    "medidas": {
+      "duracion": 60.8,
+      "brillo": 112.4,
+      "contraste": 52.6,
+      "oscuro": 13.5,
+      "movimiento": 7.67,
+      "cambio_cada": 0.26,
+      "max_sin_cambio": 0.75,
+      "cortes_por_10s": 4.6,
+      "cortes_por_tramo": {
+        "0-3": 3.3,
+        "3-10": 8.6,
+        "10-30": 4.5,
+        "30-fin": 3.9
+      },
+      "energia_audio": 6.98
+    },
+    "duracion": 60.72,
+    "video_fb": "1168164172270504",
+    "metricas": {}
   }
 ]

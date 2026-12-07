@@ -17,6 +17,38 @@
       "ejemplo": "8.6 s sin un cambio claro de imagen desde el segundo 31.4"
     },
     {
+      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "area": "escenas",
+      "veces": 3,
+      "ultima": "2026-12-07T23:12:10+00:00",
+      "clave": "contraluz frente nunca objeto principal siempre siluetas",
+      "ejemplo": "tomas oscuras o a contraluz"
+    },
+    {
+      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
+      "area": "escenas",
+      "veces": 3,
+      "ultima": "2026-12-07T23:12:10+00:00",
+      "clave": "cuadro cámara entre héroe pegado tapando",
+      "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
+      "area": "escenas",
+      "veces": 3,
+      "ultima": "2026-12-07T23:12:10+00:00",
+      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
+      "ejemplo": "objeto principal irreconocible"
+    },
+    {
+      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
+      "area": "edicion",
+      "veces": 3,
+      "ultima": "2026-12-07T23:12:10+00:00",
+      "clave": "dentro grandes pantalla rótulos",
+      "ejemplo": "rótulos cortados o ilegibles"
+    },
+    {
       "regla": "Frases cortas y fáciles de pronunciar; números escritos como se dicen.",
       "area": "voz",
       "veces": 3,
@@ -25,44 +57,60 @@
       "ejemplo": "solo se entiende el 50 % del guion en el audio"
     },
     {
-      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
-      "area": "escenas",
-      "veces": 2,
-      "ultima": "2026-12-07T11:17:23+00:00",
-      "clave": "contraluz frente nunca objeto principal siempre siluetas",
-      "ejemplo": "tomas oscuras o a contraluz"
-    },
-    {
-      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
-      "area": "escenas",
-      "veces": 2,
-      "ultima": "2026-12-07T11:17:23+00:00",
-      "clave": "cuadro cámara entre héroe pegado tapando",
-      "ejemplo": "objetos que tapan el cuadro"
-    },
-    {
-      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
-      "area": "escenas",
-      "veces": 2,
-      "ultima": "2026-12-07T11:17:23+00:00",
-      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
-      "ejemplo": "objeto principal irreconocible"
-    },
-    {
-      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
-      "area": "edicion",
-      "veces": 2,
-      "ultima": "2026-12-07T11:17:23+00:00",
-      "clave": "dentro grandes pantalla rótulos",
-      "ejemplo": "rótulos cortados o ilegibles"
-    },
-    {
       "regla": "Ninguna toma empieza ni termina en negro: siempre hay dibujo en pantalla.",
       "area": "escenas",
       "veces": 2,
       "ultima": "2026-12-07T05:00:30+00:00",
       "clave": "dibujo empieza negro ninguna pantalla siempre termina",
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
+      "regla": "Cada toma debe mostrar un objeto principal grande, reconocible y bien iluminado, con una luz clave y un contraluz de borde. Los iconos pequeños sobre fondo vacío (la Estación de las tomas 5 a 8) se agrandan o se cambian ",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T23:12:10+00:00",
+      "clave": "agrandan borde cambian clave contraluz estación fondo grande iconos iluminado mostrar objeto pequeños principal reconocible sobre tomas vacío",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Dar profundidad con ambiente(), niebla ligera y lente con desenfoque de fondo, como en la referencia, donde el primer plano, el plano medio y el fondo tienen valores de luz distintos. Evitar los fondos planos y repetidos",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T23:12:10+00:00",
+      "clave": "ambiente desenfoque distintos donde evitar fondo fondos lente ligera medio niebla plano planos primer profundidad referencia repetidos tienen valores",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Los rótulos y los números llevan un tamaño mínimo grande, quedan dentro del margen seguro (no se cortan en los bordes) y llevan un fondo con contraste. Cada toma muestra un solo número o rótulo, y debe coincidir con lo q",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T23:12:10+00:00",
+      "clave": "bordes coincidir contraste cortan dentro fondo grande llevan margen muestra mínimo número números quedan rótulo rótulos seguro tamaño",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "El protagonista lleva volumen y materiales: pliegues en la ropa con sombra propia, costuras y textura de tela, luz de borde cálida del lado del Sol, y una sombra de contacto o de oclusión donde toca una superficie. Evita",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T23:12:10+00:00",
+      "clave": "borde contacto costuras cálida donde evita lleva materiales oclusión pliegues propia protagonista sombra superficie textura volumen",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Las superficies metálicas de la cabina (paneles, remaches, ventana) llevan degradado, brillo especular en los bordes, suciedad suave en las juntas y un reflejo de la Tierra en el cristal. Cada pieza tiene un acento de co",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T23:12:10+00:00",
+      "clave": "acento bordes brillo cabina cristal degradado especular juntas llevan metálicas paneles pieza reflejo remaches suave suciedad superficies tiene tierra ventana",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los objetos de acento (reloj digital, termómetro, Tierra) llevan brillo propio (bloom), sombras proyectadas y una paleta limitada: un solo color cálido de acento (amarillo-naranja) frente a fondos azul frío, para que el ",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T23:12:10+00:00",
+      "clave": "acento amarillo bloom brillo color cálido digital fondos frente limitada llevan naranja objetos paleta propio proyectadas reloj sombras termómetro tierra",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cada protagonista lleva sombra de contacto oscura y nítida bajo los pies, y una luz de borde cálida del lado del sol. Sin esa sombra los personajes flotan sobre el suelo.",
@@ -191,54 +239,6 @@
       "ultima": "2026-11-25T02:17:40+00:00",
       "clave": "centrar completas cuadro deben dentro escena etiquetas frases nombrada parte quedar sincronizadas subtítulos",
       "ejemplo": "Fotograma 8: el subtítulo «HACE» está cortado y no corresponde a la frase «suelta aire caliente». La etiqueta «válvu…» está cortada por el borde. La imagen mezcla evaporador, válvula y flechas sin dejar claro el aparato de afuera que suelta calor."
-    },
-    {
-      "regla": "Cuando la voz nombra un objeto, la escena debe dibujarlo grande, reconocible y en primer plano; no basta con flechas o etiquetas. No pongas una etiqueta que repita el título en pantalla ni que se solape con él.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-11-24T02:09:48+00:00",
-      "clave": "basta cuando dibujarlo escena etiqueta etiquetas flechas grande nombra objeto pantalla plano pongas primer reconocible repita solape título",
-      "ejemplo": "El fotograma 2 debería mostrar el globo sonda subiendo, pero no se ve ningún globo. Solo hay flechas pequeñas y una etiqueta «viento» sobre la ciudad. Además, la etiqueta «globo sonda» queda pisada por el título «EL GLOBO SONDA», así que el texto aparece duplicado y se superpone."
-    },
-    {
-      "regla": "Cada aparato que nombra la narración debe aparecer dibujado y reconocible en su fotograma, en la posición que corresponde (un satélite, arriba y mirando hacia abajo). Los símbolos abstractos como «?» no sustituyen al objeto.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-11-24T02:09:48+00:00",
-      "clave": "abajo abstractos aparato aparecer arriba corresponde dibujado fotograma hacia mirando narración nombra objeto posición reconocible satélite sustituyen símbolos",
-      "ejemplo": "El fotograma 3 debería mostrar el satélite vigilando las nubes desde arriba, pero no hay ningún satélite. Muestra una losa negra con nubes oscuras y un signo «?» sobre la ciudad, lo que desconcierta."
-    },
-    {
-      "regla": "Para un concepto abstracto, como un cálculo o una simulación, dibuja un objeto concreto que lo represente, como una máquina con una rejilla de cubos. Los títulos en pantalla deben coincidir con lo que dice la voz y tener contraste suficiente para leerse.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-11-24T02:09:48+00:00",
-      "clave": "abstracto coincidir concepto concreto contraste cubos cálculo deben dibuja leerse máquina objeto pantalla rejilla represente simulación suficiente tener títulos",
-      "ejemplo": "En el fotograma 5 la voz habla de una supercomputadora que divide el aire en cubos, pero la imagen es la ciudad con un edificio oscuro. No hay ninguna computadora ni cubos, y el título «EL AIRE» casi no se lee (poco contraste, texto desvaído)."
-    },
-    {
-      "regla": "El título y los subtítulos deben sincronizarse con la frase que se dice en ese momento, no con una posterior. Los textos de datos clave deben tener un tamaño legible en móvil.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-11-24T02:09:48+00:00",
-      "clave": "clave datos deben frase legible momento móvil posterior sincronizarse subtítulos tamaño tener textos título",
-      "ejemplo": "En el fotograma 8 la voz dice que el porcentaje no son horas de lluvia y que puede ser diez minutos o toda la tarde. La imagen muestra una X roja sobre una nube y el subtítulo «CUÁNTOS PLANES», que corresponde a la frase final. El título va por delante de la narración y no se ve ninguna duración. El texto «toda la tarde» es diminuto e ilegible."
-    },
-    {
-      "regla": "Las tarjetas de datos no deben cubrir ni cortar otros elementos con información, y ningún texto o cifra puede quedar cortado en el borde. Coloca cada tarjeta cuando se dice su dato, no antes.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-11-24T02:09:48+00:00",
-      "clave": "antes borde cifra coloca cortado cortar cuando cubrir datos deben elementos información ningún otros puede quedar tarjeta tarjetas texto",
-      "ejemplo": "En el fotograma 7 la tarjeta de barras tapa parte del medidor, y el texto «80%» del medidor queda cortado. La voz en ese momento dice «La app lo vuelve porcentaje», pero el título muestra «CONFIANZA POR ZONA», que corresponde a la frase siguiente. El panel del «60» queda cortado en el borde derecho en varios fotogramas."
-    },
-    {
-      "regla": "Mantén el texto y las cifras clave del gancho dentro de la zona segura, lejos de los bordes, y encuadra el objeto principal completo.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-11-24T02:09:48+00:00",
-      "clave": "bordes cifras clave completo dentro encuadra gancho lejos mantén objeto principal segura texto",
-      "ejemplo": "En el fotograma 1 (el gancho) el texto «¿error?» queda cortado por el borde superior. El panel con el «60%» queda cortado en el borde derecho, por lo que la cifra clave del gancho no se ve entera."
     }
   ]
 }
