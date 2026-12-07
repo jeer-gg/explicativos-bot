@@ -137,5 +137,61 @@
     "duracion": 73.52,
     "video_fb": "1161891239566384",
     "metricas": {}
+  },
+  {
+    "id": "20261207-0555-darkfacts",
+    "fecha": "2026-12-07",
+    "publicado_en": "2026-12-08T02:15:00+00:00",
+    "programado": true,
+    "titulo": "He cut the rope while standing on it",
+    "tema": "Elisha Otis cortó la cuerda del ascensor delante de todos en 1854",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "inventos y costumbres con un origen que nadie imagina",
+    "nicho_origen": "origen-oscuro",
+    "estructura": "ELIGE UNA OPCIÓN: fórmula probada en 4 videos de 3 creadores (mediana 2.6 M vistas). GANCHO: Pregunta de preferencia con dos o más opciones visibles desde el segundo cero («¿Cuál te gusta más?», «¿Qué elegirías?»), con las alternativas ya dibujadas en pantalla.. PASOS: Pregunta de elección con opciones visibles → presentación rápida de cada opción con un detalle llamativo → comparación que revela que una opción esconde algo inquietante o inesperado → revelación de la verdad detrás de la opción más elegida. Para el nicho: dos objetos o marcas cotidianas y se revela el dato oscuro de cada uno.. CIERRE: Vuelta a la pregunta inicial, ahora con otro peso, o una pregunta final que invita a comentar qué opción elegirías sabiendo la verdad.. VISUAL: Pantalla dividida o dos elementos lado a lado, colores contrastados, texto corto sobre cada opción, zoom al revelar el detalle oscuro.. POR QUÉ FUNCIONA: Elegir es un acto mínimo que compromete al espectador, y la revelación convierte su elección en algo con consecuencias.. Ejemplos reales (no copiarlos, solo la fórmula): «¿Cuál te gusta más?» (119.0 M); «World's WORST Playgrounds! 🙄» (3.5 M); «Would you take the road less traveled? #shorts» (566 mil)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "la razón que nadie imagina («Los aviones no tienen fila 13. Y no es por superstición»)",
+    "gancho": "A man stood on a platform, high above a crowd. Then he asked them to cut the rope.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 80,
+      "partes": {
+        "tema": 7.8,
+        "gancho": 9.0,
+        "ritmo": 9.5,
+        "duracion": 2.6,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "la imagen no cambia hasta el segundo 3.3",
+        "ritmo": "3.3 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "medidas": {
+      "duracion": 72.8,
+      "brillo": 108.6,
+      "contraste": 53.9,
+      "oscuro": 13.8,
+      "movimiento": 8.35,
+      "cambio_cada": 0.34,
+      "max_sin_cambio": 2.0,
+      "cortes_por_10s": 7.8,
+      "cortes_por_tramo": {
+        "0-3": 0.0,
+        "3-10": 10.0,
+        "10-30": 7.0,
+        "30-fin": 8.4
+      },
+      "energia_audio": 8.49
+    },
+    "duracion": 71.73,
+    "video_fb": "2223619054886022",
+    "metricas": {}
   }
 ]
