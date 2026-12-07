@@ -2,58 +2,76 @@
  "dias": {
   "2026-12-07": {
    "elegir tema": {
-    "llamadas": 1,
-    "entrada": 18084,
-    "salida": 7053,
-    "rondas": 1,
-    "modelos": {
-     "sonnet": 1
-    }
-   },
-   "jurado de ganchos": {
-    "llamadas": 1,
-    "entrada": 11631,
-    "salida": 427,
-    "rondas": 1,
-    "modelos": {
-     "sonnet": 1
-    }
-   },
-   "guion": {
-    "llamadas": 1,
-    "entrada": 102453,
-    "salida": 8570,
-    "rondas": 4,
-    "modelos": {
-     "sonnet": 1
-    }
-   },
-   "pulir y verificar": {
     "llamadas": 2,
-    "entrada": 44594,
-    "salida": 11481,
+    "entrada": 38660,
+    "salida": 10651,
     "rondas": 2,
     "modelos": {
      "sonnet": 2
     }
    },
-   "escenas": {
-    "llamadas": 1,
-    "entrada": 31726,
-    "salida": 74175,
-    "rondas": 1,
+   "jurado de ganchos": {
+    "llamadas": 2,
+    "entrada": 22964,
+    "salida": 798,
+    "rondas": 2,
     "modelos": {
-     "opus": 1
+     "sonnet": 2
+    }
+   },
+   "guion": {
+    "llamadas": 2,
+    "entrada": 129612,
+    "salida": 15624,
+    "rondas": 5,
+    "modelos": {
+     "sonnet": 2
+    }
+   },
+   "pulir y verificar": {
+    "llamadas": 4,
+    "entrada": 141985,
+    "salida": 21401,
+    "rondas": 8,
+    "modelos": {
+     "sonnet": 4
+    }
+   },
+   "escenas": {
+    "llamadas": 3,
+    "entrada": 130789,
+    "salida": 234605,
+    "rondas": 3,
+    "modelos": {
+     "opus": 3
     }
    },
    "revisión de calidad": {
-    "llamadas": 2,
-    "entrada": 157647,
-    "salida": 10310,
-    "rondas": 5,
+    "llamadas": 3,
+    "entrada": 194620,
+    "salida": 12886,
+    "rondas": 7,
     "modelos": {
-     "sonnet": 1,
+     "sonnet": 2,
      "opus": 1
+    }
+   },
+   "fórmulas ganadoras": {
+    "llamadas": 1,
+    "entrada": 12413,
+    "salida": 1713,
+    "rondas": 1,
+    "modelos": {
+     "sonnet": 1
+    }
+   },
+   "banco de temas": {
+    "llamadas": 1,
+    "entrada": 67579,
+    "salida": 7777,
+    "rondas": 4,
+    "modelos": {
+     "sonnet": 1
     }
    }
   }

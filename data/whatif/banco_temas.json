@@ -1,0 +1,315 @@
+{
+  "fecha": "2026-12-07T13:00:23+00:00",
+  "temas": [
+    {
+      "tema": "You fall into Saturn: what you pass through before the crushing pressure ends your fall",
+      "gancho": "You jump toward Saturn. There's no ground to land on.",
+      "dato_sorpresa": "Saturn is less dense than water, so it would float in a big enough bathtub, yet there's no surface to stand on. Pressure keeps climbing as you fall.",
+      "fuente": "https://science.nasa.gov/saturn/facts/",
+      "evidencia": "«What Happens If You Jump Into Saturn?» hit 968K views, 23.6× its channel's normal. «What If You Fell Into Jupiter?» got 12.1M.",
+      "subtema": "physics and scale pushed to the extreme",
+      "nicho": "espacio-extremo",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You're standing on Venus: the 5-second countdown",
+      "gancho": "You step onto Venus. You get about five seconds.",
+      "dato_sorpresa": "The surface of Venus is about 900°F (475°C), with pressure about 90 times Earth's. That's like being nearly a mile under the ocean.",
+      "fuente": "https://science.nasa.gov/venus/venus-facts/",
+      "evidencia": "«What Would Dying on Every Planet Be Like? (Venus Takes 5 Seconds)» got 17.1M views. The question is a repeat winner.",
+      "subtema": "extreme survival in second person",
+      "nicho": "espacio-extremo",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You're floating near the Geminid meteor shower: how fast those 'shooting stars' really are",
+      "gancho": "That shooting star is moving 79,000 mph. You're in its path.",
+      "dato_sorpresa": "Geminid meteors hit the atmosphere at about 22 miles per second, and most are grains of rock the size of a pea or smaller.",
+      "fuente": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/",
+      "evidencia": "The Geminids peak Dec 13–14, 2026. The astronomy guides from National Geographic and PopSci confirm it. Space «what if» Shorts are a strong category.",
+      "subtema": "the planet and the universe change",
+      "nicho": "what-if-en",
+      "fecha_clave": "2026-12-13"
+    },
+    {
+      "tema": "The Sun turns off for the shortest day of the year: what you'd notice minute by minute",
+      "gancho": "It's the winter solstice, and the Sun just stopped shining.",
+      "dato_sorpresa": "Sunlight takes about 8 minutes 20 seconds to reach Earth. You'd see the Sun for 8 more minutes after it turned off, and gravity would hold Earth in the same orbit for those 8 minutes too.",
+      "fuente": "https://science.nasa.gov/sun/facts/",
+      "evidencia": "The Dec 21 solstice is a hook for this. «What if the moon went away?» got 10.2M views, and the Earth-changes family keeps performing.",
+      "subtema": "the planet and the universe change",
+      "nicho": "escalas",
+      "fecha_clave": "2026-12-21"
+    },
+    {
+      "tema": "The Moon swapped for Europa in the sky: what the tides and the night look like",
+      "gancho": "Europa now hangs where the Moon was. Look up.",
+      "dato_sorpresa": "Europa is smaller than our Moon but has a much brighter, icier surface. Its different mass and size would change the tides.",
+      "fuente": "https://science.nasa.gov/jupiter-moons/europa/",
+      "evidencia": "«What If We Swapped Our Moon With Other Moons in the Solar System?» got 725K views, 17.7× normal.",
+      "subtema": "the planet and the universe change",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "The December 'Cold Supermoon' goes 10 times closer: what you'd see tonight",
+      "gancho": "The Moon is ten times closer tonight. Don't blink.",
+      "dato_sorpresa": "The Moon averages about 238,900 miles away. At a tenth of that, it would look about 10 times wider and pull noticeably harder on the oceans.",
+      "fuente": "https://science.nasa.gov/moon/facts/",
+      "evidencia": "The supermoon on Dec 23–24, 2026 is covered by NatGeo and PopSci as the closest full Moon of the year. The Moon-closer idea is a staple of the escalas family.",
+      "subtema": "the planet and the universe change",
+      "nicho": "escalas",
+      "fecha_clave": "2026-12-23"
+    },
+    {
+      "tema": "You're dropped in the Mojave in July with one bottle of water: a countdown by the hour",
+      "gancho": "It's 125°F in Death Valley. Your water is almost gone.",
+      "dato_sorpresa": "Death Valley hit 134°F (56.7°C) in 1913, the highest air temperature ever reliably recorded on Earth.",
+      "fuente": "https://www.nps.gov/deva/planyourvisit/climate.htm",
+      "evidencia": "«$10,000 Every Day You Survive In A Grocery Store» got 560M views, and survival-with-a-limit formats are consistently strong.",
+      "subtema": "extreme survival in second person",
+      "nicho": "sobrevivirias",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You're alone in the open Pacific on a raft with no land in sight",
+      "gancho": "You're 1,000 miles from land, and the raft is yours alone.",
+      "dato_sorpresa": "Point Nemo, the most remote spot in the ocean, is about 1,670 miles from the nearest land. The closest humans are often astronauts on the ISS.",
+      "fuente": "https://oceanservice.noaa.gov/facts/nemo.html",
+      "evidencia": "Survival-with-a-clear-limit questions fit the pattern of «How to Survive a Grenade Blast» (100.5M views).",
+      "subtema": "extreme survival in second person",
+      "nicho": "sobrevivirias",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You're stuck at the South Pole in a long polar night: the minute-by-minute cold",
+      "gancho": "It's -100°F outside. You step out with no coat.",
+      "dato_sorpresa": "Amundsen's team reached the South Pole on Dec 14, 1911, and the Antarctic plateau has recorded below -128°F (-89°C).",
+      "fuente": "https://www.britannica.com/biography/Roald-Amundsen",
+      "evidencia": "The anniversary falls on Dec 14. Cold and extremes questions are always among the most asked on Reddit's r/whatif-type forums.",
+      "subtema": "extreme survival in second person",
+      "nicho": "sobrevivirias",
+      "fecha_clave": "2026-12-14"
+    },
+    {
+      "tema": "You're an astronaut in 1968 seeing Earthrise for the first time",
+      "gancho": "You're 240,000 miles from home. Then Earth rises.",
+      "dato_sorpresa": "Apollo 8 launched Dec 21, 1968 and took the 'Earthrise' photo on Dec 24. It was the first time humans orbited the Moon.",
+      "fuente": "https://www.nasa.gov/mission/apollo-8/",
+      "evidencia": "The 58th anniversary lands inside the 30-day window. Space-from-your-point-of-view content fits the Jupiter/black hole winners.",
+      "subtema": "American places and moments taken to the extreme",
+      "nicho": "espacio-extremo",
+      "fecha_clave": "2026-12-21"
+    },
+    {
+      "tema": "You stand on the Moon during Apollo 17's landing day",
+      "gancho": "You're the last person to walk on the Moon.",
+      "dato_sorpresa": "Apollo 17 landed on Dec 11, 1972. No human has stood on the Moon since Dec 14, 1972.",
+      "fuente": "https://www.nasa.gov/mission/apollo-17/",
+      "evidencia": "The anniversary is Dec 11, which is just past today. Moon content keeps working, e.g. «What if the moon went away?» at 10.2M.",
+      "subtema": "you with an impossible change",
+      "nicho": "historia-alternativa",
+      "fecha_clave": "2026-12-14"
+    },
+    {
+      "tema": "You fall into a black hole and time freezes for everyone watching",
+      "gancho": "You fall in. Everyone outside sees you freeze forever.",
+      "dato_sorpresa": "Seen from far away, an infalling object appears to slow and fade near the event horizon, but you would cross it in finite time.",
+      "fuente": "https://science.nasa.gov/universe/black-holes/",
+      "evidencia": "«What If You Fell Into a Black Hole and Time FROZE?» got 13.8M. Kurzgesagt's version got 19.4M and Vsauce's 33.9M.",
+      "subtema": "physics and scale pushed to the extreme",
+      "nicho": "espacio-extremo",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You're in a tunnel through the center of Earth: how long the fall takes",
+      "gancho": "You jump into a hole through the whole planet.",
+      "dato_sorpresa": "In the idealized case (uniform density, no air), the trip takes about 42 minutes, the same as an orbit near the surface.",
+      "fuente": "https://en.wikipedia.org/wiki/Gravity_train",
+      "evidencia": "Physics-at-extreme-scale 'what ifs' fit the Saturn and Jupiter fall winners (968K to 12.1M).",
+      "subtema": "physics and scale pushed to the extreme",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You hold a lightning bolt in your hand",
+      "gancho": "A lightning bolt is in your hand. Do not let go.",
+      "dato_sorpresa": "A lightning channel can reach about 50,000°F, roughly five times hotter than the Sun's surface.",
+      "fuente": "https://www.weather.gov/safety/lightning-science-overview",
+      "evidencia": "The subtema is in the brief, and hurricane-vs-nuke 'what if' hit 901K (22× normal).",
+      "subtema": "physics and scale pushed to the extreme",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You're inside a hurricane's eye when the nuke goes off",
+      "gancho": "You're in the eye of a hurricane. Then a bomb drops.",
+      "dato_sorpresa": "A mature hurricane releases heat energy equal to about 200 times the world's electricity generating capacity, far more than a nuke.",
+      "fuente": "https://www.aoml.noaa.gov/hrd-faq/#nuclear",
+      "evidencia": "«What If We Nuked a Hurricane?» got 901K views, 22× its channel's normal. This is a different angle: your point of view inside the storm.",
+      "subtema": "extreme survival in second person",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You're standing at the rim when Yellowstone erupts",
+      "gancho": "Yellowstone just erupted. You have minutes.",
+      "dato_sorpresa": "Its last supereruption was about 640,000 years ago and was about 1,000 times bigger than Mount St. Helens in 1980.",
+      "fuente": "https://www.usgs.gov/volcanoes/yellowstone/yellowstone-volcano-faqs",
+      "evidencia": "Named in the page's subtema list. Volcano scenarios keep strong search interest.",
+      "subtema": "American places and moments taken to the extreme",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "The Grand Canyon fills with water to the brim",
+      "gancho": "The Grand Canyon is filling. The water is already at your feet.",
+      "dato_sorpresa": "The canyon is 277 miles long and up to a mile deep. Filling it would take about 1,000 cubic miles of water, roughly as much as Lake Erie holds twice over.",
+      "fuente": "https://www.nps.gov/grca/learn/nature/geology.htm",
+      "evidencia": "Named in the subtema list. Scale-change 'what ifs' like «What if Earth became Bigger than Sun?» (13.5M) show the appetite.",
+      "subtema": "American places and moments taken to the extreme",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Niagara Falls freezes solid while you stand beside it",
+      "gancho": "Niagara Falls just froze. The silence is the scary part.",
+      "dato_sorpresa": "About 700,000 gallons of water go over the falls every second, so a total freeze would be extraordinary. In 1848 ice jams briefly cut the flow.",
+      "fuente": "https://www.niagarafallsstatepark.com/about-niagara-falls",
+      "evidencia": "Named in the subtema list, and winter season makes it timely in December.",
+      "subtema": "American places and moments taken to the extreme",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You spend one day inside Area 51 as a new hire",
+      "gancho": "Your first day at Area 51. Phones stay in the car.",
+      "dato_sorpresa": "The CIA publicly acknowledged Area 51 in 2013, in documents about the U-2 spy plane program.",
+      "fuente": "https://nsarchive.gwu.edu/briefing-book/aviation-nuclear-vault/2013-08-15/area-51-documented",
+      "evidencia": "Named in the subtema list. Secret-place curiosity is a reliable search driver.",
+      "subtema": "American places and moments taken to the extreme",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You become ant-sized in your own backyard",
+      "gancho": "You're a quarter inch tall. The lawn is a jungle.",
+      "dato_sorpresa": "An ant can carry 10 to 50 times its body weight. Shrinking doesn't scale your strength that way, because muscle strength scales with area, not volume.",
+      "fuente": "https://www.britannica.com/story/can-ants-lift-50-times-their-weight",
+      "evidencia": "«What if you jumped like a flea» is already published, so this is a size-change sibling. Tiny-you formats reliably draw views.",
+      "subtema": "you with an impossible change",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Gravity switches off in your house for 10 seconds",
+      "gancho": "Gravity is off. Your coffee is already floating.",
+      "dato_sorpresa": "You'd still be moving at about 1,000 mph with the Earth's spin at the equator. Without gravity to hold you, you'd drift away from the ground.",
+      "fuente": "https://science.nasa.gov/earth/facts/",
+      "evidencia": "«What If Earth Gradually Came to a Standstill?» got 342K (8.3× normal). Gravity scenarios are in the same family.",
+      "subtema": "you with an impossible change",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "All of the internet goes down for a week and your phone becomes a brick",
+      "gancho": "The internet is gone. Your phone just became a flashlight.",
+      "dato_sorpresa": "About 99% of intercontinental data travels through roughly 500 undersea cables, not satellites.",
+      "fuente": "https://www.submarinecablemap.com/",
+      "evidencia": "The no-internet scenario is named in the subtema list. A mechanism-based angle avoids money or health claims.",
+      "subtema": "the world without something everyday",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "The power grid fails across the U.S. and you count the hours",
+      "gancho": "The lights went out. They aren't coming back soon.",
+      "dato_sorpresa": "The U.S. grid has three main interconnections (East, West, Texas), and its power must be balanced second by second.",
+      "fuente": "https://www.energy.gov/oe/electricity-delivery-and-energy-reliability",
+      "evidencia": "Named in the subtema list, and a how-the-machine-works angle fits the page's rules.",
+      "subtema": "the world without something everyday",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "Friction disappears for 10 seconds: what you'd see",
+      "gancho": "Friction is gone. Take one step and you're done.",
+      "dato_sorpresa": "Without friction, nails and knots wouldn't hold, and nothing you tie or screw together would stay put.",
+      "fuente": "https://www.britannica.com/science/friction",
+      "evidencia": "Named in the subtema list. «What If Earth Gradually Came to a Standstill?» (342K) shows physics-removal ideas land.",
+      "subtema": "the world without something everyday",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "A grizzly charges you: what 35 mph looks like from your point of view",
+      "gancho": "A grizzly is 50 yards away and closing fast.",
+      "dato_sorpresa": "Grizzlies can run about 35 mph, faster than Usain Bolt's top speed of about 28 mph.",
+      "fuente": "https://www.nps.gov/yell/learn/nature/grizzly-bears.htm",
+      "evidencia": "Named in the subtema list. Keep it to a point-of-view explainer with no injury shown.",
+      "subtema": "animals and nature from your point of view",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You have a great white shark's senses for one swim",
+      "gancho": "You can smell one drop in an Olympic pool.",
+      "dato_sorpresa": "Sharks can detect electric fields as weak as a few billionths of a volt with the ampullae of Lorenzini, and their smell is highly sensitive.",
+      "fuente": "https://www.britannica.com/animal/great-white-shark",
+      "evidencia": "Named in the subtema list. Animal-senses POV ideas are common on Shorts.",
+      "subtema": "animals and nature from your point of view",
+      "nicho": "what-if-en",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You're dropped to the bottom of the Mariana Trench: the countdown of pressure",
+      "gancho": "You're 36,000 feet down. The pressure is the problem.",
+      "dato_sorpresa": "At the bottom of Challenger Deep, pressure is over 15,000 psi, about 1,000 times what you feel at the surface.",
+      "fuente": "https://oceanservice.noaa.gov/facts/mariana-trench.html",
+      "evidencia": "Brief's own example for this family. Depth/limit questions follow the «$10,000 Every Day You Survive» and Mark Rober survival hits.",
+      "subtema": "extreme survival in second person",
+      "nicho": "sobrevivirias",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You step out of the ISS without a suit for 15 seconds",
+      "gancho": "You open the hatch. You have 15 seconds.",
+      "dato_sorpresa": "Studies and a 1965 accident suggest consciousness lasts around 10–15 seconds in vacuum, and the accidentally depressurized subject recovered.",
+      "fuente": "https://www.nasa.gov/wp-content/uploads/2023/03/vacuum-exposure.pdf",
+      "evidencia": "Brief's example for the body-extremes family. Physical, not medical advice: time-escalation format.",
+      "subtema": "extreme survival in second person",
+      "nicho": "cuerpo-extremo",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "You wake up as a Roman legionary on the march at dawn",
+      "gancho": "You wake up in Rome. Your boots weigh a pound.",
+      "dato_sorpresa": "A legionary carried roughly 60 pounds of gear and was expected to march about 20 miles in a day.",
+      "fuente": "https://www.britannica.com/topic/Roman-legion",
+      "evidencia": "Brief's example is «despertaras como soldado espartano» for this family. The Infographics Show soldier videos got 2.5M to 3.0M.",
+      "subtema": "you with an impossible change",
+      "nicho": "historia-alternativa",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "The dinosaurs never went extinct and you're hiking in Montana",
+      "gancho": "The asteroid missed. Now you're hiking where T. rex lived.",
+      "dato_sorpresa": "The Chicxulub asteroid was about 6 miles wide and hit 66 million years ago. A few hours earlier or later, it might have hit deep ocean instead.",
+      "fuente": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html",
+      "evidencia": "Brief's own example for the historia-alternativa family. Dinosaur 'what ifs' are evergreen.",
+      "subtema": "you with an impossible change",
+      "nicho": "historia-alternativa",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "The Wright brothers' first flight, but you're the one standing on the sand",
+      "gancho": "You're on a beach in 1903. A machine is about to fly.",
+      "dato_sorpresa": "The first flight on Dec 17, 1903 lasted 12 seconds and covered 120 feet, shorter than a 747's wingspan of about 196 feet.",
+      "fuente": "https://www.nps.gov/wrbr/learn/historyculture/the-first-flight.htm",
+      "evidencia": "The 123rd anniversary is Dec 17, 2026. Time-travel-to-an-era angle fits the historia-alternativa family.",
+      "subtema": "you with an impossible change",
+      "nicho": "historia-alternativa",
+      "fecha_clave": "2026-12-17"
+    }
+  ]
+}

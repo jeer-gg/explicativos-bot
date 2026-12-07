@@ -326,5 +326,61 @@
     "duracion": 65.6,
     "video_fb": "1042863318111617",
     "metricas": {}
+  },
+  {
+    "id": "20261207-1300",
+    "fecha": "2026-12-07",
+    "publicado_en": "2026-12-07T23:59:00+00:00",
+    "programado": true,
+    "titulo": "One Gallon in Death Valley: How Far Do You Get?",
+    "tema": "What if you were dropped in Death Valley at noon with one gallon of water: how far do you get?",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "extreme survival in second person (Death Valley)",
+    "nicho_origen": "sobrevivirias",
+    "estructura": "CUENTA ATRÁS DE TU CUERPO: fórmula probada en 5 videos de 5 creadores (mediana 15.1 M vistas). GANCHO: «¿Qué pasa si [te pasa algo extremo o dejas de hacer algo]?» seguido de un contador o una línea de tiempo que promete mostrar el cuerpo/situación paso a paso.. PASOS: Pregunta en segunda persona → línea de tiempo con marcas de tiempo o fases (primeros segundos, minutos, horas) → qué ocurre en cada fase con un dato real → el punto de no retorno → resultado final o qué haría falta para sobrevivir.. CIERRE: Dato final sorprendente sobre el límite humano o el truco para sobrevivir, y una pregunta al espectador.. VISUAL: Cuerpo o escena animada con cronómetro o etiquetas de tiempo en pantalla, cambios de color y resaltado de la zona afectada, ritmo constante con cortes por fase.. POR QUÉ FUNCIONA: La línea de tiempo crea progresión clara y el espectador espera ver hasta dónde llega, lo que sostiene la retención.. Ejemplos reales (no copiarlos, solo la fórmula): «What Happens When You Are Shot» (3.0 M); «How to Survive a Grenade Blast» (100.5 M); «What Would Dying on Every Planet Be Like? (Venus Takes 5 Seconds)» (17.1 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "despiertas en un lugar imposible («Despiertas y estás en la Luna. Tienes una hora de oxígeno»)",
+    "gancho": "Most people here make one deadly mistake: they walk.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 76,
+      "partes": {
+        "tema": 9.4,
+        "gancho": 6.5,
+        "ritmo": 7.1,
+        "duracion": 3.9,
+        "formula": 9.4,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "no habla al espectador ni hace pregunta, la imagen no cambia hasta el segundo 4.2",
+        "ritmo": "2.7 cortes cada 10 s (los virales: 3.5), un plano de 6.6 s"
+      }
+    },
+    "medidas": {
+      "duracion": 67.8,
+      "brillo": 179.4,
+      "contraste": 49.6,
+      "oscuro": 0.9,
+      "movimiento": 5.11,
+      "cambio_cada": 0.28,
+      "max_sin_cambio": 0.75,
+      "cortes_por_10s": 3.1,
+      "cortes_por_tramo": {
+        "0-3": 0.0,
+        "3-10": 2.9,
+        "10-30": 3.5,
+        "30-fin": 3.2
+      },
+      "energia_audio": 7.19
+    },
+    "duracion": 67.83,
+    "video_fb": "2795599770855460",
+    "metricas": {}
   }
 ]

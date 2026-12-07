@@ -1,0 +1,68 @@
+{
+  "reglas": [
+    {
+      "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T13:37:33+00:00",
+      "clave": "cambio claro elemento encuadre nueva segundos visual",
+      "ejemplo": "6.6 s sin un cambio claro de imagen desde el segundo 56.6"
+    },
+    {
+      "regla": "Cada protagonista lleva sombra de contacto oscura y nítida bajo los pies, y una luz de borde cálida del lado del sol. Sin esa sombra los personajes flotan sobre el suelo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T13:37:10+00:00",
+      "clave": "borde contacto cálida flotan lleva nítida oscura personajes protagonista sobre sombra suelo",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada objeto grande (termómetro, garrafón, furgoneta) lleva una textura propia del material: reflejos especulares en el vidrio, marcas de uso y suciedad. Sin eso se ve como un icono plano.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T13:37:10+00:00",
+      "clave": "especulares furgoneta garrafón grande icono lleva marcas material objeto plano propia reflejos suciedad termómetro textura vidrio",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Usar un solo color de acento (naranja para el calor) y dejar el resto en azul y beige apagados. Añadir una capa de profundidad: primer plano desenfocado, plano medio nítido y fondo con bruma.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T13:37:10+00:00",
+      "clave": "acento apagados añadir beige bruma calor color dejar desenfocado fondo medio naranja nítido plano primer profundidad resto",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T13:37:10+00:00",
+      "clave": "contraluz frente nunca objeto principal siempre siluetas",
+      "ejemplo": "tomas oscuras o a contraluz"
+    },
+    {
+      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T13:37:10+00:00",
+      "clave": "cuadro cámara entre héroe pegado tapando",
+      "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T13:37:10+00:00",
+      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
+      "ejemplo": "objeto principal irreconocible"
+    },
+    {
+      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
+      "area": "edicion",
+      "veces": 1,
+      "ultima": "2026-12-07T13:37:10+00:00",
+      "clave": "dentro grandes pantalla rótulos",
+      "ejemplo": "rótulos cortados o ilegibles"
+    }
+  ]
+}

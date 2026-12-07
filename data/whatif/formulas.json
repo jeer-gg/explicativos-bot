@@ -1,0 +1,147 @@
+{
+ "fecha": "2026-12-07T13:00:16+00:00",
+ "formulas": [
+  {
+   "nombre": "CATACLISMO PLANETARIO A ESCALA",
+   "gancho": "«¿Y si [cuerpo celeste o fuerza de la Tierra] cambiara/chocara/desapareciera/se detuviera?» con una imagen enorme y visualmente imposible en el primer plano.",
+   "estructura": "Pregunta con premisa extrema → primer efecto inmediato y visible (lo que verías en el cielo o el suelo) → cadena de consecuencias que escala (mareas, clima, atmósfera, vida) → un dato real de comparación de tamaño o energía que dé dimensión → el efecto más devastador o inesperado → desenlace para la Tierra y para los humanos.",
+   "cierre": "Resultado final contundente (la Tierra queda así) o giro inesperado, con invitación a comentar otro escenario.",
+   "duracion": "40 a 60 s",
+   "visual": "Animación del sistema solar y la Tierra con planos de zoom out/zoom in, comparaciones de tamaño, texto de cifras, música de tensión creciente, transiciones rápidas entre consecuencias.",
+   "por_que": "Cada consecuencia supera a la anterior, y la escala imposible genera asombro y ganas de compartir.",
+   "videos": 8,
+   "creadores": 5,
+   "vistas_mediana": 4970080,
+   "ejemplos": [
+    {
+     "titulo": "What If We Nuked a Hurricane? #Shorts #Hurricane #NaturalDisaster #Earth",
+     "vistas": 901000,
+     "canal": "What If"
+    },
+    {
+     "titulo": "What If We Swapped Our Moon With Other Moons in the Solar System? #Shorts #Moon #SolarSystem #Space",
+     "vistas": 725000,
+     "canal": "What If"
+    },
+    {
+     "titulo": "What If Earth Collided With Mars? #Shorts #Earth #Mars #Space #Science",
+     "vistas": 411000,
+     "canal": "What If"
+    },
+    {
+     "titulo": "What If Earth Gradually Came to a Standstill? #Shorts #Earth #Science #Gravity",
+     "vistas": 342000,
+     "canal": "What If"
+    }
+   ],
+   "evidencia": 30.13
+  },
+  {
+   "nombre": "CAÍDA A MUNDO EXTREMO",
+   "gancho": "«¿Qué pasa si te lanzas/caes dentro de [lugar extremo del espacio]?» dicho en pregunta directa en segunda persona, con una promesa implícita de muerte inminente.",
+   "estructura": "Pregunta en segunda persona → el viaje empieza y se muestra qué ves y sientes al acercarte → el entorno te va cambiando el cuerpo (presión, calor, gravedad, tiempo) etapa por etapa → un dato real y medible en cada etapa (temperatura, velocidad, segundos) → el momento exacto en que el cuerpo deja de resistir → qué queda de ti o qué hay al fondo.",
+   "cierre": "Remate seco sobre cómo termina tu cuerpo, o un dato final inquietante que deja una sensación de vértigo; a veces con pregunta para comentar el siguiente lugar.",
+   "duracion": "40 a 60 s en Shorts (formatos largos de 10 a 20 min usan la misma lógica ampliada).",
+   "visual": "Animación 3D en primera persona o cámara que desciende, capas del lugar con colores distintos, texto en pantalla con cifras (°C, km/h, segundos), cortes rápidos cada 2 a 4 s, narración en ritmo constante.",
+   "por_que": "Combina curiosidad morbosa con identificación directa (eres tú el que muere) y entrega un dato nuevo en cada tramo, así que no hay motivo para irse.",
+   "videos": 7,
+   "creadores": 5,
+   "vistas_mediana": 13791217,
+   "ejemplos": [
+    {
+     "titulo": "What Happens If You Jump Into Saturn? 🪐 #shorts #space #whatif #saturn",
+     "vistas": 968000,
+     "canal": "What If"
+    },
+    {
+     "titulo": "Travel INSIDE a Black Hole",
+     "vistas": 33888773,
+     "canal": "Vsauce"
+    },
+    {
+     "titulo": "What If You Fall into a Black Hole?",
+     "vistas": 19360122,
+     "canal": "Kurzgesagt – In a Nutshell"
+    },
+    {
+     "titulo": "What Would Dying on Every Planet Be Like? (Venus Takes 5 Seconds)",
+     "vistas": 17073019,
+     "canal": "What If and Chase Dies in Space"
+    }
+   ],
+   "evidencia": 29.99
+  },
+  {
+   "nombre": "CUENTA ATRÁS DE TU CUERPO",
+   "gancho": "«¿Qué pasa si [te pasa algo extremo o dejas de hacer algo]?» seguido de un contador o una línea de tiempo que promete mostrar el cuerpo/situación paso a paso.",
+   "estructura": "Pregunta en segunda persona → línea de tiempo con marcas de tiempo o fases (primeros segundos, minutos, horas) → qué ocurre en cada fase con un dato real → el punto de no retorno → resultado final o qué haría falta para sobrevivir.",
+   "cierre": "Dato final sorprendente sobre el límite humano o el truco para sobrevivir, y una pregunta al espectador.",
+   "duracion": "40 a 70 s",
+   "visual": "Cuerpo o escena animada con cronómetro o etiquetas de tiempo en pantalla, cambios de color y resaltado de la zona afectada, ritmo constante con cortes por fase.",
+   "por_que": "La línea de tiempo crea progresión clara y el espectador espera ver hasta dónde llega, lo que sostiene la retención.",
+   "videos": 5,
+   "creadores": 5,
+   "vistas_mediana": 15073199,
+   "ejemplos": [
+    {
+     "titulo": "What Happens When You Are Shot",
+     "vistas": 3000000,
+     "canal": "The Infographics Show"
+    },
+    {
+     "titulo": "How to Survive a Grenade Blast",
+     "vistas": 100479964,
+     "canal": "Mark Rober"
+    },
+    {
+     "titulo": "What Would Dying on Every Planet Be Like? (Venus Takes 5 Seconds)",
+     "vistas": 17073019,
+     "canal": "What If and Chase Dies in Space"
+    },
+    {
+     "titulo": "What would happen if you didn’t sleep? - Claudia Aguirre",
+     "vistas": 15073199,
+     "canal": "TED-Ed"
+    }
+   ],
+   "evidencia": 25.84
+  },
+  {
+   "nombre": "CÓMO FUNCIONA POR DENTRO",
+   "gancho": "Afirmación o pregunta con «cómo» o «por qué» que promete revelar el mecanismo oculto detrás de una situación de combate o de supervivencia.",
+   "estructura": "Gancho con pregunta de cómo/por qué → situación concreta en que el espectador está dentro → paso 1 y paso 2 del mecanismo con datos reales → el error o contraintuitivo que casi todos cometen → la regla o resultado que explica todo.",
+   "cierre": "Remate con la lección clave o el dato que contradice lo que se creía.",
+   "duracion": "40 a 60 s",
+   "visual": "Infografía animada y mapas o diagramas con flechas, texto en pantalla para cada paso, ritmo ágil con voz explicativa.",
+   "por_que": "Da la sensación de acceso a conocimiento que casi nadie tiene y es fácil de resumir y compartir.",
+   "videos": 5,
+   "creadores": 2,
+   "vistas_mediana": 2500000,
+   "ejemplos": [
+    {
+     "titulo": "What Happens When You Are Shot",
+     "vistas": 3000000,
+     "canal": "The Infographics Show"
+    },
+    {
+     "titulo": "How Soldiers Storm a Trench",
+     "vistas": 2500000,
+     "canal": "The Infographics Show"
+    },
+    {
+     "titulo": "How Taiwan Manages with Low Military Spending",
+     "vistas": 1800000,
+     "canal": "The Infographics Show"
+    },
+    {
+     "titulo": "Why the Russian Military Switched to the AK-12",
+     "vistas": 1800000,
+     "canal": "The Infographics Show"
+    }
+   ],
+   "evidencia": 11.52
+  }
+ ],
+ "videos_analizados": 30,
+ "con_subtitulos": 0
+}
