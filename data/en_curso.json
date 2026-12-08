@@ -1,0 +1,657 @@
+{
+  "inicio": "2026-12-08T09:10:14+00:00",
+  "escenas": {},
+  "tema": {
+    "tema": "¿Qué pasaría si la Tierra dejara de girar y tú estuvieras en el polo?",
+    "angulo": "Hermano del tema ganador pero con giro: en el polo no sales volando, sino que los días duran un año, el mar se corre hacia el ecuador y tu ciudad queda bajo el agua o en tierra seca.",
+    "subtema": "el planeta y el universo cambian",
+    "tendencia": "",
+    "pregunta_origen": "What if the Moon Crashed into the Earth?",
+    "gancho": "La Tierra se detiene. En el polo no sales volando. Y es peor.",
+    "dato_sorpresa": "La Tierra gira a unos 1.670 km/h en el ecuador y casi 0 en los polos; sin rotación, los océanos migrarían hacia los polos por la pérdida del abultamiento ecuatorial de unos 21 km.",
+    "fuente": "https://science.nasa.gov/earth/facts/",
+    "tono_visual": "planeta",
+    "puntos": {
+      "curiosidad": 4,
+      "emocion": 4,
+      "compartir": 3,
+      "utilidad": 1,
+      "universal": 4,
+      "visual": 5,
+      "verificable": 4,
+      "probado": 5
+    },
+    "inspirado_en": "What if the Moon Crashed into the Earth?",
+    "nicho_origen": "escalas",
+    "por_que": "Es continuación directa del tema que más despegó, con ángulo nuevo (polo vs. ecuador) y giro que contradice lo que se supone. Riesgo: cercano a un tema ya usado.",
+    "puntaje_viral": 9.0
+  },
+  "estilo": {
+    "tendencia": false,
+    "paleta": "marca",
+    "colores": {
+      "fondo": "#14161D",
+      "tinta": "#F4F1EA",
+      "acentos": [
+        "#FF7A1A",
+        "#8C93A6",
+        "#3FC1FF",
+        "#FFD23F",
+        "#1E2029"
+      ]
+    },
+    "tipo_gancho": "cambio imposible en ti («Mañana amaneces del tamaño de una hormiga»)",
+    "estructura": "PREGUNTA IMPOSIBLE EN 2ª PERSONA: fórmula probada en 6 videos de 2 creadores (mediana 1.4 M vistas). GANCHO: Pregunta «¿Qué pasaría si…?» con un escenario extremo y cósmico o físico, planteado sobre el espectador («tú»), con una promesa implícita de que la respuesta es peor o más rara de lo que imagina.. PASOS: Pregunta extrema en pantalla y voz → Establecer la situación con una cifra real (distancia, temperatura, tiempo) → Primera consecuencia inmediata y visible → Escalada: cada consecuencia es más grave o extraña que la anterior, con un dato científico por paso → Punto límite en que ya nada se puede hacer → Resultado final para el planeta o para ti. CIERRE: Remate contundente con la consecuencia final, o giro que contradice lo que el espectador suponía; a veces una pregunta que invita a comentar el siguiente escenario.. VISUAL: Animación o simulación 2D/3D de planetas, Tierra, océanos y cuerpos celestes; texto grande con la pregunta al inicio; cifras en pantalla al nombrar datos; zoom de lo cósmico a lo personal; ritmo de un cambio de plano cada 3 a 5 s.. POR QUÉ FUNCIONA: Combina curiosidad por lo imposible con escalada constante de consecuencias, por lo que cada dato obliga a seguir viendo el siguiente.. Ejemplos reales (no copiarlos, solo la fórmula): «¿Qué pasaría si la Tierra fuera succionada por un agujero negro?» (7.4 M); «¿Y si un agujero negro pasara cerca de la Tierra a la velocidad de la luz?» (3.0 M); «¿Qué pasaría si la Antártida se derritiera por completo?» (1.5 M)"
+  },
+  "guion": {
+    "titulo": "Si la Tierra se detiene y estás en el polo",
+    "descripcion": "En el polo no sales volando, pero el mar viene por ti. Mira qué pasaría de verdad con el agua, con los días y con tu ciudad.",
+    "portada": "EL MAR VA POR TI",
+    "pregunta_comentarios": "¿Tu ciudad quedaría bajo el agua o en tierra seca? Cuéntanos dónde vives.",
+    "hashtags": [
+      "#TierraDetenida",
+      "#RotacionDeLaTierra",
+      "#QuePasariaSi",
+      "#OceanosYPolos",
+      "#CienciaAnimada"
+    ],
+    "historia_ancla": {
+      "quien": "tú",
+      "cuando": "el momento exacto en que la Tierra deja de girar",
+      "donde": "Polo Sur, sobre una base de investigación en el hielo",
+      "que_paso": "Estás de pie en el polo cuando el planeta frena, y no sientes nada, pero el océano empieza a moverse hacia ti.",
+      "fuente": "https://oceanservice.noaa.gov/facts/earth-round.html"
+    },
+    "datos_clave": [
+      {
+        "dato": "En el ecuador la superficie terrestre se mueve a unos 1.670 km/h por la rotación; en los polos, casi a cero.",
+        "escala_humana": "Más rápido que un avión de pasajeros, que vuela a unos 900 km/h.",
+        "fuente": "https://science.nasa.gov/earth/facts/"
+      },
+      {
+        "dato": "La Tierra no es una esfera perfecta: su radio en el ecuador es unos 21 km mayor que en los polos por el abultamiento que causa la rotación.",
+        "escala_humana": "Unas dos veces y media la altura del Everest de diferencia.",
+        "fuente": "https://oceanservice.noaa.gov/facts/earth-round.html"
+      },
+      {
+        "dato": "Sin rotación, un día solar duraría lo que una vuelta al Sol: un año. Habría unos seis meses de luz y seis de noche.",
+        "escala_humana": "Un solo amanecer por año, en vez de uno cada mañana.",
+        "fuente": "https://science.nasa.gov/earth/facts/"
+      }
+    ],
+    "escenas": [
+      {
+        "voz": "Si la Tierra frena, el mar va a por ti.",
+        "visual": "Fotograma 0: una pared de agua oscura enorme en el horizonte del Polo Sur, justo detrás de tu base roja. Tú, con parka naranja, miras de frente. En el primer segundo la ola avanza y el banderín se sacude.",
+        "rotulo": "EL MAR",
+        "palabra_clave": "mar",
+        "concepto": "EL MAR",
+        "mundo": "Polo Sur nevado, base de investigación roja y tú de pie, planeta quieto arriba.",
+        "corte": false,
+        "tono_voz": "urgent, intrigued, direct to camera",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "¿Y si",
+            "tipo": "lugar",
+            "encuadre": "general",
+            "luz": "misterio",
+            "ve": "La Tierra gira y frena hasta quedar quieta; la cámara baja al polo.",
+            "3d": true
+          },
+          {
+            "desde": "tú estás",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "fria",
+            "ve": "Tú, con parka naranja, miras el horizonte blanco.",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "Estás sobre más de dos mil metros de hielo. Aquí casi no giras. Ni lo vas a notar.",
+        "visual": "Plano cercano de tus botas en la nieve, mientras un punto marca que en el polo la velocidad es casi cero.",
+        "rotulo": "AQUÍ, CASI CERO",
+        "palabra_clave": "notar",
+        "concepto": "NI LO NOTAS",
+        "mundo": "Igual, con una etiqueta de velocidad cero sobre tu posición.",
+        "corte": false,
+        "tono_voz": "calm, a bit amused",
+        "lugar": "mundo",
+        "plano": "detalle",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Estás",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "fria",
+            "ve": "Botas sobre el hielo, una etiqueta que dice 0.",
+            "3d": false
+          },
+          {
+            "desde": "Aquí",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "normal",
+            "ve": "Un banderín del polo queda perfectamente quieto.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "El Polo Sur geográfico está sobre la capa de hielo antártica, a unos 2.800 metros sobre el nivel del mar, con más de 2.000 m de hielo.",
+            "fuente": "https://www.usap.gov/"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "En el ecuador, la superficie va a mil seiscientos setenta kilómetros por hora. Más rápido que un avión.",
+        "visual": "Globo 3D con una franja en el ecuador y una flecha veloz, comparada con un avión pequeño que va más lento.",
+        "rotulo": "1.670 KM/H",
+        "palabra_clave": "ecuador",
+        "concepto": "MÁS RÁPIDO QUE UN AVIÓN",
+        "mundo": "Globo que gira, con el ecuador marcado y el polo como un punto quieto.",
+        "corte": false,
+        "tono_voz": "genuinely surprised, a bit faster",
+        "lugar": "mundo",
+        "plano": "comparacion",
+        "ambiente": "",
+        "grafico": {
+          "tipo": "barras",
+          "items": [
+            {
+              "etiqueta": "avión",
+              "valor": 900,
+              "unidad": "km/h"
+            },
+            {
+              "etiqueta": "ecuador",
+              "valor": 1670,
+              "unidad": "km/h"
+            }
+          ]
+        },
+        "tomas": [
+          {
+            "desde": "En el ecuador",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "normal",
+            "ve": "Globo girando con una flecha en el ecuador.",
+            "3d": true
+          },
+          {
+            "desde": "Más rápido",
+            "tipo": "detalle",
+            "encuadre": "lateral",
+            "luz": "normal",
+            "ve": "Un avión queda atrás de la flecha.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "La rotación mueve el ecuador a unos 1.670 km/h.",
+            "fuente": "https://science.nasa.gov/earth/facts/"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Tú no sales volando. Pero el día cambia: ahora dura un año. Un solo amanecer.",
+        "visual": "Sol que sube muy lento sobre el horizonte, con un calendario que pasa meses sin que el cielo cambie.",
+        "rotulo": "UN DÍA, UN AÑO",
+        "palabra_clave": "año",
+        "concepto": "UN DÍA DURA UN AÑO",
+        "mundo": "El sol casi inmóvil en el cielo; calendario sobre el horizonte.",
+        "corte": false,
+        "tono_voz": "leaning in, intrigued",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Tú no",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "calida",
+            "ve": "Tú estás quieto y miras al cielo.",
+            "3d": false
+          },
+          {
+            "desde": "un año",
+            "tipo": "calendario",
+            "encuadre": "general",
+            "luz": "dorada",
+            "ve": "Calendario que pasa de enero a julio con el sol casi igual.",
+            "inserto": {
+              "mes": "enero",
+              "texto": "1 DÍA = 1 AÑO"
+            },
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Sin rotación, un día solar duraría un año, con unos seis meses de luz y seis de noche.",
+            "fuente": "https://science.nasa.gov/earth/facts/"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Pero eso no es lo peor. Lo peor es lo que hace el mar.",
+        "visual": "El horizonte del mar, lejos, empieza a moverse como una ola larga.",
+        "rotulo": "EL MAR",
+        "palabra_clave": "mar",
+        "concepto": "LO PEOR ES EL MAR",
+        "mundo": "Un borde de agua oscura aparece a lo lejos, avanzando hacia la base.",
+        "corte": false,
+        "tono_voz": "quiet suspense, almost a whisper",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Pero eso",
+            "tipo": "reaccion",
+            "encuadre": "cerca",
+            "luz": "misterio",
+            "ve": "Tu cara se tensa al notar algo.",
+            "3d": false
+          },
+          {
+            "desde": "el mar",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "misterio",
+            "ve": "Una línea de agua oscura se acerca desde el borde.",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "La Tierra gira y se hincha en el ecuador. Se llama achatamiento: un balón apretado por arriba.",
+        "visual": "Corte 3D de la Tierra con un balón apretado por los polos y una etiqueta de la hinchazón en el ecuador.",
+        "rotulo": "ACHATAMIENTO",
+        "palabra_clave": "achatamiento",
+        "concepto": "SE HINCHA EN EL ECUADOR",
+        "mundo": "Igual, con un diagrama del planeta achatado flotando sobre el horizonte.",
+        "corte": false,
+        "tono_voz": "warm, explanatory",
+        "lugar": "dentro_del_planeta",
+        "plano": "diagrama",
+        "ambiente": "espacio_polar",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "La Tierra",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "normal",
+            "ve": "La Tierra girando, hinchada en el centro.",
+            "3d": true
+          },
+          {
+            "desde": "un balón",
+            "tipo": "detalle",
+            "encuadre": "lateral",
+            "luz": "normal",
+            "ve": "Un balón apretado por arriba y abajo, hinchado a los lados.",
+            "3d": true
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "El radio ecuatorial es unos 21 km mayor que el polar por la rotación.",
+            "fuente": "https://oceanservice.noaa.gov/facts/earth-round.html"
+          }
+        ],
+        "aparte": true
+      },
+      {
+        "voz": "Ese ecuador mide veintiún kilómetros más de radio que el polo. Sin giro, el agua ya no es empujada hacia allá.",
+        "visual": "Dos círculos superpuestos, uno achatado y otro redondo, con la diferencia marcada como una cuña de 21 kilómetros.",
+        "rotulo": "21 KM",
+        "palabra_clave": "veintiún",
+        "concepto": "VEINTIÚN KILÓMETROS",
+        "mundo": "Igual, con la cuña de 21 km marcada en el diagrama.",
+        "corte": false,
+        "tono_voz": "genuinely surprised",
+        "lugar": "mundo",
+        "plano": "comparacion",
+        "ambiente": "",
+        "grafico": {
+          "tipo": "contador",
+          "valor": 21,
+          "etiqueta": "km"
+        },
+        "tomas": [
+          {
+            "desde": "Ese ecuador",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "normal",
+            "ve": "La cuña de 21 km entre los dos círculos.",
+            "3d": false
+          },
+          {
+            "desde": "Sin giro",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "normal",
+            "ve": "Flechas azules se doblan hacia los polos.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Ese radio extra se debe a la rotación terrestre.",
+            "fuente": "https://oceanservice.noaa.gov/facts/earth-round.html"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "El agua rueda hacia los polos. Hacia ti. Sube kilómetros, y en el ecuador queda tierra seca.",
+        "visual": "El océano se desplaza hacia el polo como una gran marea: arriba se alza, y abajo, en la franja del ecuador, aparece fondo marino seco.",
+        "rotulo": "EL MAR VIENE",
+        "palabra_clave": "Hacia ti",
+        "concepto": "EL MAR VIENE POR TI",
+        "mundo": "El agua llega a la base y sube por el hielo; el ecuador del globo muestra tierra seca.",
+        "corte": false,
+        "tono_voz": "tense, slower, then punchy",
+        "lugar": "mundo",
+        "plano": "antes_despues",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "El agua",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "peligro",
+            "ve": "Ola gigante avanza hacia la base.",
+            "3d": true
+          },
+          {
+            "desde": "y en el ecuador",
+            "tipo": "lugar",
+            "encuadre": "picado",
+            "luz": "calida",
+            "ve": "Globo con el océano retirado y el fondo seco.",
+            "3d": true
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Sin la fuerza centrífuga, el océano se redistribuye hacia los polos.",
+            "fuente": "https://oceanservice.noaa.gov/facts/earth-round.html"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "¿Corres a lo más alto o te quedas en la base?",
+        "visual": "Dos tarjetas grandes: SUBIR y QUEDARTE; tú dudas entre la torre de la base y el techo.",
+        "rotulo": "¿SUBES O TE QUEDAS?",
+        "palabra_clave": "alto",
+        "concepto": "¿SUBES O TE QUEDAS?",
+        "mundo": "Dos tarjetas con la base detrás; el agua sigue subiendo.",
+        "corte": false,
+        "tono_voz": "playful, a short pause",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "¿Corres",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "peligro",
+            "ve": "Tarjetas SUBIR y QUEDARTE aparecen.",
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "o te quedas",
+            "tipo": "reaccion",
+            "encuadre": "cerca",
+            "luz": "peligro",
+            "ve": "Tu cara duda mientras el agua sube a los lados.",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "Da igual. El mar sigue subiendo hasta cubrir tu base. Todo se va a negro.",
+        "visual": "El agua cubre la base, la nieve y el banderín; la pantalla se oscurece.",
+        "rotulo": "AGUA",
+        "palabra_clave": "cubrir",
+        "concepto": "EL MAR TE ALCANZA",
+        "mundo": "Base bajo el agua; solo el banderín asoma antes del negro.",
+        "corte": false,
+        "tono_voz": "quiet, somber",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Da igual",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "fria",
+            "ve": "El agua cubre la base poco a poco.",
+            "3d": true
+          },
+          {
+            "desde": "Todo",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "noche",
+            "ve": "El banderín se hunde y la pantalla queda negra.",
+            "sello": "CIERTO",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "Y tu ciudad: si es costera y está cerca del ecuador, el mar se aleja y queda en tierra seca. Si está cerca de un polo, queda bajo el agua.",
+        "visual": "Mapa del globo con una ciudad cerca del ecuador rodeada de fondo seco y otra cerca del polo bajo el azul.",
+        "rotulo": "¿Y TU CIUDAD?",
+        "palabra_clave": "ciudad",
+        "concepto": "¿Y TU CIUDAD?",
+        "mundo": "Globo con dos ciudades: una seca, otra sumergida.",
+        "corte": false,
+        "tono_voz": "warm, curious",
+        "lugar": "mundo",
+        "plano": "comparacion",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Y tu ciudad",
+            "tipo": "mapa",
+            "encuadre": "general",
+            "luz": "normal",
+            "ve": "Mapa con dos puntos.",
+            "inserto": {
+              "lugares": [
+                "Cerca del ecuador",
+                "Cerca del polo"
+              ]
+            },
+            "3d": true
+          },
+          {
+            "desde": "Si está",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "dorada",
+            "ve": "Una ciudad queda seca y otra bajo el agua.",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "Así que, la próxima vez que mires el mar, recuerda: si está donde está, es en parte porque la Tierra gira.",
+        "visual": "Vuelve la Tierra girando; el mar se queda en su lugar y 'tú' vuelves a aparecer de pie en el polo.",
+        "rotulo": "EL GIRO LO REPARTE",
+        "palabra_clave": "gira",
+        "concepto": "LA TIERRA GIRA",
+        "mundo": "El planeta vuelve a girar y tú estás de pie en el polo como al inicio.",
+        "corte": false,
+        "tono_voz": "warm, satisfied, smiling",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Así que",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "calida",
+            "ve": "La Tierra gira otra vez y el mar se acomoda.",
+            "3d": true
+          },
+          {
+            "desde": "recuerda",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "dorada",
+            "ve": "Tú de pie en el polo, justo como en el inicio.",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      }
+    ],
+    "fondos": [
+      {
+        "id": "polo_sur",
+        "descripcion": "El Polo Sur, hoy: llanura de hielo blanco infinita, una base de investigación roja pequeña con un banderín, cielo bajo y claro con el sol casi en el horizonte, luz fría y dorada.",
+        "cielo": [
+          "#bcd6f0",
+          "#f7e6d0"
+        ],
+        "suelo": true,
+        "luz": "fría con sol bajo"
+      },
+      {
+        "id": "espacio_polar",
+        "descripcion": "Una maqueta 3D de la Tierra en corte flotando sobre un cielo oscuro estrellado, con hielo azulado en la parte de abajo.",
+        "cielo": [
+          "#0a0f2c",
+          "#1c2f5a"
+        ],
+        "suelo": false,
+        "luz": "fría de espacio"
+      }
+    ],
+    "personajes": [
+      {
+        "nombre": "Tú",
+        "rol": "protagonista",
+        "pelo": "gorra",
+        "colorPelo": "#3a2a1a",
+        "piel": "#e8b890",
+        "ropa": "#ff7a1a",
+        "pantalon": "#2b3a55",
+        "accesorio": "ninguno"
+      }
+    ],
+    "objeto_recurrente": "El banderín del polo, que se mantiene quieto, se hunde y vuelve a aparecer en la última escena.",
+    "direccion_arte": {
+      "protagonista": "Tú: persona con parka naranja, gorra y pantalón azul oscuro, siempre la misma, de pie.",
+      "secundarios": "Base de investigación roja pequeña, banderín del polo, globo terráqueo en 3D.",
+      "ambiente": "El Polo Sur: llanura de hielo con una base roja y el cielo bajo; los viajes van al globo.",
+      "escenario": "exterior",
+      "partes": "El globo con ecuador marcado, el océano que se desplaza, la cuña de 21 km y el banderín.",
+      "metafora": "La Tierra como un balón apretado por los polos que se mantiene así gracias al giro; sin giro, el agua rueda hacia ti.",
+      "tono_visual": "planeta: la Tierra o el cielo en corte o desde el espacio, con flechas de fuerzas y un mapa real"
+    },
+    "verificacion": {
+      "cambios": [
+        "Última escena: «lo que lo mantiene en su lugar es que la Tierra gira» era inexacto, porque la gravedad es lo que sujeta el mar y la rotación solo moldea su reparto. Ahora dice que el mar está donde está en parte porque la Tierra gira. También cambié el rótulo a «EL GIRO LO REPARTE».",
+        "Escena de la ciudad: añadí «costera», porque solo las ciudades de costa ven retirarse o subir el mar, y suavicé «bajo el agua» a «queda bajo el agua».",
+        "Dato del Polo Sur: lo reformulé como «unos 2.800 m sobre el nivel del mar, con más de 2.000 m de hielo» para separar la altitud del espesor del hielo."
+      ],
+      "afirmaciones": [
+        {
+          "texto": "El ecuador se mueve a unos 1.670 km/h por la rotación.",
+          "veredicto": "cierta",
+          "fuente": "NASA (science.nasa.gov/earth/facts). El cálculo con la circunferencia ecuatorial de 40.075 km entre 24 h da unos 1.670 km/h."
+        },
+        {
+          "texto": "Un avión de pasajeros vuela a unos 900 km/h.",
+          "veredicto": "cierta",
+          "fuente": "Velocidad de crucero habitual de los aviones comerciales, de 850 a 930 km/h."
+        },
+        {
+          "texto": "El radio ecuatorial es unos 21 km mayor que el polar por la rotación.",
+          "veredicto": "cierta",
+          "fuente": "NOAA (oceanservice.noaa.gov/facts/earth-round.html). Los radios son 6.378 km y 6.357 km, es decir, unos 21 km de diferencia."
+        },
+        {
+          "texto": "21 km son unas dos veces y media la altura del Everest.",
+          "veredicto": "cierta",
+          "fuente": "El Everest mide 8.849 m, y 21,4 / 8,85 es aproximadamente 2,4."
+        },
+        {
+          "texto": "Sin rotación, un día solar duraría un año, con unos seis meses de luz y seis de noche.",
+          "veredicto": "cierta",
+          "fuente": "Mecánica orbital básica: sin giro, el Sol sale una vez por vuelta alrededor de él."
+        },
+        {
+          "texto": "El Polo Sur está sobre más de 2.000 m de hielo y a unos 2.800 m de altitud.",
+          "veredicto": "cierta",
+          "fuente": "USAP/NSF: la estación Amundsen-Scott está a 2.835 m de altitud, sobre hielo de unos 2.700 m de espesor."
+        },
+        {
+          "texto": "En el polo la velocidad por rotación es casi cero.",
+          "veredicto": "cierta",
+          "fuente": "Física básica: en el eje de rotación la velocidad lineal es nula."
+        },
+        {
+          "texto": "Sin rotación, el océano se redistribuiría hacia los polos y subiría kilómetros allí, y el ecuador quedaría en seco.",
+          "veredicto": "cierta",
+          "fuente": "Es consecuencia del achatamiento (NOAA). Los cálculos hablan de varios kilómetros de cambio. El reparto exacto es una estimación, y en la realidad un frenado brusco causaría antes tsunamis enormes."
+        },
+        {
+          "texto": "La rotación mantiene el mar «en su lugar».",
+          "veredicto": "exagerada",
+          "fuente": "La gravedad sujeta el mar. La rotación solo determina cómo se reparte (NOAA). Corregido."
+        },
+        {
+          "texto": "Tú no sales volando en el polo.",
+          "veredicto": "cierta",
+          "fuente": "En el polo la velocidad lineal es casi nula, así que no hay inercia relevante."
+        }
+      ],
+      "confianza": "media"
+    }
+  }
+}
