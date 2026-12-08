@@ -3,34 +3,66 @@
     {
       "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
       "area": "escenas",
-      "veces": 2,
-      "ultima": "2026-12-07T18:09:27+00:00",
+      "veces": 3,
+      "ultima": "2026-12-08T03:57:35+00:00",
       "clave": "contraluz frente nunca objeto principal siempre siluetas",
       "ejemplo": "tomas oscuras o a contraluz"
     },
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 2,
-      "ultima": "2026-12-07T18:09:27+00:00",
+      "veces": 3,
+      "ultima": "2026-12-08T03:57:35+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
     },
     {
       "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
       "area": "escenas",
-      "veces": 2,
-      "ultima": "2026-12-07T18:09:27+00:00",
+      "veces": 3,
+      "ultima": "2026-12-08T03:57:35+00:00",
       "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
       "ejemplo": "objeto principal irreconocible"
     },
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 2,
-      "ultima": "2026-12-07T18:09:27+00:00",
+      "veces": 3,
+      "ultima": "2026-12-08T03:57:35+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
+    },
+    {
+      "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-08T03:57:56+00:00",
+      "clave": "cambio claro elemento encuadre nueva segundos visual",
+      "ejemplo": "6.6 s sin un cambio claro de imagen desde el segundo 56.6"
+    },
+    {
+      "regla": "Cada personaje y objeto lleva luz de borde cálida del lado de la fuente y una sombra de contacto oscura suave bajo él. Así se separa del fondo y no parece pegado.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-08T03:57:35+00:00",
+      "clave": "borde contacto cálida fondo fuente lleva objeto oscura parece pegado personaje separa sombra suave",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "El fondo tiene al menos tres planos: lejano desenfocado y de bajo contraste, medio con la acción y cercano con nubes o partículas. Además, cada capa del planeta lleva textura de grano o bandas turbulentas, no degradados ",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-08T03:57:35+00:00",
+      "clave": "acción además bandas cercano contraste degradados desenfocado fondo grano lejano lleva medio menos nubes partículas planeta planos textura tiene turbulentas",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada toma usa un solo objeto principal que ocupa al menos el 40 % del ancho, y un color de acento (dorado o rojo) solo en lo que la voz está diciendo. Los rótulos de datos usan fuente grande y quedan dentro del margen se",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-08T03:57:35+00:00",
+      "clave": "acento ancho color datos dentro diciendo dorado fuente grande margen menos objeto ocupa principal quedan rótulos",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cada protagonista (Luna, Tierra, ISS, persona) lleva luz de borde cálida desde la fuente de luz y una sombra de contacto suave. Sin eso se ve plano, como un adhesivo.",
@@ -55,14 +87,6 @@
       "ultima": "2026-12-07T18:09:27+00:00",
       "clave": "acento amarillo color desenfocado fondo gradiente importante medio niebla nítido oscuro plano planos primer profundidad protagonista rótulos",
       "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T13:37:33+00:00",
-      "clave": "cambio claro elemento encuadre nueva segundos visual",
-      "ejemplo": "6.6 s sin un cambio claro de imagen desde el segundo 56.6"
     },
     {
       "regla": "Cada protagonista lleva sombra de contacto oscura y nítida bajo los pies, y una luz de borde cálida del lado del sol. Sin esa sombra los personajes flotan sobre el suelo.",

@@ -84,6 +84,43 @@
     "modelos": {
      "sonnet": 1
     }
+   },
+   "guion": {
+    "llamadas": 1,
+    "entrada": 27090,
+    "salida": 8599,
+    "rondas": 1,
+    "modelos": {
+     "sonnet": 1
+    }
+   },
+   "pulir y verificar": {
+    "llamadas": 2,
+    "entrada": 45333,
+    "salida": 10434,
+    "rondas": 2,
+    "modelos": {
+     "sonnet": 2
+    }
+   },
+   "escenas": {
+    "llamadas": 1,
+    "entrada": 29833,
+    "salida": 106405,
+    "rondas": 1,
+    "modelos": {
+     "opus": 1
+    }
+   },
+   "revisión de calidad": {
+    "llamadas": 2,
+    "entrada": 150992,
+    "salida": 10534,
+    "rondas": 4,
+    "modelos": {
+     "sonnet": 1,
+     "opus": 1
+    }
    }
   }
  },

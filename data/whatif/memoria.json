@@ -439,5 +439,61 @@
     "duracion": 68.61,
     "video_fb": "2046262256062456",
     "metricas": {}
+  },
+  {
+    "id": "20261208-0327",
+    "fecha": "2026-12-08",
+    "publicado_en": "2026-12-08T23:41:00+00:00",
+    "programado": true,
+    "titulo": "Fall Into Jupiter: How Far Down Do You Get?",
+    "tema": "What if you fell into Jupiter: how far down do you get?",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "planet and universe (space extreme)",
+    "nicho_origen": "espacio-extremo",
+    "estructura": "CAÍDA A MUNDO EXTREMO: fórmula probada en 7 videos de 5 creadores (mediana 13.8 M vistas). GANCHO: «¿Qué pasa si te lanzas/caes dentro de [lugar extremo del espacio]?» dicho en pregunta directa en segunda persona, con una promesa implícita de muerte inminente.. PASOS: Pregunta en segunda persona → el viaje empieza y se muestra qué ves y sientes al acercarte → el entorno te va cambiando el cuerpo (presión, calor, gravedad, tiempo) etapa por etapa → un dato real y medible en cada etapa (temperatura, velocidad, segundos) → el momento exacto en que el cuerpo deja de resistir → qué queda de ti o qué hay al fondo.. CIERRE: Remate seco sobre cómo termina tu cuerpo, o un dato final inquietante que deja una sensación de vértigo; a veces con pregunta para comentar el siguiente lugar.. VISUAL: Animación 3D en primera persona o cámara que desciende, capas del lugar con colores distintos, texto en pantalla con cifras (°C, km/h, segundos), cortes rápidos cada 2 a 4 s, narración en ritmo constante.. POR QUÉ FUNCIONA: Combina curiosidad morbosa con identificación directa (eres tú el que muere) y entrega un dato nuevo en cada tramo, así que no hay motivo para irse.. Ejemplos reales (no copiarlos, solo la fórmula): «What Happens If You Jump Into Saturn? 🪐 #shorts #space #whatif #saturn» (968 mil); «Travel INSIDE a Black Hole» (33.9 M); «What If You Fall into a Black Hole?» (19.4 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "pregunta en segunda persona con límite («¿Qué pasaría si tuvieras 60 segundos para salir de aquí?»)",
+    "gancho": "Think you'd just land on Jupiter? You'd keep falling.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 80,
+      "partes": {
+        "tema": 10.0,
+        "gancho": 8.4,
+        "ritmo": 7.5,
+        "duracion": 1.0,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "la imagen no cambia hasta el segundo 3.9",
+        "ritmo": "2.9 cortes cada 10 s (los virales: 3.5), un plano de 7.0 s"
+      }
+    },
+    "medidas": {
+      "duracion": 78.8,
+      "brillo": 121.0,
+      "contraste": 59.4,
+      "oscuro": 14.7,
+      "movimiento": 5.42,
+      "cambio_cada": 0.28,
+      "max_sin_cambio": 0.75,
+      "cortes_por_10s": 3.4,
+      "cortes_por_tramo": {
+        "0-3": 0.0,
+        "3-10": 7.1,
+        "10-30": 2.0,
+        "30-fin": 3.7
+      },
+      "energia_audio": 7.47
+    },
+    "duracion": 78.62,
+    "video_fb": "1121593510858539",
+    "metricas": {}
   }
 ]
