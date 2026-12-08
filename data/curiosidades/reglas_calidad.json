@@ -1,6 +1,86 @@
 {
   "reglas": [
     {
+      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-07T23:59:39+00:00",
+      "clave": "contraluz frente nunca objeto principal siempre siluetas",
+      "ejemplo": "tomas oscuras o a contraluz"
+    },
+    {
+      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-07T23:59:39+00:00",
+      "clave": "cuadro cámara entre héroe pegado tapando",
+      "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-07T23:59:39+00:00",
+      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
+      "ejemplo": "objeto principal irreconocible"
+    },
+    {
+      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
+      "area": "edicion",
+      "veces": 2,
+      "ultima": "2026-12-07T23:59:39+00:00",
+      "clave": "dentro grandes pantalla rótulos",
+      "ejemplo": "rótulos cortados o ilegibles"
+    },
+    {
+      "regla": "Luz con intención: un solo foco cálido o frío por toma, luz de borde en el protagonista y niebla en profundidad. Nada de planos oscuros uniformes: el sujeto debe destacar claramente sobre el fondo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T23:59:39+00:00",
+      "clave": "borde claramente cálido destacar fondo intención niebla oscuros planos profundidad protagonista sobre sujeto uniformes",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Un objeto protagonista grande, reconocible y a escala, con volumen real. Cada toma muestra un objeto o ángulo distinto, y quien mira no debería ver un fondo repetido.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T23:59:39+00:00",
+      "clave": "debería distinto escala fondo grande muestra objeto protagonista quien reconocible repetido volumen ángulo",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Rótulos grandes, de alto contraste, de pocas palabras y dentro de la zona segura. Nada de etiquetas diminutas, y ningún elemento debe tapar el sujeto.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T23:59:39+00:00",
+      "clave": "contraste dentro diminutas elemento etiquetas grandes ningún palabras pocas rótulos segura sujeto tapar",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Todo material lleva su textura propia: trenzado metálico con brillo especular en cables, escamas o piel con gradiente en animales, madera con veta, para que no queden como siluetas lisas.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T23:59:39+00:00",
+      "clave": "animales brillo cables escamas especular gradiente lisas lleva madera material metálico propia queden siluetas textura trenzado",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Todo objeto apoyado lleva sombra de contacto y una luz de borde fina del color de la fuente. Esto separa el objeto del fondo y lo ancla en la escena.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T23:59:39+00:00",
+      "clave": "ancla apoyado borde color contacto escena fondo fuente lleva objeto separa sombra",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada toma lleva un color de acento saturado (naranja, dorado o rojo) solo en lo que la voz señala, sobre una paleta fría o neutra. Así el ojo va directo a lo importante.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-07T23:59:39+00:00",
+      "clave": "acento color directo dorado importante lleva naranja neutra paleta saturado señala sobre",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
       "regla": "Los materiales llevan textura visible: metal con cepillado y rayas, madera con vetas, papel con fibras. Añade sombra de contacto oscura bajo cada objeto y luz de borde en el canto que mira a la luz.",
       "area": "escenas",
       "veces": 1,
@@ -71,38 +151,6 @@
       "ultima": "2026-12-07T12:56:08+00:00",
       "clave": "acento añadir casco color contra cálido dorado escena fondo grandes grano marino naranja papel protagonista rayos ruido sobre superficies textura tiene",
       "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T12:56:08+00:00",
-      "clave": "contraluz frente nunca objeto principal siempre siluetas",
-      "ejemplo": "tomas oscuras o a contraluz"
-    },
-    {
-      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T12:56:08+00:00",
-      "clave": "cuadro cámara entre héroe pegado tapando",
-      "ejemplo": "objetos que tapan el cuadro"
-    },
-    {
-      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T12:56:08+00:00",
-      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
-      "ejemplo": "objeto principal irreconocible"
-    },
-    {
-      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-12-07T12:56:08+00:00",
-      "clave": "dentro grandes pantalla rótulos",
-      "ejemplo": "rótulos cortados o ilegibles"
     }
   ]
 }

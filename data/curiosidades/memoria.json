@@ -346,5 +346,61 @@
     "duracion": 83.44,
     "video_fb": "1615383233964425",
     "metricas": {}
+  },
+  {
+    "id": "20261207-2314",
+    "fecha": "2026-12-08",
+    "publicado_en": "2026-12-09T02:27:00+00:00",
+    "programado": true,
+    "titulo": "Tu internet cruza el mar por una manguera",
+    "tema": "Tu internet no viene del cielo: cruza el fondo del mar por cables del grosor de una manguera",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "trucos y mecanismos escondidos en lugares públicos (aeropuertos, hoteles, ascensores, metros)",
+    "nicho_origen": "oceano-profundo",
+    "estructura": "ELIGE UNA OPCIÓN: fórmula probada en 4 videos de 3 creadores (mediana 2.6 M vistas). GANCHO: Pregunta de preferencia con dos o más opciones visibles desde el segundo cero («¿Cuál te gusta más?», «¿Qué elegirías?»), con las alternativas ya dibujadas en pantalla.. PASOS: Pregunta de elección con opciones visibles → presentación rápida de cada opción con un detalle llamativo → comparación que revela que una opción esconde algo inquietante o inesperado → revelación de la verdad detrás de la opción más elegida. Para el nicho: dos objetos o marcas cotidianas y se revela el dato oscuro de cada uno.. CIERRE: Vuelta a la pregunta inicial, ahora con otro peso, o una pregunta final que invita a comentar qué opción elegirías sabiendo la verdad.. VISUAL: Pantalla dividida o dos elementos lado a lado, colores contrastados, texto corto sobre cada opción, zoom al revelar el detalle oscuro.. POR QUÉ FUNCIONA: Elegir es un acto mínimo que compromete al espectador, y la revelación convierte su elección en algo con consecuencias.. Ejemplos reales (no copiarlos, solo la fórmula): «¿Cuál te gusta más?» (119.0 M); «World's WORST Playgrounds! 🙄» (3.5 M); «Would you take the road less traveled? #shorts» (566 mil)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "afirmación inquietante con un objeto cotidiano («Ese agujero en la ventana del avión no está para respirar»)",
+    "gancho": "Una manguera de jardín te trae este video desde otro continente.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 78,
+      "partes": {
+        "tema": 7.3,
+        "gancho": 9.7,
+        "ritmo": 9.9,
+        "duracion": 0.4,
+        "formula": 10.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "la imagen no cambia hasta el segundo 2.8",
+        "ritmo": "3.5 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "medidas": {
+      "duracion": 81.0,
+      "brillo": 65.5,
+      "contraste": 43.6,
+      "oscuro": 35.3,
+      "movimiento": 7.0,
+      "cambio_cada": 0.27,
+      "max_sin_cambio": 0.75,
+      "cortes_por_10s": 2.7,
+      "cortes_por_tramo": {
+        "0-3": 0.0,
+        "3-10": 2.9,
+        "10-30": 4.5,
+        "30-fin": 2.2
+      },
+      "energia_audio": 7.53
+    },
+    "duracion": 80.89,
+    "video_fb": "1628789789050554",
+    "metricas": {}
   }
 ]
