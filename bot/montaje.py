@@ -136,20 +136,24 @@ def poner_en_tiempo(escena_guion: dict, palabras: list[dict], dur: float, cfg: d
     if unidas and dur - unidas[-1]["inicio"] < r["min"] * 0.6 and len(unidas) > 1:
         unidas.pop()
 
-    # Partir las demasiado largas en tomas nuevas, cortando justo antes de una palabra
+    # Partir cada tramo en tomas iguales dentro de [toma_min, toma_max] (lo más cerca de toma_objetivo),
+    # cortando en la palabra más cercana si hay una a menos de 0,12 s
+    import math
+    inicios_palabra = [max(0.0, float(p.get("t", 0)) - 0.08) for p in palabras]
     final: list[dict] = []
     for k, t in enumerate(unidas):
         fin = unidas[k + 1]["inicio"] if k + 1 < len(unidas) else dur
+        tramo_s = fin - t["inicio"]
+        partes = max(1, round(tramo_s / r["objetivo"]))
+        partes = max(partes, math.ceil(tramo_s / r["max"] - 1e-6))
+        if tramo_s / partes < r["min"] and partes > 1:
+            partes = max(math.ceil(tramo_s / r["max"] - 1e-6), math.floor(tramo_s / r["min"]) or 1)
         final.append(t)
         actual = t
-        while fin - actual["inicio"] > r["max"]:
-            meta = actual["inicio"] + r["objetivo"]
-            corte = next((max(0.0, float(p.get("t", 0)) - 0.08) for p in palabras
-                          if float(p.get("t", 0)) - 0.08 >= meta), None)
-            if corte is None or fin - corte < r["min"] * 0.8:
-                corte = actual["inicio"] + r["objetivo"]
-                if fin - corte < r["min"] * 0.8:
-                    break
+        for n in range(1, partes):
+            meta = t["inicio"] + tramo_s * n / partes
+            cerca = min(inicios_palabra, key=lambda x: abs(x - meta), default=meta)
+            corte = cerca if abs(cerca - meta) <= 0.12 else meta
             if actual["tipo"] in TIPOS_INSERTO:  # tras un inserto, se vuelve a la escena
                 nueva = {"tipo": "reaccion", "encuadre": "cerca", "luz": actual.get("luz", "normal")}
             else:
