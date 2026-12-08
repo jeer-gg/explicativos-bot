@@ -86,21 +86,21 @@
     }
    },
    "guion": {
-    "llamadas": 2,
-    "entrada": 127937,
-    "salida": 14123,
-    "rondas": 5,
+    "llamadas": 3,
+    "entrada": 156616,
+    "salida": 23050,
+    "rondas": 6,
     "modelos": {
-     "sonnet": 2
+     "sonnet": 3
     }
    },
    "pulir y verificar": {
-    "llamadas": 4,
-    "entrada": 135737,
-    "salida": 19664,
-    "rondas": 8,
+    "llamadas": 6,
+    "entrada": 180800,
+    "salida": 33454,
+    "rondas": 10,
     "modelos": {
-     "sonnet": 4
+     "sonnet": 6
     }
    },
    "escenas": {
