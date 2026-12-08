@@ -74,9 +74,21 @@
      "sonnet": 2
     }
    }
+  },
+  "2026-12-08": {
+   "elegir tema": {
+    "llamadas": 1,
+    "entrada": 22250,
+    "salida": 3655,
+    "rondas": 1,
+    "modelos": {
+     "sonnet": 1
+    }
+   }
   }
  },
  "limites": {
-  "2026-12-07": 4
+  "2026-12-07": 4,
+  "2026-12-08": 2
  }
 }
