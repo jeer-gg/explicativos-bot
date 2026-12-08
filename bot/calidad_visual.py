@@ -23,7 +23,7 @@ CASI_NEGRA_OSCURO = 75.0   # % de la zona importante casi negra
 CASI_NEGRA_BRILLO = 32.0
 PLANA_CONTRASTE = 14.0
 QUIETA_MOVIMIENTO = 0.6    # diferencia media entre el principio y el final de la toma
-TOMA_LARGA = 5.5           # segundos
+TOMA_LARGA = 3.0           # segundos (las tomas van de 1,4 a 2 s)
 TOMA_CORTA = 0.7
 REPETIDA = 0.62            # diferencia de huellas por debajo de la cual dos tomas se ven casi iguales
 

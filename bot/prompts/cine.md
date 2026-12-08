@@ -51,7 +51,7 @@ rompe. Las tomas cambian rápido, pero siempre es el mismo lugar, la misma luz y
   se leen completos. Final con los personajes de cerca (medio cuerpo), nunca diminutos a lo lejos.
 - Lo que se dice, se ve TAL CUAL: si la voz dice «puerta», hay una puerta; «ruta», una línea sobre el
   mapa; «tanque lleno», un indicador de gasolina. Nada de metáforas abstractas.
-- Menos cortes, mejor armados: una toma por idea (unos 2,5 a 4 s), y DENTRO de cada toma la cámara se
+- Tomas cortas: de 1,4 a 1,6 s, nunca más de 2 s (el plan ya las trae así), y DENTRO de cada toma la cámara se
   mueve (avanza, orbita, sigue al sujeto) y algo pasa. Lo que marea (3 tomas seguidas de menos de 1 s)
   solo se usa en un golpe fuerte, una vez.
 - Rótulos: como mucho uno a la vez, grandes (que se lean en un celular), enteros dentro de la pantalla

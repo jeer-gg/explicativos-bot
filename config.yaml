@@ -206,9 +206,9 @@ produccion:
   # nuevo cada 1-2 s; comedia/cotidiano: 0,5 a 1,5 s). Cada página ajusta el suyo.
   montaje:
     activo: true
-    toma_min: 1.8                # menos cortes y mejor armados: el cambio cada 1-2 s lo da
-    toma_max: 4.5                # el movimiento DENTRO de la toma (como el tren y el barrio)
-    toma_objetivo: 3.0
+    toma_min: 1.4                # planos cortos fijos: de 1,4 a 1,6 s, nunca más de 2 s
+    toma_max: 2.0
+    toma_objetivo: 1.5
   # Producción CONTINUA: el bot hace videos sin parar cada vez que hay uso de Claude disponible
   # (también de madrugada), siempre para la página con menos videos en cola, y los deja
   # programados en Facebook para el siguiente horario libre de esa página. Descansa cuando todas
@@ -253,9 +253,9 @@ produccion:
     activo: true
     videos: 8                    # cuántos Reels de referencia mide
     cada_dias: 7
-    ajustar_montaje: true        # false = solo se lo dice a Claude, sin tocar las duraciones
-    toma_minima: 1.5             # límites: nunca tomas más cortas o más largas que esto
-    toma_maxima: 5.0
+    ajustar_montaje: false       # fijo: tomas de 1,4 a 2 s (montaje de arriba); solo se le cuenta a Claude
+    toma_minima: 1.4             # límites: nunca tomas más cortas o más largas que esto
+    toma_maxima: 2.0
   # Revisión visual antes de publicar (calidad_visual.py): medidas gratis de cada toma y una mirada
   # corta de Claude a UNA lámina con todas las tomas; si hay tomas que no se entienden, Claude manda
   # parches solo para esas (no reescribe el video). Una sola ronda.

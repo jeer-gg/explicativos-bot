@@ -67,7 +67,12 @@ de libro de divulgación de primer nivel y entenderse en 2 segundos en un celula
 - Primer segundo = la imagen más fuerte; la toma 1 ya está dentro de la situación.
 - Cada toma más grande, más rara o más clara que la anterior; la última responde el gancho con la imagen
   más clara del video.
-- Tomas de 2,5 a 4 s, una por línea del plan, con su palabra de corte.
+- Tomas CORTAS: de 1,4 a 1,6 s, nunca más de 2 s; una por línea del plan, con su palabra de corte. Cada
+  corte es un plano nuevo: otro encuadre (otro x, y, z de la cámara), otro detalle o la siguiente lámina.
+  Varias tomas seguidas pueden usar las MISMAS láminas con encuadres distintos (general → detalle → reacción):
+  así no hace falta pintar 30 láminas. Lo importante de cada toma aparece en sus primeros 0,4 s.
+- Dentro de una toma tan corta, un solo movimiento claro (acercarse, deslizarse o entrar algo); los trazos de
+  luz se dibujan en menos de 1 s.
 
 ## El motor (desde './engine.js')
 - export default armar({frases, subtitulos: {modo: 'cine', resalte: '<color de acento>'}, tomas: [...]});
