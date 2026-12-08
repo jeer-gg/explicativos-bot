@@ -104,21 +104,21 @@
     }
    },
    "escenas": {
-    "llamadas": 2,
-    "entrada": 57730,
-    "salida": 184902,
-    "rondas": 2,
+    "llamadas": 4,
+    "entrada": 154082,
+    "salida": 320285,
+    "rondas": 4,
     "modelos": {
-     "opus": 2
+     "opus": 4
     }
    },
    "revisión de calidad": {
-    "llamadas": 4,
-    "entrada": 298190,
-    "salida": 16929,
-    "rondas": 8,
+    "llamadas": 6,
+    "entrada": 372183,
+    "salida": 22940,
+    "rondas": 13,
     "modelos": {
-     "sonnet": 2,
+     "sonnet": 4,
      "opus": 2
     }
    },
