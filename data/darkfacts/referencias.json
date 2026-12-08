@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-07",
+ "fecha": "2026-12-08",
  "videos": [
   {
    "titulo": "How He Solved An 11-Year Cold Case....",
@@ -51,7 +51,7 @@
   },
   {
    "titulo": "This Incredible Animation Shows How Deep The Ocean Really Is",
-   "vistas": 83832811,
+   "vistas": 83834749,
    "canal_id": "UCVLZmDKeT-mV4H3ToYXIFYg",
    "canal_url": "https://www.youtube.com/channel/UCVLZmDKeT-mV4H3ToYXIFYg",
    "canal": "Insider Tech",
@@ -62,20 +62,8 @@
    "nicho": "oceano-profundo"
   },
   {
-   "titulo": "Seeing Things in Black and White - SVA Animated Film",
-   "vistas": 62556281,
-   "canal_id": "UCrFLDgX6lPiHMa1WIAvB9Hg",
-   "canal_url": "https://www.youtube.com/channel/UCrFLDgX6lPiHMa1WIAvB9Hg",
-   "canal": "Ashley Yeajee Lee",
-   "url": "https://www.youtube.com/watch?v=w3LXQZFObUM",
-   "veces": null,
-   "fuente": "busqueda",
-   "referencia": "dark history of everyday things shorts",
-   "nicho": "origen-oscuro"
-  },
-  {
    "titulo": "The Ocean is Way Deeper Than You Think",
-   "vistas": 50518168,
+   "vistas": 50518389,
    "canal_id": "UCP5tjEmvPItGyLhmjdwP7Ww",
    "canal_url": "https://www.youtube.com/channel/UCP5tjEmvPItGyLhmjdwP7Ww",
    "canal": "RealLifeLore",
@@ -87,7 +75,7 @@
   },
   {
    "titulo": "109-Year-Old Veteran and His Secrets to Life Will Make You Smile | Short Film Showcase",
-   "vistas": 45032903,
+   "vistas": 45034052,
    "canal_id": "UCpVm7bg6pXKo1Pr6k5kxG9A",
    "canal_url": "https://www.youtube.com/channel/UCpVm7bg6pXKo1Pr6k5kxG9A",
    "canal": "National Geographic",
@@ -99,7 +87,7 @@
   },
   {
    "titulo": "What’s Hiding at the Most Solitary Place on Earth? The Deep Sea",
-   "vistas": 25864747,
+   "vistas": 25865493,
    "canal_id": "UCsXVk37bltHxD1rDPwtNM8Q",
    "canal_url": "https://www.youtube.com/channel/UCsXVk37bltHxD1rDPwtNM8Q",
    "canal": "Kurzgesagt – In a Nutshell",
@@ -110,8 +98,20 @@
    "nicho": "oceano-profundo"
   },
   {
+   "titulo": "What Happened Before History? Human Origins",
+   "vistas": 24432976,
+   "canal_id": "UCsXVk37bltHxD1rDPwtNM8Q",
+   "canal_url": "https://www.youtube.com/channel/UCsXVk37bltHxD1rDPwtNM8Q",
+   "canal": "Kurzgesagt – In a Nutshell",
+   "url": "https://www.youtube.com/watch?v=dGiQaabX3_o",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "dark history of everyday things shorts",
+   "nicho": "origen-oscuro"
+  },
+  {
    "titulo": "10 Scary Yet Beautiful Facts About Space & Us",
-   "vistas": 23155753,
+   "vistas": 23155767,
    "canal_id": "UC7MGBkt_OWlTnC9BH40ayQw",
    "canal_url": "https://www.youtube.com/channel/UC7MGBkt_OWlTnC9BH40ayQw",
    "canal": "The Top Tens",
@@ -122,20 +122,32 @@
    "nicho": "espacio-inquietante"
   },
   {
-   "titulo": "Mariana Trench | In Pursuit of the Abyss",
-   "vistas": 22629119,
-   "canal_id": "UCG5_BraUMNcluZPZ__oOeKg",
-   "canal_url": "https://www.youtube.com/channel/UCG5_BraUMNcluZPZ__oOeKg",
-   "canal": "Natural World Facts",
-   "url": "https://www.youtube.com/watch?v=VoEVezcE0k0",
+   "titulo": "TALASOFOBIA NIVEL DIOS | EN 4K |",
+   "vistas": 20522356,
+   "canal_id": "UChE8ki_10uZSZN0YTBi8_RA",
+   "canal_url": "https://www.youtube.com/channel/UChE8ki_10uZSZN0YTBi8_RA",
+   "canal": "Borisao Blois",
+   "url": "https://www.youtube.com/watch?v=IFpO2DqWDXQ",
    "veces": null,
    "fuente": "busqueda",
-   "referencia": "deep sea facts shorts",
+   "referencia": "datos del océano profundo shorts",
    "nicho": "oceano-profundo"
   },
   {
+   "titulo": "Jacobo Grinberg: ¿POR QUÉ DESAPARECIÓ? | Documental",
+   "vistas": 17984795,
+   "canal_id": "UCGWh7JC2whurOf1rLrlaHIQ",
+   "canal_url": "https://www.youtube.com/channel/UCGWh7JC2whurOf1rLrlaHIQ",
+   "canal": "Dieck Docs",
+   "url": "https://www.youtube.com/watch?v=XOd4Q6aGqyU",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "el oscuro origen de shorts",
+   "nicho": "origen-oscuro"
+  },
+  {
    "titulo": "Why Deep Sea Creatures Get Creepier the Deeper You Go",
-   "vistas": 17359151,
+   "vistas": 17360124,
    "canal_id": "UCOM1gIM4Q_-OniEdhUvHEkA",
    "canal_url": "https://www.youtube.com/channel/UCOM1gIM4Q_-OniEdhUvHEkA",
    "canal": "Mr. Science",
@@ -147,7 +159,7 @@
   },
   {
    "titulo": "360° VR - TERRIFYING Sea Creatures | Deep Ocean Horror",
-   "vistas": 17290021,
+   "vistas": 17291477,
    "canal_id": "UCQQ55jLB09rmk4cQsD_nFnA",
    "canal_url": "https://www.youtube.com/channel/UCQQ55jLB09rmk4cQsD_nFnA",
    "canal": "MVR",
@@ -158,32 +170,8 @@
    "nicho": "oceano-profundo"
   },
   {
-   "titulo": "\"Model Citizen\" | Dystopian Animated Short Film (2020)",
-   "vistas": 16978188,
-   "canal_id": "UCBYChBOoVXAenGDYvl5-dAw",
-   "canal_url": "https://www.youtube.com/channel/UCBYChBOoVXAenGDYvl5-dAw",
-   "canal": "Dead Sound",
-   "url": "https://www.youtube.com/watch?v=mVLrBJYGxk4",
-   "veces": null,
-   "fuente": "busqueda",
-   "referencia": "dark history of everyday things shorts",
-   "nicho": "origen-oscuro"
-  },
-  {
-   "titulo": "The Almost Perfect Murder (True Crime Documentary) | Real Stories",
-   "vistas": 14746026,
-   "canal_id": "UCu4XcDBdnZkV6-5z2f16M0g",
-   "canal_url": "https://www.youtube.com/channel/UCu4XcDBdnZkV6-5z2f16M0g",
-   "canal": "Real Stories",
-   "url": "https://www.youtube.com/watch?v=AdB6aYXVO-A",
-   "veces": null,
-   "fuente": "busqueda",
-   "referencia": "historical true crime shorts",
-   "nicho": "casos-historicos"
-  },
-  {
    "titulo": "The Proof Is Out There: Top 7 TERRIFYING Unexplained Phenomena | History",
-   "vistas": 12740274,
+   "vistas": 12741425,
    "canal_id": "UC9MAhZQQd9egwWCxrwSIsJQ",
    "canal_url": "https://www.youtube.com/channel/UC9MAhZQQd9egwWCxrwSIsJQ",
    "canal": "HISTORY",
@@ -195,7 +183,7 @@
   },
   {
    "titulo": "The Chilling Mystery Of The Black Dahlia",
-   "vistas": 12503185,
+   "vistas": 12503414,
    "canal_id": "UCKijjvu6bN1c-ZHVwR7-5WA",
    "canal_url": "https://www.youtube.com/channel/UCKijjvu6bN1c-ZHVwR7-5WA",
    "canal": "BuzzFeed Unsolved Network",
@@ -206,20 +194,8 @@
    "nicho": "misterios"
   },
   {
-   "titulo": "423 Years of American History in 13 Minutes",
-   "vistas": 12230987,
-   "canal_id": "UCzGOgrMVgeDJdQgjhijmSnQ",
-   "canal_url": "https://www.youtube.com/channel/UCzGOgrMVgeDJdQgjhijmSnQ",
-   "canal": "Fun History",
-   "url": "https://www.youtube.com/watch?v=5Pm_s2wzxo0",
-   "veces": null,
-   "fuente": "busqueda",
-   "referencia": "dark history of everyday things shorts",
-   "nicho": "origen-oscuro"
-  },
-  {
    "titulo": "TOP 15 Forbidden Places You’re Not Allowed to Visit",
-   "vistas": 11612537,
+   "vistas": 11612611,
    "canal_id": "UCbAlVnKhbGLK78GsSemQXxw",
    "canal_url": "https://www.youtube.com/channel/UCbAlVnKhbGLK78GsSemQXxw",
    "canal": "Top Fives",
@@ -230,8 +206,20 @@
    "nicho": "lugares-prohibidos"
   },
   {
+   "titulo": "The SHOCKING Truth About The Pyramids No One Tells You",
+   "vistas": 10765802,
+   "canal_id": "UCnjgxChqYYnyoqO4k_Q1d6Q",
+   "canal_url": "https://www.youtube.com/channel/UCnjgxChqYYnyoqO4k_Q1d6Q",
+   "canal": "The Diary Of A CEO Clips",
+   "url": "https://www.youtube.com/watch?v=gyPH3lRO190",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "dark history of everyday things shorts",
+   "nicho": "origen-oscuro"
+  },
+  {
    "titulo": "LA LEYENDA DEL CHARRO NEGRO | Draw My Life #miércolesdeterror con TikTak Draw",
-   "vistas": 10015849,
+   "vistas": 10016235,
    "canal_id": "UCXW9I3tejb37PGHyHcQc6hA",
    "canal_url": "https://www.youtube.com/channel/UCXW9I3tejb37PGHyHcQc6hA",
    "canal": "TikTak Draw",
@@ -243,7 +231,7 @@
   },
   {
    "titulo": "Murder on the Web: Catfish Gone Wrong! | Mystery & Makeup | Bailey Sarian",
-   "vistas": 9918674,
+   "vistas": 9919617,
    "canal_id": "UCtNdVINwfYFTQEEZgMiQ8FA",
    "canal_url": "https://www.youtube.com/channel/UCtNdVINwfYFTQEEZgMiQ8FA",
    "canal": "Bailey Sarian",
@@ -255,7 +243,7 @@
   },
   {
    "titulo": "6 Disturbing Unsolved Cases With Video Footage",
-   "vistas": 8821684,
+   "vistas": 8826118,
    "canal_id": "UCHyptQKq5lxkSHlyOk6bubA",
    "canal_url": "https://www.youtube.com/channel/UCHyptQKq5lxkSHlyOk6bubA",
    "canal": "SIRIUS",
@@ -266,32 +254,8 @@
    "nicho": "misterios"
   },
   {
-   "titulo": "Scary Sounds Of Space! (Part - 1)",
-   "vistas": 8373298,
-   "canal_id": "UCKWe3mXbIf4KtETT2mvUBdg",
-   "canal_url": "https://www.youtube.com/channel/UCKWe3mXbIf4KtETT2mvUBdg",
-   "canal": "Science Of Infinity",
-   "url": "https://www.youtube.com/watch?v=HRHePsBcKGM",
-   "veces": null,
-   "fuente": "busqueda",
-   "referencia": "scary space facts shorts",
-   "nicho": "espacio-inquietante"
-  },
-  {
-   "titulo": "Top 3 UNSOLVABLE mysteries | Unsolvable Mysteries Part 1",
-   "vistas": 8099172,
-   "canal_id": "UCtPrkXdtCM5DACLufB9jbsA",
-   "canal_url": "https://www.youtube.com/channel/UCtPrkXdtCM5DACLufB9jbsA",
-   "canal": "MrBallen",
-   "url": "https://www.youtube.com/watch?v=phJD8mb0Tfs",
-   "veces": null,
-   "fuente": "busqueda",
-   "referencia": "unexplained mystery shorts",
-   "nicho": "misterios"
-  },
-  {
    "titulo": "Top 3 places you CAN'T GO & people who went anyways... | Part 2",
-   "vistas": 7930188,
+   "vistas": 7930483,
    "canal_id": "UCtPrkXdtCM5DACLufB9jbsA",
    "canal_url": "https://www.youtube.com/channel/UCtPrkXdtCM5DACLufB9jbsA",
    "canal": "MrBallen",
@@ -303,7 +267,7 @@
   },
   {
    "titulo": "10 Forbidden Places In The World You Are Not Allowed To Visit",
-   "vistas": 7184638,
+   "vistas": 7184642,
    "canal_id": "UCe7xSKYPYvKG0rw7e08y9Ew",
    "canal_url": "https://www.youtube.com/channel/UCe7xSKYPYvKG0rw7e08y9Ew",
    "canal": "Mind Boggler",
@@ -314,20 +278,20 @@
    "nicho": "lugares-prohibidos"
   },
   {
-   "titulo": "The Mysterious Black Dahlia Unsolved Case - Who May Have Done It?! Mystery & Makeup | Bailey Sarian",
-   "vistas": 6499257,
-   "canal_id": "UCtNdVINwfYFTQEEZgMiQ8FA",
-   "canal_url": "https://www.youtube.com/channel/UCtNdVINwfYFTQEEZgMiQ8FA",
-   "canal": "Bailey Sarian",
-   "url": "https://www.youtube.com/watch?v=TfH85qWVilQ",
+   "titulo": "Youngest Woman on Death Row: Christa Pike |  World’s Most Evil Prisoners",
+   "vistas": 6546370,
+   "canal_id": "UCU4BHh9Dwfd7-I_xTZ5037Q",
+   "canal_url": "https://www.youtube.com/channel/UCU4BHh9Dwfd7-I_xTZ5037Q",
+   "canal": "FilmRise True Crime",
+   "url": "https://www.youtube.com/watch?v=rqDhXKrNs4Q",
    "veces": null,
    "fuente": "busqueda",
-   "referencia": "famous historical mystery case shorts",
+   "referencia": "historical true crime shorts",
    "nicho": "casos-historicos"
   },
   {
    "titulo": "Creepiest Internet Mysteries That Were Finally Solved",
-   "vistas": 6402188,
+   "vistas": 6402431,
    "canal_id": "UCnwUjPK7dXety-AJ4fNw_RQ",
    "canal_url": "https://www.youtube.com/channel/UCnwUjPK7dXety-AJ4fNw_RQ",
    "canal": "The Paint Explainer",
@@ -339,7 +303,7 @@
   },
   {
    "titulo": "The Most Terrifying Things in Our Universe",
-   "vistas": 6248737,
+   "vistas": 6251516,
    "canal_id": "UC4xDcLGTEslWvwBD7HAogqQ",
    "canal_url": "https://www.youtube.com/channel/UC4xDcLGTEslWvwBD7HAogqQ",
    "canal": "Good Enough",
@@ -351,7 +315,7 @@
   },
   {
    "titulo": "The Fear of Space",
-   "vistas": 6095348,
+   "vistas": 6095463,
    "canal_id": "UC82lQ1ns-PfZLeSa7kpGuQg",
    "canal_url": "https://www.youtube.com/channel/UC82lQ1ns-PfZLeSa7kpGuQg",
    "canal": "Spds",
@@ -363,7 +327,7 @@
   },
   {
    "titulo": "Jeepers Creepers! The True Crime Story of Marilyn & Dennis Depue",
-   "vistas": 5979035,
+   "vistas": 5979494,
    "canal_id": "UCUiDbp-IO082S97WNxphx3A",
    "canal_url": "https://www.youtube.com/channel/UCUiDbp-IO082S97WNxphx3A",
    "canal": "Mobile Instinct",
@@ -375,7 +339,7 @@
   },
   {
    "titulo": "TOP 5 UNSOLVED MYSTERIES OF 2022 | The UnXplained | History",
-   "vistas": 5927176,
+   "vistas": 5927292,
    "canal_id": "UC9MAhZQQd9egwWCxrwSIsJQ",
    "canal_url": "https://www.youtube.com/channel/UC9MAhZQQd9egwWCxrwSIsJQ",
    "canal": "HISTORY",
@@ -399,19 +363,19 @@
   },
   {
    "titulo": "Scary Sounds of Space! (All Parts)",
-   "vistas": 5792793,
+   "vistas": 5795779,
    "canal_id": "UCKWe3mXbIf4KtETT2mvUBdg",
    "canal_url": "https://www.youtube.com/channel/UCKWe3mXbIf4KtETT2mvUBdg",
    "canal": "Science Of Infinity",
    "url": "https://www.youtube.com/watch?v=Qs7GPhPnrCI",
    "veces": null,
    "fuente": "busqueda",
-   "referencia": "scary space facts shorts",
+   "referencia": "creepy space facts shorts",
    "nicho": "espacio-inquietante"
   },
   {
    "titulo": "20 Strangest Historical Coincidences Ever That Will Creep You Out",
-   "vistas": 5719660,
+   "vistas": 5723877,
    "canal_id": "UCfFh1Kzipq1BS3O_Cy4Y8IQ",
    "canal_url": "https://www.youtube.com/channel/UCfFh1Kzipq1BS3O_Cy4Y8IQ",
    "canal": "Epicano",
@@ -423,19 +387,19 @@
   },
   {
    "titulo": "TOP 4 SHOCKING MYSTERIES OF 2024 | The UnXplained | History",
-   "vistas": 5088317,
+   "vistas": 5088615,
    "canal_id": "UC9MAhZQQd9egwWCxrwSIsJQ",
    "canal_url": "https://www.youtube.com/channel/UC9MAhZQQd9egwWCxrwSIsJQ",
    "canal": "HISTORY",
    "url": "https://www.youtube.com/watch?v=aJYYNMulVRw",
    "veces": null,
    "fuente": "busqueda",
-   "referencia": "famous historical mystery case shorts",
-   "nicho": "casos-historicos"
+   "referencia": "unexplained mystery shorts",
+   "nicho": "misterios"
   },
   {
    "titulo": "He went on Unsolved Mysteries to solve his disappearance",
-   "vistas": 4932621,
+   "vistas": 4933141,
    "canal_id": "UCtPrkXdtCM5DACLufB9jbsA",
    "canal_url": "https://www.youtube.com/channel/UCtPrkXdtCM5DACLufB9jbsA",
    "canal": "MrBallen",
@@ -447,7 +411,7 @@
   },
   {
    "titulo": "ABANDONED | Suspenseful Short Film | Supernatural | Red Tower",
-   "vistas": 4877054,
+   "vistas": 4877961,
    "canal_id": "UCJF8kAS8VZ-KImRxLcvAs3w",
    "canal_url": "https://www.youtube.com/channel/UCJF8kAS8VZ-KImRxLcvAs3w",
    "canal": "Red Tower Horror",
@@ -459,7 +423,7 @@
   },
   {
    "titulo": "El universo no es infinito, hay un muro en el borde",
-   "vistas": 4636360,
+   "vistas": 4636748,
    "canal_id": "UCHUJB0VgSybUzEEUxM59ghg",
    "canal_url": "https://www.youtube.com/channel/UCHUJB0VgSybUzEEUxM59ghg",
    "canal": "Genial Serie",
@@ -470,8 +434,20 @@
    "nicho": "espacio-inquietante"
   },
   {
+   "titulo": "Why Space Is Genuinely Terrifying",
+   "vistas": 4514355,
+   "canal_id": "UCXtu3iJQRFvLnOi9ETQKpUg",
+   "canal_url": "https://www.youtube.com/channel/UCXtu3iJQRFvLnOi9ETQKpUg",
+   "canal": "Joe Bart Philosophy",
+   "url": "https://www.youtube.com/watch?v=SvwfkTmyHFU",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "creepy space facts shorts",
+   "nicho": "espacio-inquietante"
+  },
+  {
    "titulo": "Exploring the Abandoned Mall Where the Homeless Created a Society..",
-   "vistas": 4202981,
+   "vistas": 4205968,
    "canal_id": "UCY4xpHkk6y-cBmdjWzwPANg",
    "canal_url": "https://www.youtube.com/channel/UCY4xpHkk6y-cBmdjWzwPANg",
    "canal": "Eugene DingleBerry",
@@ -480,6 +456,30 @@
    "fuente": "busqueda",
    "referencia": "abandoned places dark history shorts",
    "nicho": "lugares-prohibidos"
+  },
+  {
+   "titulo": "Inside the Titanic's FATAL Mistake | History's Greatest Mysteries (Season 1) | History",
+   "vistas": 4150898,
+   "canal_id": "UC9MAhZQQd9egwWCxrwSIsJQ",
+   "canal_url": "https://www.youtube.com/channel/UC9MAhZQQd9egwWCxrwSIsJQ",
+   "canal": "HISTORY",
+   "url": "https://www.youtube.com/watch?v=wX6oR2pdZ50",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "famous historical mystery case shorts",
+   "nicho": "casos-historicos"
+  },
+  {
+   "titulo": "The Most INSANE Kidnapping Story In History",
+   "vistas": 2987788,
+   "canal_id": "UCiciOsypkXcqSFqSPd-NRVA",
+   "canal_url": "https://www.youtube.com/channel/UCiciOsypkXcqSFqSPd-NRVA",
+   "canal": "Kallmekris",
+   "url": "https://www.youtube.com/watch?v=ZjjEfFtenkE",
+   "veces": null,
+   "fuente": "busqueda",
+   "referencia": "historical true crime shorts",
+   "nicho": "casos-historicos"
   }
  ],
  "canales_auto": [

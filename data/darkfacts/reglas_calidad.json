@@ -1,6 +1,54 @@
 {
   "reglas": [
     {
+      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
+      "area": "edicion",
+      "veces": 2,
+      "ultima": "2026-12-08T04:23:54+00:00",
+      "clave": "dentro grandes pantalla rótulos",
+      "ejemplo": "rótulos cortados o ilegibles"
+    },
+    {
+      "regla": "Cada toma debe tener un objeto principal distinto o un ángulo distinto (cenital, rasante, corte transversal, primer plano); no repetir el mismo óvalo con otro rótulo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-08T04:23:54+00:00",
+      "clave": "cenital corte distinto mismo objeto plano primer principal rasante repetir rótulo tener transversal ángulo óvalo",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Todo concepto abstracto (capas, densidad, interfaz) se pinta como corte transversal con dos colores contrastados y una línea de contacto brillante, no como un óvalo plano.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-08T04:23:54+00:00",
+      "clave": "abstracto brillante capas colores concepto contacto contrastados corte densidad interfaz línea pinta plano transversal óvalo",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los personajes y objetos llevan luz de borde fría del lado de la fuente, sombra de contacto oscura en la base y una textura de material (remaches, óxido, vetas); los caracteres no llevan ojos de caricatura en objetos.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-08T04:23:54+00:00",
+      "clave": "borde caracteres caricatura contacto fuente llevan material objetos oscura personajes remaches sombra textura vetas óxido",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-08T04:23:54+00:00",
+      "clave": "contraluz frente nunca objeto principal siempre siluetas",
+      "ejemplo": "tomas oscuras o a contraluz"
+    },
+    {
+      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-08T04:23:54+00:00",
+      "clave": "cuadro cámara entre héroe pegado tapando",
+      "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
       "regla": "Los materiales llevan textura visible: metal con cepillado y rayas, madera con vetas, papel con fibras. Añade sombra de contacto oscura bajo cada objeto y luz de borde en el canto que mira a la luz.",
       "area": "escenas",
       "veces": 1,
@@ -31,14 +79,6 @@
       "ultima": "2026-12-07T19:00:38+00:00",
       "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
       "ejemplo": "objeto principal irreconocible"
-    },
-    {
-      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-12-07T19:00:38+00:00",
-      "clave": "dentro grandes pantalla rótulos",
-      "ejemplo": "rótulos cortados o ilegibles"
     }
   ]
 }

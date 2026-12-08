@@ -259,5 +259,66 @@
     "duracion": 74.2,
     "video_fb": "2676687086105006",
     "metricas": {}
+  },
+  {
+    "id": "20261208-0400",
+    "fecha": "2026-12-08",
+    "publicado_en": "2026-12-09T01:37:00+00:00",
+    "programado": true,
+    "titulo": "The lake at the bottom of the ocean (Part 1)",
+    "tema": "The lake at the bottom of the ocean",
+    "tendencia": "",
+    "serie": {
+      "titulo": "The Lake at the Bottom of the Ocean",
+      "parte": 1,
+      "total": 2
+    },
+    "subtema": "nature and space phenomena that give you chills (explained)",
+    "nicho_origen": "oceano-profundo",
+    "estructura": "HISTORIA EN PARTES: un caso histórico, un misterio o un lugar con una historia real contada en 2 partes; la parte 1 corta en el momento de más tensión (la pista, la puerta, el hallazgo) y la parte 2 revela qué pasó",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "esto existe de verdad («Hay un lugar en el mundo donde está prohibido morir»)",
+    "gancho": "Don't dive into this lake. It's at the bottom of the ocean.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 76,
+      "partes": {
+        "tema": 8.1,
+        "gancho": 7.7,
+        "ritmo": 9.7,
+        "duracion": 5.9,
+        "formula": 4.0,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "formula",
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "no habla al espectador ni hace pregunta, la imagen no cambia hasta el segundo 3.2",
+        "ritmo": "3.6 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "medidas": {
+      "duracion": 60.5,
+      "brillo": 70.3,
+      "contraste": 51.3,
+      "oscuro": 39.7,
+      "movimiento": 5.57,
+      "cambio_cada": 0.28,
+      "max_sin_cambio": 1.0,
+      "cortes_por_10s": 3.0,
+      "cortes_por_tramo": {
+        "0-3": 0.0,
+        "3-10": 1.4,
+        "10-30": 4.0,
+        "30-fin": 3.0
+      },
+      "energia_audio": 7.48
+    },
+    "duracion": 60.44,
+    "video_fb": "2235706771161550",
+    "metricas": {}
   }
 ]
