@@ -360,7 +360,12 @@
     },
     "duracion": 54.41,
     "video_fb": "1879964029672144",
-    "metricas": {}
+    "metricas": {
+      "blue_reels_play_count": 230,
+      "fb_reels_total_plays": 243,
+      "post_video_avg_time_watched": 3353,
+      "post_video_followers": 0
+    }
   },
   {
     "id": "20261207-0850",
