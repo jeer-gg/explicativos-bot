@@ -134,22 +134,22 @@
   },
   "2026-12-09": {
    "escenas": {
-    "llamadas": 3,
-    "entrada": 161903,
-    "salida": 263524,
-    "rondas": 3,
+    "llamadas": 4,
+    "entrada": 191707,
+    "salida": 342201,
+    "rondas": 4,
     "modelos": {
-     "opus": 3
+     "opus": 4
     }
    },
    "revisión de calidad": {
-    "llamadas": 3,
-    "entrada": 180408,
-    "salida": 8367,
-    "rondas": 8,
+    "llamadas": 5,
+    "entrada": 328193,
+    "salida": 17094,
+    "rondas": 12,
     "modelos": {
-     "sonnet": 2,
-     "opus": 1
+     "sonnet": 3,
+     "opus": 2
     }
    },
    "aprendizaje": {
@@ -180,21 +180,21 @@
     }
    },
    "guion": {
-    "llamadas": 1,
-    "entrada": 105114,
-    "salida": 8130,
-    "rondas": 4,
-    "modelos": {
-     "sonnet": 1
-    }
-   },
-   "pulir y verificar": {
     "llamadas": 2,
-    "entrada": 100834,
-    "salida": 11469,
+    "entrada": 137502,
+    "salida": 16202,
     "rondas": 5,
     "modelos": {
      "sonnet": 2
+    }
+   },
+   "pulir y verificar": {
+    "llamadas": 4,
+    "entrada": 198268,
+    "salida": 24056,
+    "rondas": 10,
+    "modelos": {
+     "sonnet": 4
     }
    }
   }

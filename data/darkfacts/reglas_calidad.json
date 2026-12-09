@@ -3,10 +3,58 @@
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 2,
-      "ultima": "2026-12-08T04:23:54+00:00",
+      "veces": 3,
+      "ultima": "2026-12-09T11:07:49+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
+    },
+    {
+      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-09T11:07:49+00:00",
+      "clave": "contraluz frente nunca objeto principal siempre siluetas",
+      "ejemplo": "tomas oscuras o a contraluz"
+    },
+    {
+      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-09T11:07:49+00:00",
+      "clave": "cuadro cámara entre héroe pegado tapando",
+      "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-09T11:07:49+00:00",
+      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
+      "ejemplo": "objeto principal irreconocible"
+    },
+    {
+      "regla": "Cada escena debe tener un fondo reconocible (suelo, horizonte, agua) con 3 planos de profundidad: primer plano oscuro y desenfocado, plano medio con el protagonista, fondo con bruma. Nunca objetos flotando sobre un degra",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T11:07:49+00:00",
+      "clave": "bruma degra desenfocado escena flotando fondo horizonte medio nunca objetos oscuro plano planos primer profundidad protagonista reconocible sobre suelo tener",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada objeto lleva textura propia y luz de borde: cristales con aristas facetadas y brillo en una cara, sedimento con granos y estratos, agua con reflejos y sombra de contacto donde toca el suelo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T11:07:49+00:00",
+      "clave": "aristas borde brillo contacto cristales donde estratos facetadas granos lleva objeto propia reflejos sedimento sombra suelo textura",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Un concepto por toma: cada frase muestra una imagen distinta y reconocible (mapa, corte, vaso, flecha). Prohibido repetir encuadre; rótulos en zonas libres, grandes (mínimo 5 % de altura) y con contraste alto.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T11:07:49+00:00",
+      "clave": "altura concepto contraste corte distinta encuadre flecha frase grandes imagen libres muestra mínimo prohibido reconocible repetir rótulos zonas",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cada toma debe tener un objeto principal distinto o un ángulo distinto (cenital, rasante, corte transversal, primer plano); no repetir el mismo óvalo con otro rótulo.",
@@ -33,22 +81,6 @@
       "ejemplo": "acabado de las ilustraciones"
     },
     {
-      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-08T04:23:54+00:00",
-      "clave": "contraluz frente nunca objeto principal siempre siluetas",
-      "ejemplo": "tomas oscuras o a contraluz"
-    },
-    {
-      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-08T04:23:54+00:00",
-      "clave": "cuadro cámara entre héroe pegado tapando",
-      "ejemplo": "objetos que tapan el cuadro"
-    },
-    {
       "regla": "Los materiales llevan textura visible: metal con cepillado y rayas, madera con vetas, papel con fibras. Añade sombra de contacto oscura bajo cada objeto y luz de borde en el canto que mira a la luz.",
       "area": "escenas",
       "veces": 1,
@@ -71,14 +103,6 @@
       "ultima": "2026-12-07T19:00:38+00:00",
       "clave": "burbujas completos cuadro cuerpo deben dentro diminutas etiquetas mayor protagonista quedar rótulos tapar",
       "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T19:00:38+00:00",
-      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
-      "ejemplo": "objeto principal irreconocible"
     }
   ]
 }

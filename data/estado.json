@@ -70,10 +70,8 @@
     }
   },
   "latido": "2026-12-09T10:07:28+00:00",
-  "turno_hecho": "curiosidades@2026-12-09T08:48",
+  "turno_hecho": "darkfacts@2026-12-09T09:37",
   "avisado_limite": "2026-12-09T10:35:00+00:00",
   "vigilante": "2026-11-23T14:23:01+00:00",
-  "gemelo_turno": 3,
-  "reintentar_desde": "2026-12-09T10:35:00+00:00",
-  "esperando": "2026-12-09T09:37:26+00:00"
+  "gemelo_turno": 3
 }
