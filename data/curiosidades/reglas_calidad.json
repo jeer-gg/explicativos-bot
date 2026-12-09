@@ -3,18 +3,26 @@
     {
       "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
       "area": "escenas",
-      "veces": 2,
-      "ultima": "2026-12-07T23:59:39+00:00",
+      "veces": 3,
+      "ultima": "2026-12-09T09:34:32+00:00",
       "clave": "contraluz frente nunca objeto principal siempre siluetas",
       "ejemplo": "tomas oscuras o a contraluz"
     },
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 2,
-      "ultima": "2026-12-07T23:59:39+00:00",
+      "veces": 3,
+      "ultima": "2026-12-09T09:34:32+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
+      "area": "edicion",
+      "veces": 3,
+      "ultima": "2026-12-09T09:34:32+00:00",
+      "clave": "dentro grandes pantalla rótulos",
+      "ejemplo": "rótulos cortados o ilegibles"
     },
     {
       "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
@@ -25,12 +33,52 @@
       "ejemplo": "objeto principal irreconocible"
     },
     {
-      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
-      "area": "edicion",
-      "veces": 2,
-      "ultima": "2026-12-07T23:59:39+00:00",
-      "clave": "dentro grandes pantalla rótulos",
-      "ejemplo": "rótulos cortados o ilegibles"
+      "regla": "Nunca repitas el mismo encuadre: cada toma debe tener ángulo, distancia o escenario nuevos, con cámara baja o en tres cuartos y un movimiento (dolly, panorámica, empuje) en vez de frontales estáticos.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T09:34:32+00:00",
+      "clave": "cuartos cámara distancia dolly empuje encuadre escenario estáticos frontales mismo movimiento nuevos nunca panorámica repitas tener ángulo",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Una toma larga necesita varios cambios visuales: divídela cada 2–4 s con otro objeto, ángulo o acción que ilustre lo que dice la voz en ese momento.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T09:34:32+00:00",
+      "clave": "acción cambios divídela ilustre larga momento necesita objeto varios visuales ángulo",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Cada escena lleva luz motivada (ambiente() con una fuente cálida y un rebote frío), niebla de profundidad y sombra de contacto, para separar al personaje del fondo y dar volumen.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T09:34:32+00:00",
+      "clave": "ambiente contacto cálida escena fondo fuente lleva motivada niebla personaje profundidad rebote separar sombra volumen",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Los personajes llevan luz de borde cálida en el contorno de cara y pelo, y sombra de contacto bajo pies y objetos, para que no floten sobre el fondo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T09:34:32+00:00",
+      "clave": "borde contacto contorno cálida floten fondo llevan objetos personajes sobre sombra",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los materiales llevan textura propia: pelo con mechones y brillo, tela con trama o pliegues, piel con poros y rubor degradado, madera con vetas, metal con reflejo especular.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T09:34:32+00:00",
+      "clave": "brillo degradado especular llevan madera materiales mechones metal pliegues poros propia reflejo rubor textura trama vetas",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Un solo color de acento (por ejemplo, rojo) para el elemento clave de cada toma y el resto en paleta apagada; los ojos con iris de fibras radiales, dos reflejos y párpado con sombra.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T09:34:32+00:00",
+      "clave": "acento apagada clave color ejemplo elemento fibras paleta párpado radiales reflejos resto sombra",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Luz con intención: un solo foco cálido o frío por toma, luz de borde en el protagonista y niebla en profundidad. Nada de planos oscuros uniformes: el sujeto debe destacar claramente sobre el fondo.",

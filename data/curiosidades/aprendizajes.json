@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-12-09T08:48:21+00:00",
+  "videos_analizados": 6,
+  "lecciones": [
+    "Los datos son muy escasos (6 videos, todos con 3–284 vistas): todo lo siguiente son hipótesis, no patrones confirmados. Ningún video superó 1,26 veces lo normal.",
+    "Dos videos quedaron en 3 vistas (0,01x): 'Dos pueblos donde está prohibido morir' (02:51 UTC) y 'Vermeer falso a Göring, Parte 2' (02:51 UTC). Ambos salieron a la misma hora (02:51 UTC) y es lo único que comparten con claridad. Con 2 casos no se puede concluir que sea la hora; puede ser fallo de distribución. Hipótesis: probar esa franja otra vez con un tema distinto antes de descartarla.",
+    "La serie en partes: la Parte 2 obtuvo 3 vistas y 4% visto, el peor retención de todos. Con un solo caso y sin que se vea la Parte 1, la hipótesis es que las Partes 2 sin contexto no atraen. Evitar publicar Partes 2 hasta ver cómo rindió la Parte 1.",
+    "Los videos que quedaron cerca de lo normal (0,93–1,26x, 209–284 vistas) tienen en común objetos o inventos concretos con nombre propio (Monopoly 1,20x, Otis 1,07x, Rolex 0,93x) y el relámpago del Catatumbo (1,26x). Diferencias entre ellos son pequeñas y caen dentro del ruido; no hay un ganador claro de tema.",
+    "Formato 'Elige una opción': resultados opuestos (Otis 1,07x, Rolex 0,93x, Dos pueblos 0,01x). El formato por sí solo no explica el resultado; apunta más a otros factores (hora o distribución). No sacar conclusión sobre el formato.",
+    "Retención baja en todos: 4–10% visto en videos de 61–86 s. El mejor (10%) fue Otis a 72,8 s y el más corto (61 s, 6%) no retuvo mejor, así que la duración no parece ser la causa. Hipótesis: el problema está en el primer segundo o en el ritmo; probar versiones más cortas (30–45 s) con el giro adelantado.",
+    "Ganchos: los de 'esto existe de verdad' dieron resultados opuestos (1,26x y 0,01x) y no se puede distinguir su efecto. Los ganchos con pregunta directa al espectador o con orden concreta ('Nunca juegues Monopoly sin buscar el punto rojo', 1,20x; pregunta de Otis, 1,07x) quedaron algo por encima del resto, con diferencia mínima. Hipótesis a probar, no regla.",
+    "QUÉ PROBAR la próxima semana: (1) publicar el mismo tipo de video (objeto cotidiano con secreto) en horarios distintos, incluyendo 18:00–19:00 UTC, que fue donde salieron Monopoly y Otis, y evitar 02:51 UTC; (2) un video de 35–45 s con el giro en los primeros 3 segundos para medir si sube el % visto; (3) no publicar Parte 2 de nada hasta tener datos de la Parte 1."
+  ]
+}
