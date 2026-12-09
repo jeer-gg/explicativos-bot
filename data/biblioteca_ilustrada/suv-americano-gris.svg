@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240"><defs>
+  <filter id="b3"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="b8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="b14" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="20"/><feOffset dx="14" dy="28"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="grano" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 -0.4"/>
+    <feComposite in2="SourceGraphic" operator="in"/></filter>
+  <linearGradient id="cb" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#a3b3c4"/><stop offset="0.45" stop-color="#5c6b7c"/><stop offset="1" stop-color="#232c38"/></linearGradient>
+  <linearGradient id="cw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc4dc"/><stop offset="1" stop-color="#1c2a36"/></linearGradient>
+  <clipPath id="ck"><path d="M30 170 L 40 110 Q 50 92 80 90 L 130 88 L 170 46 Q 180 36 200 36 L 330 36 Q 352 36 362 54 L 388 100 Q 404 104 404 130 L 404 170 Q 404 182 392 182 L 40 182 Q 30 182 30 170 Z"/></clipPath></defs>
+  <g filter="url(#sombra)"><path d="M30 170 L 40 110 Q 50 92 80 90 L 130 88 L 170 46 Q 180 36 200 36 L 330 36 Q 352 36 362 54 L 388 100 Q 404 104 404 130 L 404 170 Q 404 182 392 182 L 40 182 Q 30 182 30 170 Z" fill="url(#cb)"/></g>
+  <g clip-path="url(#ck)">
+    <path d="M30 150 H 410" stroke="#151a22" stroke-width="30" opacity="0.5" filter="url(#b8)"/>
+    <path d="M256 54 V 180 M 150 100 V 178" stroke="#1b222c" stroke-width="3" opacity="0.7"/>
+    <rect width="420" height="240" fill="#000" filter="url(#grano)" opacity="0.25"/></g>
+  <path d="M180 54 L 248 54 L 248 96 L 150 96 Z" fill="url(#cw)" stroke="#151a22" stroke-width="3"/>
+  <path d="M262 54 L 330 54 Q 340 54 346 64 L 362 96 L 262 96 Z" fill="url(#cw)" stroke="#151a22" stroke-width="3"/>
+  <path d="M188 60 L 214 60 L 196 90" stroke="#fff" stroke-width="4" fill="none" opacity="0.6"/>
+  <path d="M190 30 H 340" stroke="#2a323e" stroke-width="5"/>
+  <rect x="388" y="112" width="16" height="12" rx="3" fill="#F0B44C"/><rect x="30" y="118" width="10" height="16" rx="2" fill="#7a2a22"/>
+  <circle cx="110" cy="184" r="36" fill="#0c0d10"/><circle cx="110" cy="184" r="19" fill="#8A8D99"/><circle cx="110" cy="184" r="7" fill="#2a2d34"/><path d="M96 172 Q 110 164 124 172" stroke="#d7dae2" stroke-width="3" fill="none"/><circle cx="330" cy="184" r="36" fill="#0c0d10"/><circle cx="330" cy="184" r="19" fill="#8A8D99"/><circle cx="330" cy="184" r="7" fill="#2a2d34"/><path d="M316 172 Q 330 164 344 172" stroke="#d7dae2" stroke-width="3" fill="none"/>
+  <path d="M44 106 Q 52 92 80 92 L 130 90 L 172 48" stroke="#e8f0f8" stroke-width="4" fill="none" opacity="0.8"/>
+  <ellipse cx="300" cy="44" rx="36" ry="5" fill="#fff" opacity="0.7" filter="url(#b3)"/>
+  <path d="M30 170 L 40 110 Q 50 92 80 90 L 130 88 L 170 46 Q 180 36 200 36 L 330 36 Q 352 36 362 54 L 388 100 Q 404 104 404 130 L 404 170 Q 404 182 392 182 L 40 182 Q 30 182 30 170 Z" fill="none" stroke="#141a22" stroke-width="4" opacity="0.65"/></svg>

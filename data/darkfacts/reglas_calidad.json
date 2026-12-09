@@ -3,34 +3,58 @@
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 3,
-      "ultima": "2026-12-09T11:07:49+00:00",
+      "veces": 4,
+      "ultima": "2026-12-09T11:41:36+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
     },
     {
       "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
       "area": "escenas",
-      "veces": 2,
-      "ultima": "2026-12-09T11:07:49+00:00",
+      "veces": 3,
+      "ultima": "2026-12-09T11:41:36+00:00",
       "clave": "contraluz frente nunca objeto principal siempre siluetas",
       "ejemplo": "tomas oscuras o a contraluz"
     },
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 2,
-      "ultima": "2026-12-09T11:07:49+00:00",
+      "veces": 3,
+      "ultima": "2026-12-09T11:41:36+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
     },
     {
       "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
       "area": "escenas",
-      "veces": 2,
-      "ultima": "2026-12-09T11:07:49+00:00",
+      "veces": 3,
+      "ultima": "2026-12-09T11:41:36+00:00",
       "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
       "ejemplo": "objeto principal irreconocible"
+    },
+    {
+      "regla": "Cada protagonista lleva luz de borde cálida o fría en el lado opuesto al foco y una sombra de contacto sobre el suelo o la superficie, para que se despegue del fondo oscuro.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T11:41:36+00:00",
+      "clave": "borde contacto cálida despegue fondo lleva opuesto oscuro protagonista sobre sombra suelo superficie",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "El fondo nunca es negro plano: usar capas de profundidad (primer plano desenfocado, plano medio, fondo con niebla) y partículas en suspensión iluminadas por el foco, siempre con una zona clara en el 40 % del cuadro.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T11:41:36+00:00",
+      "clave": "capas clara cuadro desenfocado fondo iluminadas medio negro niebla nunca partículas plano primer profundidad siempre suspensión",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los materiales llevan textura propia: óxido moteado y remaches en el casco, piel con manchas y cicatrices en los animales, y cristal con reflejos en los cascos. Un solo color de acento (el amarillo del sumergible) para g",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T11:41:36+00:00",
+      "clave": "acento amarillo animales casco cascos cicatrices color cristal llevan manchas materiales moteado propia reflejos remaches sumergible textura óxido",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cada escena debe tener un fondo reconocible (suelo, horizonte, agua) con 3 planos de profundidad: primer plano oscuro y desenfocado, plano medio con el protagonista, fondo con bruma. Nunca objetos flotando sobre un degra",

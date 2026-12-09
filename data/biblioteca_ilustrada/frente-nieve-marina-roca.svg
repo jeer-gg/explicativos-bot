@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920"><defs>
+  <filter id="b3"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="b8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="b14" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="20"/><feOffset dx="14" dy="28"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="grano" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 -0.4"/>
+    <feComposite in2="SourceGraphic" operator="in"/></filter>
+  <radialGradient id="rk" cx="35%" cy="20%" r="80%"><stop offset="0" stop-color="#1e242c"/><stop offset="1" stop-color="#040506"/></radialGradient></defs>
+  <path d="M-40 1720 Q 60 1630 210 1660 Q 330 1700 370 1810 Q 390 1880 370 1960 L -40 1960 Z" fill="url(#rk)" filter="url(#b8)"/>
+  <path d="M-20 1700 Q 80 1640 210 1664 Q 320 1700 360 1800" stroke="#5A7BD9" stroke-width="8" fill="none" opacity="0.4" filter="url(#b8)"/>
+  <g fill="#dfe8f0" filter="url(#b8)"><circle cx="930" cy="1080" r="10" opacity="0.18"/><circle cx="977" cy="1170" r="17" opacity="0.18"/><circle cx="1024" cy="1260" r="24" opacity="0.18"/><circle cx="931" cy="1350" r="13" opacity="0.18"/><circle cx="978" cy="1440" r="20" opacity="0.18"/><circle cx="1025" cy="1530" r="27" opacity="0.18"/><circle cx="932" cy="1620" r="16" opacity="0.18"/><circle cx="979" cy="1710" r="23" opacity="0.18"/><circle cx="1026" cy="1800" r="12" opacity="0.18"/></g></svg>
