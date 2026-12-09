@@ -3,10 +3,26 @@
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 4,
-      "ultima": "2026-12-09T11:41:36+00:00",
+      "veces": 5,
+      "ultima": "2026-12-09T12:17:30+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
+    },
+    {
+      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
+      "area": "escenas",
+      "veces": 4,
+      "ultima": "2026-12-09T12:17:30+00:00",
+      "clave": "cuadro cámara entre héroe pegado tapando",
+      "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
+      "area": "escenas",
+      "veces": 4,
+      "ultima": "2026-12-09T12:17:30+00:00",
+      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
+      "ejemplo": "objeto principal irreconocible"
     },
     {
       "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
@@ -17,20 +33,28 @@
       "ejemplo": "tomas oscuras o a contraluz"
     },
     {
-      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
+      "regla": "El protagonista (logo, camión, personaje) debe quedar siempre entero dentro del cuadro. Los acercamientos se hacen sobre una parte concreta, como la flecha, con un halo de acento. Nunca se corta el objeto por ambos lados",
       "area": "escenas",
-      "veces": 3,
-      "ultima": "2026-12-09T11:41:36+00:00",
-      "clave": "cuadro cámara entre héroe pegado tapando",
-      "ejemplo": "objetos que tapan el cuadro"
+      "veces": 1,
+      "ultima": "2026-12-09T12:17:30+00:00",
+      "clave": "acento acercamientos ambos camión concreta corta cuadro dentro entero flecha hacen lados nunca objeto parte personaje protagonista quedar siempre sobre",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
-      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
+      "regla": "Cada rótulo tiene que coincidir con lo que dice la voz: mismas cifras y mismas palabras. Los rótulos usan fuente grande, contraste alto y márgenes seguros.",
       "area": "escenas",
-      "veces": 3,
-      "ultima": "2026-12-09T11:41:36+00:00",
-      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
-      "ejemplo": "objeto principal irreconocible"
+      "veces": 1,
+      "ultima": "2026-12-09T12:17:30+00:00",
+      "clave": "cifras coincidir contraste fuente grande mismas márgenes palabras rótulo rótulos seguros tiene",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Para dar acabado, cada objeto principal lleva luz de borde cálida, sombra de contacto y textura del material (metal remachado, papel con fibras). Un solo color de acento brillante marca lo que importa en cada toma.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T12:17:30+00:00",
+      "clave": "acabado acento borde brillante color contacto cálida fibras importa lleva marca material metal objeto papel principal remachado sombra textura",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cada protagonista lleva luz de borde cálida o fría en el lado opuesto al foco y una sombra de contacto sobre el suelo o la superficie, para que se despegue del fondo oscuro.",

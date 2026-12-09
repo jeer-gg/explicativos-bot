@@ -127,6 +127,68 @@
         "energia_audio": 8.75
       },
       "creado": "2026-12-09T11:42:11+00:00"
+    },
+    "20261209-1145": {
+      "titulo": "The Arrow Hiding in the FedEx Logo",
+      "descripcion": "You've seen it on trucks and boxes for decades. The arrow is right there, and most people never spot it. Here's where it hides and how it got there.\n\nBe honest: did you see the arrow before today, or did you just find it?",
+      "hashtags": [
+        "#FedEx",
+        "#LogoDesign",
+        "#HiddenArrow",
+        "#NegativeSpace",
+        "#DesignSecrets"
+      ],
+      "duracion": 62.64,
+      "tema": "The arrow hidden in the FedEx logo",
+      "tendencia": "",
+      "serie": null,
+      "subtema": "verified secrets and legends of famous American brands and products",
+      "nicho_origen": "dark-facts-en",
+      "estructura": "MISTERIO SIN RESOLVER EN LISTA: fórmula probada en 6 videos de 6 creadores (mediana 10.7 M vistas). GANCHO: Promesa de casos que nadie ha explicado («Casos inquietantes sin resolver con evidencia real»).. PASOS: Gancho con la cantidad de casos y la palabra «sin resolver» → Caso A: qué se sabe y la grabación o prueba → Caso B: la teoría más aceptada y su fallo → Caso C: el dato que desmonta la teoría → Quién puede haberlo hecho o qué lo explica, sin resolverlo. CIERRE: Pregunta abierta al público («¿cuál es tu teoría?») o un último detalle sin explicación.. VISUAL: Animación oscura con estética de archivo o cámara de seguridad, textos de fecha y lugar en pantalla, congelados de imagen en la pista clave.. POR QUÉ FUNCIONA: El misterio sin cerrar genera debate en los comentarios y ganas de compartir la teoría propia.. Ejemplos reales (no copiarlos, solo la fórmula): «The Almost Perfect Murder (True Crime Documentary) | Real Stories» (14.7 M); «The Proof Is Out There: Top 7 TERRIFYING Unexplained Phenomena | History» (12.7 M); «The Chilling Mystery Of The Black Dahlia» (12.5 M)",
+      "paleta": "marca",
+      "tipo_gancho": "la razón que nadie imagina («Los aviones no tienen fila 13. Y no es por superstición»)",
+      "tipo_gancho_b": "",
+      "ganchos": {
+        "A": "A giant arrow is on this truck. You still can't see it.",
+        "B": ""
+      },
+      "nota_media": null,
+      "viralidad": {
+        "total": 69,
+        "partes": {
+          "tema": 6.9,
+          "gancho": 10.0,
+          "ritmo": 4.1,
+          "duracion": 5.3,
+          "formula": 8.2,
+          "calidad": 7.0
+        },
+        "flojas": [
+          "ritmo",
+          "duracion"
+        ],
+        "motivos": {
+          "ritmo": "6.1 cortes cada 10 s (los virales: 3.5)"
+        }
+      },
+      "medidas": {
+        "duracion": 62.8,
+        "brillo": 133.8,
+        "contraste": 51.1,
+        "oscuro": 8.2,
+        "movimiento": 8.1,
+        "cambio_cada": 0.26,
+        "max_sin_cambio": 0.5,
+        "cortes_por_10s": 8.3,
+        "cortes_por_tramo": {
+          "0-3": 3.3,
+          "3-10": 8.6,
+          "10-30": 8.5,
+          "30-fin": 8.5
+        },
+        "energia_audio": 8.51
+      },
+      "creado": "2026-12-09T12:18:05+00:00"
     }
   }
 }

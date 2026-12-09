@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420"><defs>
+  <filter id="b3" filterUnits="userSpaceOnUse" x="-700" y="-700" width="2800" height="3400"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="b6" filterUnits="userSpaceOnUse" x="-700" y="-700" width="2800" height="3400"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="b12" filterUnits="userSpaceOnUse" x="-700" y="-700" width="2800" height="3400"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="b24" filterUnits="userSpaceOnUse" x="-700" y="-700" width="2800" height="3400"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="b48" filterUnits="userSpaceOnUse" x="-700" y="-700" width="2800" height="3400"><feGaussianBlur stdDeviation="48"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="16"/><feOffset dx="12" dy="22"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="tx-fino" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 0 0.06  -1.5 0 0 0 1.0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="tx-claro" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.7 0 0 0 -0.85"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="tx-vetas" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.22" numOctaves="3" seed="5"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.06  0 0 0 0 0.03  -1.6 0 0 0 1.05"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="tx-nube" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="13"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.05  0 0 0 0 0.05  -1.3 0 0 0 0.8"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <clipPath id="bf-c"><path d="M70 230 H380 V150 L530 225 L380 300 V262 H70 Z"/></clipPath></defs>
+  <ellipse cx="300" cy="230" rx="250" ry="110" fill="#3e3e46" opacity="0.1" filter="url(#b12)"/>
+  <g clip-path="url(#bf-c)" stroke="#6a6a72" stroke-width="3" opacity="0.4"><path d="M40 320 l90 -190"/><path d="M58 320 l90 -190"/><path d="M76 320 l90 -190"/><path d="M94 320 l90 -190"/><path d="M112 320 l90 -190"/><path d="M130 320 l90 -190"/><path d="M148 320 l90 -190"/><path d="M166 320 l90 -190"/><path d="M184 320 l90 -190"/><path d="M202 320 l90 -190"/><path d="M220 320 l90 -190"/><path d="M238 320 l90 -190"/><path d="M256 320 l90 -190"/><path d="M274 320 l90 -190"/><path d="M292 320 l90 -190"/><path d="M310 320 l90 -190"/><path d="M328 320 l90 -190"/><path d="M346 320 l90 -190"/><path d="M364 320 l90 -190"/><path d="M382 320 l90 -190"/><path d="M400 320 l90 -190"/><path d="M418 320 l90 -190"/><path d="M436 320 l90 -190"/><path d="M454 320 l90 -190"/><path d="M472 320 l90 -190"/><path d="M490 320 l90 -190"/><path d="M508 320 l90 -190"/><path d="M526 320 l90 -190"/><path d="M544 320 l90 -190"/><path d="M562 320 l90 -190"/></g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 230 H380 V150 L530 225 L380 300 V262 H70 Z" stroke="#3e3e46" stroke-width="5" opacity="0.8"/>
+    <path d="M74 226 H384 V156 L524 222 L386 296 V258 H76 Z" stroke="#55555e" stroke-width="3" opacity="0.5"/>
+    <path d="M66 236 H376 V146" stroke="#55555e" stroke-width="3" opacity="0.4"/></g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M120 90 Q300 200 500 340 M500 80 Q310 210 110 350" stroke="#E0352B" stroke-width="54" opacity="0.25" filter="url(#b12)"/>
+    <path d="M120 90 Q300 200 500 340 M500 80 Q310 210 110 350" stroke="#7a1a14" stroke-width="34" opacity="0.6"/>
+    <path d="M120 90 Q300 200 500 340 M500 80 Q310 210 110 350" stroke="#E0352B" stroke-width="26"/>
+    <path d="M124 84 Q300 192 498 330 M494 76 Q310 200 116 340" stroke="#ff9a8a" stroke-width="5" opacity="0.5"/></g>
+  <g fill="#E0352B"><circle cx="502" cy="344" r="10"/><circle cx="108" cy="354" r="8"/></g></svg>

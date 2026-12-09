@@ -134,22 +134,22 @@
   },
   "2026-12-09": {
    "escenas": {
-    "llamadas": 5,
-    "entrada": 221563,
-    "salida": 416109,
-    "rondas": 5,
+    "llamadas": 6,
+    "entrada": 249736,
+    "salida": 536878,
+    "rondas": 6,
     "modelos": {
-     "opus": 5
+     "opus": 6
     }
    },
    "revisión de calidad": {
-    "llamadas": 7,
-    "entrada": 472800,
-    "salida": 23352,
-    "rondas": 16,
+    "llamadas": 9,
+    "entrada": 641714,
+    "salida": 28298,
+    "rondas": 20,
     "modelos": {
-     "sonnet": 4,
-     "opus": 3
+     "sonnet": 5,
+     "opus": 4
     }
    },
    "aprendizaje": {
@@ -162,39 +162,39 @@
     }
    },
    "elegir tema": {
-    "llamadas": 2,
-    "entrada": 40043,
-    "salida": 11145,
-    "rondas": 2,
-    "modelos": {
-     "sonnet": 2
-    }
-   },
-   "jurado de ganchos": {
-    "llamadas": 2,
-    "entrada": 23090,
-    "salida": 724,
-    "rondas": 2,
-    "modelos": {
-     "sonnet": 2
-    }
-   },
-   "guion": {
     "llamadas": 3,
-    "entrada": 169909,
-    "salida": 26376,
-    "rondas": 6,
+    "entrada": 58092,
+    "salida": 16425,
+    "rondas": 3,
     "modelos": {
      "sonnet": 3
     }
    },
-   "pulir y verificar": {
-    "llamadas": 6,
-    "entrada": 243129,
-    "salida": 36370,
-    "rondas": 12,
+   "jurado de ganchos": {
+    "llamadas": 3,
+    "entrada": 34453,
+    "salida": 1086,
+    "rondas": 3,
     "modelos": {
-     "sonnet": 6
+     "sonnet": 3
+    }
+   },
+   "guion": {
+    "llamadas": 4,
+    "entrada": 271600,
+    "salida": 33306,
+    "rondas": 10,
+    "modelos": {
+     "sonnet": 4
+    }
+   },
+   "pulir y verificar": {
+    "llamadas": 8,
+    "entrada": 338107,
+    "salida": 45472,
+    "rondas": 17,
+    "modelos": {
+     "sonnet": 8
     }
    }
   }

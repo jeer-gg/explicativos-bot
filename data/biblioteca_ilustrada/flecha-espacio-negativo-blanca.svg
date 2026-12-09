@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="610 100 300 240"><defs>
+  <filter id="b3" filterUnits="userSpaceOnUse" x="-700" y="-700" width="2800" height="3400"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="b6" filterUnits="userSpaceOnUse" x="-700" y="-700" width="2800" height="3400"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="b12" filterUnits="userSpaceOnUse" x="-700" y="-700" width="2800" height="3400"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="b24" filterUnits="userSpaceOnUse" x="-700" y="-700" width="2800" height="3400"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="b48" filterUnits="userSpaceOnUse" x="-700" y="-700" width="2800" height="3400"><feGaussianBlur stdDeviation="48"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="16"/><feOffset dx="12" dy="22"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="tx-fino" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 0 0.06  -1.5 0 0 0 1.0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="tx-claro" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.7 0 0 0 -0.85"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="tx-vetas" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.22" numOctaves="3" seed="5"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.06  0 0 0 0 0.03  -1.6 0 0 0 1.05"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="tx-nube" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="13"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.05  0 0 0 0 0.05  -1.3 0 0 0 0.8"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <path id="fl-p" d="M650 195 H790 V140 L870 220 L790 300 V248 H650 Z"/>
+  <linearGradient id="fl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#fff4e2"/><stop offset="1" stop-color="#f1d6bd"/></linearGradient>
+  <clipPath id="fl-c"><use href="#fl-p"/></clipPath></defs>
+  <use href="#fl-p" fill="#ffd9b0" opacity="0.6" filter="url(#b12)"/>
+  <use href="#fl-p" fill="#E0352B" opacity="0.35" filter="url(#b6)"/>
+  <use href="#fl-p" fill="url(#fl-g)"/>
+  <g clip-path="url(#fl-c)">
+    <use href="#fl-p" fill="none" stroke="#e2b394" stroke-width="16" opacity="0.6" filter="url(#b6)" transform="translate(-7 -7)"/>
+    <circle cx="790" cy="195" r="10" fill="#d9a587" opacity="0.4" filter="url(#b3)"/><circle cx="790" cy="248" r="10" fill="#d9a587" opacity="0.4" filter="url(#b3)"/>
+    <use href="#fl-p" fill="none" stroke="#fff" stroke-width="8" opacity="0.8" filter="url(#b3)" transform="translate(5 5)"/>
+    <use href="#fl-p" fill="none" stroke="#E0352B" stroke-width="6" opacity="0.4" filter="url(#b3)" transform="translate(-5 -5)"/>
+    <ellipse cx="720" cy="205" rx="60" ry="5" fill="#fff" opacity="0.85"/><ellipse cx="808" cy="170" rx="5" ry="20" fill="#fff" opacity="0.6" transform="rotate(-45 808 170)"/>
+    <rect x="610" y="100" width="300" height="240" fill="#fff" filter="url(#tx-fino)" opacity="0.15"/></g>
+  <use href="#fl-p" fill="none" stroke="#c23a2e" stroke-width="4" opacity="0.7"/></svg>
