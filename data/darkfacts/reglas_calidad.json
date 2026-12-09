@@ -3,18 +3,26 @@
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 5,
-      "ultima": "2026-12-09T12:17:30+00:00",
+      "veces": 6,
+      "ultima": "2026-12-09T13:48:33+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
     },
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 4,
-      "ultima": "2026-12-09T12:17:30+00:00",
+      "veces": 5,
+      "ultima": "2026-12-09T13:48:33+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "area": "escenas",
+      "veces": 4,
+      "ultima": "2026-12-09T13:48:33+00:00",
+      "clave": "contraluz frente nunca objeto principal siempre siluetas",
+      "ejemplo": "tomas oscuras o a contraluz"
     },
     {
       "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
@@ -25,12 +33,28 @@
       "ejemplo": "objeto principal irreconocible"
     },
     {
-      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "regla": "Los personajes llevan rasgos y volumen propios: ojos con iris y dos reflejos, arrugas y pliegues en la ropa, luz de borde cálida en un lado y sombra de contacto bajo los pies y las manos.",
       "area": "escenas",
-      "veces": 3,
-      "ultima": "2026-12-09T11:41:36+00:00",
-      "clave": "contraluz frente nunca objeto principal siempre siluetas",
-      "ejemplo": "tomas oscuras o a contraluz"
+      "veces": 1,
+      "ultima": "2026-12-09T13:48:33+00:00",
+      "clave": "arrugas borde contacto cálida llevan manos personajes pliegues propios rasgos reflejos sombra volumen",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los materiales llevan textura reconocible: hueso con grietas, poros y manchas de tierra, no un marrón plano. Vidrio con reflejos diagonales, madera con vetas, papel con grano y manchas.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T13:48:33+00:00",
+      "clave": "diagonales grano grietas hueso llevan madera manchas marrón materiales papel plano poros reconocible reflejos textura tierra vetas vidrio",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada plano tiene tres capas de profundidad: primer plano desenfocado u oscuro, protagonista nítido en el centro y fondo atenuado con neblina. Un solo color de acento (rojo o ámbar) para el objeto clave, con el resto desa",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T13:48:33+00:00",
+      "clave": "acento atenuado capas centro clave color desenfocado fondo neblina nítido objeto oscuro plano primer profundidad protagonista resto tiene ámbar",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "El protagonista (logo, camión, personaje) debe quedar siempre entero dentro del cuadro. Los acercamientos se hacen sobre una parte concreta, como la flecha, con un halo de acento. Nunca se corta el objeto por ambos lados",
