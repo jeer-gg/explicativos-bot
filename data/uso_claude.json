@@ -162,39 +162,39 @@
     }
    },
    "elegir tema": {
-    "llamadas": 5,
-    "entrada": 94742,
-    "salida": 25710,
-    "rondas": 5,
-    "modelos": {
-     "sonnet": 5
-    }
-   },
-   "jurado de ganchos": {
-    "llamadas": 5,
-    "entrada": 57407,
-    "salida": 1875,
-    "rondas": 5,
-    "modelos": {
-     "sonnet": 5
-    }
-   },
-   "guion": {
     "llamadas": 6,
-    "entrada": 512042,
-    "salida": 49324,
-    "rondas": 19,
+    "entrada": 113227,
+    "salida": 32095,
+    "rondas": 6,
     "modelos": {
      "sonnet": 6
     }
    },
-   "pulir y verificar": {
-    "llamadas": 12,
-    "entrada": 537109,
-    "salida": 69246,
-    "rondas": 27,
+   "jurado de ganchos": {
+    "llamadas": 6,
+    "entrada": 68939,
+    "salida": 2237,
+    "rondas": 6,
     "modelos": {
-     "sonnet": 12
+     "sonnet": 6
+    }
+   },
+   "guion": {
+    "llamadas": 7,
+    "entrada": 614019,
+    "salida": 57097,
+    "rondas": 23,
+    "modelos": {
+     "sonnet": 7
+    }
+   },
+   "pulir y verificar": {
+    "llamadas": 14,
+    "entrada": 637214,
+    "salida": 80336,
+    "rondas": 33,
+    "modelos": {
+     "sonnet": 14
     }
    }
   }
