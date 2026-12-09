@@ -69,12 +69,12 @@
       "creado": "2026-12-08T09:09:13+00:00"
     }
   },
-  "latido": "2026-12-09T16:31:04+00:00",
+  "latido": "2026-12-09T16:52:15+00:00",
   "turno_hecho": "darkfacts@2026-12-09T13:50",
   "avisado_limite": "2026-12-09T15:35:00+00:00",
   "vigilante": "2026-11-23T14:23:01+00:00",
   "gemelo_turno": 3,
-  "fallos_voz": 1,
-  "reintentar_desde": "2026-12-09T16:51:04+00:00",
-  "esperando": "2026-12-09T16:31:04+00:00"
+  "fallos_voz": 2,
+  "reintentar_desde": "2026-12-09T17:32:15+00:00",
+  "esperando": "2026-12-09T16:52:15+00:00"
 }
