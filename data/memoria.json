@@ -545,5 +545,62 @@
     "duracion": 60.72,
     "video_fb": "1168164172270504",
     "metricas": {}
+  },
+  {
+    "id": "20261209-0820",
+    "fecha": "2026-12-09",
+    "publicado_en": "2026-12-09T18:25:00+00:00",
+    "programado": true,
+    "titulo": "Si la Tierra se detiene y estás en el polo",
+    "tema": "¿Qué pasaría si la Tierra dejara de girar y tú estuvieras en el polo?",
+    "tendencia": "",
+    "serie": null,
+    "subtema": "el planeta y el universo cambian",
+    "nicho_origen": "escalas",
+    "estructura": "PREGUNTA IMPOSIBLE EN 2ª PERSONA: fórmula probada en 6 videos de 2 creadores (mediana 1.4 M vistas). GANCHO: Pregunta «¿Qué pasaría si…?» con un escenario extremo y cósmico o físico, planteado sobre el espectador («tú»), con una promesa implícita de que la respuesta es peor o más rara de lo que imagina.. PASOS: Pregunta extrema en pantalla y voz → Establecer la situación con una cifra real (distancia, temperatura, tiempo) → Primera consecuencia inmediata y visible → Escalada: cada consecuencia es más grave o extraña que la anterior, con un dato científico por paso → Punto límite en que ya nada se puede hacer → Resultado final para el planeta o para ti. CIERRE: Remate contundente con la consecuencia final, o giro que contradice lo que el espectador suponía; a veces una pregunta que invita a comentar el siguiente escenario.. VISUAL: Animación o simulación 2D/3D de planetas, Tierra, océanos y cuerpos celestes; texto grande con la pregunta al inicio; cifras en pantalla al nombrar datos; zoom de lo cósmico a lo personal; ritmo de un cambio de plano cada 3 a 5 s.. POR QUÉ FUNCIONA: Combina curiosidad por lo imposible con escalada constante de consecuencias, por lo que cada dato obliga a seguir viendo el siguiente.. Ejemplos reales (no copiarlos, solo la fórmula): «¿Qué pasaría si la Tierra fuera succionada por un agujero negro?» (7.4 M); «¿Y si un agujero negro pasara cerca de la Tierra a la velocidad de la luz?» (3.0 M); «¿Qué pasaría si la Antártida se derritiera por completo?» (1.5 M)",
+    "paleta": "marca",
+    "variante": "A",
+    "tipo_gancho": "cambio imposible en ti («Mañana amaneces del tamaño de una hormiga»)",
+    "gancho": "Si la Tierra frena, el mar va a por ti.",
+    "nota_revisor": null,
+    "viralidad": {
+      "total": 77,
+      "partes": {
+        "tema": 9.0,
+        "gancho": 8.5,
+        "ritmo": 3.7,
+        "duracion": 4.5,
+        "formula": 7.7,
+        "calidad": 7.0
+      },
+      "flojas": [
+        "ritmo",
+        "duracion"
+      ],
+      "motivos": {
+        "gancho": "no habla al espectador ni hace pregunta",
+        "ritmo": "6.3 cortes cada 10 s (los virales: 3.5)"
+      }
+    },
+    "medidas": {
+      "duracion": 65.5,
+      "brillo": 126.8,
+      "contraste": 56.8,
+      "oscuro": 18.0,
+      "movimiento": 7.22,
+      "cambio_cada": 0.26,
+      "max_sin_cambio": 0.25,
+      "cortes_por_10s": 7.5,
+      "cortes_por_tramo": {
+        "0-3": 3.3,
+        "3-10": 8.6,
+        "10-30": 6.5,
+        "30-fin": 8.2
+      },
+      "energia_audio": 8.18
+    },
+    "duracion": 65.53,
+    "video_fb": "1182605214462244",
+    "metricas": {}
   }
 ]

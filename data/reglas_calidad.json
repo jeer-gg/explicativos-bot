@@ -11,32 +11,32 @@
     {
       "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
       "area": "escenas",
-      "veces": 4,
-      "ultima": "2026-12-08T09:08:39+00:00",
+      "veces": 5,
+      "ultima": "2026-12-09T08:45:37+00:00",
       "clave": "contraluz frente nunca objeto principal siempre siluetas",
       "ejemplo": "tomas oscuras o a contraluz"
     },
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 4,
-      "ultima": "2026-12-08T09:08:39+00:00",
+      "veces": 5,
+      "ultima": "2026-12-09T08:45:37+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
     },
     {
       "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
       "area": "escenas",
-      "veces": 4,
-      "ultima": "2026-12-08T09:08:39+00:00",
+      "veces": 5,
+      "ultima": "2026-12-09T08:45:37+00:00",
       "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
       "ejemplo": "objeto principal irreconocible"
     },
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 4,
-      "ultima": "2026-12-08T09:08:39+00:00",
+      "veces": 5,
+      "ultima": "2026-12-09T08:45:37+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
     },
@@ -49,6 +49,14 @@
       "ejemplo": "8.6 s sin un cambio claro de imagen desde el segundo 31.4"
     },
     {
+      "regla": "El protagonista lleva volumen y materiales: pliegues en la ropa con sombra propia, costuras y textura de tela, luz de borde cálida del lado del Sol, y una sombra de contacto o de oclusión donde toca una superficie. Evita",
+      "area": "escenas",
+      "veces": 3,
+      "ultima": "2026-12-09T08:45:37+00:00",
+      "clave": "borde contacto costuras cálida donde evita lleva materiales oclusión pliegues propia protagonista sombra superficie textura volumen",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
       "regla": "Frases cortas y fáciles de pronunciar; números escritos como se dicen.",
       "area": "voz",
       "veces": 3,
@@ -57,12 +65,12 @@
       "ejemplo": "solo se entiende el 50 % del guion en el audio"
     },
     {
-      "regla": "El protagonista lleva volumen y materiales: pliegues en la ropa con sombra propia, costuras y textura de tela, luz de borde cálida del lado del Sol, y una sombra de contacto o de oclusión donde toca una superficie. Evita",
+      "regla": "Variar la cámara con planos abiertos, medios y contrapicados. No repetir el mismo primer plano de personaje en tomas seguidas; si dos tomas se ven iguales, unirlas o cambiar el ángulo.",
       "area": "escenas",
       "veces": 2,
-      "ultima": "2026-12-08T09:08:39+00:00",
-      "clave": "borde contacto costuras cálida donde evita lleva materiales oclusión pliegues propia protagonista sombra superficie textura volumen",
-      "ejemplo": "acabado de las ilustraciones"
+      "ultima": "2026-12-09T08:45:37+00:00",
+      "clave": "abiertos cambiar contrapicados cámara iguales medios mismo personaje plano planos primer repetir seguidas tomas unirlas variar ángulo",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
     },
     {
       "regla": "Ninguna toma empieza ni termina en negro: siempre hay dibujo en pantalla.",
@@ -71,6 +79,38 @@
       "ultima": "2026-12-07T05:00:30+00:00",
       "clave": "dibujo empieza negro ninguna pantalla siempre termina",
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
+      "regla": "Cada toma debe tener un objeto principal reconocible, entero y a la escala correcta. No cortar la cabeza ni los rótulos con el borde, y no pegar nada a la cámara.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T08:45:37+00:00",
+      "clave": "borde cabeza correcta cortar cámara entero escala objeto pegar principal reconocible rótulos tener",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Usar ambiente() con luz cálida de borde y contraluz suave, niebla en profundidad y brillo en las fuentes de luz. Las superficies deben tener material (agua con reflejo, hielo translúcido, tela con costuras), no color pla",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T08:45:37+00:00",
+      "clave": "ambiente borde brillo color contraluz costuras cálida deben fuentes hielo material niebla profundidad reflejo suave superficies tener translúcido",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Los objetos grandes, como el globo, el hielo y el mar, llevan capas: base, sombra, textura, brillo especular y un color de acento. Nada va en un solo tono liso.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T08:45:37+00:00",
+      "clave": "acento brillo capas color especular globo grandes hielo llevan objetos sombra textura",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los rótulos y flechas tienen un único estilo: texto grande con contraste fuerte, borde fino y una flecha clara hacia el objeto que señalan.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T08:45:37+00:00",
+      "clave": "borde clara contraste estilo flecha flechas fuerte grande hacia objeto rótulos señalan texto tienen único",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Alejar la cámara y dejar márgenes: ningún objeto ni rótulo debe tapar más de un tercio del cuadro ni salir cortado por el borde.",
@@ -199,46 +239,6 @@
       "ultima": "2026-12-07T11:17:23+00:00",
       "clave": "barras blancas bloom brillo caber controla cubos deben efectos enteros nubes pantalla pequeños puntos quemadas rótulos sellos sueltos sujeto",
       "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Iluminar cada escena con ambiente(): una luz principal cálida de lado y otra de relleno fría, con niebla de profundidad y partículas de polvo como en la referencia. Nunca usar fondo negro ni luces quemadas.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T05:00:20+00:00",
-      "clave": "ambiente cálida escena fondo iluminar luces negro niebla nunca partículas polvo principal profundidad quemadas referencia relleno",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Variar la cámara con planos abiertos, medios y contrapicados. No repetir el mismo primer plano de personaje en tomas seguidas; si dos tomas se ven iguales, unirlas o cambiar el ángulo.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T05:00:20+00:00",
-      "clave": "abiertos cambiar contrapicados cámara iguales medios mismo personaje plano planos primer repetir seguidas tomas unirlas variar ángulo",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Reservar los objetos principales para el centro y dejar libres los bordes. Los objetos y rótulos grandes no deben tapar media pantalla y tienen que cumplir con las zonas seguras del celular.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T05:00:20+00:00",
-      "clave": "bordes celular centro cumplir deben dejar grandes libres media objetos pantalla principales reservar rótulos seguras tapar tienen zonas",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Si la narración del gancho nombra un objeto o metáfora concreta (camión, caja, etc.), la escena debe mostrarlo de forma clara y completa en el primer fotograma, sin cortarlo por el borde.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-11-25T02:17:40+00:00",
-      "clave": "borde camión clara completa concreta cortarlo escena forma fotograma gancho metáfora mostrarlo narración nombra objeto primer",
-      "ejemplo": "Fotograma 1 (gancho): la voz habla de un camión de mudanzas escondido en el aire, pero no hay ningún camión. Se ve un evaporador cortado con una nube de pensamiento y un sofá. La metáfora central del video no aparece y el plano está cortado por el borde."
-    },
-    {
-      "regla": "El texto de los títulos y subtítulos debe coincidir con lo que dice la voz en ese instante. Cada escena debe mostrar la acción de la frase, no solo un fondo con muebles.",
-      "area": "edicion",
-      "veces": 1,
-      "ultima": "2026-11-25T02:17:40+00:00",
-      "clave": "acción coincidir escena fondo frase instante mostrar muebles subtítulos texto títulos",
-      "ejemplo": "Fotograma 2: la voz dice «sacar el calor de tu cuarto, como una mudanza», pero el subtítulo/título dice «EL REFRIGERANTE» (adelantado a la frase siguiente). La imagen muestra solo un sofá y una pared, sin calor ni mudanza. Casi no hay nada reconocible."
     }
   ]
 }
