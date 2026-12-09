@@ -3,24 +3,24 @@
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 6,
-      "ultima": "2026-12-09T13:48:33+00:00",
+      "veces": 7,
+      "ultima": "2026-12-09T16:20:50+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
     },
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 5,
-      "ultima": "2026-12-09T13:48:33+00:00",
+      "veces": 6,
+      "ultima": "2026-12-09T16:20:50+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
     },
     {
       "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
       "area": "escenas",
-      "veces": 4,
-      "ultima": "2026-12-09T13:48:33+00:00",
+      "veces": 5,
+      "ultima": "2026-12-09T16:20:50+00:00",
       "clave": "contraluz frente nunca objeto principal siempre siluetas",
       "ejemplo": "tomas oscuras o a contraluz"
     },
@@ -31,6 +31,38 @@
       "ultima": "2026-12-09T12:17:30+00:00",
       "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
       "ejemplo": "objeto principal irreconocible"
+    },
+    {
+      "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T16:21:20+00:00",
+      "clave": "cambio claro elemento encuadre nueva segundos visual",
+      "ejemplo": "11.4 s sin un cambio claro de imagen desde el segundo 54.2"
+    },
+    {
+      "regla": "El protagonista lleva borde de luz fría por un lado y una sombra de contacto oscura en el suelo. Añade además una textura de material: óxido y rayones en el metal, brillo mate en el plástico, remaches visibles.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T16:20:50+00:00",
+      "clave": "además añade borde brillo contacto lleva material metal oscura plástico protagonista rayones remaches sombra suelo textura visibles óxido",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada toma necesita un solo objeto principal grande, con el 60 % de la altura, nada pegado a la cámara y fondo con profundidad: 3 capas (primer plano borroso, medio nítido, fondo con niebla) y partículas.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T16:20:50+00:00",
+      "clave": "altura borroso capas cámara fondo grande medio necesita niebla nítido objeto partículas pegado plano primer principal profundidad",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Un solo color de acento cálido (naranja) contra el fondo frío. Reserva los rojos y los cianes para señales o datos. Los rótulos deben quedar dentro del encuadre y tener un tamaño de lectura en celular.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-09T16:20:50+00:00",
+      "clave": "acento celular cianes color contra cálido datos deben dentro encuadre fondo lectura naranja quedar reserva rojos rótulos señales tamaño tener",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Los personajes llevan rasgos y volumen propios: ojos con iris y dos reflejos, arrugas y pliegues en la ropa, luz de borde cálida en un lado y sombra de contacto bajo los pies y las manos.",
