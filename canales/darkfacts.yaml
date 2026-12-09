@@ -27,6 +27,8 @@ canal:
   - strange true stories with an unexpected ending, without victims
   - historical cases (over 50 years old) told as a mystery to solve
   prohibidos:
+  - "Nazis, Hitler or World War II as the central topic (Facebook limits reach: the war board game got 2 views)"
+  - "death as the central topic (towns where dying is banned, executions): better objects, places and mechanisms with a secret"
   - consejos médicos, dosis, tratamientos o procedimientos médicos
   - política partidista
   - religión
@@ -279,7 +281,7 @@ ganchos:
   - 'EL MECANISMO ESCONDIDO: algo en un lugar público que vigila, protege o engaña sin que lo notes; se muestra,
     se entra en corte y se revela cómo funciona'
 series:
-  historias_en_partes: true
+  historias_en_partes: false   # apagado: las partes 2 se quedaban sin vistas; cada video se entiende solo
   probabilidad: 0.33
   final_abierto: true
   misma_jornada: true

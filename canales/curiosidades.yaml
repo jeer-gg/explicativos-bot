@@ -27,6 +27,8 @@ canal:
     - "historias reales extrañas con final inesperado, sin víctimas"
     - "casos criminales históricos (de hace más de 50 años) contados como caso de detective o misterio"
   prohibidos:
+    - "nazis, Hitler o la Segunda Guerra Mundial como tema central (Facebook recorta el alcance: el video de Göring se quedó en 3 vistas)"
+    - "la muerte como tema central (pueblos donde está prohibido morir, ejecuciones): mejor objetos, lugares y mecanismos con un secreto"
     - "consejos médicos, dosis, tratamientos o procedimientos médicos"
     - "política partidista"
     - "religión"
@@ -221,7 +223,7 @@ ganchos:
 # (escrita y verificada desde el principio) sale en el siguiente horario de la página, el mismo día
 # si se puede. Solo con temas que lo merecen (casos, misterios, lugares) y nunca dos series a la vez.
 series:
-  historias_en_partes: true
+  historias_en_partes: false   # apagado: las partes 2 se quedaban sin vistas; cada video se entiende solo
   probabilidad: 0.33          # 1 de cada 3 videos nuevos, más o menos
   final_abierto: true
   misma_jornada: true         # la parte 2 puede salir el mismo día que la parte 1

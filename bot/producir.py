@@ -478,6 +478,11 @@ def producir():
     except ValueError:
         cfg["produccion"]["velocidad_voz"] = "+18%"
         tiempos = narrar_guion(guion, cfg, trabajo / "voz", PUBLICO)
+    try:  # se anota el ritmo real de la voz: el próximo guion sale del largo que pide la página
+        from . import ritmo_voz
+        ritmo_voz.anotar(guion, float(tiempos["A"]["total"]))
+    except Exception as e:  # noqa: BLE001
+        print("Ritmo de voz no anotado:", e)
     from . import reanudar as _reanudar
     _reanudar.voz_lista()
     try:  # elegir la voz escuchando (una vez por página; no frena el video si falla)
