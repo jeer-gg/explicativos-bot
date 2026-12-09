@@ -208,7 +208,8 @@ def escribir_guion(claude: Claude, cfg: dict, tema: dict, estilo: dict) -> dict:
         )
         reglas_mundo, reglas_visual = REGLAS_MUNDO_EXPLICATIVO, REGLAS_VISUAL_EXPLICATIVO
         cierre_salud = "Explica cómo funcionan las cosas, no qué le conviene a la gente."
-    ritmo = float(p.get("palabras_por_segundo", 2.5))
+    from .ritmo_voz import real as _ritmo_real
+    ritmo = _ritmo_real(float(p.get("palabras_por_segundo", 2.5)))   # el ritmo medido de la voz real
     palabras_max = int(p["duracion_max"] * (ritmo + 0.1))
     palabras_min = int(p["duracion_min"] * (ritmo - 0.1))
     receta = canal.get("receta") or []
