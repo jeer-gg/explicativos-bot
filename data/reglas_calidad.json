@@ -11,32 +11,32 @@
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 6,
-      "ultima": "2026-12-10T16:18:55+00:00",
+      "veces": 7,
+      "ultima": "2026-12-10T17:04:47+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
     },
     {
       "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
       "area": "escenas",
-      "veces": 6,
-      "ultima": "2026-12-10T16:18:55+00:00",
+      "veces": 7,
+      "ultima": "2026-12-10T17:04:47+00:00",
       "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
       "ejemplo": "objeto principal irreconocible"
     },
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 6,
-      "ultima": "2026-12-10T16:18:55+00:00",
+      "veces": 7,
+      "ultima": "2026-12-10T17:04:47+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
     },
     {
       "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
       "area": "escenas",
-      "veces": 5,
-      "ultima": "2026-12-09T08:45:37+00:00",
+      "veces": 6,
+      "ultima": "2026-12-10T17:04:47+00:00",
       "clave": "contraluz frente nunca objeto principal siempre siluetas",
       "ejemplo": "tomas oscuras o a contraluz"
     },
@@ -79,6 +79,54 @@
       "ultima": "2026-12-07T05:00:30+00:00",
       "clave": "dibujo empieza negro ninguna pantalla siempre termina",
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
+      "regla": "Toda toma tiene un objeto principal grande (más del 40 % del cuadro) y un solo rótulo legible, dentro del cuadro y sin tapar el objeto. Si dos tomas seguidas se ven iguales, únelas o cambia de ángulo o de objeto.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T17:04:47+00:00",
+      "clave": "cambia cuadro dentro grande iguales legible objeto principal rótulo seguidas tapar tiene tomas ángulo únelas",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Usa luz con intención, como en la referencia: una luz principal cálida o fría de frente al objeto, luz de borde, niebla y viñeta con ambiente(). Evita fondos planos y que el protagonista quede pegado a la cámara.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T17:04:47+00:00",
+      "clave": "ambiente borde cálida cámara evita fondos frente intención niebla objeto pegado planos principal protagonista quede referencia viñeta",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Las cifras del rótulo deben coincidir con las de la voz. Cada toma tiene una cámara distinta (angular, picado, primer plano, plano cenital), y el personaje solo aparece cuando aporta algo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T17:04:47+00:00",
+      "clave": "angular aparece aporta cenital cifras coincidir cuando cámara deben distinta personaje picado plano primer rótulo tiene",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "El protagonista (Luna, Tierra, persona) lleva textura propia: cráteres con borde claro y sombra interior, océanos con brillo especular, nubes con transparencia. La luz de borde es del color del Sol y el lado de sombra ll",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T17:04:47+00:00",
+      "clave": "borde brillo claro color cráteres especular interior lleva nubes océanos persona propia protagonista sombra textura tierra transparencia",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada objeto apoyado lleva sombra de contacto suave y reflejo en el suelo. Los personajes llevan pliegues en la ropa, brillo en el pelo y ojos con iris y dos reflejos.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T17:04:47+00:00",
+      "clave": "apoyado brillo contacto lleva llevan objeto personajes pliegues reflejo reflejos sombra suave suelo",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Hay profundidad en tres capas: primer plano desenfocado y oscuro, plano medio nítido con el sujeto, y fondo con niebla y luces. Un solo color de acento (el amarillo) resalta flechas y cifras, y el resto va en tonos fríos",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T17:04:47+00:00",
+      "clave": "acento amarillo capas cifras color desenfocado flechas fondo fríos luces medio niebla nítido oscuro plano primer profundidad resalta resto sujeto tonos",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Siempre el personaje entero, con cabeza y pies dentro del cuadro, sin recortes por arriba ni primeros planos pegados a la cámara. Alternar solo entre plano general y plano medio.",
@@ -190,54 +238,6 @@
       "veces": 1,
       "ultima": "2026-12-08T09:08:39+00:00",
       "clave": "arena brillos espuma granos grietas hielo huellas material propia reflejos textura tiene",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Usar un color de acento por toma (por ejemplo el amarillo del Sol) y limitar el resto a tonos apagados, para que el objeto principal se lea al instante.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-08T09:08:39+00:00",
-      "clave": "acento amarillo apagados color ejemplo instante limitar objeto principal resto tonos",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Cada toma debe mostrar un objeto principal grande, reconocible y bien iluminado, con una luz clave y un contraluz de borde. Los iconos pequeños sobre fondo vacío (la Estación de las tomas 5 a 8) se agrandan o se cambian ",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T23:12:10+00:00",
-      "clave": "agrandan borde cambian clave contraluz estación fondo grande iconos iluminado mostrar objeto pequeños principal reconocible sobre tomas vacío",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Dar profundidad con ambiente(), niebla ligera y lente con desenfoque de fondo, como en la referencia, donde el primer plano, el plano medio y el fondo tienen valores de luz distintos. Evitar los fondos planos y repetidos",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T23:12:10+00:00",
-      "clave": "ambiente desenfoque distintos donde evitar fondo fondos lente ligera medio niebla plano planos primer profundidad referencia repetidos tienen valores",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Los rótulos y los números llevan un tamaño mínimo grande, quedan dentro del margen seguro (no se cortan en los bordes) y llevan un fondo con contraste. Cada toma muestra un solo número o rótulo, y debe coincidir con lo q",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T23:12:10+00:00",
-      "clave": "bordes coincidir contraste cortan dentro fondo grande llevan margen muestra mínimo número números quedan rótulo rótulos seguro tamaño",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Las superficies metálicas de la cabina (paneles, remaches, ventana) llevan degradado, brillo especular en los bordes, suciedad suave en las juntas y un reflejo de la Tierra en el cristal. Cada pieza tiene un acento de co",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T23:12:10+00:00",
-      "clave": "acento bordes brillo cabina cristal degradado especular juntas llevan metálicas paneles pieza reflejo remaches suave suciedad superficies tiene tierra ventana",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Los objetos de acento (reloj digital, termómetro, Tierra) llevan brillo propio (bloom), sombras proyectadas y una paleta limitada: un solo color cálido de acento (amarillo-naranja) frente a fondos azul frío, para que el ",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T23:12:10+00:00",
-      "clave": "acento amarillo bloom brillo color cálido digital fondos frente limitada llevan naranja objetos paleta propio proyectadas reloj sombras termómetro tierra",
       "ejemplo": "acabado de las ilustraciones"
     }
   ]
