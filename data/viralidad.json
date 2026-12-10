@@ -1,14 +1,14 @@
 {
- "fecha": "2026-12-09T08:45:58+00:00",
- "videos": 8,
- "acierto": 64,
- "correlacion": 0.43,
+ "fecha": "2026-12-10T16:19:10+00:00",
+ "videos": 10,
+ "acierto": 60,
+ "correlacion": 0.27,
  "pesos": {
-  "tema": 47.1,
-  "gancho": 18.6,
-  "ritmo": 13.8,
-  "duracion": 5.0,
-  "formula": 7.1,
+  "tema": 41.5,
+  "gancho": 18.9,
+  "ritmo": 15.8,
+  "duracion": 5.5,
+  "formula": 6.7,
   "calidad": 10.0
  }
 }

@@ -9,36 +9,36 @@
       "ejemplo": "1 silencio(s) largos dentro de la narración"
     },
     {
-      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
-      "area": "escenas",
-      "veces": 5,
-      "ultima": "2026-12-09T08:45:37+00:00",
-      "clave": "contraluz frente nunca objeto principal siempre siluetas",
-      "ejemplo": "tomas oscuras o a contraluz"
-    },
-    {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 5,
-      "ultima": "2026-12-09T08:45:37+00:00",
+      "veces": 6,
+      "ultima": "2026-12-10T16:18:55+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
     },
     {
       "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
       "area": "escenas",
-      "veces": 5,
-      "ultima": "2026-12-09T08:45:37+00:00",
+      "veces": 6,
+      "ultima": "2026-12-10T16:18:55+00:00",
       "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
       "ejemplo": "objeto principal irreconocible"
     },
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 5,
-      "ultima": "2026-12-09T08:45:37+00:00",
+      "veces": 6,
+      "ultima": "2026-12-10T16:18:55+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
+    },
+    {
+      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "area": "escenas",
+      "veces": 5,
+      "ultima": "2026-12-09T08:45:37+00:00",
+      "clave": "contraluz frente nunca objeto principal siempre siluetas",
+      "ejemplo": "tomas oscuras o a contraluz"
     },
     {
       "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
@@ -79,6 +79,54 @@
       "ultima": "2026-12-07T05:00:30+00:00",
       "clave": "dibujo empieza negro ninguna pantalla siempre termina",
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
+      "regla": "Siempre el personaje entero, con cabeza y pies dentro del cuadro, sin recortes por arriba ni primeros planos pegados a la cámara. Alternar solo entre plano general y plano medio.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T16:18:55+00:00",
+      "clave": "alternar arriba cabeza cuadro cámara dentro entero entre general medio pegados personaje plano planos primeros recortes siempre",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Cada toma debe cambiar de objeto, ángulo o encuadre respecto a la anterior. Si dos tomas se parecen, unirlas o cambiar el protagonista visual.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T16:18:55+00:00",
+      "clave": "anterior cambiar encuadre objeto parecen protagonista respecto tomas unirlas visual ángulo",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Rótulos y cifras grandes y fuera del cuerpo del personaje, con una sola idea por toma. Usar luz con contraste (luz de borde, viñeta, niebla de profundidad) como la referencia, en vez de un fondo plano y brillante.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T16:18:55+00:00",
+      "clave": "borde brillante cifras contraste cuerpo fondo fuera grandes niebla personaje plano profundidad referencia rótulos viñeta",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Sombra de contacto oscura y suave bajo los pies y bajo cada objeto (mochila, silla), más una luz de borde cálida en el lado del sol para separarlos del fondo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T16:18:55+00:00",
+      "clave": "borde contacto cálida fondo mochila objeto oscura separarlos silla sombra suave",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Ropa con textura: pliegues en la camiseta y en los jeans, costuras y sombreado por zonas, no un color plano con un degradado.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T16:18:55+00:00",
+      "clave": "camiseta color costuras degradado jeans plano pliegues sombreado textura zonas",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Ojos y cara con iris y dos reflejos, cejas y párpados definidos, y rubor suave. Un color de acento (el naranja de la camiseta) repetido en flechas, rótulos y objetos para guiar la vista.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T16:18:55+00:00",
+      "clave": "acento camiseta cejas color definidos flechas guiar naranja objetos párpados reflejos repetido rubor rótulos suave vista",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cada toma debe tener un objeto principal reconocible, entero y a la escala correcta. No cortar la cabeza ni los rótulos con el borde, y no pegar nada a la cámara.",
@@ -191,54 +239,6 @@
       "ultima": "2026-12-07T23:12:10+00:00",
       "clave": "acento amarillo bloom brillo color cálido digital fondos frente limitada llevan naranja objetos paleta propio proyectadas reloj sombras termómetro tierra",
       "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Cada protagonista lleva sombra de contacto oscura y nítida bajo los pies, y una luz de borde cálida del lado del sol. Sin esa sombra los personajes flotan sobre el suelo.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T14:13:39+00:00",
-      "clave": "borde contacto cálida flotan lleva nítida oscura personajes protagonista sobre sombra suelo",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Cada objeto grande (termómetro, garrafón, furgoneta) lleva una textura propia del material: reflejos especulares en el vidrio, marcas de uso y suciedad. Sin eso se ve como un icono plano.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T14:13:39+00:00",
-      "clave": "especulares furgoneta garrafón grande icono lleva marcas material objeto plano propia reflejos suciedad termómetro textura vidrio",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Usar un solo color de acento (naranja para el calor) y dejar el resto en azul y beige apagados. Añadir una capa de profundidad: primer plano desenfocado, plano medio nítido y fondo con bruma.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T14:13:39+00:00",
-      "clave": "acento apagados añadir beige bruma calor color dejar desenfocado fondo medio naranja nítido plano primer profundidad resto",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Cada toma necesita un único sujeto reconocible, grande y bien iluminado. Con ambiente() añade luz principal de frente, relleno y un fondo con degradado o niebla. Evita el negro total.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T11:17:23+00:00",
-      "clave": "ambiente añade degradado evita fondo frente grande iluminado necesita negro niebla principal reconocible relleno sujeto total único",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Cámara con profundidad: primer plano desenfocado o con una silueta, plano medio con el sujeto y fondo con detalle. Nunca dejes un objeto pegado al lente tapando media pantalla.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T11:17:23+00:00",
-      "clave": "cámara dejes desenfocado detalle fondo lente media medio nunca objeto pantalla pegado plano primer profundidad silueta sujeto tapando",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Controla el brillo (bloom) y los efectos: ni barras blancas quemadas ni nubes de puntos o cubos sueltos. Los sellos y rótulos deben ser más pequeños que el sujeto y caber enteros en pantalla.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-07T11:17:23+00:00",
-      "clave": "barras blancas bloom brillo caber controla cubos deben efectos enteros nubes pantalla pequeños puntos quemadas rótulos sellos sueltos sujeto",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
     }
   ]
 }
