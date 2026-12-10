@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920"><defs>
+  <filter id="b3" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="b6" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="b12" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="b20" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="20"/></filter>
+  <filter id="b40" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dx="12" dy="24"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="pf-m" cx="40%" cy="35%" r="60%"><stop offset="0" stop-color="#dfe8ff"/><stop offset="0.6" stop-color="#8fa6d9" stop-opacity="0.6"/><stop offset="1" stop-color="#5A7BD9" stop-opacity="0"/></radialGradient></defs>
+  <g filter="url(#b20)"><circle cx="30" cy="1720" r="90" fill="url(#pf-m)" opacity="0.45"/><circle cx="1060" cy="540" r="70" fill="url(#pf-m)" opacity="0.35"/><circle cx="1000" cy="1800" r="55" fill="url(#pf-m)" opacity="0.4"/><circle cx="60" cy="430" r="40" fill="url(#pf-m)" opacity="0.3"/></g>
+  <g fill="#cfdcff" filter="url(#b6)"><circle cx="120" cy="1580" r="12" opacity="0.4"/><circle cx="980" cy="1500" r="9" opacity="0.35"/><circle cx="1030" cy="760" r="14" opacity="0.3"/><circle cx="50" cy="900" r="10" opacity="0.3"/></g></svg>

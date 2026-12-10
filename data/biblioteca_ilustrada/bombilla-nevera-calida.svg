@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 460"><defs>
+  <filter id="b3" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="b6" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="b12" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="b20" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="20"/></filter>
+  <filter id="b40" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dx="12" dy="24"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="bo-g" cx="42%" cy="35%" r="70%"><stop offset="0" stop-color="#fffbe8"/><stop offset="0.45" stop-color="#ffe2a0"/><stop offset="0.85" stop-color="#F0B44C"/><stop offset="1" stop-color="#b87a20"/></radialGradient>
+  <linearGradient id="bo-m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8e8ec"/><stop offset="0.45" stop-color="#a7aab4"/><stop offset="1" stop-color="#3e4049"/></linearGradient>
+  <clipPath id="bo-c"><path d="M160 20 C 240 20 290 80 290 160 C 290 220 250 255 225 290 C 212 310 210 330 210 345 L 110 345 C 110 330 108 310 95 290 C 70 255 30 220 30 160 C 30 80 80 20 160 20 Z"/></clipPath></defs>
+  <circle cx="160" cy="160" r="150" fill="#F0B44C" opacity="0.45" filter="url(#b20)"/>
+  <path d="M160 20 C 240 20 290 80 290 160 C 290 220 250 255 225 290 C 212 310 210 330 210 345 L 110 345 C 110 330 108 310 95 290 C 70 255 30 220 30 160 C 30 80 80 20 160 20 Z" fill="url(#bo-g)" opacity="0.92"/>
+  <g clip-path="url(#bo-c)"><ellipse cx="240" cy="230" rx="90" ry="110" fill="#b8741a" opacity="0.35" filter="url(#b20)"/><ellipse cx="160" cy="330" rx="70" ry="20" fill="#8a5a18" opacity="0.4" filter="url(#b6)"/></g>
+  <g stroke="#9a8a70" stroke-width="3" fill="none"><path d="M140 345 L 136 200 L 122 172"/><path d="M180 345 L 184 200 L 198 172"/><path d="M160 345 L 160 230"/></g>
+  <path d="M122 172 L 132 160 L 142 176 L 152 160 L 162 176 L 172 160 L 182 176 L 192 160 L 198 172" stroke="#fff6d0" stroke-width="5" fill="none" filter="url(#b3)"/>
+  <path d="M122 172 L 132 160 L 142 176 L 152 160 L 162 176 L 172 160 L 182 176 L 192 160 L 198 172" stroke="#ffffff" stroke-width="3" fill="none"/>
+  <path d="M80 110 Q 100 60 150 48" stroke="#ffffff" stroke-width="12" fill="none" opacity="0.75" stroke-linecap="round" filter="url(#b3)"/>
+  <ellipse cx="96" cy="150" rx="9" ry="22" fill="#ffffff" opacity="0.6"/>
+  <path d="M160 20 C 240 20 290 80 290 160 C 290 220 250 255 225 290 C 212 310 210 330 210 345 L 110 345 C 110 330 108 310 95 290 C 70 255 30 220 30 160 C 30 80 80 20 160 20 Z" fill="none" stroke="#7a4e14" stroke-width="4" opacity="0.6"/>
+  <rect x="108" y="342" width="104" height="84" rx="8" fill="url(#bo-m)" stroke="#2a2c33" stroke-width="4" stroke-opacity="0.6"/>
+  <g stroke="#3e4049" stroke-width="4" opacity="0.55"><path d="M110 356 Q 160 366 210 352" fill="none"/><path d="M110 371 Q 160 381 210 367" fill="none"/><path d="M110 386 Q 160 396 210 382" fill="none"/><path d="M110 401 Q 160 411 210 397" fill="none"/><path d="M110 416 Q 160 426 210 412" fill="none"/></g>
+  <g stroke="#ffffff" stroke-width="3" opacity="0.4"><path d="M114 362 Q 140 368 160 368" fill="none"/><path d="M114 377 Q 140 383 160 383" fill="none"/><path d="M114 392 Q 140 398 160 398" fill="none"/><path d="M114 407 Q 140 413 160 413" fill="none"/><path d="M114 422 Q 140 428 160 428" fill="none"/></g>
+  <path d="M130 426 L 190 426 L 176 446 L 144 446 Z" fill="#1a1b22" stroke="#0e0f14" stroke-width="3"/><ellipse cx="160" cy="448" rx="12" ry="5" fill="#8a8d99"/>
+  <line x1="211" y1="350" x2="211" y2="420" stroke="#5A7BD9" stroke-width="4" opacity="0.6" filter="url(#b3)"/></svg>

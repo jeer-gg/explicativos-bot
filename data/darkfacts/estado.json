@@ -315,6 +315,69 @@
         "energia_audio": 8.19
       },
       "creado": "2026-12-09T16:21:37+00:00"
+    },
+    "20261210-1528": {
+      "titulo": "Voyager 1 Is Now One Light-Day Away",
+      "descripcion": "Launched in 1977, Voyager 1 just hit a distance no human-made object has reached. Watch how far a day of light really is.\n\nIf you could send Voyager 1 one sentence that arrives tomorrow, what would it say?",
+      "hashtags": [
+        "#Voyager1",
+        "#LightDay",
+        "#DeepSpace",
+        "#NASA",
+        "#SpaceFacts"
+      ],
+      "duracion": 58.6,
+      "tema": "Voyager 1 is about to be one light-day from home",
+      "tendencia": "",
+      "serie": null,
+      "subtema": "nature and space phenomena that give you chills (explained)",
+      "nicho_origen": "oceano-profundo",
+      "estructura": "ABISMO Y ESCALA ATERRADORA: fórmula probada en 9 videos de 9 creadores (mediana 17.4 M vistas). GANCHO: Dato de escala que desafía la intuición («Es mucho más profundo/grande de lo que crees») con una comparación cotidiana.. PASOS: Afirmación que contradice lo obvio → Punto de referencia familiar (un edificio, un avión) → Descenso o zoom progresivo por niveles con el dato de cada nivel → Cambio de tono: aparece algo inquietante (criaturas, silencio, oscuridad) → Dato final que hace sentir pequeño al espectador. CIERRE: Frase de impacto sobre lo poco que sabemos o pregunta abierta sobre qué más hay ahí abajo o allá afuera.. VISUAL: Animación de descenso o zoom vertical continuo con marcadores de profundidad o distancia en pantalla, el color pasa de claro a negro, sonidos graves cada vez más fuertes.. POR QUÉ FUNCIONA: El movimiento continuo y las cifras crecientes dan sensación de progreso y vértigo, y el miedo a lo desconocido remata.. Ejemplos reales (no copiarlos, solo la fórmula): «This Incredible Animation Shows How Deep The Ocean Really Is» (83.8 M); «The Ocean is Way Deeper Than You Think» (50.5 M); «What’s Hiding at the Most Solitary Place on Earth? The Deep Sea» (25.9 M)",
+      "paleta": "marca",
+      "tipo_gancho": "afirmación inquietante con un objeto cotidiano («Ese agujero en la ventana del avión no está para respirar»)",
+      "tipo_gancho_b": "",
+      "ganchos": {
+        "A": "You can't text Voyager 1. Your message takes a full day.",
+        "B": ""
+      },
+      "nota_media": null,
+      "viralidad": {
+        "total": 76,
+        "partes": {
+          "tema": 8.4,
+          "gancho": 9.9,
+          "ritmo": 3.6,
+          "duracion": 6.4,
+          "formula": 10.0,
+          "calidad": 7.0
+        },
+        "flojas": [
+          "ritmo",
+          "duracion"
+        ],
+        "motivos": {
+          "gancho": "la imagen no cambia hasta el segundo 2.6",
+          "ritmo": "6.3 cortes cada 10 s (los virales: 3.5)"
+        }
+      },
+      "medidas": {
+        "duracion": 58.5,
+        "brillo": 59.8,
+        "contraste": 51.4,
+        "oscuro": 48.6,
+        "movimiento": 5.94,
+        "cambio_cada": 0.27,
+        "max_sin_cambio": 1.5,
+        "cortes_por_10s": 5.8,
+        "cortes_por_tramo": {
+          "0-3": 6.7,
+          "3-10": 10.0,
+          "10-30": 3.0,
+          "30-fin": 6.7
+        },
+        "energia_audio": 7.86
+      },
+      "creado": "2026-12-10T15:52:03+00:00"
     }
   }
 }

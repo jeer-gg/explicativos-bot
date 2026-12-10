@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs>
+  <filter id="b3" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="b6" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="b12" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="b20" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="20"/></filter>
+  <filter id="b40" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2400" height="2800"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dx="12" dy="24"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="lu-b" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f2efe9"/><stop offset="0.45" stop-color="#bdb9b2"/><stop offset="0.85" stop-color="#6b6a70"/><stop offset="1" stop-color="#34343c"/></radialGradient>
+  <clipPath id="lu-c"><circle cx="120" cy="120" r="100"/></clipPath></defs>
+  <circle cx="120" cy="120" r="116" fill="#cfd6e6" opacity="0.25" filter="url(#b12)"/>
+  <circle cx="120" cy="120" r="100" fill="url(#lu-b)"/>
+  <g clip-path="url(#lu-c)">
+    <g fill="#5d5c64" opacity="0.35" filter="url(#b3)"><ellipse cx="95" cy="90" rx="30" ry="22"/><ellipse cx="140" cy="130" rx="26" ry="18"/><ellipse cx="110" cy="150" rx="18" ry="12"/></g>
+    <circle cx="50" cy="50" r="5" fill="#76757c" opacity="0.55"/><path d="M45 50 A 5 5 0 0 0 55 50" fill="none" stroke="#f2efe9" stroke-width="3" opacity="0.4"/><circle cx="97" cy="121" r="8" fill="#76757c" opacity="0.55"/><path d="M89 121 A 8 8 0 0 0 105 121" fill="none" stroke="#f2efe9" stroke-width="3" opacity="0.4"/><circle cx="144" cy="52" r="11" fill="#76757c" opacity="0.55"/><path d="M133 52 A 11 11 0 0 0 155 52" fill="none" stroke="#f2efe9" stroke-width="3" opacity="0.4"/><circle cx="51" cy="123" r="5" fill="#76757c" opacity="0.55"/><path d="M46 123 A 5 5 0 0 0 56 123" fill="none" stroke="#f2efe9" stroke-width="3" opacity="0.4"/><circle cx="98" cy="54" r="8" fill="#76757c" opacity="0.55"/><path d="M90 54 A 8 8 0 0 0 106 54" fill="none" stroke="#f2efe9" stroke-width="3" opacity="0.4"/><circle cx="145" cy="125" r="11" fill="#76757c" opacity="0.55"/><path d="M134 125 A 11 11 0 0 0 156 125" fill="none" stroke="#f2efe9" stroke-width="3" opacity="0.4"/><circle cx="52" cy="56" r="5" fill="#76757c" opacity="0.55"/><path d="M47 56 A 5 5 0 0 0 57 56" fill="none" stroke="#f2efe9" stroke-width="3" opacity="0.4"/><circle cx="99" cy="127" r="8" fill="#76757c" opacity="0.55"/><path d="M91 127 A 8 8 0 0 0 107 127" fill="none" stroke="#f2efe9" stroke-width="3" opacity="0.4"/><circle cx="146" cy="58" r="11" fill="#76757c" opacity="0.55"/><path d="M135 58 A 11 11 0 0 0 157 58" fill="none" stroke="#f2efe9" stroke-width="3" opacity="0.4"/>
+    <circle cx="200" cy="200" r="110" fill="#05060c" opacity="0.6" filter="url(#b20)"/>
+    <ellipse cx="85" cy="72" rx="22" ry="10" fill="#ffffff" opacity="0.4" filter="url(#b6)"/></g>
+  <path d="M190 110 A 100 100 0 0 1 110 219" fill="none" stroke="#5A7BD9" stroke-width="5" opacity="0.6" filter="url(#b3)"/>
+  <circle cx="120" cy="120" r="100" fill="none" stroke="#2a2a32" stroke-width="3" opacity="0.6"/></svg>

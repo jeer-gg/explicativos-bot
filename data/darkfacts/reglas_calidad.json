@@ -3,18 +3,26 @@
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 7,
-      "ultima": "2026-12-09T16:20:50+00:00",
+      "veces": 8,
+      "ultima": "2026-12-10T15:51:32+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
     },
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 6,
-      "ultima": "2026-12-09T16:20:50+00:00",
+      "veces": 7,
+      "ultima": "2026-12-10T15:51:32+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
+      "area": "escenas",
+      "veces": 5,
+      "ultima": "2026-12-10T15:51:32+00:00",
+      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
+      "ejemplo": "objeto principal irreconocible"
     },
     {
       "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
@@ -25,12 +33,28 @@
       "ejemplo": "tomas oscuras o a contraluz"
     },
     {
-      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
+      "regla": "La ilustración debe ocupar el cuadro con un protagonista grande y entero, con aire alrededor. Los rótulos van junto al objeto, grandes (mínimo ~5% del ancho) y nunca sobre el cuerpo del protagonista.",
       "area": "escenas",
-      "veces": 4,
-      "ultima": "2026-12-09T12:17:30+00:00",
-      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
-      "ejemplo": "objeto principal irreconocible"
+      "veces": 1,
+      "ultima": "2026-12-10T15:51:32+00:00",
+      "clave": "alrededor ancho cuadro cuerpo entero grande grandes ilustración junto mínimo nunca objeto ocupar protagonista rótulos sobre",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada material lleva textura propia: placas con remaches y costuras, una antena con brillo metálico y reflejo, y manta térmica dorada arrugada. Añade luz de borde fría en el lado de la sombra y una sombra de contacto suav",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T15:51:32+00:00",
+      "clave": "antena arrugada añade borde brillo contacto costuras dorada lleva manta material metálico placas propia reflejo remaches sombra textura térmica",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los cuerpos celestes llevan atmósfera y detalle de superficie: nubes con sombra, cráteres con relieve y bandas con turbulencias. Cada uno recibe luz de una sola dirección (el Sol), con terminador suave y un acento de col",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-10T15:51:32+00:00",
+      "clave": "acento atmósfera bandas celestes cráteres cuerpos detalle dirección llevan nubes recibe relieve sombra suave superficie terminador turbulencias",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
