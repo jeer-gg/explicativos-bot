@@ -1,6 +1,30 @@
 {
   "reglas": [
     {
+      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
+      "area": "escenas",
+      "veces": 9,
+      "ultima": "2026-12-11T01:45:06+00:00",
+      "clave": "cuadro cámara entre héroe pegado tapando",
+      "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
+      "area": "escenas",
+      "veces": 9,
+      "ultima": "2026-12-11T01:45:06+00:00",
+      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
+      "ejemplo": "objeto principal irreconocible"
+    },
+    {
+      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
+      "area": "edicion",
+      "veces": 9,
+      "ultima": "2026-12-11T01:45:06+00:00",
+      "clave": "dentro grandes pantalla rótulos",
+      "ejemplo": "rótulos cortados o ilegibles"
+    },
+    {
       "regla": "Frases encadenadas sin puntos ni pausas largas; la voz no se detiene más de medio segundo.",
       "area": "voz",
       "veces": 9,
@@ -9,34 +33,10 @@
       "ejemplo": "1 silencio(s) largos dentro de la narración"
     },
     {
-      "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
-      "area": "escenas",
-      "veces": 8,
-      "ultima": "2026-12-11T00:59:38+00:00",
-      "clave": "cuadro cámara entre héroe pegado tapando",
-      "ejemplo": "objetos que tapan el cuadro"
-    },
-    {
-      "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
-      "area": "escenas",
-      "veces": 8,
-      "ultima": "2026-12-11T00:59:38+00:00",
-      "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
-      "ejemplo": "objeto principal irreconocible"
-    },
-    {
-      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
-      "area": "edicion",
-      "veces": 8,
-      "ultima": "2026-12-11T00:59:38+00:00",
-      "clave": "dentro grandes pantalla rótulos",
-      "ejemplo": "rótulos cortados o ilegibles"
-    },
-    {
       "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
       "area": "escenas",
-      "veces": 6,
-      "ultima": "2026-12-10T17:04:47+00:00",
+      "veces": 7,
+      "ultima": "2026-12-11T01:45:06+00:00",
       "clave": "contraluz frente nunca objeto principal siempre siluetas",
       "ejemplo": "tomas oscuras o a contraluz"
     },
@@ -79,6 +79,54 @@
       "ultima": "2026-12-07T05:00:30+00:00",
       "clave": "dibujo empieza negro ninguna pantalla siempre termina",
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
+      "regla": "Cada toma necesita un plano distinto (escala, ángulo o escena): no repetir el mismo fondo con otro rótulo, y no usar el primer plano del personaje para cifras o datos.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T01:45:06+00:00",
+      "clave": "cifras datos distinto escala escena fondo mismo necesita personaje plano primer repetir rótulo ángulo",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Dar profundidad con ambiente() de luz de borde, niebla en el horizonte, y un primer plano desenfocado o una silueta para mostrar la escala. Evitar fondos planos de un solo color.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T01:45:06+00:00",
+      "clave": "ambiente borde color desenfocado escala evitar fondos horizonte mostrar niebla plano planos primer profundidad silueta",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "El objeto principal debe ocupar entre 40 % y 70 % del encuadre, completo y centrado, con los rótulos en la zona segura. No cortar la Luna ni los planetas contra el borde y no taparlos con marcos.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T01:45:06+00:00",
+      "clave": "borde centrado completo contra cortar encuadre entre marcos objeto ocupar planetas principal rótulos segura taparlos",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Los cuerpos celestes llevan textura con relieve (cráteres con sombra interior, bandas con turbulencia) y luz de borde de un solo lado. Añadir un halo suave y una sombra propia en el lado oscuro.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T01:45:06+00:00",
+      "clave": "añadir bandas borde celestes cráteres cuerpos interior llevan oscuro propia relieve sombra suave textura turbulencia",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los personajes necesitan más identidad: pelo con mechones, pliegues en la ropa y sombra de contacto en el suelo. Las caras repetidas se reservan para reacciones y no para cifras.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T01:45:06+00:00",
+      "clave": "caras cifras contacto identidad mechones necesitan personajes pliegues reacciones repetidas reservan sombra suelo",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada diagrama usa un color de acento único (amarillo para medidas y rojo para peligro), con líneas gruesas, rótulos grandes con borde oscuro y una sombra suave debajo para que se lean en el móvil.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T01:45:06+00:00",
+      "clave": "acento amarillo borde color debajo diagrama grandes gruesas líneas medidas móvil oscuro peligro rótulos sombra suave único",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cada toma lleva un único protagonista grande, con forma reconocible, completo y dentro del cuadro. Nada de objetos flotantes sin contexto (zapatilla sin pie, nudo sin cordón, manos sueltas), ni sujetos cortados por el bo",
@@ -190,54 +238,6 @@
       "veces": 1,
       "ultima": "2026-12-10T16:18:55+00:00",
       "clave": "anterior cambiar encuadre objeto parecen protagonista respecto tomas unirlas visual ángulo",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Rótulos y cifras grandes y fuera del cuerpo del personaje, con una sola idea por toma. Usar luz con contraste (luz de borde, viñeta, niebla de profundidad) como la referencia, en vez de un fondo plano y brillante.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-10T16:18:55+00:00",
-      "clave": "borde brillante cifras contraste cuerpo fondo fuera grandes niebla personaje plano profundidad referencia rótulos viñeta",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Sombra de contacto oscura y suave bajo los pies y bajo cada objeto (mochila, silla), más una luz de borde cálida en el lado del sol para separarlos del fondo.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-10T16:18:55+00:00",
-      "clave": "borde contacto cálida fondo mochila objeto oscura separarlos silla sombra suave",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Ropa con textura: pliegues en la camiseta y en los jeans, costuras y sombreado por zonas, no un color plano con un degradado.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-10T16:18:55+00:00",
-      "clave": "camiseta color costuras degradado jeans plano pliegues sombreado textura zonas",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Ojos y cara con iris y dos reflejos, cejas y párpados definidos, y rubor suave. Un color de acento (el naranja de la camiseta) repetido en flechas, rótulos y objetos para guiar la vista.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-10T16:18:55+00:00",
-      "clave": "acento camiseta cejas color definidos flechas guiar naranja objetos párpados reflejos repetido rubor rótulos suave vista",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Cada toma debe tener un objeto principal reconocible, entero y a la escala correcta. No cortar la cabeza ni los rótulos con el borde, y no pegar nada a la cámara.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-09T08:45:37+00:00",
-      "clave": "borde cabeza correcta cortar cámara entero escala objeto pegar principal reconocible rótulos tener",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Usar ambiente() con luz cálida de borde y contraluz suave, niebla en profundidad y brillo en las fuentes de luz. Las superficies deben tener material (agua con reflejo, hielo translúcido, tela con costuras), no color pla",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-09T08:45:37+00:00",
-      "clave": "ambiente borde brillo color contraluz costuras cálida deben fuentes hielo material niebla profundidad reflejo suave superficies tener translúcido",
       "ejemplo": "nivel gráfico por debajo del viral de referencia"
     }
   ]
