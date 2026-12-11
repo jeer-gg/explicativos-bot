@@ -11,24 +11,24 @@
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 7,
-      "ultima": "2026-12-10T17:04:47+00:00",
+      "veces": 8,
+      "ultima": "2026-12-11T00:59:38+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
     },
     {
       "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
       "area": "escenas",
-      "veces": 7,
-      "ultima": "2026-12-10T17:04:47+00:00",
+      "veces": 8,
+      "ultima": "2026-12-11T00:59:38+00:00",
       "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
       "ejemplo": "objeto principal irreconocible"
     },
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 7,
-      "ultima": "2026-12-10T17:04:47+00:00",
+      "veces": 8,
+      "ultima": "2026-12-11T00:59:38+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
     },
@@ -79,6 +79,54 @@
       "ultima": "2026-12-07T05:00:30+00:00",
       "clave": "dibujo empieza negro ninguna pantalla siempre termina",
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
+      "regla": "Cada toma lleva un único protagonista grande, con forma reconocible, completo y dentro del cuadro. Nada de objetos flotantes sin contexto (zapatilla sin pie, nudo sin cordón, manos sueltas), ni sujetos cortados por el bo",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T00:59:38+00:00",
+      "clave": "completo contexto cordón cortados cuadro dentro flotantes forma grande lleva manos objetos protagonista reconocible sueltas sujetos zapatilla único",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Luz con intención, no plana: una luz principal con dirección, luz de borde en el protagonista, sombra de contacto en el suelo, niebla o desenfoque en el fondo y un tono distinto para cada momento (frío para el peligro, c",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T00:59:38+00:00",
+      "clave": "borde contacto desenfoque dirección distinto fondo intención momento niebla peligro plana principal protagonista sombra suelo",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Cada toma debe cambiar de ángulo, distancia o escala respecto a la anterior (macro, plano medio, cenital, contrapicado). Si dos tomas seguidas se ven igual, se funden en una. El rótulo, de contraste alto con contorno, nu",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T00:59:38+00:00",
+      "clave": "anterior cambiar cenital contorno contrapicado contraste distancia escala funden igual macro medio plano respecto rótulo seguidas tomas ángulo",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Cada material lleva su textura propia: hielo con brillo especular y grietas, metal con degradado y reflejos, tela con costuras y trama, asfalto con grano. Nunca un color plano con un solo degradado.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T00:59:38+00:00",
+      "clave": "asfalto brillo color costuras degradado especular grano grietas hielo lleva material metal nunca plano propia reflejos textura trama",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "El protagonista lleva un detalle que lo distingue: ojos con iris de fibras radiales y dos reflejos, cejas y pelo con mechones, pliegues en la ropa, cordones trenzados. Con luz de borde en el lado opuesto a la luz princip",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T00:59:38+00:00",
+      "clave": "borde cejas cordones detalle distingue fibras lleva mechones opuesto pliegues princip protagonista radiales reflejos trenzados",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Profundidad en tres planos: un primer plano desenfocado, un protagonista nítido y un fondo atenuado y más claro por la niebla. Un solo color de acento (naranja o rojo) reservado para lo que la voz señala, y el resto en t",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T00:59:38+00:00",
+      "clave": "acento atenuado claro color desenfocado fondo naranja niebla nítido plano planos primer profundidad protagonista reservado resto señala",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Toda toma tiene un objeto principal grande (más del 40 % del cuadro) y un solo rótulo legible, dentro del cuadro y sin tapar el objeto. Si dos tomas seguidas se ven iguales, únelas o cambia de ángulo o de objeto.",
@@ -191,54 +239,6 @@
       "ultima": "2026-12-09T08:45:37+00:00",
       "clave": "ambiente borde brillo color contraluz costuras cálida deben fuentes hielo material niebla profundidad reflejo suave superficies tener translúcido",
       "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Los objetos grandes, como el globo, el hielo y el mar, llevan capas: base, sombra, textura, brillo especular y un color de acento. Nada va en un solo tono liso.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-09T08:45:37+00:00",
-      "clave": "acento brillo capas color especular globo grandes hielo llevan objetos sombra textura",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Los rótulos y flechas tienen un único estilo: texto grande con contraste fuerte, borde fino y una flecha clara hacia el objeto que señalan.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-09T08:45:37+00:00",
-      "clave": "borde clara contraste estilo flecha flechas fuerte grande hacia objeto rótulos señalan texto tienen único",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Alejar la cámara y dejar márgenes: ningún objeto ni rótulo debe tapar más de un tercio del cuadro ni salir cortado por el borde.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-08T09:08:39+00:00",
-      "clave": "alejar borde cortado cuadro cámara dejar márgenes ningún objeto rótulo salir tapar tercio",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "No repetir el mismo escenario más de dos tomas seguidas. Cada toma muestra lo que dice la voz, con un objeto distinto y un ángulo distinto.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-08T09:08:39+00:00",
-      "clave": "distinto escenario mismo muestra objeto repetir seguidas tomas ángulo",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Aplicar ambiente() con luz de borde, niebla de profundidad y sombras de contacto para dar el nivel de la referencia, y evitar fondos lisos de un solo color.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-08T09:08:39+00:00",
-      "clave": "ambiente aplicar borde color contacto evitar fondos lisos niebla nivel profundidad referencia sombras",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Cada material tiene su propia textura: arena con granos y huellas, agua con reflejos y espuma, hielo con brillos y grietas.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-08T09:08:39+00:00",
-      "clave": "arena brillos espuma granos grietas hielo huellas material propia reflejos textura tiene",
-      "ejemplo": "acabado de las ilustraciones"
     }
   ]
 }
