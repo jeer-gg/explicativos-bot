@@ -1,0 +1,707 @@
+{
+  "inicio": "2026-12-11T05:17:45+00:00",
+  "escenas": {},
+  "tema": {
+    "tema": "¿Qué pasaría si despertaras en la Luna con solo 1 hora de oxígeno?",
+    "angulo": "Cuenta atrás de 60 minutos. En el sol lunar hay unos 120 °C y a la sombra unos -170 °C. Cada paso importa, y el giro es que un traje real de Apolo tenía oxígeno para unas 7 horas.",
+    "subtema": "supervivencia extrema en segunda persona",
+    "tendencia": "",
+    "pregunta_origen": "¿Podrías sobrevivir en la Luna con un límite de aire?",
+    "gancho": "Despiertas en la Luna. Tienes una hora de oxígeno.",
+    "dato_sorpresa": "En la Luna pasas de unos 120 °C al sol a unos -170 °C a la sombra con solo cruzar el borde de una sombra. Sin atmósfera no hay transición.",
+    "fuente": "https://science.nasa.gov/moon/facts/",
+    "tono_visual": "supervivencia",
+    "puntos": {
+      "curiosidad": 5,
+      "emocion": 4,
+      "compartir": 4,
+      "utilidad": 2,
+      "universal": 5,
+      "visual": 5,
+      "verificable": 5,
+      "probado": 3
+    },
+    "inspirado_en": "$10,000 Every Day You Survive In A Grocery Store",
+    "nicho_origen": "sobrevivirias",
+    "por_que": "Tiene un límite claro de tiempo y aire, que es lo que mejor funciona en este nicho. Tiene datos físicos concretos y es fácil de animar. Es un tema planetario, que es lo que ha rendido en la página.",
+    "puntaje_viral": 7.9
+  },
+  "estilo": {
+    "tendencia": false,
+    "paleta": "marca",
+    "colores": {
+      "fondo": "#14161D",
+      "tinta": "#F4F1EA",
+      "acentos": [
+        "#FF7A1A",
+        "#8C93A6",
+        "#3FC1FF",
+        "#FFD23F",
+        "#1E2029"
+      ]
+    },
+    "tipo_gancho": "despiertas en un lugar imposible («Despiertas y estás en la Luna. Tienes una hora de oxígeno»)",
+    "estructura": "PREGUNTA IMPOSIBLE EN 2ª PERSONA: fórmula probada en 6 videos de 2 creadores (mediana 1.4 M vistas). GANCHO: Pregunta «¿Qué pasaría si…?» con un escenario extremo y cósmico o físico, planteado sobre el espectador («tú»), con una promesa implícita de que la respuesta es peor o más rara de lo que imagina.. PASOS: Pregunta extrema en pantalla y voz → Establecer la situación con una cifra real (distancia, temperatura, tiempo) → Primera consecuencia inmediata y visible → Escalada: cada consecuencia es más grave o extraña que la anterior, con un dato científico por paso → Punto límite en que ya nada se puede hacer → Resultado final para el planeta o para ti. CIERRE: Remate contundente con la consecuencia final, o giro que contradice lo que el espectador suponía; a veces una pregunta que invita a comentar el siguiente escenario.. VISUAL: Animación o simulación 2D/3D de planetas, Tierra, océanos y cuerpos celestes; texto grande con la pregunta al inicio; cifras en pantalla al nombrar datos; zoom de lo cósmico a lo personal; ritmo de un cambio de plano cada 3 a 5 s.. POR QUÉ FUNCIONA: Combina curiosidad por lo imposible con escalada constante de consecuencias, por lo que cada dato obliga a seguir viendo el siguiente.. Ejemplos reales (no copiarlos, solo la fórmula): «¿Qué pasaría si la Tierra fuera succionada por un agujero negro?» (7.4 M); «¿Y si un agujero negro pasara cerca de la Tierra a la velocidad de la luz?» (3.0 M); «¿Qué pasaría si la Antártida se derritiera por completo?» (1.5 M)"
+  },
+  "guion": {
+    "titulo": "¿Y si despiertas en la Luna con 1 hora de aire?",
+    "descripcion": "Sesenta minutos, un cielo negro y un reloj que no perdona. Mira qué harías y el dato real del traje de Apolo que lo cambia todo.",
+    "portada": "384 MIL KM, 1 HORA",
+    "pregunta_comentarios": "Con una hora de oxígeno en la Luna, ¿caminas al módulo o te quedas quieto?",
+    "hashtags": [
+      "#Luna",
+      "#Apolo",
+      "#NASA",
+      "#QuéPasaríaSi",
+      "#Astronomía"
+    ],
+    "historia_ancla": {
+      "quien": "tú",
+      "cuando": "el minuto exacto en que abres los ojos, con 60 minutos en el reloj",
+      "donde": "una llanura de la Luna, cerca de un módulo lunar",
+      "que_paso": "despiertas con traje espacial y una hora de oxígeno, y descubres que los trajes de las últimas misiones Apolo estaban diseñados para unas siete horas de caminata",
+      "fuente": "https://airandspace.si.edu"
+    },
+    "datos_clave": [
+      {
+        "dato": "En la superficie lunar la temperatura llega a unos 120 °C al sol de día y baja a unos -170 °C de noche. NASA da unos 127 °C y -173 °C.",
+        "escala_humana": "Más caliente que el agua hirviendo y más frío que cualquier invierno de la Tierra",
+        "fuente": "https://science.nasa.gov/moon/facts/"
+      },
+      {
+        "dato": "La gravedad de la Luna es de aproximadamente una sexta parte de la terrestre.",
+        "escala_humana": "Si pesas sesenta kilos en la Tierra, allá sentirías unos diez",
+        "fuente": "https://science.nasa.gov/moon/facts/"
+      },
+      {
+        "dato": "El sistema de soporte vital portátil de los trajes de las últimas misiones Apolo (15, 16 y 17) estaba diseñado para unas siete horas de caminata, y algunas salidas, como las de Apolo 17, superaron las siete horas. Las primeras misiones tenían menos autonomía, de unas cuatro horas.",
+        "escala_humana": "Una jornada de trabajo completa, no una hora",
+        "fuente": "https://airandspace.si.edu"
+      },
+      {
+        "dato": "La Luna está a unos 384 mil kilómetros de la Tierra, en promedio.",
+        "escala_humana": "Casi diez vueltas a la Tierra puestas en fila",
+        "fuente": "https://science.nasa.gov/moon/facts/"
+      }
+    ],
+    "escenas": [
+      {
+        "voz": "Despiertas a 384 mil kilómetros de casa, con una hora de aire.",
+        "visual": "Fotograma 0: el reloj rojo del brazo en 60:00 ocupa media pantalla, con tus ojos abriéndose detrás del visor. En el primer segundo el reloj hace tic a 59:59, la cámara sube y aparece la Tierra diminuta en el cielo negro con una línea punteada que se estira hacia ella.",
+        "rotulo": "384 MIL KM",
+        "palabra_clave": "kilómetros",
+        "concepto": "una hora de aire",
+        "mundo": "Llanura lunar con el módulo a lo lejos, tú de pie con traje, reloj en 60:00.",
+        "corte": false,
+        "tono_voz": "urgent, wide-eyed, whispering the setup",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": {
+          "tipo": "contador",
+          "valor": 60,
+          "etiqueta": "minutos"
+        },
+        "tomas": [
+          {
+            "desde": "¿Qué",
+            "tipo": "personaje",
+            "encuadre": "cerca",
+            "luz": "misterio",
+            "ve": "Tus ojos se abren dentro del casco y el visor se enfoca.",
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "Luna",
+            "tipo": "lugar",
+            "encuadre": "general",
+            "luz": "fria",
+            "ve": "La llanura lunar y la Tierra en el cielo negro mientras la cámara se aleja.",
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "Reloj en rojo. Sesenta minutos y un cielo negro, sin una sola nube.",
+        "visual": "El reloj del brazo parpadea en rojo y baja a 59:00 mientras miras hacia arriba.",
+        "rotulo": "59:00",
+        "palabra_clave": "rojo",
+        "concepto": "RELOJ EN ROJO",
+        "mundo": "Igual, reloj en rojo bajando.",
+        "corte": false,
+        "tono_voz": "tense, quick, controlled panic",
+        "lugar": "mundo",
+        "plano": "detalle",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Reloj",
+            "tipo": "reloj",
+            "encuadre": "detalle",
+            "luz": "peligro",
+            "ve": "El reloj baja de 60:00 a 59:00.",
+            "inserto": {
+              "desde": "60:00",
+              "hora": "59:00"
+            },
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "cielo",
+            "tipo": "personaje",
+            "encuadre": "contrapicado",
+            "luz": "noche",
+            "ve": "Miras el cielo negro y vacío.",
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "Al sol hay unos ciento veinte grados. A la sombra, unos menos ciento setenta.",
+        "visual": "La llanura se divide: mitad al sol con aire ondulante y mitad en sombra con escarcha; un termómetro grande salta de lado a lado.",
+        "rotulo": "120 °C / -170 °C",
+        "palabra_clave": "sombra",
+        "concepto": "CALOR Y FRÍO",
+        "mundo": "Llanura con zona de sol y zona de sombra marcadas con termómetro.",
+        "corte": false,
+        "tono_voz": "leaning in, intrigued",
+        "lugar": "mundo",
+        "plano": "comparacion",
+        "ambiente": "",
+        "grafico": {
+          "tipo": "barras",
+          "items": [
+            {
+              "etiqueta": "al sol",
+              "valor": 120,
+              "unidad": "°C"
+            },
+            {
+              "etiqueta": "a la sombra",
+              "valor": -170,
+              "unidad": "°C"
+            }
+          ]
+        },
+        "tomas": [
+          {
+            "desde": "Al",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "dorada",
+            "ve": "El lado soleado brilla y el termómetro sube a 120.",
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "sombra",
+            "tipo": "accion",
+            "encuadre": "lateral",
+            "luz": "fria",
+            "ve": "El lado en sombra se cubre de escarcha y el termómetro baja a -170.",
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "La Luna llega a unos 127 °C de día y unos -173 °C de noche.",
+            "fuente": "https://science.nasa.gov/moon/facts/"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Primera regla: no corras. Cada respiración agitada gasta aire.",
+        "visual": "Das un paso lento y el indicador de oxígeno baja suave; si imaginas correr, baja rápido.",
+        "rotulo": "NO CORRAS",
+        "palabra_clave": "corras",
+        "concepto": "NO CORRAS",
+        "mundo": "Tú caminando lento, indicador de oxígeno visible en el pecho.",
+        "corte": false,
+        "tono_voz": "calm, instructive, slower",
+        "lugar": "mundo",
+        "plano": "detalle",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Primera",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "normal",
+            "ve": "Caminas despacio dejando huellas.",
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "respiración",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "peligro",
+            "ve": "El indicador de oxígeno del pecho baja más rápido.",
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "Y aquí se complica: afuera no hay aire. Nada que respirar.",
+        "visual": "Soplas una nube de vaho dentro del visor; fuera, una bandera quieta sin ondear.",
+        "rotulo": "SIN AIRE",
+        "palabra_clave": "complica",
+        "concepto": "AFUERA NO HAY AIRE",
+        "mundo": "Igual, con una bandera quieta cerca.",
+        "corte": false,
+        "tono_voz": "ominous, lower pitch",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Y",
+            "tipo": "detalle",
+            "encuadre": "cerca",
+            "luz": "misterio",
+            "ve": "Vaho que se forma dentro del visor.",
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "Nada",
+            "tipo": "lugar",
+            "encuadre": "general",
+            "luz": "fria",
+            "ve": "Una bandera quieta, sin viento, y polvo que no se mueve.",
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "La Tierra está a unos trescientos ochenta y cuatro mil kilómetros. Nadie llega en una hora.",
+        "visual": "Miras a la Tierra pequeña; una línea punteada larguísima hacia ella con rótulo de distancia.",
+        "rotulo": "384 MIL KM",
+        "palabra_clave": "Tierra",
+        "concepto": "NADIE LLEGA",
+        "mundo": "La Tierra visible con línea punteada desde ti.",
+        "corte": false,
+        "tono_voz": "matter-of-fact with a hint of dread",
+        "lugar": "mundo",
+        "plano": "comparacion",
+        "ambiente": "",
+        "grafico": {
+          "tipo": "contador",
+          "valor": 384000,
+          "etiqueta": "km"
+        },
+        "tomas": [
+          {
+            "desde": "La",
+            "tipo": "mapa",
+            "encuadre": "general",
+            "luz": "fria",
+            "ve": "Línea punteada entre la Luna y la Tierra.",
+            "inserto": {
+              "lugares": [
+                "Luna",
+                "Tierra"
+              ]
+            },
+            "sello": "",
+            "3d": true
+          },
+          {
+            "desde": "Nadie",
+            "tipo": "reaccion",
+            "encuadre": "cerca",
+            "luz": "normal",
+            "ve": "Tu cara preocupada en el visor.",
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Distancia media Tierra-Luna: unos 384 mil km.",
+            "fuente": "https://science.nasa.gov/moon/facts/"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Minuto veinte. ¿Caminas al módulo o esperas en la sombra?",
+        "visual": "Dos tarjetas grandes: «CAMINAR» con flecha al módulo y «ESPERAR» con una roca en sombra; el reloj marca 40:00.",
+        "rotulo": "¿CAMINAS O ESPERAS?",
+        "palabra_clave": "módulo",
+        "concepto": "¿CAMINAS O ESPERAS?",
+        "mundo": "Dos caminos: al módulo a la derecha, sombra de roca a la izquierda.",
+        "corte": false,
+        "tono_voz": "playful challenge, short pause after the question",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Minuto",
+            "tipo": "reloj",
+            "encuadre": "detalle",
+            "luz": "peligro",
+            "ve": "El reloj pasa de 41:00 a 40:00.",
+            "inserto": {
+              "desde": "41:00",
+              "hora": "40:00"
+            },
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "Caminas",
+            "tipo": "lugar",
+            "encuadre": "picado",
+            "luz": "normal",
+            "ve": "Dos tarjetas grandes con las opciones, y un camino a cada lado.",
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "Caminar. Aquí pesas la sexta parte, así que cada paso es un saltito.",
+        "visual": "Das pasos largos y flotantes hacia el módulo, el polvo sube y cae despacio.",
+        "rotulo": "UN SEXTO",
+        "palabra_clave": "sexta",
+        "concepto": "PESAS UN SEXTO",
+        "mundo": "Tú avanzando a saltitos, módulo más cerca.",
+        "corte": false,
+        "tono_voz": "relieved, a little amused",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Caminar",
+            "tipo": "accion",
+            "encuadre": "lateral",
+            "luz": "dorada",
+            "ve": "Saltitos largos con polvo que cae despacio.",
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "cada",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "normal",
+            "ve": "Una huella honda en el polvo.",
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "La gravedad lunar es aproximadamente un sexto de la terrestre.",
+            "fuente": "https://science.nasa.gov/moon/facts/"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Y el calor no te cocina: tu traje lleva agua fría circulando por dentro.",
+        "visual": "Corte del traje: tubitos azules con agua que corre por la ropa interior mientras el sol golpea el exterior.",
+        "rotulo": "AGUA FRÍA",
+        "palabra_clave": "agua",
+        "concepto": "AGUA FRÍA",
+        "mundo": "Traje en corte con tubos de agua, ya cerca del módulo.",
+        "corte": false,
+        "tono_voz": "surprised, a bit faster",
+        "lugar": "traje_por_dentro",
+        "plano": "por_dentro",
+        "ambiente": "llanura_lunar",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Y",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "fria",
+            "ve": "Tubitos azules con agua circulando.",
+            "sello": "",
+            "3d": true
+          },
+          {
+            "desde": "traje",
+            "tipo": "accion",
+            "encuadre": "medio",
+            "luz": "dorada",
+            "ve": "El sol rebota sobre el traje blanco.",
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Los trajes de Apolo usaban una prenda de enfriamiento con agua circulante.",
+            "fuente": "https://airandspace.si.edu"
+          }
+        ],
+        "aparte": true
+      },
+      {
+        "voz": "Ahora, el giro. Los trajes de las últimas misiones Apolo cargaban oxígeno y energía para unas siete horas.",
+        "visual": "El reloj de una hora se transforma en un reloj enorme de siete segmentos que se llenan uno a uno.",
+        "rotulo": "7 HORAS",
+        "palabra_clave": "siete",
+        "concepto": "SIETE HORAS",
+        "mundo": "Mochila del traje abierta mostrando siete segmentos de carga.",
+        "corte": false,
+        "tono_voz": "revealing, bright, slower on the number",
+        "lugar": "mundo",
+        "plano": "detalle",
+        "ambiente": "",
+        "grafico": {
+          "tipo": "barras",
+          "items": [
+            {
+              "etiqueta": "tu escenario",
+              "valor": 1,
+              "unidad": "h"
+            },
+            {
+              "etiqueta": "traje de Apolo",
+              "valor": 7,
+              "unidad": "h"
+            }
+          ]
+        },
+        "tomas": [
+          {
+            "desde": "Ahora",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "misterio",
+            "ve": "La mochila del traje se abre y se ven siete segmentos.",
+            "sello": "CIERTO",
+            "3d": true
+          },
+          {
+            "desde": "oxígeno",
+            "tipo": "contador",
+            "encuadre": "cerca",
+            "luz": "dorada",
+            "ve": "Contador de 1 a 7 horas.",
+            "inserto": {
+              "desde": "1",
+              "hasta": "7",
+              "etiqueta": "horas",
+              "icono": "punto"
+            },
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "El sistema portátil de soporte vital de las últimas misiones Apolo estaba diseñado para unas siete horas.",
+            "fuente": "https://airandspace.si.edu"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Las caminatas más largas de Apolo, como las de Apolo 17, duraron más de siete horas. Una jornada entera.",
+        "visual": "Un calendario de reloj con siete horas llenas y una pequeña figura trabajando en la superficie con un rover.",
+        "rotulo": "UNA JORNADA",
+        "palabra_clave": "jornada",
+        "concepto": "UNA JORNADA ENTERA",
+        "mundo": "Tú junto al módulo, mochila llena y reloj de siete horas.",
+        "corte": false,
+        "tono_voz": "warm, satisfied",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Las",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "dorada",
+            "ve": "Un astronauta recogiendo rocas con una pala.",
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "Una",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "calida",
+            "ve": "Tú sonriendo bajo el visor.",
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Las salidas de Apolo 17 duraron más de siete horas (unas 7 h 12 min, 7 h 37 min y 7 h 15 min).",
+            "fuente": "https://www.nasa.gov/history"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Así que una hora sería una emergencia, pero un traje de Apolo aguantaba unas siete. ¿Tú caminabas o esperabas?",
+        "visual": "El reloj vuelve a 60:00, se ve la llanura y tu cara en el visor otra vez, como en la primera escena, con las dos tarjetas de elección.",
+        "rotulo": "¿CAMINAR O ESPERAR?",
+        "palabra_clave": "emergencia",
+        "concepto": "¿CAMINAR O ESPERAR?",
+        "mundo": "Igual que al inicio, tú en la llanura con reloj en 60:00.",
+        "corte": false,
+        "tono_voz": "playful, inviting, smiling",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Así",
+            "tipo": "reloj",
+            "encuadre": "detalle",
+            "luz": "normal",
+            "ve": "El reloj regresa a 60:00.",
+            "inserto": {
+              "desde": "0:00",
+              "hora": "60:00"
+            },
+            "sello": "",
+            "3d": false
+          },
+          {
+            "desde": "¿Tú",
+            "tipo": "personaje",
+            "encuadre": "cerca",
+            "luz": "misterio",
+            "ve": "Tus ojos abriéndose otra vez en el visor.",
+            "sello": "",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      }
+    ],
+    "fondos": [
+      {
+        "id": "llanura_lunar",
+        "descripcion": "Llanura gris de la Luna con cráteres pequeños, un módulo lunar dorado a lo lejos, la Tierra azul en un cielo negro, luz dura de sol y sombras muy marcadas.",
+        "cielo": [
+          "#000000",
+          "#10131c"
+        ],
+        "suelo": true,
+        "luz": "fría y dura, con contraste fuerte"
+      }
+    ],
+    "personajes": [
+      {
+        "nombre": "Tú",
+        "rol": "protagonista",
+        "pelo": "ninguno",
+        "colorPelo": "#000000",
+        "piel": "#e0b48f",
+        "ropa": "#f2f2f2",
+        "pantalon": "#e6e6e6",
+        "accesorio": "casco"
+      }
+    ],
+    "objeto_recurrente": "El reloj de tu brazo que baja desde 60:00",
+    "direccion_arte": {
+      "protagonista": "Astronauta con traje blanco, casco de visor dorado, mochila rectangular y reloj rojo en el antebrazo izquierdo, siempre el mismo.",
+      "secundarios": "Módulo lunar dorado y plateado, bandera quieta, la Tierra pequeña en el cielo.",
+      "ambiente": "Llanura lunar gris con cráteres pequeños, el módulo a lo lejos y sombras duras.",
+      "escenario": "oscuro",
+      "partes": "Reloj rojo del brazo, indicador de oxígeno del pecho, mochila de soporte vital con siete segmentos, tubitos azules de agua.",
+      "metafora": "Un reloj de una hora que se revela como un traje hecho para siete: el miedo era más corto que la realidad.",
+      "tono_visual": "supervivencia: el personaje «tú» en el lugar extremo, con un indicador grande (oxígeno, agua, frío) que baja"
+    },
+    "verificacion": {
+      "cambios": [
+        "Historia ancla, dato clave y escena 9: las siete horas corresponden a las últimas misiones Apolo (15, 16 y 17). Las primeras tenían unas cuatro horas, así que se precisó 'las últimas misiones' en lugar de 'un traje real de Apolo'.",
+        "Escena 10: se añadió Apolo 17 como ejemplo concreto y las duraciones de sus salidas.",
+        "Escena 11: se eliminó la frase falsa 'el reloj real corre más lento', porque en la Luna el tiempo no corre más lento a efectos prácticos. Se cerró con el dato correcto de las siete horas.",
+        "Dato de temperatura: se dejó 'de noche' y se quitó 'en la sombra' del dato clave. La voz mantiene las cifras redondeadas (120 y -170), que son coherentes con los 127 °C y -173 °C de NASA. Los cráteres con sombra permanente son mucho más fríos."
+      ],
+      "afirmaciones": [
+        {
+          "texto": "Temperatura lunar de unos 127 °C de día y -173 °C de noche",
+          "veredicto": "cierta",
+          "fuente": "https://science.nasa.gov/moon/facts/"
+        },
+        {
+          "texto": "Gravedad lunar de aproximadamente un sexto de la terrestre",
+          "veredicto": "cierta",
+          "fuente": "https://science.nasa.gov/moon/facts/"
+        },
+        {
+          "texto": "Distancia media Tierra-Luna de unos 384 mil km",
+          "veredicto": "cierta",
+          "fuente": "https://science.nasa.gov/moon/facts/ (384.400 km)"
+        },
+        {
+          "texto": "Casi diez vueltas a la Tierra (circunferencia de unos 40.075 km)",
+          "veredicto": "cierta",
+          "fuente": "Cálculo: 384.400 / 40.075 ≈ 9,6"
+        },
+        {
+          "texto": "Los trajes de Apolo tenían una prenda de enfriamiento con agua circulante",
+          "veredicto": "cierta",
+          "fuente": "https://airandspace.si.edu (Liquid Cooling Garment)"
+        },
+        {
+          "texto": "Todos los trajes de Apolo cargaban oxígeno para unas siete horas",
+          "veredicto": "exagerada",
+          "fuente": "https://airandspace.si.edu. Solo las misiones J (15 a 17) rondaban las siete horas. Las primeras, unas cuatro."
+        },
+        {
+          "texto": "Las salidas más largas de Apolo (Apolo 17) superaron las siete horas",
+          "veredicto": "cierta",
+          "fuente": "https://www.nasa.gov/history (Apollo 17 Mission Report)"
+        },
+        {
+          "texto": "En la Luna el reloj real corre más lento",
+          "veredicto": "falsa",
+          "fuente": "Sin base física relevante. Se eliminó."
+        },
+        {
+          "texto": "En la Luna no hay aire que respirar, no hay nubes y el cielo es negro",
+          "veredicto": "cierta",
+          "fuente": "https://science.nasa.gov/moon/facts/ (atmósfera casi inexistente)"
+        },
+        {
+          "texto": "Nadie llega a la Tierra desde la Luna en una hora",
+          "veredicto": "cierta",
+          "fuente": "Apolo tardó unos tres días en el viaje (NASA)"
+        }
+      ],
+      "confianza": "media"
+    }
+  }
+}
