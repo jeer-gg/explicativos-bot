@@ -3,24 +3,24 @@
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 9,
-      "ultima": "2026-12-11T01:45:06+00:00",
+      "veces": 10,
+      "ultima": "2026-12-11T02:27:34+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
     },
     {
       "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
       "area": "escenas",
-      "veces": 9,
-      "ultima": "2026-12-11T01:45:06+00:00",
+      "veces": 10,
+      "ultima": "2026-12-11T02:27:34+00:00",
       "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
       "ejemplo": "objeto principal irreconocible"
     },
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 9,
-      "ultima": "2026-12-11T01:45:06+00:00",
+      "veces": 10,
+      "ultima": "2026-12-11T02:27:34+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
     },
@@ -35,8 +35,8 @@
     {
       "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
       "area": "escenas",
-      "veces": 7,
-      "ultima": "2026-12-11T01:45:06+00:00",
+      "veces": 8,
+      "ultima": "2026-12-11T02:27:34+00:00",
       "clave": "contraluz frente nunca objeto principal siempre siluetas",
       "ejemplo": "tomas oscuras o a contraluz"
     },
@@ -65,6 +65,14 @@
       "ejemplo": "solo se entiende el 50 % del guion en el audio"
     },
     {
+      "regla": "Los cuerpos celestes llevan textura con relieve (cráteres con sombra interior, bandas con turbulencia) y luz de borde de un solo lado. Añadir un halo suave y una sombra propia en el lado oscuro.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-11T02:27:34+00:00",
+      "clave": "añadir bandas borde celestes cráteres cuerpos interior llevan oscuro propia relieve sombra suave textura turbulencia",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
       "regla": "Variar la cámara con planos abiertos, medios y contrapicados. No repetir el mismo primer plano de personaje en tomas seguidas; si dos tomas se ven iguales, unirlas o cambiar el ángulo.",
       "area": "escenas",
       "veces": 2,
@@ -79,6 +87,46 @@
       "ultima": "2026-12-07T05:00:30+00:00",
       "clave": "dibujo empieza negro ninguna pantalla siempre termina",
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
+      "regla": "Cada toma debe tener un encuadre distinto (plano general, medio, detalle, contrapicado). Las tomas seguidas no pueden repetir el mismo encuadre.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T02:27:34+00:00",
+      "clave": "contrapicado detalle distinto encuadre general medio mismo plano pueden repetir seguidas tener tomas",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Usar un solo protagonista nítido por toma, con luz principal de frente y luz de borde. El fondo oscuro no puede comerse al objeto. Usar niebla y profundidad para separar planos.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T02:27:34+00:00",
+      "clave": "borde comerse fondo frente niebla nítido objeto oscuro planos principal profundidad protagonista puede separar",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Los objetos clave (Luna, Tierra, ISS) usan modelos con textura y volumen, no iconos planos. Los rótulos van grandes, enteros y dentro del cuadro, sin tapar el protagonista.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T02:27:34+00:00",
+      "clave": "clave cuadro dentro enteros grandes iconos modelos objetos planos protagonista rótulos tapar textura tierra volumen",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Cada personaje lleva sombra de contacto en el suelo, luz de borde del color del ambiente y pliegues en la ropa. Cara con iris de fibras y dos reflejos.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T02:27:34+00:00",
+      "clave": "ambiente borde color contacto fibras lleva personaje pliegues reflejos sombra suelo",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los efectos (rayos, grietas, mareas) se pintan con volumen, brillo y partículas, no como líneas planas. Usar un color de acento (amarillo o naranja) solo para lo importante.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-11T02:27:34+00:00",
+      "clave": "acento amarillo brillo color efectos grietas importante líneas mareas naranja partículas pintan planas rayos volumen",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cada toma necesita un plano distinto (escala, ángulo o escena): no repetir el mismo fondo con otro rótulo, y no usar el primer plano del personaje para cifras o datos.",
@@ -103,14 +151,6 @@
       "ultima": "2026-12-11T01:45:06+00:00",
       "clave": "borde centrado completo contra cortar encuadre entre marcos objeto ocupar planetas principal rótulos segura taparlos",
       "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Los cuerpos celestes llevan textura con relieve (cráteres con sombra interior, bandas con turbulencia) y luz de borde de un solo lado. Añadir un halo suave y una sombra propia en el lado oscuro.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T01:45:06+00:00",
-      "clave": "añadir bandas borde celestes cráteres cuerpos interior llevan oscuro propia relieve sombra suave textura turbulencia",
-      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Los personajes necesitan más identidad: pelo con mechones, pliegues en la ropa y sombra de contacto en el suelo. Las caras repetidas se reservan para reacciones y no para cifras.",
@@ -198,46 +238,6 @@
       "veces": 1,
       "ultima": "2026-12-10T17:04:47+00:00",
       "clave": "angular aparece aporta cenital cifras coincidir cuando cámara deben distinta personaje picado plano primer rótulo tiene",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "El protagonista (Luna, Tierra, persona) lleva textura propia: cráteres con borde claro y sombra interior, océanos con brillo especular, nubes con transparencia. La luz de borde es del color del Sol y el lado de sombra ll",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-10T17:04:47+00:00",
-      "clave": "borde brillo claro color cráteres especular interior lleva nubes océanos persona propia protagonista sombra textura tierra transparencia",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Cada objeto apoyado lleva sombra de contacto suave y reflejo en el suelo. Los personajes llevan pliegues en la ropa, brillo en el pelo y ojos con iris y dos reflejos.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-10T17:04:47+00:00",
-      "clave": "apoyado brillo contacto lleva llevan objeto personajes pliegues reflejo reflejos sombra suave suelo",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Hay profundidad en tres capas: primer plano desenfocado y oscuro, plano medio nítido con el sujeto, y fondo con niebla y luces. Un solo color de acento (el amarillo) resalta flechas y cifras, y el resto va en tonos fríos",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-10T17:04:47+00:00",
-      "clave": "acento amarillo capas cifras color desenfocado flechas fondo fríos luces medio niebla nítido oscuro plano primer profundidad resalta resto sujeto tonos",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Siempre el personaje entero, con cabeza y pies dentro del cuadro, sin recortes por arriba ni primeros planos pegados a la cámara. Alternar solo entre plano general y plano medio.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-10T16:18:55+00:00",
-      "clave": "alternar arriba cabeza cuadro cámara dentro entero entre general medio pegados personaje plano planos primeros recortes siempre",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Cada toma debe cambiar de objeto, ángulo o encuadre respecto a la anterior. Si dos tomas se parecen, unirlas o cambiar el protagonista visual.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-10T16:18:55+00:00",
-      "clave": "anterior cambiar encuadre objeto parecen protagonista respecto tomas unirlas visual ángulo",
       "ejemplo": "nivel gráfico por debajo del viral de referencia"
     }
   ]
