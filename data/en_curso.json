@@ -1,0 +1,610 @@
+{
+  "inicio": "2026-12-14T16:49:42+00:00",
+  "escenas": {},
+  "tema": {
+    "tema": "¿Qué pasaría si tuvieras la fuerza de una hormiga y levantaras un camión?",
+    "angulo": "Mito corregido: las hormigas no son más fuertes por ser hormigas, es la escala. Si te redujeras al tamaño de una hormiga conservarías la proporción, pero no si solo la copiaras a tu tamaño. Con números reales por pasos.",
+    "subtema": "animales y naturaleza vistos desde tu lugar",
+    "tendencia": "",
+    "pregunta_origen": "¿Podrías levantar lo que levanta una hormiga si fueras de su tamaño?",
+    "gancho": "Te dijeron que una hormiga levanta 50 veces su peso. Es medio mentira.",
+    "dato_sorpresa": "Algunas hormigas cortahojas cargan 10 a 50 veces su peso; la hormiga Neoponera hasta 5.000 veces en la mordida según un estudio de la Universidad Estatal de Ohio. La ley cuadrado-cubo explica que, al crecer, la fuerza (área de la sección del músculo) sube con el cuadrado y el peso con el cubo, por lo que a tu escala no podrías.",
+    "fuente": "https://www.nationalgeographic.com/animals/article/ants-strength-weight-lifting",
+    "tono_visual": "escala",
+    "puntos": {
+      "curiosidad": 4,
+      "emocion": 4,
+      "compartir": 4,
+      "utilidad": 1,
+      "universal": 4,
+      "visual": 5,
+      "verificable": 3,
+      "probado": 3
+    },
+    "inspirado_en": "What if Earth became Bigger than Sun? + more videos | #aumsum #kids #science #education #whatif",
+    "nicho_origen": "escalas",
+    "por_que": "Es el subtema sorteado, pero con gancho de corrección de mito y escala numérica, no una historia sobre animales sin dato (que fallaron 4 de 4). Hay que confirmar la cifra concreta antes de producir.",
+    "puntaje_viral": 8.3
+  },
+  "estilo": {
+    "tendencia": false,
+    "paleta": "marca",
+    "colores": {
+      "fondo": "#14161D",
+      "tinta": "#F4F1EA",
+      "acentos": [
+        "#FF7A1A",
+        "#8C93A6",
+        "#3FC1FF",
+        "#FFD23F",
+        "#1E2029"
+      ]
+    },
+    "tipo_gancho": "el mundo cambia de golpe («La Tierra deja de girar. Durante un segundo»)",
+    "estructura": "PREGUNTA IMPOSIBLE EN 2ª PERSONA: fórmula probada en 6 videos de 2 creadores (mediana 1.4 M vistas). GANCHO: Pregunta «¿Qué pasaría si…?» con un escenario extremo y cósmico o físico, planteado sobre el espectador («tú»), con una promesa implícita de que la respuesta es peor o más rara de lo que imagina.. PASOS: Pregunta extrema en pantalla y voz → Establecer la situación con una cifra real (distancia, temperatura, tiempo) → Primera consecuencia inmediata y visible → Escalada: cada consecuencia es más grave o extraña que la anterior, con un dato científico por paso → Punto límite en que ya nada se puede hacer → Resultado final para el planeta o para ti. CIERRE: Remate contundente con la consecuencia final, o giro que contradice lo que el espectador suponía; a veces una pregunta que invita a comentar el siguiente escenario.. VISUAL: Animación o simulación 2D/3D de planetas, Tierra, océanos y cuerpos celestes; texto grande con la pregunta al inicio; cifras en pantalla al nombrar datos; zoom de lo cósmico a lo personal; ritmo de un cambio de plano cada 3 a 5 s.. POR QUÉ FUNCIONA: Combina curiosidad por lo imposible con escalada constante de consecuencias, por lo que cada dato obliga a seguir viendo el siguiente.. Ejemplos reales (no copiarlos, solo la fórmula): «¿Qué pasaría si la Tierra fuera succionada por un agujero negro?» (7.4 M); «¿Y si un agujero negro pasara cerca de la Tierra a la velocidad de la luz?» (3.0 M); «¿Qué pasaría si la Antártida se derritiera por completo?» (1.5 M)"
+  },
+  "guion": {
+    "titulo": "¿Y si tuvieras la fuerza de una hormiga?",
+    "descripcion": "Te dijeron que una hormiga levanta cincuenta veces su peso. La física dice que la fuerza no es de la hormiga, es de su tamaño. Mira las cuentas.",
+    "portada": "3,5 TONELADAS TÚ",
+    "pregunta_comentarios": "Si pudieras copiar la fuerza de un animal a tu tamaño, ¿cuál elegirías?",
+    "hashtags": [
+      "#fuerzahormiga",
+      "#leycuadradocubo",
+      "#fisicacurioso",
+      "#escalaanimal"
+    ],
+    "historia_ancla": {
+      "quien": "Galileo Galilei",
+      "cuando": "1638",
+      "donde": "Italia (obra publicada en Leiden)",
+      "que_paso": "En sus Discursos sobre dos nuevas ciencias, Galileo explicó que un animal no puede agrandarse sin más, porque sus huesos tendrían que ser proporcionalmente mucho más gruesos para aguantar su peso.",
+      "fuente": "https://en.wikipedia.org/wiki/Square%E2%80%93cube_law"
+    },
+    "datos_clave": [
+      {
+        "dato": "Muchas hormigas pueden cargar entre diez y cincuenta veces su propio peso, según la especie.",
+        "escala_humana": "Para una persona de setenta kilos, cincuenta veces serían tres toneladas y media, más que el peso de una elefanta africana típica (unos tres mil kilos).",
+        "fuente": "https://www.britannica.com/animal/ant-insect"
+      },
+      {
+        "dato": "Ley del cuadrado-cubo: al duplicar el tamaño, el área de la sección del músculo se multiplica por cuatro y el volumen y el peso por ocho. La fuerza relativa baja en proporción al tamaño.",
+        "escala_humana": "Una hormiga mide unos cinco milímetros y tú unos un metro setenta: eres unas trescientas cuarenta veces más grande, así que su ventaja relativa es de ese orden. Es un cálculo idealizado, no una medida real.",
+        "fuente": "https://en.wikipedia.org/wiki/Square%E2%80%93cube_law"
+      }
+    ],
+    "escenas": [
+      {
+        "voz": "Una hormiga levanta cincuenta veces su peso. Es medio mentira, y las cuentas te lo van a mostrar.",
+        "visual": "Fotograma 0: tú alzas un elefante de dibujo con una sola mano, el polvo saltando del suelo. En el primer segundo el elefante se balancea y la hormiga, minúscula en tu zapato, lo señala. Patio con el camión al fondo.",
+        "rotulo": "50 VECES",
+        "palabra_clave": "cincuenta",
+        "concepto": "CINCUENTA VECES SU PESO",
+        "mundo": "Patio trasero: tú, la hormiga con su miga y el camión de reparto al fondo.",
+        "corte": false,
+        "tono_voz": "punchy, confident, slightly teasing",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Una",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "normal",
+            "ve": "Hormiga cargando la miga en primer plano, las patas se mueven.",
+            "3d": false
+          },
+          {
+            "desde": "Es",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "normal",
+            "ve": "Tú cruzas los brazos y levantas una ceja; aparece el sello MENTIRA.",
+            "sello": "MENTIRA",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Muchas hormigas cargan entre diez y cincuenta veces su peso (cincuenta es el extremo alto, según la especie).",
+            "fuente": "https://www.britannica.com/animal/ant-insect"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Con esa fuerza y tus setenta kilos, levantarías tres toneladas y media. Más que una elefanta africana.",
+        "visual": "Tú sostienes en alto un elefante de dibujo sin esfuerzo, con la hormiga mirando desde abajo.",
+        "rotulo": "3,5 TONELADAS",
+        "palabra_clave": "tres",
+        "concepto": "TRES TONELADAS Y MEDIA",
+        "mundo": "Patio con tú levantando un bloque con la silueta de un elefante; el camión sigue al fondo.",
+        "corte": false,
+        "tono_voz": "playful, amazed, a bit faster",
+        "lugar": "mundo",
+        "plano": "comparacion",
+        "ambiente": "",
+        "grafico": {
+          "tipo": "barras",
+          "items": [
+            {
+              "etiqueta": "tú",
+              "valor": 70,
+              "unidad": "kg"
+            },
+            {
+              "etiqueta": "con fuerza hormiga",
+              "valor": 3500,
+              "unidad": "kg"
+            }
+          ]
+        },
+        "tomas": [
+          {
+            "desde": "Con",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "normal",
+            "ve": "Tú flexionas los brazos con cara de sorpresa.",
+            "3d": false
+          },
+          {
+            "desde": "levantarías",
+            "tipo": "accion",
+            "encuadre": "contrapicado",
+            "luz": "calida",
+            "ve": "Levantas el elefante sobre tu cabeza; el polvo sube del suelo.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Cincuenta veces setenta kilos son tres mil quinientos kilos; una elefanta africana adulta pesa unos tres mil kilos o algo menos, así que 3,5 t la supera.",
+            "fuente": "https://www.britannica.com/animal/African-elephant"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Pero hay trampa. La hormiga no es fuerte por ser hormiga. Es fuerte por ser pequeña.",
+        "visual": "El elefante se desvanece. Tú y la hormiga quedan lado a lado; una flecha señala la diferencia de tamaño.",
+        "rotulo": "ES LA ESCALA",
+        "palabra_clave": "pequeña",
+        "concepto": "ES FUERTE POR PEQUEÑA",
+        "mundo": "Patio con tú y la hormiga lado a lado, sin elefante.",
+        "corte": false,
+        "tono_voz": "leaning in, conspiratorial",
+        "lugar": "mundo",
+        "plano": "comparacion",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Pero",
+            "tipo": "reaccion",
+            "encuadre": "cerca",
+            "luz": "misterio",
+            "ve": "Tu cara se queda extrañada.",
+            "3d": false
+          },
+          {
+            "desde": "Es",
+            "tipo": "detalle",
+            "encuadre": "lateral",
+            "luz": "normal",
+            "ve": "La hormiga se hace brillar con una etiqueta PEQUEÑA.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "La fuerza relativa de los animales depende de su escala (ley del cuadrado-cubo).",
+            "fuente": "https://en.wikipedia.org/wiki/Square%E2%80%93cube_law"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "En mil seiscientos treinta y ocho, Galileo ya lo explicó: los gigantes se romperían.",
+        "visual": "Diorama de época: Galileo, de bata oscura, dibuja en un papel un hueso de animal que se hace más grueso. Dibujo al lado de un gigante de huesos finos que se parte.",
+        "rotulo": "GALILEO",
+        "palabra_clave": "Galileo",
+        "concepto": "GALILEO LO EXPLICÓ",
+        "mundo": "Viaje breve a un estudio italiano de 1638 con Galileo y un dibujo de hueso, luego vuelve al patio.",
+        "corte": true,
+        "tono_voz": "storytelling, warm, curious",
+        "lugar": "estudio_galileo",
+        "plano": "historia",
+        "ambiente": "estudio_italiano",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "En",
+            "tipo": "lugar",
+            "encuadre": "general",
+            "luz": "dorada",
+            "ve": "Estudio con velas, mesa llena de papeles.",
+            "ficha": {
+              "titulo": "Galileo Galilei",
+              "sub": "1638"
+            },
+            "3d": false
+          },
+          {
+            "desde": "los",
+            "tipo": "documento",
+            "encuadre": "cerca",
+            "luz": "dorada",
+            "ve": "Dibujo de un hueso fino y otro grueso.",
+            "inserto": {
+              "titulo": "Dos huesos",
+              "lineas": [
+                "grande = más grueso"
+              ],
+              "tipo": "registro",
+              "firma": "Galileo"
+            },
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "En 1638 Galileo, en Discursos sobre dos nuevas ciencias (publicado en Leiden), trató cómo los huesos de animales más grandes deben ser proporcionalmente más gruesos.",
+            "fuente": "https://en.wikipedia.org/wiki/Square%E2%80%93cube_law"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "La fuerza sigue al grosor del músculo. El peso, al volumen. Duplicas tu tamaño: cuatro veces más fuerza, ocho veces más peso.",
+        "visual": "De vuelta al patio, un cubo pequeño se duplica en tamaño. Una flecha muestra el área del músculo ×4 y otra el peso ×8.",
+        "rotulo": "×4 Y ×8",
+        "palabra_clave": "cuatro",
+        "concepto": "CUADRADO Y CUBO",
+        "mundo": "Patio con un cubo que crece al doble; flechas ×4 y ×8.",
+        "corte": true,
+        "tono_voz": "clear, steady, explaining like a friend",
+        "lugar": "mundo",
+        "plano": "diagrama",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "La",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "normal",
+            "ve": "Músculo de brazo en corte con su sección marcada.",
+            "3d": true
+          },
+          {
+            "desde": "Duplicas",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "normal",
+            "ve": "El cubo se duplica y aparecen ×4 en verde y ×8 en rojo.",
+            "3d": true
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Al duplicar las dimensiones, el área se multiplica por cuatro y el volumen por ocho.",
+            "fuente": "https://en.wikipedia.org/wiki/Square%E2%80%93cube_law"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Una hormiga mide cinco milímetros. Tú, un metro setenta. Eres unas trescientas cuarenta veces más grande.",
+        "visual": "La hormiga y tú, uno al lado del otro, con una regla que muestra 5 mm contra 1,7 m.",
+        "rotulo": "340 VECES",
+        "palabra_clave": "trescientas",
+        "concepto": "TRESCIENTAS CUARENTA VECES",
+        "mundo": "Patio con regla gigante junto a ti y la hormiga.",
+        "corte": false,
+        "tono_voz": "genuinely surprised, a bit faster",
+        "lugar": "mundo",
+        "plano": "comparacion",
+        "ambiente": "",
+        "grafico": {
+          "tipo": "contador",
+          "valor": 340,
+          "etiqueta": "veces más grande"
+        },
+        "tomas": [
+          {
+            "desde": "Una",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "normal",
+            "ve": "Regla pequeña: la hormiga mide 5 mm.",
+            "3d": false
+          },
+          {
+            "desde": "Eres",
+            "tipo": "personaje",
+            "encuadre": "general",
+            "luz": "normal",
+            "ve": "Tú te agachas sobre ella; la sombra te cubre.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Una hormiga obrera mide unos pocos milímetros (aquí 5 mm); una persona, unos 1,7 m: 1700/5 = 340 veces.",
+            "fuente": "https://www.britannica.com/animal/ant-insect"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Copia su cuerpo a tu tamaño y levantarías unos diez kilos. No un camión.",
+        "visual": "Una hormiga gigante de tu tamaño intenta levantar el camión de reparto y apenas sube una garrafa de agua.",
+        "rotulo": "10 KILOS",
+        "palabra_clave": "diez",
+        "concepto": "NO UN CAMIÓN",
+        "mundo": "Patio con hormiga gigante cargando un garrafón; el camión no se mueve.",
+        "corte": false,
+        "tono_voz": "deadpan, humorous",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Copia",
+            "tipo": "accion",
+            "encuadre": "general",
+            "luz": "normal",
+            "ve": "Hormiga gigante con tu silueta empuja y no mueve el camión.",
+            "3d": true
+          },
+          {
+            "desde": "No",
+            "tipo": "reaccion",
+            "encuadre": "cerca",
+            "luz": "normal",
+            "ve": "Cara de la hormiga gigante, esfuerzo; sello CIERTO sobre el garrafón.",
+            "sello": "CIERTO",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Cálculo: cincuenta veces dividido entre trescientas cuarenta es unas 0,15 veces su peso, o sea unos diez kilos para setenta kilos. Es un cálculo idealizado.",
+            "fuente": "https://en.wikipedia.org/wiki/Square%E2%80%93cube_law"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Ahora al revés: encógete a tamaño hormiga. Sobre el papel, serías unas trescientas veces más fuerte para tu peso.",
+        "visual": "Tú te encoges hasta quedar del tamaño de la hormiga; el camión se ve inmenso y la hierba, un bosque.",
+        "rotulo": "SOBRE EL PAPEL",
+        "palabra_clave": "encógete",
+        "concepto": "ENCÓGETE",
+        "mundo": "Patio en escala hormiga: pasto alto, el camión enorme, tú diminuto.",
+        "corte": false,
+        "tono_voz": "building, excited, then careful on the last phrase",
+        "lugar": "mundo",
+        "plano": "antes_despues",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Ahora",
+            "tipo": "accion",
+            "encuadre": "picado",
+            "luz": "normal",
+            "ve": "Tú te encoges mientras el camión crece.",
+            "3d": true
+          },
+          {
+            "desde": "Sobre",
+            "tipo": "personaje",
+            "encuadre": "contrapicado",
+            "luz": "dorada",
+            "ve": "Diminuto, flexionas un brazo musculoso junto a la rueda.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Por la ley del cuadrado-cubo, la fuerza relativa aumenta al reducir el tamaño (≈ proporcional a 1/tamaño); es un cálculo teórico que ignora otros factores biológicos.",
+            "fuente": "https://en.wikipedia.org/wiki/Square%E2%80%93cube_law"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "O sea, la hormiga no tiene superfuerza. Tiene suerte de ser chiquita.",
+        "visual": "La hormiga carga la miga con una sonrisa y tú diminuto a su lado, con la misma miga.",
+        "rotulo": "SUERTE",
+        "palabra_clave": "suerte",
+        "concepto": "TIENE SUERTE",
+        "mundo": "Patio en escala hormiga con tú y la hormiga cargando migas.",
+        "corte": false,
+        "tono_voz": "warm, satisfied, smiling",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "O",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "calida",
+            "ve": "Tú y la hormiga caminan en fila con migas encima.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "La ventaja de fuerza relativa de la hormiga proviene en gran parte de su escala.",
+            "fuente": "https://en.wikipedia.org/wiki/Square%E2%80%93cube_law"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Así que sí, es medio mentira. La fuerza no era de la hormiga. Era de su tamaño.",
+        "visual": "Plano que vuelve a tu tamaño normal ante la hormiga con la miga y el texto MEDIO MENTIRA, igual que en la primera escena.",
+        "rotulo": "SU TAMAÑO",
+        "palabra_clave": "tamaño",
+        "concepto": "ERA SU TAMAÑO",
+        "mundo": "Patio como al inicio: tú de pie, la hormiga con su miga y el camión al fondo.",
+        "corte": false,
+        "tono_voz": "confident, conclusive, light humor",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Así",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "normal",
+            "ve": "Tú vuelves a tu tamaño y señalas a la hormiga.",
+            "3d": false
+          },
+          {
+            "desde": "La",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "normal",
+            "ve": "La hormiga se aleja con la miga, la misma imagen del inicio.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "La fuerza relativa de los animales depende de la escala.",
+            "fuente": "https://en.wikipedia.org/wiki/Square%E2%80%93cube_law"
+          }
+        ],
+        "aparte": false
+      }
+    ],
+    "fondos": [
+      {
+        "id": "patio",
+        "descripcion": "Patio trasero de tierra con pasto alto y un tronco, un camión de reparto blanco estacionado al fondo, luz de mañana temprana.",
+        "cielo": [
+          "#bfe3ff",
+          "#fff3d6"
+        ],
+        "suelo": true,
+        "luz": "cálida de mañana"
+      },
+      {
+        "id": "estudio_italiano",
+        "descripcion": "Estudio de Galileo en Italia en 1638: mesa de madera, papeles, velas y una ventana con luz dorada.",
+        "cielo": [
+          "#3a2a1a",
+          "#8a6a3a"
+        ],
+        "suelo": true,
+        "luz": "cálida de velas"
+      }
+    ],
+    "personajes": [
+      {
+        "nombre": "Tú",
+        "rol": "protagonista",
+        "pelo": "corto",
+        "colorPelo": "#3b2a20",
+        "piel": "#e0ac86",
+        "ropa": "#2f80ed",
+        "pantalon": "#2d3a4f",
+        "accesorio": "ninguno"
+      },
+      {
+        "nombre": "Galileo",
+        "rol": "otro",
+        "pelo": "largo",
+        "colorPelo": "#6b5a4a",
+        "piel": "#e8b890",
+        "ropa": "#3a3a3a",
+        "pantalon": "#222222",
+        "accesorio": "barba"
+      }
+    ],
+    "objeto_recurrente": "La miga de pan que carga la hormiga",
+    "direccion_arte": {
+      "protagonista": "Tú: pelo corto castaño, camiseta azul, pantalón gris oscuro, siempre en el mismo patio.",
+      "secundarios": "Una hormiga negra con una miga de pan; un camión de reparto blanco al fondo.",
+      "ambiente": "Patio trasero de tierra con pasto alto y el camión de reparto.",
+      "escenario": "exterior",
+      "partes": "La miga de pan, la regla de escala, el cubo que crece con flechas ×4 y ×8, y el camión.",
+      "metafora": "La hormiga y tú, uno junto al otro con una regla: la fuerza depende de la escala, no del animal.",
+      "tono_visual": "escala: el personaje junto a objetos conocidos para mostrar el tamaño; zoom que cambia de escala"
+    },
+    "verificacion": {
+      "cambios": [
+        "Escena 1: la voz repetía casi literalmente la escena 2 ('levantarías tres toneladas y media'); ahora plantea el mito de las cincuenta veces y adelanta que es 'medio mentira'. Rótulo y palabra clave ajustados.",
+        "Escena 2 y datos_clave: 3,5 t no es 'casi' el peso de una elefanta africana (típicamente ≤3 t); se reescribe como 'más que una elefanta africana'.",
+        "Escena 6 y datos_clave: 1,7 m / 5 mm = 340, no 300. Voz, rótulo, contador y concepto corregidos a unas 340 veces; coincide con el cálculo de la escena 7 (50/340 ≈ 0,15 → ~10 kg).",
+        "Escena 8: 'trescientas veces más fuerte' pasa a 'unas trescientas veces' (aproximación coherente con 340 y con el cálculo idealizado).",
+        "Escena 4: corregido 'Dos hueso' a 'Dos huesos' en el inserto; se precisa que la obra se publicó en Leiden.",
+        "Escena 9: 'proviene en gran parte' en vez de 'proviene' para no afirmar que la escala sea el único factor."
+      ],
+      "afirmaciones": [
+        {
+          "texto": "Muchas hormigas cargan entre diez y cincuenta veces su peso.",
+          "veredicto": "cierta",
+          "fuente": "Britannica (ant); literatura de biomecánica: 10–50 veces según especie, 50 es el extremo alto"
+        },
+        {
+          "texto": "Una hormiga levanta cincuenta veces su peso (como regla general).",
+          "veredicto": "exagerada",
+          "fuente": "Es el máximo del rango; corregido en la voz como mito 'medio mentira'"
+        },
+        {
+          "texto": "50 × 70 kg = 3.500 kg",
+          "veredicto": "cierta",
+          "fuente": "Cálculo aritmético"
+        },
+        {
+          "texto": "3,5 t es casi lo que pesa una elefanta africana",
+          "veredicto": "exagerada",
+          "fuente": "Britannica (African elephant): hembras ~2.700–3.000 kg; corregido a 'más que'"
+        },
+        {
+          "texto": "Al duplicar el tamaño, el área se multiplica por 4 y el volumen/peso por 8; la fuerza relativa cae con el tamaño",
+          "veredicto": "cierta",
+          "fuente": "Ley del cuadrado-cubo (Wikipedia, Britannica)"
+        },
+        {
+          "texto": "Galileo explicó en 1638 (Discursos sobre dos nuevas ciencias, Leiden) que los huesos de animales grandes deben ser proporcionalmente más gruesos",
+          "veredicto": "cierta",
+          "fuente": "Wikipedia: Square–cube law; Two New Sciences (Elzevir, Leiden, 1638)"
+        },
+        {
+          "texto": "Hormiga ~5 mm y persona ~1,7 m: unas 300 veces más grande",
+          "veredicto": "exagerada",
+          "fuente": "Cálculo: 340 veces; corregido"
+        },
+        {
+          "texto": "Con la misma proporción, un humano levantaría unos 10 kg",
+          "veredicto": "cierta",
+          "fuente": "Cálculo idealizado: 50/340 ≈ 0,15 × 70 kg ≈ 10 kg"
+        },
+        {
+          "texto": "Reducido a tamaño hormiga serías unas 300 veces más fuerte para tu peso, sobre el papel",
+          "veredicto": "cierta",
+          "fuente": "Escalado 1/L, teórico; orden de magnitud correcto"
+        },
+        {
+          "texto": "La fuerza de la hormiga es una cuestión de escala",
+          "veredicto": "cierta",
+          "fuente": "Wikipedia: Square–cube law; matiz: no es el único factor (la hormiga tiene además adaptaciones propias)"
+        }
+      ],
+      "confianza": "media"
+    }
+  }
+}
