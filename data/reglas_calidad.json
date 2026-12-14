@@ -3,10 +3,18 @@
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 10,
-      "ultima": "2026-12-11T02:27:34+00:00",
+      "veces": 11,
+      "ultima": "2026-12-14T16:48:22+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
+    },
+    {
+      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
+      "area": "edicion",
+      "veces": 11,
+      "ultima": "2026-12-14T16:48:22+00:00",
+      "clave": "dentro grandes pantalla rótulos",
+      "ejemplo": "rótulos cortados o ilegibles"
     },
     {
       "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
@@ -17,12 +25,12 @@
       "ejemplo": "objeto principal irreconocible"
     },
     {
-      "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
-      "area": "edicion",
-      "veces": 10,
-      "ultima": "2026-12-11T02:27:34+00:00",
-      "clave": "dentro grandes pantalla rótulos",
-      "ejemplo": "rótulos cortados o ilegibles"
+      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "area": "escenas",
+      "veces": 9,
+      "ultima": "2026-12-14T16:48:22+00:00",
+      "clave": "contraluz frente nunca objeto principal siempre siluetas",
+      "ejemplo": "tomas oscuras o a contraluz"
     },
     {
       "regla": "Frases encadenadas sin puntos ni pausas largas; la voz no se detiene más de medio segundo.",
@@ -31,14 +39,6 @@
       "ultima": "2026-12-01T23:35:45+00:00",
       "clave": "detiene encadenadas frases largas medio pausas puntos segundo",
       "ejemplo": "1 silencio(s) largos dentro de la narración"
-    },
-    {
-      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
-      "area": "escenas",
-      "veces": 8,
-      "ultima": "2026-12-11T02:27:34+00:00",
-      "clave": "contraluz frente nunca objeto principal siempre siluetas",
-      "ejemplo": "tomas oscuras o a contraluz"
     },
     {
       "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
@@ -65,6 +65,14 @@
       "ejemplo": "solo se entiende el 50 % del guion en el audio"
     },
     {
+      "regla": "Cada toma debe tener un encuadre distinto (plano general, medio, detalle, contrapicado). Las tomas seguidas no pueden repetir el mismo encuadre.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-14T16:48:22+00:00",
+      "clave": "contrapicado detalle distinto encuadre general medio mismo plano pueden repetir seguidas tener tomas",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
       "regla": "Los cuerpos celestes llevan textura con relieve (cráteres con sombra interior, bandas con turbulencia) y luz de borde de un solo lado. Añadir un halo suave y una sombra propia en el lado oscuro.",
       "area": "escenas",
       "veces": 2,
@@ -89,12 +97,44 @@
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
     },
     {
-      "regla": "Cada toma debe tener un encuadre distinto (plano general, medio, detalle, contrapicado). Las tomas seguidas no pueden repetir el mismo encuadre.",
+      "regla": "Deja la franja del subtítulo (arriba) libre de objetos brillantes y de la Tierra. Encuadra todo el protagonista con margen o haz un recorte deliberado, nunca a medias. Los rótulos deben ser grandes, enteros y quedarse de",
       "area": "escenas",
       "veces": 1,
-      "ultima": "2026-12-11T02:27:34+00:00",
-      "clave": "contrapicado detalle distinto encuadre general medio mismo plano pueden repetir seguidas tener tomas",
+      "ultima": "2026-12-14T16:48:22+00:00",
+      "clave": "arriba brillantes deben deliberado encuadra enteros franja grandes libre margen medias nunca objetos protagonista quedarse recorte rótulos subtítulo tierra",
       "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Usa luz dramática y única por escena: luz de borde en color de acento, sombras duras, niebla o polvo en profundidad y viñeta. Mantén primer plano, medio y fondo con desenfoque en el primero y el último.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-14T16:48:22+00:00",
+      "clave": "acento borde color desenfoque dramática duras escena fondo mantén medio niebla plano polvo primer primero profundidad sombras viñeta último única",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "El casco lleva reflejo curvo de la Tierra y del sol, borde de luz fría, tornillos y juntas en el traje, arrugas en los codos y rodillas, y suciedad de polvo lunar en botas y guantes.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-14T16:48:22+00:00",
+      "clave": "arrugas borde botas casco codos curvo guantes juntas lleva lunar polvo reflejo rodillas suciedad tierra tornillos traje",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada objeto apoyado en el suelo lleva sombra de contacto oscura y alargada según la luz, más polvo levantado. Las rocas y cráteres llevan borde de luz y textura de grano.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-14T16:48:22+00:00",
+      "clave": "alargada apoyado borde contacto cráteres grano levantado lleva llevan objeto oscura polvo rocas según sombra suelo textura",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Usa un color de acento por escena (naranja para calor, azul para frío, rojo para peligro) en el objeto clave, y mantén el resto en grises fríos con contraste. Los instrumentos llevan vidrio con reflejo, brillo emisivo y ",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-14T16:48:22+00:00",
+      "clave": "acento brillo calor clave color contraste emisivo escena fríos grises instrumentos llevan mantén naranja objeto peligro reflejo resto vidrio",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Usar un solo protagonista nítido por toma, con luz principal de frente y luz de borde. El fondo oscuro no puede comerse al objeto. Usar niebla y profundidad para separar planos.",
@@ -199,46 +239,6 @@
       "ultima": "2026-12-11T00:59:38+00:00",
       "clave": "asfalto brillo color costuras degradado especular grano grietas hielo lleva material metal nunca plano propia reflejos textura trama",
       "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "El protagonista lleva un detalle que lo distingue: ojos con iris de fibras radiales y dos reflejos, cejas y pelo con mechones, pliegues en la ropa, cordones trenzados. Con luz de borde en el lado opuesto a la luz princip",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T00:59:38+00:00",
-      "clave": "borde cejas cordones detalle distingue fibras lleva mechones opuesto pliegues princip protagonista radiales reflejos trenzados",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Profundidad en tres planos: un primer plano desenfocado, un protagonista nítido y un fondo atenuado y más claro por la niebla. Un solo color de acento (naranja o rojo) reservado para lo que la voz señala, y el resto en t",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T00:59:38+00:00",
-      "clave": "acento atenuado claro color desenfocado fondo naranja niebla nítido plano planos primer profundidad protagonista reservado resto señala",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Toda toma tiene un objeto principal grande (más del 40 % del cuadro) y un solo rótulo legible, dentro del cuadro y sin tapar el objeto. Si dos tomas seguidas se ven iguales, únelas o cambia de ángulo o de objeto.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-10T17:04:47+00:00",
-      "clave": "cambia cuadro dentro grande iguales legible objeto principal rótulo seguidas tapar tiene tomas ángulo únelas",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Usa luz con intención, como en la referencia: una luz principal cálida o fría de frente al objeto, luz de borde, niebla y viñeta con ambiente(). Evita fondos planos y que el protagonista quede pegado a la cámara.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-10T17:04:47+00:00",
-      "clave": "ambiente borde cálida cámara evita fondos frente intención niebla objeto pegado planos principal protagonista quede referencia viñeta",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Las cifras del rótulo deben coincidir con las de la voz. Cada toma tiene una cámara distinta (angular, picado, primer plano, plano cenital), y el personaje solo aparece cuando aporta algo.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-10T17:04:47+00:00",
-      "clave": "angular aparece aporta cenital cifras coincidir cuando cámara deben distinta personaje picado plano primer rótulo tiene",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
     }
   ]
 }

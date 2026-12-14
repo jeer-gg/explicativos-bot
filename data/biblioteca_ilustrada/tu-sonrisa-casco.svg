@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100"><defs>
+  <filter id="b3"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="b12" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="b20" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
+  <filter id="b40" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="16"/><feOffset dx="12" dy="22"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="ruido" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.7 0 0 0 -0.75"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="regolito" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="9"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.1  1.6 0 0 0 -0.55"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="tela" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.015 0.35" numOctaves="2" seed="13"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.38  0 0 0 0 0.45  1.8 0 0 0 -0.8"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
+  <ellipse cx="450" cy="640" rx="46" ry="22" fill="#d6a47e" filter="url(#b3)"/>
+  <path d="M406 626 Q 450 680 494 626 Q 450 642 406 626 Z" fill="#7a2f26" stroke="#5a1f18" stroke-width="4"/>
+  <path d="M418 632 Q 450 644 482 632 L 479 642 Q 450 650 421 642 Z" fill="#fff"/>
+  <ellipse cx="452" cy="660" rx="18" ry="7" fill="#e06a6a"/>
+  <ellipse cx="336" cy="600" rx="42" ry="24" fill="#ff7f7f" opacity="0.5" filter="url(#b6)"/><ellipse cx="564" cy="600" rx="42" ry="24" fill="#ff7f7f" opacity="0.5" filter="url(#b6)"/></svg>

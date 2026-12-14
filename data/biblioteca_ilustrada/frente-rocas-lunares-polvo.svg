@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920"><defs>
+  <filter id="b3"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="b12" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="b20" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
+  <filter id="b40" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="16"/><feOffset dx="12" dy="22"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="ruido" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.7 0 0 0 -0.75"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="regolito" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="9"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.1  1.6 0 0 0 -0.55"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="tela" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.015 0.35" numOctaves="2" seed="13"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.38  0 0 0 0 0.45  1.8 0 0 0 -0.8"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <radialGradient id="fr-r" cx="0.3" cy="0.25" r="0.85"><stop offset="0" stop-color="#9c9ea6"/><stop offset="0.5" stop-color="#55575f"/><stop offset="1" stop-color="#1c1d22"/></radialGradient></defs>
+  <g filter="url(#b12)">
+    <path d="M-80 1990 L -80 1770 Q -10 1690 110 1710 Q 230 1700 300 1790 Q 360 1870 340 1990 Z" fill="url(#fr-r)"/>
+    <path d="M-60 1770 Q 0 1710 100 1722" stroke="#f3ecdc" stroke-width="14" fill="none" opacity="0.5"/>
+    <path d="M820 1990 Q 840 1850 930 1825 Q 1040 1805 1150 1870 L 1150 1990 Z" fill="url(#fr-r)"/></g>
+  <g fill="#d8d4c8" filter="url(#b6)" opacity="0.45"><circle cx="60" cy="1600" r="6"/><circle cx="293" cy="1697" r="10"/><circle cx="526" cy="1794" r="14"/><circle cx="759" cy="1611" r="6"/><circle cx="992" cy="1708" r="10"/><circle cx="145" cy="1805" r="14"/><circle cx="378" cy="1622" r="6"/><circle cx="611" cy="1719" r="10"/><circle cx="844" cy="1816" r="14"/><circle cx="1077" cy="1633" r="6"/></g></svg>
