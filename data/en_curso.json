@@ -1,0 +1,754 @@
+{
+  "inicio": "2026-12-15T14:14:57+00:00",
+  "escenas": {},
+  "tema": {
+    "tema": "¿Qué pasaría si perdieras la gravedad un minuto y tuvieras que elegir de qué agarrarte?",
+    "angulo": "No flotarías hacia arriba: saldrías disparado en línea recta con la velocidad de rotación de la Tierra. Hay que decidir de qué agarrarse y cuánto aguantaría ese agarre.",
+    "subtema": "tú con un cambio imposible (del tamaño de una hormiga, sin gravedad, en otra época)",
+    "tendencia": "",
+    "pregunta_origen": "¿Qué pasaría si desapareciera la gravedad?",
+    "gancho": "Sin gravedad, no flotas: sales disparado a 1.670 km/h.",
+    "dato_sorpresa": "En el ecuador, la superficie gira a unos 1.670 km/h (465 m/s). Sin gravedad, saldrías por la tangente a esa velocidad en vez de flotar.",
+    "fuente": "https://www.nasa.gov/image-article/earth-rotation/",
+    "tono_visual": "planeta",
+    "puntos": {
+      "curiosidad": 5,
+      "emocion": 4,
+      "compartir": 4,
+      "utilidad": 1,
+      "universal": 5,
+      "visual": 5,
+      "verificable": 4,
+      "probado": 4
+    },
+    "inspirado_en": "Among Us Shorts \"Among Earth\" (Crewmate and human)",
+    "nicho_origen": "escalas",
+    "por_que": "Combina la consecuencia física que dio 9,5 veces lo normal con un dato que corrige una idea popular. Es planetario sin repetir lo de frenar la Tierra, y el dilema es qué agarrar.",
+    "puntaje_viral": 7.8
+  },
+  "estilo": {
+    "tendencia": false,
+    "paleta": "marca",
+    "colores": {
+      "fondo": "#14161D",
+      "tinta": "#F4F1EA",
+      "acentos": [
+        "#FF7A1A",
+        "#8C93A6",
+        "#3FC1FF",
+        "#FFD23F",
+        "#1E2029"
+      ]
+    },
+    "tipo_gancho": "reto de supervivencia con número («Sobrevive 7 días en esta isla con solo 3 objetos»)",
+    "estructura": "DILEMA MORAL ¿TÚ QUÉ HARÍAS?: fórmula probada en 7 videos de 1 creadores (mediana 13.8 M vistas). GANCHO: Una situación injusta o incómoda ya en marcha desde el segundo 1 (un abuso, una discriminación, un peligro) que obliga a preguntarse «¿yo qué haría?».. PASOS: Escena injusta o de riesgo ya en curso → Aparecen testigos o terceros y se ve quién duda → Tensión creciente: la situación empeora y alguien decide intervenir o callar → Punto de quiebre: alguien actúa o la víctima reacciona → Resolución con la reacción de los demás. CIERRE: Remate emocional: la reacción inesperada de alguien que defiende a la víctima, o una reflexión final que devuelve la pregunta al espectador («¿tú habrías intervenido?»).. VISUAL: Planos cortos de personajes y sus caras, primeros planos de gestos de duda o enojo, subtítulos grandes con los diálogos clave, música que sube con la tensión; en animación, personajes expresivos con una sola escena y un solo conflicto.. POR QUÉ FUNCIONA: Activa la empatía y la identificación: el espectador se pone en el lugar del testigo y quiere saber cómo reacciona la gente.. Ejemplos reales (no copiarlos, solo la fórmula): «What Would You Do: Mother Uses Harsh Punishments on Son | What Would You Do? | WWYD» (38.7 M); «Cashier shames customer for not having enough food stamps l What Would You Do?» (22.6 M); «What Would You Do: Waitress discriminates against Muslim family | WWYD» (20.6 M)"
+  },
+  "guion": {
+    "titulo": "Un minuto sin gravedad: ¿de qué te agarras?",
+    "descripcion": "Pierdes la gravedad un minuto en el ecuador. Elige de qué agarrarte y descubre lo que de verdad pasaría. No es lo que imaginas.",
+    "portada": "NO SALES VOLANDO",
+    "pregunta_comentarios": "¿De qué te agarrarías tú: del poste, de un árbol o de la banca?",
+    "hashtags": [
+      "#sin gravedad",
+      "#rotacionDeLaTierra",
+      "#fisicaDivertida",
+      "#queOcurriria",
+      "#ecuador"
+    ],
+    "historia_ancla": {
+      "quien": "tú",
+      "cuando": "un minuto sin gravedad, a mediodía (situación hipotética)",
+      "donde": "la línea del ecuador, en Ecuador",
+      "que_paso": "La gravedad se apaga un minuto y tienes que elegir de qué agarrarte mientras la Tierra gira bajo tus pies.",
+      "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    "datos_clave": [
+      {
+        "dato": "En el ecuador, la superficie de la Tierra gira a unos 1.670 km/h (0,465 km/s). El radio ecuatorial es de unos 6.378 km.",
+        "escala_humana": "Más rápido que el sonido en el aire, que va a unos 1.235 km/h, y casi el doble que un avión comercial.",
+        "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      },
+      {
+        "dato": "Sin gravedad, irías en línea recta (primera ley de Newton) y la superficie se curvaría bajo ti. La aceleración relativa sería v²/R, unos 0,034 m/s². Eso da unos 1,7 m a los 10 s, unos 15 m a los 30 s y unos 61 m a los 60 s.",
+        "escala_humana": "Quince metros son un edificio de cinco pisos. Sesenta metros son un edificio de unos veinte pisos.",
+        "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      },
+      {
+        "dato": "Para quedarte con el suelo bastaría una fuerza de F = m × v²/R, unos 2,4 newtons para una persona de 70 kg.",
+        "escala_humana": "Es el peso de una taza llena, unos 250 gramos.",
+        "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      }
+    ],
+    "escenas": [
+      {
+        "voz": "Dicen que sin gravedad sales volando. Mentira. Mira lo que pasa.",
+        "visual": "Fotograma 0: tú de pie en la línea amarilla de la plaza, con los pies ya despegados unos centímetros y la banca temblando a tu lado. En el primer segundo, un sello rojo «MITO» aplasta la frase «sales volando» y el cronómetro arranca en 60.",
+        "rotulo": "MENTIRA",
+        "palabra_clave": "Mentira",
+        "concepto": "MENTIRA",
+        "mundo": "Plaza del ecuador a mediodía. Tú de pie en la línea amarilla, con el cronómetro en 60.",
+        "corte": false,
+        "tono_voz": "urgent, wide-eyed, straight into the hook",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Pierdes",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "peligro",
+            "ve": "Tú abres los ojos y los pies se despegan del suelo un instante.",
+            "3d": false
+          },
+          {
+            "desde": "Ya",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "normal",
+            "ve": "Un velocímetro enorme sube hasta 1.670 km/h mientras tú no te mueves.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "La superficie de la Tierra en el ecuador gira a unos 1.670 km/h.",
+            "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Estás en el ecuador. Tienes un minuto. Elige de qué agarrarte.",
+        "visual": "Vista amplia de la plaza con la línea amarilla pintada. Aparecen un poste de concreto, una banca y un árbol al fondo, y el cronómetro marca 60.",
+        "rotulo": "60 SEGUNDOS",
+        "palabra_clave": "ecuador",
+        "concepto": "ELIGE YA",
+        "mundo": "Plaza con poste de concreto, banca de madera y árbol. El cronómetro corre.",
+        "corte": false,
+        "tono_voz": "leaning in, tense, slightly slower",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Estás",
+            "tipo": "lugar",
+            "encuadre": "general",
+            "luz": "normal",
+            "ve": "La plaza con la línea amarilla que cruza el suelo.",
+            "ficha": {
+              "titulo": "Ecuador",
+              "sub": "latitud cero"
+            },
+            "3d": false
+          },
+          {
+            "desde": "Tienes",
+            "tipo": "reloj",
+            "encuadre": "medio",
+            "luz": "peligro",
+            "ve": "El cronómetro marca 60 segundos y empieza a bajar.",
+            "inserto": {
+              "desde": "0:60",
+              "hora": "0:59"
+            },
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "El ecuador está a latitud cero, donde la rotación terrestre es más rápida.",
+            "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "¿Poste de concreto, o banca suelta?",
+        "visual": "Dos tarjetas grandes en pantalla: «POSTE» a la izquierda y «BANCA» a la derecha. Tú miras a uno y otro lado con duda.",
+        "rotulo": "POSTE O BANCA",
+        "palabra_clave": "Poste",
+        "concepto": "POSTE O BANCA",
+        "mundo": "Las dos opciones resaltadas. El poste anclado y la banca de madera sin sujetar.",
+        "corte": false,
+        "tono_voz": "quick, challenging, then a short pause",
+        "lugar": "mundo",
+        "plano": "comparacion",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "¿Poste",
+            "tipo": "detalle",
+            "encuadre": "cerca",
+            "luz": "normal",
+            "ve": "Primer plano del poste, con la base metida en el concreto.",
+            "3d": false
+          },
+          {
+            "desde": "banca",
+            "tipo": "reaccion",
+            "encuadre": "cerca",
+            "luz": "misterio",
+            "ve": "Tu cara duda, con los ojos yendo de un lado a otro.",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "Si elegiste la banca, ya perdiste. Sin peso, se va contigo.",
+        "visual": "Tú abrazas la banca. Los dos se despegan juntos del suelo y se alejan con la banca flotando a tu lado.",
+        "rotulo": "LA BANCA",
+        "palabra_clave": "banca",
+        "concepto": "LA BANCA TE FALLA",
+        "mundo": "La banca y tú se alejan del suelo; el poste queda abajo.",
+        "corte": false,
+        "tono_voz": "playful warning, a little teasing",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Si",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "normal",
+            "ve": "Te abrazas a la banca con los brazos bien apretados.",
+            "3d": false
+          },
+          {
+            "desde": "Sin",
+            "tipo": "accion",
+            "encuadre": "lateral",
+            "luz": "peligro",
+            "ve": "La banca se despega del suelo y sube contigo.",
+            "sello": "TRAMPA",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Sin gravedad, un objeto suelto no tiene peso que lo sujete y sigue el mismo movimiento que tú.",
+            "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "El poste, anclado al suelo, gira con la Tierra y se queda.",
+        "visual": "Tú te agarras del poste con las dos manos. El poste sigue firme, atornillado al concreto, y tus pies flotan.",
+        "rotulo": "EL POSTE",
+        "palabra_clave": "poste",
+        "concepto": "EL POSTE SE QUEDA",
+        "mundo": "Tú colgado del poste, con los pies flotando. La banca ya se aleja.",
+        "corte": false,
+        "tono_voz": "relieved but still tense, a bit faster",
+        "lugar": "mundo",
+        "plano": "detalle",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "El",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "calida",
+            "ve": "Tú te agarras del poste con las dos manos.",
+            "3d": false
+          },
+          {
+            "desde": "gira",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "normal",
+            "ve": "Corte del poste: la base de concreto está unida a la roca del suelo.",
+            "3d": true
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Un objeto sólido unido al suelo se mantiene por la unión de sus materiales, no por su peso, y acompaña al suelo.",
+            "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Segundo diez. Quien se soltó sigue recto, pero el suelo se curva. Ya está casi dos metros arriba.",
+        "visual": "Los pies de quien se soltó se alejan del suelo. Una regla lateral marca casi dos metros. La línea del horizonte se curva suavemente.",
+        "rotulo": "10 SEGUNDOS",
+        "palabra_clave": "diez",
+        "concepto": "SEGUNDO DIEZ",
+        "mundo": "Cronómetro en 50. La banca y quien se soltó están casi dos metros más arriba que el poste.",
+        "corte": false,
+        "tono_voz": "building tension, slow and clear",
+        "lugar": "mundo",
+        "plano": "linea_tiempo",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Segundo",
+            "tipo": "reloj",
+            "encuadre": "medio",
+            "luz": "peligro",
+            "ve": "El cronómetro pasa de 60 a 50 segundos.",
+            "inserto": {
+              "desde": "0:60",
+              "hora": "0:50"
+            },
+            "3d": false
+          },
+          {
+            "desde": "Quien",
+            "tipo": "accion",
+            "encuadre": "lateral",
+            "luz": "normal",
+            "ve": "El suelo se curva bajo los pies y la distancia crece.",
+            "3d": false
+          },
+          {
+            "desde": "Ya",
+            "tipo": "contador",
+            "encuadre": "detalle",
+            "luz": "normal",
+            "ve": "Un contador de altura sube hasta casi dos metros.",
+            "inserto": {
+              "desde": "0",
+              "hasta": "1.7",
+              "etiqueta": "metros",
+              "icono": "punto"
+            },
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Con aceleración relativa de unos 0,034 m/s², en 10 s se sube unos 1,7 m.",
+            "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Segundo treinta. Quince metros. Como un edificio de cinco pisos.",
+        "visual": "Dibujo lateral: la banca y tú, pequeños, junto a un edificio de cinco pisos que sirve de escala. Arriba, la altura marca quince metros.",
+        "rotulo": "15 METROS",
+        "palabra_clave": "treinta",
+        "concepto": "QUINCE METROS",
+        "mundo": "Cronómetro en 30. Quien se soltó está a la altura de un quinto piso.",
+        "corte": false,
+        "tono_voz": "genuinely surprised, a bit faster",
+        "lugar": "mundo",
+        "plano": "comparacion",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Segundo",
+            "tipo": "lugar",
+            "encuadre": "picado",
+            "luz": "misterio",
+            "ve": "Vista desde arriba del poste: la banca se ve pequeña y alta.",
+            "3d": false
+          },
+          {
+            "desde": "Como",
+            "tipo": "detalle",
+            "encuadre": "general",
+            "luz": "normal",
+            "ve": "Un edificio de cinco pisos a escala junto a la altura alcanzada.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "En 30 s se subirían unos 15 m, la altura de unos cinco pisos.",
+            "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Pero lo raro no es la altura. Es lo poco que cuesta quedarte.",
+        "visual": "Primer plano de tus manos agarradas al poste. Ellas tiemblan un poco al principio y luego se relajan.",
+        "rotulo": "¿CUÁNTO AGUANTA?",
+        "palabra_clave": "raro",
+        "concepto": "LO RARO",
+        "mundo": "Tú sigues en el poste, con las manos en primer plano y el cronómetro en 25.",
+        "corte": false,
+        "tono_voz": "quiet suspense, almost a whisper",
+        "lugar": "mundo",
+        "plano": "detalle",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Pero",
+            "tipo": "personaje",
+            "encuadre": "cerca",
+            "luz": "misterio",
+            "ve": "Tu cara mira hacia abajo con curiosidad y preocupación.",
+            "3d": false
+          },
+          {
+            "desde": "Es",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "normal",
+            "ve": "Tus dedos apretando el poste.",
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      },
+      {
+        "voz": "Para quedarte, con setenta kilos, basta tirar con dos newtons y medio.",
+        "visual": "Diagrama: una flecha pequeña desde el poste hacia tu mano, con la etiqueta «2,5 N». Al lado, una flecha enorme y tachada marcada «gravedad».",
+        "rotulo": "2,5 NEWTONS",
+        "palabra_clave": "newtons",
+        "concepto": "DOS NEWTONS Y MEDIO",
+        "mundo": "Sobre el poste aparece un diagrama de fuerza: una flecha diminuta basta para sostenerte.",
+        "corte": false,
+        "tono_voz": "clear and revealing, a smile coming in",
+        "lugar": "mundo",
+        "plano": "diagrama",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Para",
+            "tipo": "accion",
+            "encuadre": "medio",
+            "luz": "normal",
+            "ve": "Una flecha corta une tu mano con el poste.",
+            "3d": false
+          },
+          {
+            "desde": "basta",
+            "tipo": "detalle",
+            "encuadre": "detalle",
+            "luz": "calida",
+            "ve": "La etiqueta «2,5 N» se enciende junto a la flecha.",
+            "sello": "CIERTO",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "F = m × v²/R: para 70 kg resulta de unos 2,4 N.",
+            "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Es el peso de una taza llena. Agarrarte es fácil.",
+        "visual": "Una taza de té llena aparece colgando de tu dedo como pesa de comparación, y tú la sostienes sin esfuerzo con una mano.",
+        "rotulo": "UNA TAZA",
+        "palabra_clave": "taza",
+        "concepto": "UNA TAZA LLENA",
+        "mundo": "Tú sostienes una taza llena con una mano mientras la otra sujeta el poste.",
+        "corte": false,
+        "tono_voz": "warm, a little amused",
+        "lugar": "mundo",
+        "plano": "comparacion",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "Es",
+            "tipo": "detalle",
+            "encuadre": "cerca",
+            "luz": "calida",
+            "ve": "La taza llena de té, con vapor, llena la pantalla.",
+            "3d": true
+          },
+          {
+            "desde": "Agarrarte",
+            "tipo": "reaccion",
+            "encuadre": "cerca",
+            "luz": "calida",
+            "ve": "Tu cara sonríe aliviada.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Unos 2,4 N equivalen al peso de unos 250 gramos.",
+            "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "Segundo sesenta. Quien se soltó está a sesenta metros: veinte pisos de altura.",
+        "visual": "Cronómetro en cero. A lo lejos, hacia arriba, la banca como un punto pequeño. La altura marca sesenta metros junto a un edificio de veinte pisos.",
+        "rotulo": "60 METROS",
+        "palabra_clave": "sesenta",
+        "concepto": "SESENTA METROS",
+        "mundo": "Cronómetro en cero. Tú sigues en el poste; la banca es un punto lejano a sesenta metros.",
+        "corte": false,
+        "tono_voz": "dramatic reveal, then a beat of silence",
+        "lugar": "mundo",
+        "plano": "linea_tiempo",
+        "ambiente": "",
+        "grafico": {
+          "tipo": "barras",
+          "items": [
+            {
+              "etiqueta": "10 segundos",
+              "valor": 1.7,
+              "unidad": "m"
+            },
+            {
+              "etiqueta": "30 segundos",
+              "valor": 15,
+              "unidad": "m"
+            },
+            {
+              "etiqueta": "60 segundos",
+              "valor": 61,
+              "unidad": "m"
+            }
+          ]
+        },
+        "tomas": [
+          {
+            "desde": "Segundo",
+            "tipo": "reloj",
+            "encuadre": "medio",
+            "luz": "peligro",
+            "ve": "El cronómetro llega a cero.",
+            "inserto": {
+              "desde": "0:05",
+              "hora": "0:00"
+            },
+            "3d": false
+          },
+          {
+            "desde": "Quien",
+            "tipo": "lugar",
+            "encuadre": "contrapicado",
+            "luz": "misterio",
+            "ve": "La banca, un punto en el cielo, muy por encima de la plaza.",
+            "3d": false
+          },
+          {
+            "desde": "veinte",
+            "tipo": "detalle",
+            "encuadre": "general",
+            "luz": "normal",
+            "ve": "Un edificio de veinte pisos a escala junto a la marca de altura.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "En 60 s se subirían unos 61 m, algo más que un edificio de veinte pisos.",
+            "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "O sea, no sales disparado. El suelo se aleja de ti, porque ya ibas lanzado.",
+        "visual": "Tú en el poste, mirando cómo la línea del horizonte se curva. La flecha de «1.670 KM/H» recorre la pantalla y se detiene sobre ti.",
+        "rotulo": "YA IBAS LANZADO",
+        "palabra_clave": "disparado",
+        "concepto": "NO SALES DISPARADO",
+        "mundo": "El poste sigue firme; el horizonte curvo y la flecha de velocidad cierran el círculo.",
+        "corte": false,
+        "tono_voz": "warm, satisfied, smiling",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "O",
+            "tipo": "personaje",
+            "encuadre": "medio",
+            "luz": "dorada",
+            "ve": "Tú sueltas el aire aliviado, agarrado al poste.",
+            "3d": false
+          },
+          {
+            "desde": "El",
+            "tipo": "accion",
+            "encuadre": "lateral",
+            "luz": "normal",
+            "ve": "El suelo se curva y se aleja, con el velocímetro de 1.670 km/h sobre ti.",
+            "3d": false
+          }
+        ],
+        "datos": [
+          {
+            "afirmacion": "Sin gravedad, la primera ley de Newton te mantiene en línea recta con la velocidad que ya llevabas.",
+            "fuente": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+          }
+        ],
+        "aparte": false
+      },
+      {
+        "voz": "¿Y tú, de qué te agarrarías? Piénsalo rápido, que ya vas a mil seiscientos setenta.",
+        "visual": "Tarjetas grandes con tres opciones: poste, árbol, banca. Un cronómetro nuevo arranca de 60 y la imagen vuelve al primer cuadro de la plaza.",
+        "rotulo": "¿TÚ QUÉ ELIGES?",
+        "palabra_clave": "agarrarías",
+        "concepto": "¿DE QUÉ TE AGARRAS?",
+        "mundo": "La plaza vuelve al inicio con las tres opciones y el cronómetro reiniciado.",
+        "corte": false,
+        "tono_voz": "playful challenge, looking right at the viewer",
+        "lugar": "mundo",
+        "plano": "general",
+        "ambiente": "",
+        "grafico": null,
+        "tomas": [
+          {
+            "desde": "¿Y",
+            "tipo": "lugar",
+            "encuadre": "general",
+            "luz": "normal",
+            "ve": "Las tres opciones brillan una a una en la plaza.",
+            "3d": false
+          },
+          {
+            "desde": "Piénsalo",
+            "tipo": "reloj",
+            "encuadre": "medio",
+            "luz": "peligro",
+            "ve": "El cronómetro vuelve a 60 y comienza otra cuenta atrás.",
+            "inserto": {
+              "desde": "0:60",
+              "hora": "0:59"
+            },
+            "3d": false
+          }
+        ],
+        "datos": [],
+        "aparte": false
+      }
+    ],
+    "fondos": [
+      {
+        "id": "plaza_ecuador",
+        "descripcion": "Plaza abierta en la línea del ecuador, en Ecuador, a mediodía. Una línea amarilla pintada cruza el suelo de piedra. A un lado hay un poste de concreto anclado, una banca de madera y un árbol. Cielo despejado y luz dura de sol alto.",
+        "cielo": [
+          "#4FA3E0",
+          "#BFE3F5"
+        ],
+        "suelo": true,
+        "luz": "cálida de mediodía"
+      }
+    ],
+    "personajes": [
+      {
+        "nombre": "Tú",
+        "rol": "protagonista",
+        "pelo": "corto",
+        "colorPelo": "#2B1B12",
+        "piel": "#C98F63",
+        "ropa": "#E8603C",
+        "pantalon": "#2F4B7C",
+        "accesorio": "ninguno"
+      }
+    ],
+    "objeto_recurrente": "El cronómetro de 60 segundos",
+    "direccion_arte": {
+      "protagonista": "Tú: personaje de pelo corto y oscuro, piel morena, camiseta naranja y pantalón azul, con la misma ropa en todas las escenas.",
+      "secundarios": "Poste de concreto gris anclado al suelo, banca de madera marrón, un árbol de copa verde al fondo.",
+      "ambiente": "Plaza del ecuador en Ecuador, con la línea amarilla pintada en el suelo, sin edificios cerca, y cielo azul claro.",
+      "escenario": "exterior",
+      "partes": "El cronómetro de 60 segundos arriba. El poste y la banca (una se queda, la otra se va). Flecha de fuerza de 2,5 N. Regla lateral de altura. Taza de té como medida.",
+      "metafora": "Estás montado en una cinta que ya corre a 1.670 km/h. Sin gravedad, el suelo se curva y se aleja de ti, y agarrarte a algo anclado te mantiene dentro de la cinta.",
+      "tono_visual": "planeta: la Tierra o el cielo en corte o desde el espacio, con flechas de fuerzas y un mapa real"
+    },
+    "verificacion": {
+      "cambios": [
+        "Escena 6: la voz decía que «tú» estabas casi dos metros arriba, pero en ese punto ya estás agarrado al poste. Ahora habla de «quien se soltó», como en las escenas 7 y 11. Se ajustaron también los campos «visual» y «mundo» de esa escena.",
+        "Historia ancla: se añadió «(situación hipotética)» en «cuando». Es un experimento mental, no un hecho histórico.",
+        "Las cifras no necesitaron corrección."
+      ],
+      "afirmaciones": [
+        {
+          "texto": "La superficie terrestre en el ecuador gira a unos 1.670 km/h (0,465 km/s).",
+          "veredicto": "cierta",
+          "fuente": "NASA Earth Fact Sheet: 0,4651 km/s, es decir 1.674 km/h"
+        },
+        {
+          "texto": "El radio ecuatorial de la Tierra es de unos 6.378 km.",
+          "veredicto": "cierta",
+          "fuente": "NASA Earth Fact Sheet: 6.378,137 km"
+        },
+        {
+          "texto": "El sonido en el aire va a unos 1.235 km/h.",
+          "veredicto": "cierta",
+          "fuente": "Física estándar: 343 m/s a 20 °C, es decir 1.235 km/h. A 15 °C son unos 1.225 km/h."
+        },
+        {
+          "texto": "1.670 km/h es casi el doble que un avión comercial (unos 900 km/h).",
+          "veredicto": "cierta",
+          "fuente": "Velocidad de crucero de la aviación comercial, de 850 a 930 km/h"
+        },
+        {
+          "texto": "Sin gravedad se seguiría en línea recta (primera ley de Newton) y el suelo se curvaría bajo uno.",
+          "veredicto": "cierta",
+          "fuente": "Mecánica newtoniana"
+        },
+        {
+          "texto": "La aceleración relativa v²/R es de unos 0,034 m/s².",
+          "veredicto": "cierta",
+          "fuente": "Cálculo con los datos de NASA: 465,1² / 6.378.137 = 0,0339 m/s²"
+        },
+        {
+          "texto": "La altura relativa es de 1,7 m a los 10 s, 15 m a los 30 s y 61 m a los 60 s.",
+          "veredicto": "cierta",
+          "fuente": "Cálculo ½·a·t²: 1,70 m, 15,3 m y 61,0 m. Es una aproximación válida para tiempos cortos."
+        },
+        {
+          "texto": "15 m equivalen a unos 5 pisos y 61 m a unos 20 pisos.",
+          "veredicto": "cierta",
+          "fuente": "Un piso mide unos 3 m"
+        },
+        {
+          "texto": "Hacen falta unos 2,4 N para que una persona de 70 kg siga el suelo.",
+          "veredicto": "cierta",
+          "fuente": "Cálculo F = m·v²/R = 70 × 0,0339 = 2,37 N"
+        },
+        {
+          "texto": "2,4 N es el peso de unos 250 g, como una taza llena.",
+          "veredicto": "cierta",
+          "fuente": "2,4 N / 9,81 m/s² = 0,245 kg"
+        },
+        {
+          "texto": "Un poste anclado al suelo acompaña a la Tierra en su rotación y se queda.",
+          "veredicto": "cierta",
+          "fuente": "Mecánica de sólidos. Es válido durante un minuto, aunque sin gravedad la Tierra acabaría desintegrándose."
+        },
+        {
+          "texto": "La banca suelta se despega contigo, porque no tiene nada que la sujete.",
+          "veredicto": "cierta",
+          "fuente": "Primera ley de Newton, con el mismo razonamiento que para ti"
+        },
+        {
+          "texto": "El ecuador está a latitud cero y es donde la rotación terrestre es más rápida.",
+          "veredicto": "cierta",
+          "fuente": "NASA Earth Fact Sheet; definición geográfica"
+        },
+        {
+          "texto": "La línea del ecuador pasa por Ecuador.",
+          "veredicto": "cierta",
+          "fuente": "Enciclopedias y fuentes geográficas oficiales, como la Mitad del Mundo cerca de Quito"
+        }
+      ],
+      "confianza": "alta"
+    }
+  }
+}
