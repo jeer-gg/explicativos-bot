@@ -376,6 +376,36 @@
      "sonnet": 2
     }
    }
+  },
+  "2026-12-15": {
+   "escenas": {
+    "llamadas": 2,
+    "entrada": 273058,
+    "salida": 200918,
+    "rondas": 3,
+    "modelos": {
+     "opus": 2
+    }
+   },
+   "corrección de escenas": {
+    "llamadas": 2,
+    "entrada": 120907,
+    "salida": 52374,
+    "rondas": 2,
+    "modelos": {
+     "opus": 2
+    }
+   },
+   "revisión de calidad": {
+    "llamadas": 2,
+    "entrada": 160894,
+    "salida": 8841,
+    "rondas": 5,
+    "modelos": {
+     "sonnet": 1,
+     "opus": 1
+    }
+   }
   }
  },
  "limites": {

@@ -62,13 +62,73 @@
         "energia_audio": 6.39
       },
       "creado": "2026-12-14T16:48:51+00:00"
+    },
+    "20261215-1312": {
+      "titulo": "¿Y si tuvieras la fuerza de una hormiga?",
+      "descripcion": "Te dijeron que una hormiga levanta cincuenta veces su peso. La física dice que la fuerza no es de la hormiga, es de su tamaño. Mira las cuentas.\n\nSi pudieras copiar la fuerza de un animal a tu tamaño, ¿cuál elegirías?",
+      "hashtags": [
+        "#fuerzahormiga",
+        "#leycuadradocubo",
+        "#fisicacurioso",
+        "#escalaanimal"
+      ],
+      "duracion": 61.7,
+      "tema": "¿Qué pasaría si tuvieras la fuerza de una hormiga y levantaras un camión?",
+      "tendencia": "",
+      "serie": null,
+      "subtema": "animales y naturaleza vistos desde tu lugar",
+      "nicho_origen": "escalas",
+      "estructura": "PREGUNTA IMPOSIBLE EN 2ª PERSONA: fórmula probada en 6 videos de 2 creadores (mediana 1.4 M vistas). GANCHO: Pregunta «¿Qué pasaría si…?» con un escenario extremo y cósmico o físico, planteado sobre el espectador («tú»), con una promesa implícita de que la respuesta es peor o más rara de lo que imagina.. PASOS: Pregunta extrema en pantalla y voz → Establecer la situación con una cifra real (distancia, temperatura, tiempo) → Primera consecuencia inmediata y visible → Escalada: cada consecuencia es más grave o extraña que la anterior, con un dato científico por paso → Punto límite en que ya nada se puede hacer → Resultado final para el planeta o para ti. CIERRE: Remate contundente con la consecuencia final, o giro que contradice lo que el espectador suponía; a veces una pregunta que invita a comentar el siguiente escenario.. VISUAL: Animación o simulación 2D/3D de planetas, Tierra, océanos y cuerpos celestes; texto grande con la pregunta al inicio; cifras en pantalla al nombrar datos; zoom de lo cósmico a lo personal; ritmo de un cambio de plano cada 3 a 5 s.. POR QUÉ FUNCIONA: Combina curiosidad por lo imposible con escalada constante de consecuencias, por lo que cada dato obliga a seguir viendo el siguiente.. Ejemplos reales (no copiarlos, solo la fórmula): «¿Qué pasaría si la Tierra fuera succionada por un agujero negro?» (7.4 M); «¿Y si un agujero negro pasara cerca de la Tierra a la velocidad de la luz?» (3.0 M); «¿Qué pasaría si la Antártida se derritiera por completo?» (1.5 M)",
+      "paleta": "marca",
+      "tipo_gancho": "el mundo cambia de golpe («La Tierra deja de girar. Durante un segundo»)",
+      "tipo_gancho_b": "",
+      "ganchos": {
+        "A": "Una hormiga levanta cincuenta veces su peso. Es medio mentira, y las cuentas te lo van a mostrar.",
+        "B": ""
+      },
+      "nota_media": null,
+      "viralidad": {
+        "total": 77,
+        "partes": {
+          "tema": 8.3,
+          "gancho": 9.8,
+          "ritmo": 5.0,
+          "duracion": 5.5,
+          "formula": 7.7,
+          "calidad": 7.0
+        },
+        "flojas": [
+          "ritmo",
+          "duracion"
+        ],
+        "motivos": {
+          "gancho": "la imagen no cambia hasta el segundo 2.7",
+          "ritmo": "5.3 cortes cada 10 s (los virales: 3.5), un plano de 6.3 s"
+        }
+      },
+      "medidas": {
+        "duracion": 61.8,
+        "brillo": 160.0,
+        "contraste": 46.2,
+        "oscuro": 3.1,
+        "movimiento": 7.09,
+        "cambio_cada": 0.27,
+        "max_sin_cambio": 1.0,
+        "cortes_por_10s": 5.3,
+        "cortes_por_tramo": {
+          "0-3": 3.3,
+          "3-10": 5.7,
+          "10-30": 4.0,
+          "30-fin": 6.3
+        },
+        "energia_audio": 7.52
+      },
+      "creado": "2026-12-15T14:13:48+00:00"
     }
   },
   "latido": "2026-12-15T13:12:50+00:00",
-  "turno_hecho": "2026-12-10T19:17",
+  "turno_hecho": "2026-12-14T07:17",
   "avisado_limite": "2026-12-14T02:05:00+00:00",
   "vigilante": "2026-12-09T21:44:22+00:00",
-  "gemelo_turno": 3,
-  "fallos_voz": 7,
-  "reintentar_desde": "2026-12-15T13:10:17+00:00"
+  "gemelo_turno": 3
 }

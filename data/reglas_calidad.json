@@ -3,32 +3,32 @@
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 11,
-      "ultima": "2026-12-14T16:48:22+00:00",
+      "veces": 12,
+      "ultima": "2026-12-15T14:13:07+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
     },
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 11,
-      "ultima": "2026-12-14T16:48:22+00:00",
+      "veces": 12,
+      "ultima": "2026-12-15T14:13:07+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
     },
     {
       "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
       "area": "escenas",
-      "veces": 10,
-      "ultima": "2026-12-11T02:27:34+00:00",
+      "veces": 11,
+      "ultima": "2026-12-15T14:13:07+00:00",
       "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
       "ejemplo": "objeto principal irreconocible"
     },
     {
       "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
       "area": "escenas",
-      "veces": 9,
-      "ultima": "2026-12-14T16:48:22+00:00",
+      "veces": 10,
+      "ultima": "2026-12-15T14:13:07+00:00",
       "clave": "contraluz frente nunca objeto principal siempre siluetas",
       "ejemplo": "tomas oscuras o a contraluz"
     },
@@ -43,8 +43,8 @@
     {
       "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
       "area": "escenas",
-      "veces": 4,
-      "ultima": "2026-12-07T14:13:59+00:00",
+      "veces": 5,
+      "ultima": "2026-12-15T14:13:34+00:00",
       "clave": "cambio claro elemento encuadre nueva segundos visual",
       "ejemplo": "8.6 s sin un cambio claro de imagen desde el segundo 31.4"
     },
@@ -95,6 +95,54 @@
       "ultima": "2026-12-07T05:00:30+00:00",
       "clave": "dibujo empieza negro ninguna pantalla siempre termina",
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
+      "regla": "Cada toma lleva una sola luz principal con dirección y color propios, más luz de borde contraria y viñeta. Usar ambiente() para atardecer, interior o laboratorio en lugar de un cielo celeste plano. Cambiar el color de fo",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-15T14:13:07+00:00",
+      "clave": "ambiente atardecer borde cambiar celeste cielo color contraria dirección interior laboratorio lleva lugar plano principal propios viñeta",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Variar el escenario y la cámara: no repetir la calle con casa y camión en más de 2 tomas seguidas. Alternar plano cenital, contrapicado y primer plano con lente corta, y añadir profundidad con niebla y partículas de polv",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-15T14:13:07+00:00",
+      "clave": "alternar añadir calle camión cenital contrapicado corta cámara escenario lente niebla partículas plano primer profundidad repetir seguidas tomas variar",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "El objeto principal debe ocupar entre el 40 y el 70 % del cuadro, entero y sin tapar la cara. Los rótulos van junto al objeto, grandes y dentro del cuadro, sin cubrir lo que se explica. Usar siempre modelos reconocibles ",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-15T14:13:07+00:00",
+      "clave": "cuadro cubrir dentro entero entre explica grandes junto modelos objeto ocupar principal reconocibles rótulos siempre tapar",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Todo material lleva textura propia (fibras en el músculo, poros en la piel, quitina brillante con reflejo especular en la hormiga) y luz de borde del color del ambiente, nunca un degradado liso.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-15T14:13:07+00:00",
+      "clave": "ambiente borde brillante color degradado especular fibras hormiga lleva material músculo nunca poros propia quitina reflejo textura",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Cada objeto apoyado en una superficie lleva sombra de contacto oscura y suave, más una sombra proyectada. Sin ella los objetos y personajes flotan sobre el fondo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-15T14:13:07+00:00",
+      "clave": "apoyado contacto flotan fondo lleva objeto objetos oscura personajes proyectada sobre sombra suave superficie",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los personajes llevan ojos con iris de fibras radiales y dos reflejos, pliegues en la ropa y manos con volumen. Cada toma usa un color de acento saturado (naranja o amarillo) sobre una paleta más apagada.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-15T14:13:07+00:00",
+      "clave": "acento amarillo apagada color fibras llevan manos naranja paleta personajes pliegues radiales reflejos saturado sobre volumen",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Deja la franja del subtítulo (arriba) libre de objetos brillantes y de la Tierra. Encuadra todo el protagonista con margen o haz un recorte deliberado, nunca a medias. Los rótulos deben ser grandes, enteros y quedarse de",
@@ -191,54 +239,6 @@
       "ultima": "2026-12-11T01:45:06+00:00",
       "clave": "borde centrado completo contra cortar encuadre entre marcos objeto ocupar planetas principal rótulos segura taparlos",
       "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Los personajes necesitan más identidad: pelo con mechones, pliegues en la ropa y sombra de contacto en el suelo. Las caras repetidas se reservan para reacciones y no para cifras.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T01:45:06+00:00",
-      "clave": "caras cifras contacto identidad mechones necesitan personajes pliegues reacciones repetidas reservan sombra suelo",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Cada diagrama usa un color de acento único (amarillo para medidas y rojo para peligro), con líneas gruesas, rótulos grandes con borde oscuro y una sombra suave debajo para que se lean en el móvil.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T01:45:06+00:00",
-      "clave": "acento amarillo borde color debajo diagrama grandes gruesas líneas medidas móvil oscuro peligro rótulos sombra suave único",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Cada toma lleva un único protagonista grande, con forma reconocible, completo y dentro del cuadro. Nada de objetos flotantes sin contexto (zapatilla sin pie, nudo sin cordón, manos sueltas), ni sujetos cortados por el bo",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T00:59:38+00:00",
-      "clave": "completo contexto cordón cortados cuadro dentro flotantes forma grande lleva manos objetos protagonista reconocible sueltas sujetos zapatilla único",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Luz con intención, no plana: una luz principal con dirección, luz de borde en el protagonista, sombra de contacto en el suelo, niebla o desenfoque en el fondo y un tono distinto para cada momento (frío para el peligro, c",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T00:59:38+00:00",
-      "clave": "borde contacto desenfoque dirección distinto fondo intención momento niebla peligro plana principal protagonista sombra suelo",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Cada toma debe cambiar de ángulo, distancia o escala respecto a la anterior (macro, plano medio, cenital, contrapicado). Si dos tomas seguidas se ven igual, se funden en una. El rótulo, de contraste alto con contorno, nu",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T00:59:38+00:00",
-      "clave": "anterior cambiar cenital contorno contrapicado contraste distancia escala funden igual macro medio plano respecto rótulo seguidas tomas ángulo",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Cada material lleva su textura propia: hielo con brillo especular y grietas, metal con degradado y reflejos, tela con costuras y trama, asfalto con grano. Nunca un color plano con un solo degradado.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T00:59:38+00:00",
-      "clave": "asfalto brillo color costuras degradado especular grano grietas hielo lleva material metal nunca plano propia reflejos textura trama",
-      "ejemplo": "acabado de las ilustraciones"
     }
   ]
 }
