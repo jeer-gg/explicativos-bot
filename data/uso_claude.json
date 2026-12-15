@@ -441,6 +441,15 @@
     "modelos": {
      "sonnet": 2
     }
+   },
+   "fórmulas ganadoras": {
+    "llamadas": 1,
+    "entrada": 12217,
+    "salida": 1541,
+    "rondas": 1,
+    "modelos": {
+     "sonnet": 1
+    }
    }
   }
  },
