@@ -124,13 +124,74 @@
         "energia_audio": 7.52
       },
       "creado": "2026-12-15T14:13:48+00:00"
+    },
+    "20261216-0942": {
+      "titulo": "Un minuto sin gravedad: ¿de qué te agarras?",
+      "descripcion": "Pierdes la gravedad un minuto en el ecuador. Elige de qué agarrarte y descubre lo que de verdad pasaría. No es lo que imaginas.\n\n¿De qué te agarrarías tú: del poste, de un árbol o de la banca?",
+      "hashtags": [
+        "#singravedad",
+        "#rotacionDeLaTierra",
+        "#fisicaDivertida",
+        "#queOcurriria",
+        "#ecuador"
+      ],
+      "duracion": 56.95,
+      "tema": "¿Qué pasaría si perdieras la gravedad un minuto y tuvieras que elegir de qué agarrarte?",
+      "tendencia": "",
+      "serie": null,
+      "subtema": "tú con un cambio imposible (del tamaño de una hormiga, sin gravedad, en otra época)",
+      "nicho_origen": "escalas",
+      "estructura": "DILEMA MORAL ¿TÚ QUÉ HARÍAS?: fórmula probada en 7 videos de 1 creadores (mediana 13.8 M vistas). GANCHO: Una situación injusta o incómoda ya en marcha desde el segundo 1 (un abuso, una discriminación, un peligro) que obliga a preguntarse «¿yo qué haría?».. PASOS: Escena injusta o de riesgo ya en curso → Aparecen testigos o terceros y se ve quién duda → Tensión creciente: la situación empeora y alguien decide intervenir o callar → Punto de quiebre: alguien actúa o la víctima reacciona → Resolución con la reacción de los demás. CIERRE: Remate emocional: la reacción inesperada de alguien que defiende a la víctima, o una reflexión final que devuelve la pregunta al espectador («¿tú habrías intervenido?»).. VISUAL: Planos cortos de personajes y sus caras, primeros planos de gestos de duda o enojo, subtítulos grandes con los diálogos clave, música que sube con la tensión; en animación, personajes expresivos con una sola escena y un solo conflicto.. POR QUÉ FUNCIONA: Activa la empatía y la identificación: el espectador se pone en el lugar del testigo y quiere saber cómo reacciona la gente.. Ejemplos reales (no copiarlos, solo la fórmula): «What Would You Do: Mother Uses Harsh Punishments on Son | What Would You Do? | WWYD» (38.7 M); «Cashier shames customer for not having enough food stamps l What Would You Do?» (22.6 M); «What Would You Do: Waitress discriminates against Muslim family | WWYD» (20.6 M)",
+      "paleta": "marca",
+      "tipo_gancho": "reto de supervivencia con número («Sobrevive 7 días en esta isla con solo 3 objetos»)",
+      "tipo_gancho_b": "",
+      "ganchos": {
+        "A": "Dicen que sin gravedad sales volando. Mentira. Mira lo que pasa.",
+        "B": ""
+      },
+      "nota_media": null,
+      "viralidad": {
+        "total": 72,
+        "partes": {
+          "tema": 7.8,
+          "gancho": 7.4,
+          "ritmo": 6.4,
+          "duracion": 6.8,
+          "formula": 6.0,
+          "calidad": 7.0
+        },
+        "flojas": [
+          "formula",
+          "ritmo"
+        ],
+        "motivos": {
+          "gancho": "no habla al espectador ni hace pregunta, la imagen no cambia hasta el segundo 3.4",
+          "ritmo": "5.1 cortes cada 10 s (los virales: 3.5)"
+        }
+      },
+      "medidas": {
+        "duracion": 57.0,
+        "brillo": 147.4,
+        "contraste": 40.4,
+        "oscuro": 3.4,
+        "movimiento": 6.52,
+        "cambio_cada": 0.29,
+        "max_sin_cambio": 1.0,
+        "cortes_por_10s": 4.7,
+        "cortes_por_tramo": {
+          "0-3": 0.0,
+          "3-10": 5.7,
+          "10-30": 5.5,
+          "30-fin": 4.4
+        },
+        "energia_audio": 7.14
+      },
+      "creado": "2026-12-16T10:19:37+00:00"
     }
   },
   "latido": "2026-12-16T09:42:00+00:00",
-  "turno_hecho": "2026-12-14T07:17",
+  "turno_hecho": "2026-12-15T07:17",
   "avisado_limite": "2026-12-14T02:05:00+00:00",
   "vigilante": "2026-12-09T21:44:22+00:00",
-  "gemelo_turno": 3,
-  "fallos_voz": 9,
-  "reintentar_desde": "2026-12-16T09:39:34+00:00"
+  "gemelo_turno": 3
 }

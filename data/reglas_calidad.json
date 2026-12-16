@@ -3,16 +3,16 @@
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 12,
-      "ultima": "2026-12-15T14:13:07+00:00",
+      "veces": 13,
+      "ultima": "2026-12-16T10:19:06+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
     },
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 12,
-      "ultima": "2026-12-15T14:13:07+00:00",
+      "veces": 13,
+      "ultima": "2026-12-16T10:19:06+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
     },
@@ -95,6 +95,54 @@
       "ultima": "2026-12-07T05:00:30+00:00",
       "clave": "dibujo empieza negro ninguna pantalla siempre termina",
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
+      "regla": "Cada toma tiene un solo protagonista, entero y a escala moderada (30-60 % del alto), con rótulos en esquinas. Los insertos (cronómetro, velocímetro) nunca ocupan más de un cuarto del cuadro.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T10:19:06+00:00",
+      "clave": "cronómetro cuadro cuarto entero escala esquinas insertos moderada nunca ocupan protagonista rótulos tiene velocímetro",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "La escena del referente se construye con capas de profundidad: primer plano desenfocado, luz de fondo cálida y niebla en el horizonte. Aplica ambiente() con luz direccional, niebla y vignette en todas las tomas, y evita ",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T10:19:06+00:00",
+      "clave": "ambiente aplica capas construye cálida desenfocado direccional escena evita fondo horizonte niebla plano primer profundidad referente todas tomas vignette",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Si la voz habla de una magnitud (altura, velocidad, tiempo), la imagen debe mostrarla con una referencia a escala visible: edificio, pisos, suelo alejándose. No basta un cartel con el número.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T10:19:06+00:00",
+      "clave": "alejándose altura basta cartel edificio escala habla imagen magnitud mostrarla número pisos referencia suelo tiempo velocidad visible",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Cada material lleva textura propia y variaciones de tono: madera con vetas y nudos, concreto con manchas y grietas, tela con costuras y pliegues. Nada de superficies lisas de un solo color.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T10:19:06+00:00",
+      "clave": "color concreto costuras grietas lisas lleva madera manchas material nudos pliegues propia superficies textura variaciones vetas",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Todo objeto apoya con una sombra de contacto oscura y suave, y recibe luz de borde cálida del lado del sol. Así se despega del fondo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T10:19:06+00:00",
+      "clave": "apoya borde contacto cálida despega fondo objeto oscura recibe sombra suave",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "El protagonista lleva iris con fibras radiales, dos reflejos, rubor, cabello con mechones y pliegues en la ropa. Usa un color de acento (el naranja) solo en lo importante y apaga los demás tonos.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T10:19:06+00:00",
+      "clave": "acento apaga cabello color demás fibras importante lleva mechones naranja pliegues protagonista radiales reflejos rubor tonos",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cada toma lleva una sola luz principal con dirección y color propios, más luz de borde contraria y viñeta. Usar ambiente() para atardecer, interior o laboratorio en lugar de un cielo celeste plano. Cambiar el color de fo",
@@ -190,54 +238,6 @@
       "veces": 1,
       "ultima": "2026-12-11T02:27:34+00:00",
       "clave": "borde comerse fondo frente niebla nítido objeto oscuro planos principal profundidad protagonista puede separar",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Los objetos clave (Luna, Tierra, ISS) usan modelos con textura y volumen, no iconos planos. Los rótulos van grandes, enteros y dentro del cuadro, sin tapar el protagonista.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T02:27:34+00:00",
-      "clave": "clave cuadro dentro enteros grandes iconos modelos objetos planos protagonista rótulos tapar textura tierra volumen",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Cada personaje lleva sombra de contacto en el suelo, luz de borde del color del ambiente y pliegues en la ropa. Cara con iris de fibras y dos reflejos.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T02:27:34+00:00",
-      "clave": "ambiente borde color contacto fibras lleva personaje pliegues reflejos sombra suelo",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Los efectos (rayos, grietas, mareas) se pintan con volumen, brillo y partículas, no como líneas planas. Usar un color de acento (amarillo o naranja) solo para lo importante.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T02:27:34+00:00",
-      "clave": "acento amarillo brillo color efectos grietas importante líneas mareas naranja partículas pintan planas rayos volumen",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Cada toma necesita un plano distinto (escala, ángulo o escena): no repetir el mismo fondo con otro rótulo, y no usar el primer plano del personaje para cifras o datos.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T01:45:06+00:00",
-      "clave": "cifras datos distinto escala escena fondo mismo necesita personaje plano primer repetir rótulo ángulo",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Dar profundidad con ambiente() de luz de borde, niebla en el horizonte, y un primer plano desenfocado o una silueta para mostrar la escala. Evitar fondos planos de un solo color.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T01:45:06+00:00",
-      "clave": "ambiente borde color desenfocado escala evitar fondos horizonte mostrar niebla plano planos primer profundidad silueta",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "El objeto principal debe ocupar entre 40 % y 70 % del encuadre, completo y centrado, con los rótulos en la zona segura. No cortar la Luna ni los planetas contra el borde y no taparlos con marcos.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T01:45:06+00:00",
-      "clave": "borde centrado completo contra cortar encuadre entre marcos objeto ocupar planetas principal rótulos segura taparlos",
       "ejemplo": "nivel gráfico por debajo del viral de referencia"
     }
   ]

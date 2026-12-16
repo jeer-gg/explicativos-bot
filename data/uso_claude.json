@@ -451,6 +451,26 @@
      "sonnet": 1
     }
    }
+  },
+  "2026-12-16": {
+   "escenas": {
+    "llamadas": 2,
+    "entrada": 116668,
+    "salida": 200559,
+    "rondas": 2,
+    "modelos": {
+     "opus": 2
+    }
+   },
+   "revisión de calidad": {
+    "llamadas": 1,
+    "entrada": 40669,
+    "salida": 2222,
+    "rondas": 3,
+    "modelos": {
+     "sonnet": 1
+    }
+   }
   }
  },
  "limites": {
