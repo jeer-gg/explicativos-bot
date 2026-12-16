@@ -242,7 +242,7 @@ produccion:
   # Repositorios especializados. Si alguno falla o no está instalado, el bot hace ese paso como antes.
   # Pausa: los turnos automáticos no hacen videos (no gasta Claude). Las pruebas manuales sí
   # funcionan: Actions → Bot de videos → Run workflow → "prueba". Ponlo en false para volver.
-  pausado: false
+  pausado: true
   extras_lienzo:
     activo: true                 # GSAP, Rapier, íconos (Iconify), mapas reales (world-atlas) y efectos (pixi-filters)
   # Efectos de sonido grabados de Freesound (CC0) en cortes y golpes, en vez de los sintetizados.
