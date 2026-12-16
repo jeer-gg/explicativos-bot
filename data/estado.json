@@ -250,10 +250,71 @@
         "energia_audio": 5.0
       },
       "creado": "2026-12-16T14:46:40+00:00"
+    },
+    "20261216-1447": {
+      "titulo": "¿Y si cayeras en el planeta que flotaría en agua?",
+      "descripcion": "Saturno es tan ligero que flotaría en una bañera cósmica, pero tú caerías igual. Mira lo que te pasaría al lanzarte.\n\n¿A quién le mandarías la bañera cósmica de Saturno?",
+      "hashtags": [
+        "#Saturno",
+        "#QuéPasaríaSi",
+        "#Planetas",
+        "#Astronomía",
+        "#Cassini"
+      ],
+      "duracion": 57.36,
+      "tema": "¿Qué pasaría si cayeras en Saturno, el planeta que flotaría en el agua?",
+      "tendencia": "",
+      "serie": null,
+      "subtema": "supervivencia extrema en segunda persona",
+      "nicho_origen": "espacio-extremo",
+      "estructura": "CAÍDA HACIA LO EXTREMO: fórmula probada en 11 videos de 8 creadores (mediana 9.0 M vistas). GANCHO: «¿Qué pasaría si cayeras dentro de [lugar extremo]?» dicho en segunda persona, con la imagen del lugar llenando la pantalla.. PASOS: Pregunta en segunda persona → Aproximación: lo que ves y sientes al acercarte → Primer umbral: el punto donde las reglas normales dejan de valer, con un dato real → Efecto extremo sobre tu cuerpo, paso a paso → Distorsión rara (tiempo, tamaño o gravedad) → Punto sin retorno. CIERRE: Remate con un dato que contradice la intuición, o una pregunta abierta sobre qué habría al otro lado.. VISUAL: Cámara en primera persona avanzando hacia el objeto, con zoom progresivo. Texto en pantalla con la cifra clave (distancia, temperatura, tiempo). Música que sube de tensión. Cortes cada 3 a 5 segundos.. POR QUÉ FUNCIONA: Pone al espectador dentro de la escena y cada umbral nuevo promete algo más extraño que el anterior.. Ejemplos reales (no copiarlos, solo la fórmula): «Travel INSIDE a Black Hole» (33.9 M); «What If You Fall into a Black Hole?» (19.4 M); «What If You Fell Into a Black Hole and Time FROZE?» (13.8 M)",
+      "paleta": "marca",
+      "tipo_gancho": "despiertas en un lugar imposible («Despiertas y estás en la Luna. Tienes una hora de oxígeno»)",
+      "tipo_gancho_b": "",
+      "ganchos": {
+        "A": "Más de mil cuatrocientos kilómetros por hora. Así te recibe Saturno.",
+        "B": ""
+      },
+      "nota_media": null,
+      "viralidad": {
+        "total": 70,
+        "partes": {
+          "tema": 6.8,
+          "gancho": 10.0,
+          "ritmo": 2.9,
+          "duracion": 6.7,
+          "formula": 10.0,
+          "calidad": 7.0
+        },
+        "flojas": [
+          "ritmo"
+        ],
+        "motivos": {
+          "ritmo": "6.6 cortes cada 10 s (los virales: 3.5)"
+        }
+      },
+      "medidas": {
+        "duracion": 57.2,
+        "brillo": 112.5,
+        "contraste": 46.8,
+        "oscuro": 10.5,
+        "movimiento": 8.98,
+        "cambio_cada": 0.26,
+        "max_sin_cambio": 0.75,
+        "cortes_por_10s": 5.9,
+        "cortes_por_tramo": {
+          "0-3": 6.7,
+          "3-10": 7.1,
+          "10-30": 3.5,
+          "30-fin": 7.3
+        },
+        "energia_audio": 6.32
+      },
+      "creado": "2026-12-16T15:23:07+00:00"
     }
   },
   "latido": "2026-12-16T14:37:40+00:00",
-  "turno_hecho": "2026-12-16T07:17",
+  "turno_hecho": "explicativos@2026-12-16T14:47",
   "avisado_limite": "2026-12-16T14:35:00+00:00",
   "vigilante": "2026-12-09T21:44:22+00:00",
   "gemelo_turno": 3

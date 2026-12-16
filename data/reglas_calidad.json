@@ -3,16 +3,16 @@
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 13,
-      "ultima": "2026-12-16T10:19:06+00:00",
+      "veces": 14,
+      "ultima": "2026-12-16T15:22:28+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
     },
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 13,
-      "ultima": "2026-12-16T10:19:06+00:00",
+      "veces": 14,
+      "ultima": "2026-12-16T15:22:28+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
     },
@@ -95,6 +95,54 @@
       "ultima": "2026-12-07T05:00:30+00:00",
       "clave": "dibujo empieza negro ninguna pantalla siempre termina",
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
+      "regla": "Cada toma necesita luz de dirección con fuente visible, luz de borde en los personajes y niebla atmosférica por capas, como el búnker de la referencia: profundidad y contraste, no fondos planos repetidos.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T15:22:28+00:00",
+      "clave": "atmosférica borde búnker capas contraste dirección fondos fuente necesita niebla personajes planos profundidad referencia repetidos visible",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Un solo protagonista por toma, grande y completo, sin objetos pegados a la cámara. Cambia el ángulo, la distancia o el objeto en cada toma; si dos tomas se ven iguales, únelas.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T15:22:28+00:00",
+      "clave": "cambia completo cámara distancia grande iguales objeto objetos pegados protagonista tomas ángulo únelas",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Los rótulos son grandes, cortos y enteros dentro del cuadro. Los objetos que ilustran el dato (báscula, medidor) deben ser realistas y con materiales, no cajas genéricas.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T15:22:28+00:00",
+      "clave": "báscula cajas cortos cuadro deben dentro enteros genéricas grandes ilustran materiales medidor objetos realistas rótulos",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "El astronauta lleva visor con reflejo curvo y brillo de borde, costuras y parches en el traje, y una sombra de contacto o de nube bajo los pies. Así deja de verse como una calcomanía.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T15:22:28+00:00",
+      "clave": "astronauta borde brillo calcomanía contacto costuras curvo lleva parches reflejo sombra traje verse visor",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los planetas llevan textura de bandas con turbulencia, sombra propia con terminador suave, atmósfera con halo de borde y anillos que proyectan sombra sobre el globo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T15:22:28+00:00",
+      "clave": "anillos atmósfera bandas borde globo llevan planetas propia proyectan sobre sombra suave terminador textura turbulencia",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Usa un color de acento complementario (cian frente al naranja) para el dato clave de cada toma y mantén el resto en una paleta cálida y limitada. Añade partículas y profundidad de campo en primer plano y fondo.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T15:22:28+00:00",
+      "clave": "acento añade campo clave color complementario cálida fondo frente limitada mantén naranja paleta partículas plano primer profundidad resto",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cada toma tiene un solo protagonista, entero y a escala moderada (30-60 % del alto), con rótulos en esquinas. Los insertos (cronómetro, velocímetro) nunca ocupan más de un cuarto del cuadro.",
@@ -191,54 +239,6 @@
       "ultima": "2026-12-15T14:13:07+00:00",
       "clave": "acento amarillo apagada color fibras llevan manos naranja paleta personajes pliegues radiales reflejos saturado sobre volumen",
       "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Deja la franja del subtítulo (arriba) libre de objetos brillantes y de la Tierra. Encuadra todo el protagonista con margen o haz un recorte deliberado, nunca a medias. Los rótulos deben ser grandes, enteros y quedarse de",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-14T16:48:22+00:00",
-      "clave": "arriba brillantes deben deliberado encuadra enteros franja grandes libre margen medias nunca objetos protagonista quedarse recorte rótulos subtítulo tierra",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Usa luz dramática y única por escena: luz de borde en color de acento, sombras duras, niebla o polvo en profundidad y viñeta. Mantén primer plano, medio y fondo con desenfoque en el primero y el último.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-14T16:48:22+00:00",
-      "clave": "acento borde color desenfoque dramática duras escena fondo mantén medio niebla plano polvo primer primero profundidad sombras viñeta último única",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "El casco lleva reflejo curvo de la Tierra y del sol, borde de luz fría, tornillos y juntas en el traje, arrugas en los codos y rodillas, y suciedad de polvo lunar en botas y guantes.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-14T16:48:22+00:00",
-      "clave": "arrugas borde botas casco codos curvo guantes juntas lleva lunar polvo reflejo rodillas suciedad tierra tornillos traje",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Cada objeto apoyado en el suelo lleva sombra de contacto oscura y alargada según la luz, más polvo levantado. Las rocas y cráteres llevan borde de luz y textura de grano.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-14T16:48:22+00:00",
-      "clave": "alargada apoyado borde contacto cráteres grano levantado lleva llevan objeto oscura polvo rocas según sombra suelo textura",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Usa un color de acento por escena (naranja para calor, azul para frío, rojo para peligro) en el objeto clave, y mantén el resto en grises fríos con contraste. Los instrumentos llevan vidrio con reflejo, brillo emisivo y ",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-14T16:48:22+00:00",
-      "clave": "acento brillo calor clave color contraste emisivo escena fríos grises instrumentos llevan mantén naranja objeto peligro reflejo resto vidrio",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Usar un solo protagonista nítido por toma, con luz principal de frente y luz de borde. El fondo oscuro no puede comerse al objeto. Usar niebla y profundidad para separar planos.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-11T02:27:34+00:00",
-      "clave": "borde comerse fondo frente niebla nítido objeto oscuro planos principal profundidad protagonista puede separar",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
     }
   ]
 }
