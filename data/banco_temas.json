@@ -1,6 +1,306 @@
 {
-  "fecha": "2026-12-01T18:33:05+00:00",
+  "fecha": "2026-12-16T10:20:25+00:00",
   "temas": [
+    {
+      "tema": "¿Qué pasaría si el Sol se apagara de golpe y tú siguieras mirando el cielo?",
+      "gancho": "El Sol se apaga y tú sigues viéndolo brillar.",
+      "dato_sorpresa": "La luz del Sol tarda unos 8 minutos y 20 segundos en llegar. La Tierra seguiría orbitando en línea recta como si nada durante esos minutos.",
+      "fuente": "https://science.nasa.gov/sun/facts/",
+      "evidencia": "Es la pregunta más popular enviada a xkcd What If. Se parece a «¿Qué pasaría si la Tierra fuera succionada por un agujero negro?» (7.4 M vistas, Qué pasaría si) y a «What If Earth Got Sucked Into a Black Hole?» (9.0 M, What If).",
+      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
+      "nicho": "que-pasaria-si",
+      "fecha_clave": "2026-12-21"
+    },
+    {
+      "tema": "¿Qué pasaría si saltaras por un túnel que atraviesa la Tierra de lado a lado?",
+      "gancho": "Caes por un túnel de polo a polo. ¿Cuánto tardas?",
+      "dato_sorpresa": "Sin aire, la caída dura unos 42 minutos y llegarías al centro a unos 7.9 km/s. Esa es la misma velocidad que lleva un satélite en órbita baja.",
+      "fuente": "https://en.wikipedia.org/wiki/Gravity_train",
+      "evidencia": "Es una pregunta clásica de física extrema. Se parece a las caídas en primera persona «What If You Fell Into Jupiter?» (12.1 M, What If) y «Falling Into Jupiter (Simulation)» (11.1 M, Stargaze).",
+      "subtema": "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)",
+      "nicho": "que-pasaria-si",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si la Luna desapareciera esta noche?",
+      "gancho": "Mañana miras al cielo y la Luna ya no está.",
+      "dato_sorpresa": "La Luna estabiliza la inclinación de la Tierra y se aleja 3.8 cm cada año. Sin ella, las mareas caerían a alrededor de un tercio y las noches serían mucho más oscuras.",
+      "fuente": "https://science.nasa.gov/moon/facts/",
+      "evidencia": "Es de la misma familia que «What If You Died on Every Planet?» (17.1 M, What If and Chase Dies in Space), que mezcla planetas y cuerpos celestes con consecuencias en tu día a día. La pregunta «sin Luna» se repite mucho en búsquedas.",
+      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
+      "nicho": "que-pasaria-si",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si el internet se apagara 24 horas en todo el planeta?",
+      "gancho": "Te despiertas y no hay internet en el mundo entero.",
+      "dato_sorpresa": "Más del 95 % del tráfico de datos entre continentes viaja por cables submarinos. Son cables del grosor de una manguera de jardín.",
+      "fuente": "https://en.wikipedia.org/wiki/Submarine_communications_cable",
+      "evidencia": "Encaja con «Inteligencia Artificial, te falta un algo» (8.0 M, CasiCreativo) y con el subtema «el mundo sin algo cotidiano». Es una pregunta frecuente en foros de «¿qué pasaría si…?».",
+      "subtema": "el mundo sin algo cotidiano (sin internet, sin electricidad, sin fricción) durante un tiempo",
+      "nicho": "que-pasaria-si",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si fueras del tamaño de una hormiga durante un día?",
+      "gancho": "Mides 3 milímetros y tu jardín es una selva.",
+      "dato_sorpresa": "Por la ley cuadrado-cubo, si te encogieras tendrías muchísima más fuerza relativa. Una caída desde una mesa no te dañaría, porque el aire frenaría tu cuerpo diminuto.",
+      "fuente": "https://en.wikipedia.org/wiki/Square%E2%80%93cube_law",
+      "evidencia": "Se parece a «¿Qué pasaría si saltaras como una pulga?» (ya publicado, no es variante directa) y a los videos de escalas imposibles como «Pasé 100 horas puliendo una bola de tierra» (18.8 M, GONZOK).",
+      "subtema": "tú con un cambio imposible (del tamaño de una hormiga, sin gravedad, en otra época)",
+      "nicho": "que-pasaria-si",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si un rayo cayera sobre el avión en el que vas sentado?",
+      "gancho": "Un rayo golpea tu avión a 10,000 metros.",
+      "dato_sorpresa": "Un rayo puede alcanzar unos 30,000 °C, unas cinco veces la temperatura de la superficie del Sol. Cada avión comercial recibe de media un rayo al año y los pasajeros ni lo notan por el efecto jaula de Faraday.",
+      "fuente": "https://en.wikipedia.org/wiki/Lightning",
+      "evidencia": "Mezcla un peligro extremo con un final tranquilizador. Es del estilo «How to Survive a Grenade Blast» (100.5 M, Mark Rober).",
+      "subtema": "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)",
+      "nicho": "que-pasaria-si",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si los satélites GPS se apagaran durante un día?",
+      "gancho": "Tu mapa se queda sin señal y el reloj también.",
+      "dato_sorpresa": "Los relojes de los satélites GPS adelantan unos 38 microsegundos al día por la relatividad. Sin corregirlos, el error de posición crecería unos 10 km cada día.",
+      "fuente": "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System",
+      "evidencia": "Une un servicio cotidiano con un dato de Einstein. Cae en el subtema «el mundo sin algo cotidiano», que ya mostró interés en el tema de la IA de CasiCreativo (8.0 M).",
+      "subtema": "el mundo sin algo cotidiano (sin internet, sin electricidad, sin fricción) durante un tiempo",
+      "nicho": "que-pasaria-si",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si tuvieras la vista de un águila durante un día?",
+      "gancho": "Ves un conejo a 3 kilómetros de distancia.",
+      "dato_sorpresa": "Un águila puede tener una agudeza visual de dos a cuatro veces la humana. Además ve colores ultravioleta que tú no percibes.",
+      "fuente": "https://en.wikipedia.org/wiki/Eagle",
+      "evidencia": "Es una pregunta frecuente de «superpoderes animales», muy visual y fácil de animar. Es del mismo tipo que «Could You Survive On Mars?» (6.9 M, Airrack), con un cambio imposible en primera persona.",
+      "subtema": "animales y naturaleza vistos desde tu lugar (si tuvieras la fuerza de una hormiga, la vista de un águila)",
+      "nicho": "que-pasaria-si",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si pasaras el día del solsticio en el Polo Sur, donde el Sol nunca se pone?",
+      "gancho": "Es medianoche y el Sol sigue sobre tu cabeza.",
+      "dato_sorpresa": "En el solsticio de diciembre el Sol da la vuelta al cielo sin ocultarse durante meses en el Polo Sur. La estación Vostok registró −89.2 °C en 1983, la temperatura más baja medida en la Tierra.",
+      "fuente": "https://en.wikipedia.org/wiki/Vostok_Station",
+      "evidencia": "Combina el subtema «un día en un lugar extremo» con una fecha. Se parece a «How to Fall Asleep FAST…» (48.9 M, Natalies Outlet), donde el sueño es el gancho, aquí por la luz sin fin.",
+      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
+      "nicho": "que-pasaria-si",
+      "fecha_clave": "2026-12-21"
+    },
+    {
+      "tema": "¿Qué pasaría si cavaras un hoyo hasta el fondo del agujero más profundo que hizo el ser humano?",
+      "gancho": "Bajas 12 kilómetros y el suelo empieza a hervir.",
+      "dato_sorpresa": "El pozo superprofundo de Kola llegó a 12,262 metros. A esa profundidad la roca estaba a unos 180 °C, mucho más de lo previsto, y nadie ha pasado de ahí.",
+      "fuente": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+      "evidencia": "Es una pregunta de escala extrema como «Travel INSIDE a Black Hole» (33.9 M, Vsauce), pero hacia abajo. Tiene un dato real poco conocido.",
+      "subtema": "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)",
+      "nicho": "que-pasaria-si",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si lanzaras una pelota de béisbol al 90 % de la velocidad de la luz?",
+      "gancho": "Tiras una pelota y el estadio entero desaparece.",
+      "dato_sorpresa": "A esa velocidad la pelota golpearía las moléculas del aire con tanta energía que se produciría una reacción nuclear. Todo el estadio quedaría vaporizado en menos de un microsegundo.",
+      "fuente": "https://what-if.xkcd.com/1/",
+      "evidencia": "Es el primer «What If» de xkcd, uno de los más leídos de la serie. Va con la lógica de «What If Jupiter SWALLOWED Earth?» (6.1 M, What If): una escala imposible vista paso a paso.",
+      "subtema": "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)",
+      "nicho": "que-pasaria-si",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si dejaras caer una moneda desde la Estación Espacial?",
+      "gancho": "Sueltas una moneda en la ISS. No cae.",
+      "dato_sorpresa": "La moneda ya viaja a unos 7.66 km/s con la estación. Por eso no cae hacia la Tierra: seguiría dando vueltas a tu lado durante meses.",
+      "fuente": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+      "evidencia": "Se parece a «¿Qué pasaría si vivieras un día en la Estación Espacial?» (ya publicado), pero con otro caso concreto. Este no repite el mismo tema, sino la misma curiosidad.",
+      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
+      "nicho": "que-pasaria-si",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si te quedaras 11 días sin dormir, hora por hora?",
+      "gancho": "Llevas 264 horas despierto. Esto le pasa a tu cerebro.",
+      "dato_sorpresa": "En 1964 Randy Gardner, un estudiante de 17 años, estuvo despierto 264 horas (11 días) como experimento de ciencia escolar. Es el récord documentado más conocido.",
+      "fuente": "https://en.wikipedia.org/wiki/Randy_Gardner_(record_holder)",
+      "evidencia": "El sueño es uno de los temas más fuertes de la lista: «How to Fall Asleep FAST…» (48.9 M, Natalies Outlet), «What would happen if you didn’t sleep?» (15.1 M, TED-Ed) y «What happens when we sleep?» (10.9 M, The Economist). Se cuenta como récord y escalada por tiempo, sin consejos de salud.",
+      "subtema": "tú con un cambio imposible (del tamaño de una hormiga, sin gravedad, en otra época)",
+      "nicho": "cuerpo-extremo",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si salieras al espacio sin traje durante 30 segundos?",
+      "gancho": "Abres la compuerta. Tienes unos 15 segundos.",
+      "dato_sorpresa": "Sin presión, quedarías consciente unos 10 a 15 segundos. Los experimentos con animales y un accidente de 1965 en un laboratorio de la NASA confirmaron que no explotarías, como muestra el cine.",
+      "fuente": "https://en.wikipedia.org/wiki/Vacuum#Effects_on_humans",
+      "evidencia": "Es el ejemplo exacto de adaptación del nicho hermano. Se parece a «What If You Died on Every Planet?» (17.1 M, What If and Chase Dies in Space). Se cuenta con cuenta atrás y sin imágenes de daño.",
+      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
+      "nicho": "cuerpo-extremo",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si saltaras desde 39 kilómetros de altura, el borde del espacio?",
+      "gancho": "Saltas desde 39 km y rompes la barrera del sonido.",
+      "dato_sorpresa": "En 2012 Felix Baumgartner alcanzó 1,357.6 km/h en caída libre, Mach 1.25, sin motor ni avión. Estuvo 4 minutos 19 segundos en caída libre antes de abrir el paracaídas.",
+      "fuente": "https://en.wikipedia.org/wiki/Red_Bull_Stratos",
+      "evidencia": "Mezcla altura y velocidad con una cuenta atrás. Se parece a «$10,000 Every Day You Survive…» (563.7 M, MrBeast) por el reto con límite. Usa un caso real y con final feliz.",
+      "subtema": "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)",
+      "nicho": "cuerpo-extremo",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Podrías sobrevivir si te soltaran en el fondo de la fosa de las Marianas?",
+      "gancho": "10,935 metros de agua encima de ti. Cuenta atrás.",
+      "dato_sorpresa": "En el fondo del Challenger Deep la presión es de unas 1,086 atmósferas, más de mil veces la de la superficie. Solo tres personas han llegado ahí en sumergible.",
+      "fuente": "https://en.wikipedia.org/wiki/Challenger_Deep",
+      "evidencia": "Es el ejemplo literal del nicho hermano. Es de la familia de «Could You Survive On Mars?» (6.9 M, Airrack) y «How to Survive a Grenade Blast» (100.5 M, Mark Rober).",
+      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
+      "nicho": "sobrevivirias",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Podrías sobrevivir 2 horas en la superficie de Venus?",
+      "gancho": "Aterrizas en Venus. El reloj ya corre.",
+      "dato_sorpresa": "La sonda soviética Venera 13 transmitió desde la superficie 127 minutos en 1982, a 457 °C y unas 89 atmósferas. Es el récord de supervivencia en Venus de cualquier máquina.",
+      "fuente": "https://en.wikipedia.org/wiki/Venera_13",
+      "evidencia": "Se parece a «What If You Died on Every Planet?» (17.1 M, What If and Chase Dies in Space) y a «Could You Survive On Mars?» (6.9 M, Airrack).",
+      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
+      "nicho": "sobrevivirias",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Podrías sobrevivir una hora en la zona de la muerte del Everest sin oxígeno extra?",
+      "gancho": "A 8,000 metros tu cuerpo ya empieza a perder.",
+      "dato_sorpresa": "En la cima del Everest (8,849 m) cada respiración trae solo alrededor de un tercio del oxígeno que respiras al nivel del mar. En 1978 Messner y Habeler llegaron sin botellas por primera vez.",
+      "fuente": "https://en.wikipedia.org/wiki/Death_zone_(mountaineering)",
+      "evidencia": "Es la versión «altura» de «How to Survive the First 90 Days After the Collapse» (5.6 M, City Prepping). Tiene límite claro de aire y de tiempo. Se evita mostrar muertes.",
+      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
+      "nicho": "sobrevivirias",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si despertaras en 1903 y vieras el primer vuelo de los hermanos Wright?",
+      "gancho": "Estás en la playa. Un avión de madera despega.",
+      "dato_sorpresa": "El 17 de diciembre de 1903 el primer vuelo duró 12 segundos y 36.5 metros. Es menos que la longitud de un Boeing 747.",
+      "fuente": "https://www.nasa.gov/history/first-flight/",
+      "evidencia": "Aniversario de los próximos días. Encaja con «Amor Eterno» (38.0 M, Rocío Dúrcal) como ejemplo de otro tiempo y de historia que engancha. Se cuenta sin violencia.",
+      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
+      "nicho": "historia-alternativa",
+      "fecha_clave": "2026-12-17"
+    },
+    {
+      "tema": "¿Qué pasaría si pasaras un día en la antigua Roma y tuvieras que caminar de noche?",
+      "gancho": "Es de día en Roma. Los carros no pueden pasar.",
+      "dato_sorpresa": "Una ley de César prohibía los carros en el centro de Roma durante el día. Por eso las noches eran ruidosas, con miles de carretas haciendo entregas.",
+      "fuente": "https://en.wikipedia.org/wiki/Lex_Julia_municipalis",
+      "evidencia": "Es el subtema «un día en la antigua Roma» del propio nicho. Sigue la línea de «Could You Survive On Mars?» (6.9 M, Airrack): detalles reales que sorprenden.",
+      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
+      "nicho": "historia-alternativa",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Y si el asteroide no hubiera caído y los dinosaurios siguieran vivos hoy?",
+      "gancho": "Sales de casa y un dinosaurio cruza la calle.",
+      "dato_sorpresa": "El impacto de Chicxulub, hace 66 millones de años, lo causó un asteroide de unos 10 km. Cayó en un punto de la costa donde el suelo tenía mucho azufre, y eso empeoró las consecuencias.",
+      "fuente": "https://en.wikipedia.org/wiki/Chicxulub_crater",
+      "evidencia": "Es el ejemplo directo del nicho hermano. Se parece a «How Earth Evolved Through 4.5 Billion Years of Disasters» (7.6 M, What If).",
+      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
+      "nicho": "historia-alternativa",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si despertaras en Tenochtitlan en 1519 y salieras a caminar por la ciudad?",
+      "gancho": "Despiertas en una ciudad sobre un lago.",
+      "dato_sorpresa": "Tenochtitlan tenía unos 200,000 habitantes, más que casi cualquier ciudad europea de la época. Sus chinampas eran islas artificiales de cultivo sobre el lago.",
+      "fuente": "https://en.wikipedia.org/wiki/Tenochtitlan",
+      "evidencia": "Atrae al público latino. Es el mismo tipo que «¿Qué pasaría si fueras obrero de la Gran Pirámide…?» (publicado), pero con otra cultura. Se cuenta sin violencia.",
+      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
+      "nicho": "historia-alternativa",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si la Luna estuviera a solo 400 km, la altura de la Estación Espacial?",
+      "gancho": "La Luna ocupa medio cielo y casi la tocas.",
+      "dato_sorpresa": "La ISS orbita a unos 408 km. La Luna está a unos 384,400 km, así que estaría casi mil veces más cerca y sus mareas arrasarían las costas.",
+      "fuente": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+      "evidencia": "Es el ejemplo del nicho hermano «escalas». Se parece a «What If Jupiter SWALLOWED Earth?» (6.1 M, What If) y a «What If Earth Was Flat?» (9.1 M, Peekaboo Kidz).",
+      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
+      "nicho": "escalas",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si la Tierra tuviera anillos como Saturno?",
+      "gancho": "Cada noche, un arco brillante cruza tu cielo.",
+      "dato_sorpresa": "Los anillos de Saturno miden 280,000 km de ancho y en la mayoría de sitios solo unos 10 metros de grosor. Con ese grosor serían casi invisibles de canto.",
+      "fuente": "https://science.nasa.gov/saturn/rings/",
+      "evidencia": "Es muy visual y se parece al estilo «What If Earth Was Flat?» (9.1 M, Peekaboo Kidz). Es un cambio imposible con física real.",
+      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
+      "nicho": "escalas",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si la Tierra girara 17 veces más rápido?",
+      "gancho": "Un día dura 1 hora y 24 minutos. Flotas.",
+      "dato_sorpresa": "Con esa rotación, la fuerza centrífuga en el ecuador igualaría a la gravedad: pesarías cero. Hoy giramos a unos 1,670 km/h en el ecuador.",
+      "fuente": "https://science.nasa.gov/earth/facts/",
+      "evidencia": "Distinto de los publicados (detener la Tierra) porque la acelera. Une el tema de rotación con otro caso. Cercano a «¿Qué pasaría si un terremoto de magnitud 20 sacude a la Tierra?» (5.6 M, Qué pasaría si).",
+      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
+      "nicho": "escalas",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si el Sol fuera tan grande como Betelgeuse?",
+      "gancho": "El Sol crece hasta tragarse Marte.",
+      "dato_sorpresa": "Betelgeuse mide unas 760 veces el radio del Sol. Si ocupara el lugar del Sol, su superficie pasaría más allá de la órbita de Marte.",
+      "fuente": "https://en.wikipedia.org/wiki/Betelgeuse",
+      "evidencia": "Escala tipo «comparación de tamaños», muy compartida. Se parece a «What If Jupiter SWALLOWED Earth?» (6.1 M, What If) y a «What If Earth Got Sucked Into a Black Hole?» (9.0 M, What If).",
+      "subtema": "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)",
+      "nicho": "escalas",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si una cucharadita de estrella de neutrones cayera en tu mesa?",
+      "gancho": "Una cucharadita pesa mil millones de toneladas.",
+      "dato_sorpresa": "La materia de una estrella de neutrones pesa unos 10⁹ toneladas por centímetro cúbico, más o menos una cucharadita. Pesa lo mismo que una montaña.",
+      "fuente": "https://en.wikipedia.org/wiki/Neutron_star",
+      "evidencia": "Tiene el mismo gancho de peso imposible de «What If You Fell Into Jupiter?» (12.1 M, What If). El espacio extremo es la familia más fuerte de la lista.",
+      "subtema": "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)",
+      "nicho": "espacio-extremo",
+      "fecha_clave": ""
+    },
+    {
+      "tema": "¿Qué pasaría si aterrizaras en Titán, donde llueve metano?",
+      "gancho": "Aterrizas en una luna con lagos de gas líquido.",
+      "dato_sorpresa": "La sonda Huygens aterrizó en Titán el 14 de enero de 2005 y envió fotos durante unos 72 minutos. Es el aterrizaje más lejano de la Tierra hasta hoy.",
+      "fuente": "https://science.nasa.gov/mission/cassini/spacecraft/huygens-probe/",
+      "evidencia": "Aniversario en los próximos 30 días. Es de la familia de «What Would Happen If Humans Tried To Land On Jupiter» (7.0 M, Insider Tech) y «Falling Into Jupiter (Simulation)» (11.1 M, Stargaze).",
+      "subtema": "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)",
+      "nicho": "espacio-extremo",
+      "fecha_clave": "2027-01-14"
+    },
+    {
+      "tema": "¿Qué pasaría si fueras el astronauta que vio salir la Tierra sobre la Luna en Nochebuena de 1968?",
+      "gancho": "Giras la nave y ves la Tierra salir.",
+      "dato_sorpresa": "El 24 de diciembre de 1968 la tripulación del Apolo 8 tomó la foto «Earthrise». No estaba en el plan: un astronauta la vio por la ventana y se pusieron a buscar una cámara.",
+      "fuente": "https://science.nasa.gov/resource/apollo-8-earthrise/",
+      "evidencia": "Aniversario justo en Navidad. Se cuenta como «tú estás ahí», como «Travel INSIDE a Black Hole» (33.9 M, Vsauce). Es una historia real, sin tragedias.",
+      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
+      "nicho": "espacio-extremo",
+      "fecha_clave": "2026-12-24"
+    },
+    {
+      "tema": "¿Qué pasaría si cruzaras el horizonte de un agujero negro supermasivo y no sintieras nada?",
+      "gancho": "Cruzas el punto sin retorno y todo se ve normal.",
+      "dato_sorpresa": "En un agujero negro supermasivo, las fuerzas de marea en el horizonte son suaves. No notarías el momento de cruzarlo, porque el borde no es una pared.",
+      "fuente": "https://science.nasa.gov/universe/black-holes/",
+      "evidencia": "Los agujeros negros son un éxito repetido: «Travel INSIDE a Black Hole» (33.9 M, Vsauce), «What If You Fall into a Black Hole?» (19.4 M, Kurzgesagt) y «Falling into a Black Hole in 360° VR» (8.8 M, Astromagazine). Este ángulo (no sentirías nada) es contraintuitivo.",
+      "subtema": "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)",
+      "nicho": "espacio-extremo",
+      "fecha_clave": ""
+    },
     {
       "tema": "¿Qué pasaría si la Luna desapareciera de un día para otro?",
       "gancho": "Mañana despiertas y la Luna ya no está. ¿Qué cambia?",
@@ -9,16 +309,6 @@
       "evidencia": "Misma familia que «Tierra succionada por un agujero negro» (7,4 M vistas). Es el escenario de «el planeta cambia». Es una pregunta muy repetida en las búsquedas de «what if».",
       "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
       "fecha_clave": ""
-    },
-    {
-      "tema": "Qué sentirías si la Tierra se detuviera en seco estando tú en el ecuador",
-      "gancho": "Ahora mismo viajas a 1.670 km/h y no lo notas.",
-      "dato_sorpresa": "En el ecuador la superficie gira a unos 1.670 km/h (≈465 m/s). Si frenara de golpe, el aire, el agua y todo lo suelto seguirían a esa velocidad.",
-      "fuente": "https://www.space.com/what-would-happen-if-earth-stopped-spinning",
-      "evidencia": "Space.com, LiveScience, Discover y Astronomy tienen artículos sobre esta pregunta. Es una de las consultas «what if» más clásicas.",
-      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
-      "fecha_clave": "",
-      "usado": true
     },
     {
       "tema": "Si el Sol se apagara de golpe, ¿cuánto tardarías en enterarte?",
@@ -100,178 +390,6 @@
       "evidencia": "Subtema «animales vistos desde tu lugar». Hormiga y escala son un clásico de «¿y si fueras…?». El caso es concreto.",
       "subtema": "animales y naturaleza vistos desde tu lugar (si tuvieras la fuerza de una hormiga, la vista de un águila)",
       "fecha_clave": ""
-    },
-    {
-      "tema": "Si tuvieras la vista de un águila: ¿qué verías desde un rascacielos?",
-      "gancho": "Un águila ve un conejo desde más de 3 km.",
-      "dato_sorpresa": "Las águilas tienen una agudeza visual de 4 a 5 veces la humana, y una fóvea muy densa en fotorreceptores.",
-      "fuente": "https://www.britannica.com/animal/eagle-bird",
-      "evidencia": "Pregunta recurrente en «animales con superpoderes». Caso con una cifra fácil de visualizar.",
-      "subtema": "animales y naturaleza vistos desde tu lugar (si tuvieras la fuerza de una hormiga, la vista de un águila)",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "Si pudieras saltar como una pulga",
-      "gancho": "Si saltaras como una pulga, pasarías un edificio de 50 pisos.",
-      "dato_sorpresa": "Una pulga salta unas 100 veces la longitud de su cuerpo, y acelera con una pieza de proteína elástica (resilina). A escala humana, serían unos 150 m.",
-      "fuente": "https://www.britannica.com/animal/flea",
-      "evidencia": "Variante del juego de escala animal-humano. Se entiende en 3 segundos y se ilustra bien.",
-      "subtema": "animales y naturaleza vistos desde tu lugar (si tuvieras la fuerza de una hormiga, la vista de un águila)",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "Si vieras como un camarón mantis: ¿cuántos colores existen?",
-      "gancho": "Tú ves 3 colores base. Este animal, 12 o más.",
-      "dato_sorpresa": "El camarón mantis tiene entre 12 y 16 tipos de fotorreceptores, frente a 3 de los humanos. Algunos pueden ver luz polarizada.",
-      "fuente": "https://www.britannica.com/animal/mantis-shrimp",
-      "evidencia": "Subtema de animales vistos desde tu lugar. Dato muy compartible sobre percepción.",
-      "subtema": "animales y naturaleza vistos desde tu lugar (si tuvieras la fuerza de una hormiga, la vista de un águila)",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "Si pudieras tener un rayo en tu mano",
-      "gancho": "Un rayo es más caliente que la superficie del Sol.",
-      "dato_sorpresa": "El canal de un rayo llega a unos 30.000 °C, cinco veces más que la superficie del Sol (~5.500 °C). Lleva del orden de mil millones de julios.",
-      "fuente": "https://www.weather.gov/safety/lightning-science-overview",
-      "evidencia": "Está en la lista de subtemas del nicho («un rayo en tu mano»). Es un clásico de escalas extremas.",
-      "subtema": "física y escalas llevadas al extremo (caer por un túnel que atraviesa la Tierra, un rayo en tu mano)",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "El mundo sin fricción durante 10 segundos",
-      "gancho": "Sin fricción, tus zapatos y tus nudos se deshacen al instante.",
-      "dato_sorpresa": "Los tornillos, los nudos y el agarre de los neumáticos dependen de la fricción. Sin ella, nada se sostendría junto, y caminar sería imposible.",
-      "fuente": "https://www.livescience.com/37073-what-is-friction.html",
-      "evidencia": "Está en la lista de subtemas («sin fricción»). Es una pregunta frecuente en foros de física.",
-      "subtema": "el mundo sin algo cotidiano (sin internet, sin electricidad, sin fricción) durante un tiempo",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "El mundo sin internet: ¿por dónde viaja de verdad?",
-      "gancho": "Casi todo internet cruza el océano por cables bajo el mar.",
-      "dato_sorpresa": "Alrededor del 99 % del tráfico de datos intercontinentales va por cables submarinos de fibra óptica, no por satélite. Hay unos 500 en el mundo.",
-      "fuente": "https://www.submarinecablemap.com/",
-      "evidencia": "Es un «sin internet» con un dato inesperado. Enfoque en el objeto, no en dinero.",
-      "subtema": "el mundo sin algo cotidiano (sin internet, sin electricidad, sin fricción) durante un tiempo",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "El mundo sin GPS durante un día",
-      "gancho": "Sin corrección relativista, tu GPS fallaría 10 km al día.",
-      "dato_sorpresa": "Los relojes de los satélites GPS adelantan unos 38 microsegundos al día por la relatividad. Sin corregirlos, el error sería de unos 10 km diarios.",
-      "fuente": "https://www.gps.gov/systems/gps/performance/accuracy/",
-      "evidencia": "Mezcla «sin algo cotidiano» con física extrema. Se apoya en Einstein, un tema de alto interés.",
-      "subtema": "el mundo sin algo cotidiano (sin internet, sin electricidad, sin fricción) durante un tiempo",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "Te quedas sin gravedad: ¿cuánto creces?",
-      "gancho": "En el espacio, te despiertas hasta 3 cm más alto.",
-      "dato_sorpresa": "Sin gravedad, la columna se estira y los astronautas crecen hasta un 3 % de su estatura. Al volver a la Tierra, recuperan su altura.",
-      "fuente": "https://www.nasa.gov/humans-in-space/",
-      "evidencia": "«Tú con un cambio imposible: sin gravedad» está en el nicho. El dato sobre la altura se puede contar sin consejo médico.",
-      "subtema": "tú con un cambio imposible (del tamaño de una hormiga, sin gravedad, en otra época)",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "Un día en la Luna: cuánto dura de verdad",
-      "gancho": "En la Luna, un solo día dura casi un mes terrestre.",
-      "dato_sorpresa": "Un día lunar (de amanecer a amanecer) dura unos 29,5 días terrestres. El último alunizaje tripulado fue Apolo 17, en diciembre de 1972.",
-      "fuente": "https://science.nasa.gov/moon/facts/",
-      "evidencia": "Se une al aniversario de Apolo 17. Cada escenario lunar tiene alta curiosidad.",
-      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
-      "fecha_clave": "2026-12-19"
-    },
-    {
-      "tema": "Desde la Luna, la Tierra no se mueve en el cielo",
-      "gancho": "Desde la Luna, la Tierra se queda quieta en el cielo.",
-      "dato_sorpresa": "La Luna siempre muestra la misma cara, así que desde ese lado la Tierra queda fija. Apolo 17 tomó la foto «Blue Marble» el 7 de diciembre de 1972.",
-      "fuente": "https://www.nasa.gov/image-article/blue-marble/",
-      "evidencia": "Subtema «tú en otro lugar». Aniversario de la foto más reproducida de la historia.",
-      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
-      "fecha_clave": "2026-12-07"
-    },
-    {
-      "tema": "Qué vería un astronauta en Navidad de 1968: el primer amanecer terrestre visto desde la Luna",
-      "gancho": "Tres humanos vieron la Tierra salir sobre la Luna por primera vez.",
-      "dato_sorpresa": "Apolo 8 orbitó la Luna el 24 de diciembre de 1968. La foto «Earthrise» la tomó Bill Anders, que no estaba planeada.",
-      "fuente": "https://www.nasa.gov/image-article/apollo-8-earthrise/",
-      "evidencia": "Aniversario con historia visual. Aprovecha un contenido espacial sin tragedias.",
-      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
-      "fecha_clave": "2026-12-24"
-    },
-    {
-      "tema": "Un minuto en Venus: ¿cuánto resistió la sonda que sí aterrizó?",
-      "gancho": "En Venus, el metal se derrite; una sonda duró 127 minutos.",
-      "dato_sorpresa": "Venus tiene unos 465 °C y 92 veces la presión terrestre. Venera 13 (1982) transmitió 127 minutos desde la superficie.",
-      "fuente": "https://science.nasa.gov/venus/venus-facts/",
-      "evidencia": "Escenario extremo en otro mundo; enfoque en la sonda, no en víctimas. Familia de «lago de Titán» (1,3 M vistas).",
-      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "Si vieras un atardecer en Marte",
-      "gancho": "En Marte, el atardecer es azul, no rojo.",
-      "dato_sorpresa": "El polvo marciano dispersa la luz azul hacia el Sol, por eso el cielo alrededor del Sol poniente se ve azul. Lo captó el rover Spirit.",
-      "fuente": "https://science.nasa.gov/resource/sunset-on-mars/",
-      "evidencia": "Dato visual y opuesto a lo esperado. «Un día en otro lugar» da buen gancho.",
-      "subtema": "un día en otra época o lugar extremo (en la antigua Roma, en la Antártida, en una estación espacial)",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "Bajar al punto más profundo del océano: la Fosa de las Marianas",
-      "gancho": "Bajas 10.935 metros y el agua te aplasta con 1.000 atmósferas.",
-      "dato_sorpresa": "En 2019, Victor Vescovo llegó a 10.928 m en el Challenger Deep. La presión supera 1.000 atmósferas, y allí se han visto peces y anfípodos.",
-      "fuente": "https://oceanexplorer.noaa.gov/facts/deepest-part.html",
-      "evidencia": "Tema de «océano» en subtema de supervivencia, con un caso real. Familia de «excavar un agujero» (1,0 M vistas) en vertical.",
-      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "Perdido en el mar sin instrumentos: cómo navegaban los polinesios",
-      "gancho": "Cruzaron 4.000 km de océano sin brújula ni mapa.",
-      "dato_sorpresa": "En 1976, la canoa Hōkūle‘a navegó de Hawái a Tahití (~4.000 km) usando solo estrellas, olas y aves, con el navegante Mau Piailug.",
-      "fuente": "https://www.hokulea.com/",
-      "evidencia": "Subtema «isla/océano» en segunda persona. Es un caso real y sin tragedia.",
-      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "El Sahara fue verde: ¿qué pasaría si volviera a serlo?",
-      "gancho": "Hace 6.000 años, el Sahara estaba lleno de lagos y pastizales.",
-      "dato_sorpresa": "El Sahara se vuelve verde cada ~21.000 años por la inclinación del eje terrestre. El último periodo verde terminó hace unos 5.000 años.",
-      "fuente": "https://earthobservatory.nasa.gov/images/145332/the-green-sahara",
-      "evidencia": "Se une a «Antártida derretida» (1,5 M vistas): cambio geográfico enorme. Dato desconocido para la mayoría.",
-      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "Lanzar agua hirviendo al aire a −40 °C",
-      "gancho": "A −40 °C, el agua hirviendo se vuelve nieve al instante.",
-      "dato_sorpresa": "El agua caliente se vaporiza y se congela en pequeñas partículas en el aire frío y seco. El récord de frío fue −89,2 °C en Vostok, Antártida (1983).",
-      "fuente": "https://wmo.int/media/news/wmo-recognizes-new-record-low-temperature",
-      "evidencia": "Subtema «frío». Es un experimento viral conocido, con física clara. Atrae a quienes ven «Antártida».",
-      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
-      "fecha_clave": "",
-      "usado": true
-    },
-    {
-      "tema": "Caminas por la Amazonía: los ríos que vuelan sobre ti",
-      "gancho": "Sobre la selva amazónica fluye un río invisible en el cielo.",
-      "dato_sorpresa": "Los árboles de la Amazonía liberan alrededor de 20.000 millones de toneladas de agua al día por transpiración, más de lo que el río Amazonas lleva al mar en algunas estimaciones.",
-      "fuente": "https://earthobservatory.nasa.gov/features/Amazon",
-      "evidencia": "Subtema «selva». Dato de escala fácil de visualizar, relevante para Latinoamérica.",
-      "subtema": "supervivencia extrema en segunda persona (isla, desierto, océano, frío, selva, el espacio)",
-      "fecha_clave": ""
-    },
-    {
-      "tema": "Las Gemínidas: la lluvia de estrellas que viene de un asteroide",
-      "gancho": "Esta lluvia de estrellas no viene de un cometa, sino de una roca.",
-      "dato_sorpresa": "Las Gemínidas provienen del asteroide 3200 Faetón y alcanzan su máximo la noche del 13 al 14 de diciembre, con hasta 150 meteoros por hora.",
-      "fuente": "https://astronomia.ign.es/geminidas",
-      "evidencia": "Encontré varias guías 2026 en español sobre las Gemínidas. Es fecha clave del mes, con gran interés estacional.",
-      "subtema": "el planeta y el universo cambian (la Tierra deja de girar, desaparece la Luna, el Sol se apaga)",
-      "fecha_clave": "2026-12-13"
     }
   ]
 }
