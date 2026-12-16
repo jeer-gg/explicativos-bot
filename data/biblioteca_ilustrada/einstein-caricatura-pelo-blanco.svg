@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox='0 0 400 460'><defs><filter id='b4'><feGaussianBlur stdDeviation='4'/></filter>
+  <filter id='b12' x='-40%' y='-40%' width='180%' height='180%'><feGaussianBlur stdDeviation='12'/></filter>
+  <filter id='sombra' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur in='SourceAlpha' stdDeviation='16'/><feOffset dx='12' dy='22'/>
+    <feComponentTransfer><feFuncA type='linear' slope='0.45'/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in='SourceGraphic'/></feMerge></filter>
+  <radialGradient id='ep' cx='0.38' cy='0.3' r='0.8'><stop offset='0' stop-color='#f6d6b8'/><stop offset='0.55' stop-color='#e0b48f'/><stop offset='1' stop-color='#a8754f'/></radialGradient>
+  <radialGradient id='ec' cx='0.35' cy='0.3' r='0.9'><stop offset='0' stop-color='#ffffff'/><stop offset='0.6' stop-color='#e3e6ec'/><stop offset='1' stop-color='#9aa0ae'/></radialGradient>
+  <linearGradient id='es' x1='0' y1='0' x2='0.4' y2='1'><stop offset='0' stop-color='#6b6f7d'/><stop offset='1' stop-color='#2c2f38'/></linearGradient></defs>
+  <g filter='url(#sombra)'>
+  <path d='M60 460 Q 70 360 200 345 Q 330 360 340 460 Z' fill='url(#es)' stroke='#1c1e25' stroke-width='4' stroke-opacity='0.6'/>
+  <path d='M170 350 L200 400 L230 350' fill='#f1f1f1' stroke='#8a8f9c' stroke-width='3'/>
+  <g fill='url(#ec)' stroke='#7d8394' stroke-width='3' stroke-opacity='0.6'><circle cx='110' cy='150' r='60'/><circle cx='290' cy='150' r='60'/><circle cx='150' cy='95' r='55'/><circle cx='250' cy='95' r='55'/><circle cx='200' cy='80' r='50'/><circle cx='95' cy='215' r='42'/><circle cx='305' cy='215' r='42'/></g>
+  <ellipse cx='200' cy='210' rx='100' ry='120' fill='url(#ep)' stroke='#7a4e2c' stroke-width='4' stroke-opacity='0.6'/>
+  <ellipse cx='250' cy='240' rx='45' ry='80' fill='#8a5a34' opacity='0.3' filter='url(#b12)'/>
+  <path d='M120 150 Q 200 120 280 150' stroke='#fff' stroke-width='18' fill='none' opacity='0.9'/>
+  <ellipse cx='165' cy='200' rx='16' ry='13' fill='#fff'/><ellipse cx='235' cy='200' rx='16' ry='13' fill='#fff'/>
+  <circle cx='167' cy='202' r='8' fill='#3a2614'/><circle cx='237' cy='202' r='8' fill='#3a2614'/>
+  <circle cx='164' cy='198' r='3' fill='#fff'/><circle cx='234' cy='198' r='3' fill='#fff'/>
+  <path d='M145 180 Q 165 168 185 180 M215 180 Q 235 168 255 180' stroke='#d9dce3' stroke-width='9' fill='none' stroke-linecap='round'/>
+  <path d='M200 205 Q 190 245 205 252' stroke='#a8754f' stroke-width='4' fill='none'/>
+  <path d='M150 270 Q 175 250 200 262 Q 225 250 250 270 Q 225 285 200 276 Q 175 285 150 270 Z' fill='url(#ec)' stroke='#7d8394' stroke-width='3'/>
+  <path d='M180 292 Q 200 302 220 292' stroke='#8a4a3a' stroke-width='4' fill='none'/>
+  <ellipse cx='145' cy='245' rx='18' ry='10' fill='#ff8a8a' opacity='0.35' filter='url(#b4)'/><ellipse cx='255' cy='245' rx='18' ry='10' fill='#ff8a8a' opacity='0.35' filter='url(#b4)'/>
+  <ellipse cx='165' cy='140' rx='30' ry='12' fill='#fff' opacity='0.5' filter='url(#b4)'/></g></svg>

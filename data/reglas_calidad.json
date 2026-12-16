@@ -43,8 +43,8 @@
     {
       "regla": "Cambio visual claro cada 2,5 a 3 segundos: nueva toma, encuadre o elemento.",
       "area": "escenas",
-      "veces": 5,
-      "ultima": "2026-12-15T14:13:34+00:00",
+      "veces": 6,
+      "ultima": "2026-12-16T14:46:26+00:00",
       "clave": "cambio claro elemento encuadre nueva segundos visual",
       "ejemplo": "8.6 s sin un cambio claro de imagen desde el segundo 31.4"
     },

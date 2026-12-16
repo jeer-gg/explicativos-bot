@@ -6,7 +6,7 @@
    "fecha": "2026-12-07",
    "riqueza": 110,
    "version": 1,
-   "usos": 0,
+   "usos": 1,
    "puntos": 0.0,
    "tam": "1080x1920",
    "palabras": [
@@ -16,7 +16,8 @@
     "fondo"
    ],
    "videos": [
-    "ejemplo"
+    "ejemplo",
+    "20261216-1437"
    ]
   },
   "tierra-desde-el-espacio": {
@@ -799,7 +800,7 @@
    "fecha": "2026-12-09",
    "riqueza": 180,
    "version": 1,
-   "usos": 0,
+   "usos": 1,
    "puntos": 0.0,
    "tam": "1080x1920",
    "palabras": [
@@ -814,7 +815,8 @@
     "noche"
    ],
    "videos": [
-    "20261209-1145"
+    "20261209-1145",
+    "20261216-1437"
    ]
   },
   "camion-reparto-lado-noche": {
@@ -846,7 +848,7 @@
    "fecha": "2026-12-09",
    "riqueza": 31,
    "version": 1,
-   "usos": 0,
+   "usos": 1,
    "puntos": 0.0,
    "tam": "1080x1920",
    "palabras": [
@@ -861,7 +863,8 @@
     "logo"
    ],
    "videos": [
-    "20261209-1145"
+    "20261209-1145",
+    "20261216-1437"
    ]
   },
   "panel-camion-de-cerca-noche": {
@@ -1735,6 +1738,67 @@
    ],
    "videos": [
     "20261214-1620"
+   ]
+  },
+  "satelite-gps-paneles-azules": {
+   "tema": "¿Y si tu GPS ignorara a Einstein un día?",
+   "video": "20261216-1437",
+   "fecha": "2026-12-16",
+   "riqueza": 23,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "",
+   "palabras": [
+    "azules",
+    "einstein",
+    "ignorara",
+    "paneles",
+    "satelite"
+   ],
+   "videos": [
+    "20261216-1437"
+   ]
+  },
+  "einstein-caricatura-pelo-blanco": {
+   "tema": "¿Y si tu GPS ignorara a Einstein un día?",
+   "video": "20261216-1437",
+   "fecha": "2026-12-16",
+   "riqueza": 40,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "",
+   "palabras": [
+    "blanco",
+    "caricatura",
+    "einstein",
+    "ignorara",
+    "pelo"
+   ],
+   "videos": [
+    "20261216-1437"
+   ]
+  },
+  "tu-camiseta-naranja-mirando-celular": {
+   "tema": "¿Y si tu GPS ignorara a Einstein un día?",
+   "video": "20261216-1437",
+   "fecha": "2026-12-16",
+   "riqueza": 51,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "",
+   "palabras": [
+    "camiseta",
+    "celular",
+    "einstein",
+    "ignorara",
+    "mirando",
+    "naranja"
+   ],
+   "videos": [
+    "20261216-1437"
    ]
   }
  }

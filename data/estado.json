@@ -187,12 +187,74 @@
         "energia_audio": 7.14
       },
       "creado": "2026-12-16T10:19:37+00:00"
+    },
+    "20261216-1437": {
+      "titulo": "¿Y si tu GPS ignorara a Einstein un día?",
+      "descripcion": "Los relojes de los satélites GPS corren distinto que el tuyo. Sin la corrección de Einstein, tu mapa se desviaría más de diez kilómetros en un solo día.\n\n¿Alguna vez tu GPS te mandó a la calle equivocada? Cuéntanos dónde.",
+      "hashtags": [
+        "#GPS",
+        "#Einstein",
+        "#Relatividad",
+        "#QuéPasaríaSi",
+        "#CienciaCuriosa"
+      ],
+      "duracion": 60.46,
+      "tema": "¿Qué pasaría si el GPS ignorara la relatividad durante un solo día?",
+      "tendencia": "",
+      "serie": null,
+      "subtema": "el mundo sin algo cotidiano",
+      "nicho_origen": "espacio-extremo",
+      "estructura": "PREGUNTA IMPOSIBLE EN 2ª PERSONA: fórmula probada en 6 videos de 2 creadores (mediana 1.4 M vistas). GANCHO: Pregunta «¿Qué pasaría si…?» con un escenario extremo y cósmico o físico, planteado sobre el espectador («tú»), con una promesa implícita de que la respuesta es peor o más rara de lo que imagina.. PASOS: Pregunta extrema en pantalla y voz → Establecer la situación con una cifra real (distancia, temperatura, tiempo) → Primera consecuencia inmediata y visible → Escalada: cada consecuencia es más grave o extraña que la anterior, con un dato científico por paso → Punto límite en que ya nada se puede hacer → Resultado final para el planeta o para ti. CIERRE: Remate contundente con la consecuencia final, o giro que contradice lo que el espectador suponía; a veces una pregunta que invita a comentar el siguiente escenario.. VISUAL: Animación o simulación 2D/3D de planetas, Tierra, océanos y cuerpos celestes; texto grande con la pregunta al inicio; cifras en pantalla al nombrar datos; zoom de lo cósmico a lo personal; ritmo de un cambio de plano cada 3 a 5 s.. POR QUÉ FUNCIONA: Combina curiosidad por lo imposible con escalada constante de consecuencias, por lo que cada dato obliga a seguir viendo el siguiente.. Ejemplos reales (no copiarlos, solo la fórmula): «¿Qué pasaría si la Tierra fuera succionada por un agujero negro?» (7.4 M); «¿Y si un agujero negro pasara cerca de la Tierra a la velocidad de la luz?» (3.0 M); «¿Qué pasaría si la Antártida se derritiera por completo?» (1.5 M)",
+      "paleta": "marca",
+      "tipo_gancho": "despiertas en un lugar imposible («Despiertas y estás en la Luna. Tienes una hora de oxígeno»)",
+      "tipo_gancho_b": "",
+      "ganchos": {
+        "A": "Tu GPS podría fallar, y no por mala señal. Sino por Einstein.",
+        "B": ""
+      },
+      "nota_media": null,
+      "viralidad": {
+        "total": 60,
+        "partes": {
+          "tema": 7.4,
+          "gancho": 7.0,
+          "ritmo": 0.0,
+          "duracion": 5.9,
+          "formula": 6.8,
+          "calidad": 7.0
+        },
+        "flojas": [
+          "ritmo",
+          "duracion"
+        ],
+        "motivos": {
+          "gancho": "la imagen no cambia hasta el segundo 99.0",
+          "ritmo": "0.0 cortes cada 10 s (los virales: 3.5), un plano de 60.5 s"
+        }
+      },
+      "medidas": {
+        "duracion": 60.5,
+        "brillo": 79.6,
+        "contraste": 40.7,
+        "oscuro": 10.4,
+        "movimiento": 1.26,
+        "cambio_cada": 2.52,
+        "max_sin_cambio": 10.5,
+        "cortes_por_10s": 0.3,
+        "cortes_por_tramo": {
+          "0-3": 6.7,
+          "3-10": 0.0,
+          "10-30": 0.0,
+          "30-fin": 0.0
+        },
+        "energia_audio": 5.0
+      },
+      "creado": "2026-12-16T14:46:40+00:00"
     }
   },
   "latido": "2026-12-16T14:37:40+00:00",
-  "turno_hecho": "2026-12-15T07:17",
+  "turno_hecho": "2026-12-16T07:17",
   "avisado_limite": "2026-12-16T14:35:00+00:00",
   "vigilante": "2026-12-09T21:44:22+00:00",
-  "gemelo_turno": 3,
-  "reintentar_desde": "2026-12-16T14:35:00+00:00"
+  "gemelo_turno": 3
 }

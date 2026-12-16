@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox='0 0 400 260'><defs><filter id='b4'><feGaussianBlur stdDeviation='4'/></filter>
+  <filter id='b12' x='-40%' y='-40%' width='180%' height='180%'><feGaussianBlur stdDeviation='12'/></filter>
+  <filter id='sombra' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur in='SourceAlpha' stdDeviation='16'/><feOffset dx='12' dy='22'/>
+    <feComponentTransfer><feFuncA type='linear' slope='0.45'/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in='SourceGraphic'/></feMerge></filter>
+  <linearGradient id='sp' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#6fa8ff'/><stop offset='0.5' stop-color='#1f4fae'/><stop offset='1' stop-color='#0b2260'/></linearGradient>
+  <radialGradient id='so' cx='0.3' cy='0.25' r='0.9'><stop offset='0' stop-color='#fff0b8'/><stop offset='0.5' stop-color='#e2ac2f'/><stop offset='1' stop-color='#7a5208'/></radialGradient></defs>
+  <g filter='url(#sombra)'>
+  <rect x='20' y='100' width='120' height='60' rx='6' fill='url(#sp)' stroke='#0a1a40' stroke-width='3' stroke-opacity='0.6'/>
+  <rect x='260' y='100' width='120' height='60' rx='6' fill='url(#sp)' stroke='#0a1a40' stroke-width='3' stroke-opacity='0.6'/>
+  <path d='M50 100 V160 M80 100 V160 M110 100 V160 M290 100 V160 M320 100 V160 M350 100 V160 M20 130 H140 M260 130 H380' stroke='#9fc8ff' stroke-width='3' opacity='0.35'/>
+  <rect x='140' y='124' width='120' height='12' fill='#8a8f9c'/>
+  <rect x='150' y='80' width='100' height='100' rx='10' fill='url(#so)' stroke='#5a3a06' stroke-width='4' stroke-opacity='0.6'/>
+  <rect x='205' y='85' width='40' height='90' rx='8' fill='#5a3a06' opacity='0.35' filter='url(#b4)'/>
+  <path d='M155 88 H240' stroke='#fff6d0' stroke-width='4' opacity='0.7'/>
+  <ellipse cx='175' cy='100' rx='14' ry='7' fill='#fff' opacity='0.7'/>
+  <path d='M200 80 L200 50' stroke='#c9ccd6' stroke-width='4'/>
+  <ellipse cx='200' cy='44' rx='26' ry='10' fill='#e6e9ef' stroke='#5c6170' stroke-width='3' stroke-opacity='0.6'/>
+  <circle cx='200' cy='130' r='12' fill='#FFD34D'/></g></svg>
