@@ -373,10 +373,72 @@
         "energia_audio": 5.99
       },
       "creado": "2026-12-16T15:58:15+00:00"
+    },
+    "20261216-1559": {
+      "titulo": "Júpiter ocupa el lugar de la Luna",
+      "descripcion": "Júpiter aparece donde estaba la Luna y cubre unos 21 grados de cielo. Mira qué le pasaría al mar, al suelo y a la órbita de la Tierra.\n\n¿Vives cerca del mar o tierra adentro? ¿A dónde irías esa noche?",
+      "hashtags": [
+        "#Júpiter",
+        "#LaLuna",
+        "#Mareas",
+        "#Astronomía",
+        "#QuéPasaríaSi"
+      ],
+      "duracion": 65.43,
+      "tema": "¿Qué pasaría si Júpiter ocupara el lugar de la Luna?",
+      "tendencia": "",
+      "serie": null,
+      "subtema": "el planeta y el universo cambian",
+      "nicho_origen": "espacio-extremo",
+      "estructura": "CAMBIO CÓSMICO A ESCALA PLANETA: fórmula probada en 5 videos de 4 creadores (mediana 9.0 M vistas). GANCHO: «¿Qué pasaría si [cuerpo celeste] desapareciera, explotara o chocara con la Tierra?» con la Tierra en pantalla.. PASOS: Escenario imposible planteado → Primeros segundos tras el evento → Efectos en cadena sobre la Tierra (mareas, luz, clima, gravedad) con datos reales → Consecuencias para los seres vivos → Cómo quedaría el mundo después. CIERRE: Remate de escala («y todo esto en solo X») o una vuelta a la pregunta inicial con una respuesta que contradice lo obvio.. VISUAL: Planos del espacio y de la Tierra vistos desde lejos, con comparaciones de tamaño. Texto con cifras. Ritmo medio con música épica.. POR QUÉ FUNCIONA: Juega con el miedo a un desastre a escala planeta, muestra cada consecuencia en cadena y deja una imagen visual fuerte.. Ejemplos reales (no copiarlos, solo la fórmula): «Recopilación de Sun Explodes de InsanePatient2» (11.3 M); «What if the moon went away?» (10.2 M); «What If Earth Got Sucked Into a Black Hole?» (9.0 M)",
+      "paleta": "marca",
+      "tipo_gancho": "el mundo cambia de golpe («La Tierra deja de girar. Durante un segundo»)",
+      "tipo_gancho_b": "",
+      "ganchos": {
+        "A": "Tu mar recibiría un tirón veinticinco mil veces más fuerte.",
+        "B": ""
+      },
+      "nota_media": null,
+      "viralidad": {
+        "total": 70,
+        "partes": {
+          "tema": 7.2,
+          "gancho": 10.0,
+          "ritmo": 3.3,
+          "duracion": 4.6,
+          "formula": 7.5,
+          "calidad": 7.0
+        },
+        "flojas": [
+          "ritmo",
+          "duracion"
+        ],
+        "motivos": {
+          "ritmo": "6.4 cortes cada 10 s (los virales: 3.5)"
+        }
+      },
+      "medidas": {
+        "duracion": 65.5,
+        "brillo": 76.0,
+        "contraste": 46.0,
+        "oscuro": 32.3,
+        "movimiento": 7.95,
+        "cambio_cada": 0.26,
+        "max_sin_cambio": 0.5,
+        "cortes_por_10s": 6.7,
+        "cortes_por_tramo": {
+          "0-3": 3.3,
+          "3-10": 12.9,
+          "10-30": 6.5,
+          "30-fin": 5.9
+        },
+        "energia_audio": 5.72
+      },
+      "creado": "2026-12-16T16:30:28+00:00"
     }
   },
   "latido": "2026-12-16T14:37:40+00:00",
-  "turno_hecho": "explicativos@2026-12-16T15:24",
+  "turno_hecho": "explicativos@2026-12-16T15:59",
   "avisado_limite": "2026-12-16T14:35:00+00:00",
   "vigilante": "2026-12-09T21:44:22+00:00",
   "gemelo_turno": 3

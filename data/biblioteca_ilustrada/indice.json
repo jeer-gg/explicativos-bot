@@ -6,7 +6,7 @@
    "fecha": "2026-12-07",
    "riqueza": 110,
    "version": 1,
-   "usos": 1,
+   "usos": 2,
    "puntos": 0.0,
    "tam": "1080x1920",
    "palabras": [
@@ -17,7 +17,8 @@
    ],
    "videos": [
     "ejemplo",
-    "20261216-1437"
+    "20261216-1437",
+    "20261216-1559"
    ]
   },
   "tierra-desde-el-espacio": {
@@ -1799,6 +1800,322 @@
    ],
    "videos": [
     "20261216-1437"
+   ]
+  },
+  "fondo-cielo-noche-playa": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 181,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "cielo",
+    "fondo",
+    "jupiter",
+    "lugar",
+    "luna",
+    "noche",
+    "ocupa",
+    "playa"
+   ],
+   "videos": [
+    "20261216-1559"
+   ]
+  },
+  "playa-noche-mar-arena-rocas-linterna": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 179,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "arena",
+    "jupiter",
+    "linterna",
+    "lugar",
+    "luna",
+    "noche",
+    "ocupa",
+    "playa",
+    "rocas"
+   ],
+   "videos": [
+    "20261216-1559"
+   ]
+  },
+  "frente-hierba-duna-desenfocada": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 34,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1080x1920",
+   "palabras": [
+    "desenfocada",
+    "duna",
+    "frente",
+    "hierba",
+    "jupiter",
+    "lugar",
+    "luna",
+    "ocupa"
+   ],
+   "videos": [
+    "20261216-1559"
+   ]
+  },
+  "jupiter-bandas-mancha-roja": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 89,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1000x1000",
+   "palabras": [
+    "bandas",
+    "jupiter",
+    "lugar",
+    "luna",
+    "mancha",
+    "ocupa",
+    "roja"
+   ],
+   "videos": [
+    "20261216-1559"
+   ]
+  },
+  "luna-pequena-crateres": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 50,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "300x300",
+   "palabras": [
+    "crateres",
+    "jupiter",
+    "lugar",
+    "luna",
+    "ocupa",
+    "pequena"
+   ],
+   "videos": [
+    "20261216-1559"
+   ]
+  },
+  "tierra-globo-pequeno": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 46,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "400x400",
+   "palabras": [
+    "globo",
+    "jupiter",
+    "lugar",
+    "luna",
+    "ocupa",
+    "pequeno",
+    "tierra"
+   ],
+   "videos": [
+    "20261216-1559"
+   ]
+  },
+  "tierra-estirada-corte-capas": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 50,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "800x600",
+   "palabras": [
+    "capas",
+    "corte",
+    "estirada",
+    "jupiter",
+    "lugar",
+    "luna",
+    "ocupa",
+    "tierra"
+   ],
+   "videos": [
+    "20261216-1559"
+   ]
+  },
+  "cupula-agua-mar-noche": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 106,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "1000x600",
+   "palabras": [
+    "agua",
+    "cupula",
+    "jupiter",
+    "lugar",
+    "luna",
+    "noche",
+    "ocupa"
+   ],
+   "videos": [
+    "20261216-1559"
+   ]
+  },
+  "tu-de-espaldas-sudadera-naranja-mirando-arriba": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 126,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "600x1100",
+   "palabras": [
+    "arriba",
+    "espaldas",
+    "jupiter",
+    "lugar",
+    "luna",
+    "mirando",
+    "naranja",
+    "ocupa",
+    "sudadera"
+   ],
+   "videos": [
+    "20261216-1559"
+   ]
+  },
+  "tu-caminando-perfil-linterna": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 81,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "600x1000",
+   "palabras": [
+    "caminando",
+    "jupiter",
+    "linterna",
+    "lugar",
+    "luna",
+    "ocupa",
+    "perfil"
+   ],
+   "videos": [
+    "20261216-1559"
+   ]
+  },
+  "tu-cara-ojos-muy-abiertos": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 130,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "800x900",
+   "palabras": [
+    "abiertos",
+    "cara",
+    "jupiter",
+    "lugar",
+    "luna",
+    "ocupa",
+    "ojos"
+   ],
+   "videos": [
+    "20261216-1559"
+   ]
+  },
+  "tu-cara-alivio-sonrisa": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 72,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "800x900",
+   "palabras": [
+    "alivio",
+    "cara",
+    "jupiter",
+    "lugar",
+    "luna",
+    "ocupa",
+    "sonrisa"
+   ],
+   "videos": [
+    "20261216-1559"
+   ]
+  },
+  "balanza-bronce-inclinada": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 53,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "900x800",
+   "palabras": [
+    "balanza",
+    "bronce",
+    "inclinada",
+    "jupiter",
+    "lugar",
+    "luna",
+    "ocupa"
+   ],
+   "videos": [
+    "20261216-1559"
+   ]
+  },
+  "reloj-esfera-blanca-bisel-metal": {
+   "tema": "Júpiter ocupa el lugar de la Luna",
+   "video": "20261216-1559",
+   "fecha": "2026-12-16",
+   "riqueza": 160,
+   "version": 1,
+   "usos": 0,
+   "puntos": 0.0,
+   "tam": "600x600",
+   "palabras": [
+    "bisel",
+    "blanca",
+    "esfera",
+    "jupiter",
+    "lugar",
+    "luna",
+    "metal",
+    "ocupa",
+    "reloj"
+   ],
+   "videos": [
+    "20261216-1559"
    ]
   }
  }

@@ -3,8 +3,8 @@
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 16,
-      "ultima": "2026-12-16T15:57:32+00:00",
+      "veces": 17,
+      "ultima": "2026-12-16T16:29:44+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
     },
@@ -17,20 +17,20 @@
       "ejemplo": "rótulos cortados o ilegibles"
     },
     {
+      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
+      "area": "escenas",
+      "veces": 12,
+      "ultima": "2026-12-16T16:29:44+00:00",
+      "clave": "contraluz frente nunca objeto principal siempre siluetas",
+      "ejemplo": "tomas oscuras o a contraluz"
+    },
+    {
       "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
       "area": "escenas",
       "veces": 12,
       "ultima": "2026-12-16T15:57:32+00:00",
       "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
       "ejemplo": "objeto principal irreconocible"
-    },
-    {
-      "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
-      "area": "escenas",
-      "veces": 11,
-      "ultima": "2026-12-16T15:57:32+00:00",
-      "clave": "contraluz frente nunca objeto principal siempre siluetas",
-      "ejemplo": "tomas oscuras o a contraluz"
     },
     {
       "regla": "Frases encadenadas sin puntos ni pausas largas; la voz no se detiene más de medio segundo.",
@@ -51,8 +51,8 @@
     {
       "regla": "Cada toma debe tener un encuadre distinto (plano general, medio, detalle, contrapicado). Las tomas seguidas no pueden repetir el mismo encuadre.",
       "area": "escenas",
-      "veces": 3,
-      "ultima": "2026-12-16T15:57:32+00:00",
+      "veces": 4,
+      "ultima": "2026-12-16T16:29:44+00:00",
       "clave": "contrapicado detalle distinto encuadre general medio mismo plano pueden repetir seguidas tener tomas",
       "ejemplo": "nivel gráfico por debajo del viral de referencia"
     },
@@ -71,6 +71,38 @@
       "ultima": "2026-11-22T19:50:12+00:00",
       "clave": "cortas dicen escritos frases fáciles números pronunciar",
       "ejemplo": "solo se entiende el 50 % del guion en el audio"
+    },
+    {
+      "regla": "Usar luz ambiente con una fuente dominante cálida y contraluz suave, bruma en profundidad y brillo (bloom) en lo importante. Evitar fondos planos o vistas cenitales borrosas y oscuras.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-16T16:29:44+00:00",
+      "clave": "ambiente bloom borrosas brillo bruma cenitales contraluz cálida dominante evitar fondos fuente importante oscuras planos profundidad suave vistas",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Los personajes y objetos principales llevan luz de borde cálida del lado del sol, sombra de contacto oscura y suave en el suelo y un reflejo especular en piel, ojos y metal.",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-16T16:29:44+00:00",
+      "clave": "borde contacto cálida especular llevan metal objetos oscura personajes principales reflejo sombra suave suelo",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los materiales deben tener textura propia: hormigón con juntas, manchas, desconchones y suciedad en la base; hierba con mechones de distintos tamaños; metal con bisel y brillo. Ningún material debe verse como un color pl",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-16T16:29:44+00:00",
+      "clave": "bisel brillo color deben desconchones distintos hierba hormigón juntas manchas material materiales mechones metal ningún propia suciedad tamaños tener textura verse",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Usar profundidad por capas: primer plano desenfocado y oscuro, protagonista nítido, fondo con bruma y color de acento (naranja o amarillo) solo en lo importante. Las ondas y los haces llevan núcleo brillante, halo y degr",
+      "area": "escenas",
+      "veces": 2,
+      "ultima": "2026-12-16T16:29:44+00:00",
+      "clave": "acento amarillo brillante bruma capas color desenfocado fondo haces importante llevan naranja nítido núcleo ondas oscuro plano primer profundidad protagonista",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Los cuerpos celestes llevan textura con relieve (cráteres con sombra interior, bandas con turbulencia) y luz de borde de un solo lado. Añadir un halo suave y una sombra propia en el lado oscuro.",
@@ -95,38 +127,6 @@
       "ultima": "2026-12-07T05:00:30+00:00",
       "clave": "dibujo empieza negro ninguna pantalla siempre termina",
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
-    },
-    {
-      "regla": "Usar luz ambiente con una fuente dominante cálida y contraluz suave, bruma en profundidad y brillo (bloom) en lo importante. Evitar fondos planos o vistas cenitales borrosas y oscuras.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-16T15:57:32+00:00",
-      "clave": "ambiente bloom borrosas brillo bruma cenitales contraluz cálida dominante evitar fondos fuente importante oscuras planos profundidad suave vistas",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Los personajes y objetos principales llevan luz de borde cálida del lado del sol, sombra de contacto oscura y suave en el suelo y un reflejo especular en piel, ojos y metal.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-16T15:57:32+00:00",
-      "clave": "borde contacto cálida especular llevan metal objetos oscura personajes principales reflejo sombra suave suelo",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Los materiales deben tener textura propia: hormigón con juntas, manchas, desconchones y suciedad en la base; hierba con mechones de distintos tamaños; metal con bisel y brillo. Ningún material debe verse como un color pl",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-16T15:57:32+00:00",
-      "clave": "bisel brillo color deben desconchones distintos hierba hormigón juntas manchas material materiales mechones metal ningún propia suciedad tamaños tener textura verse",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Usar profundidad por capas: primer plano desenfocado y oscuro, protagonista nítido, fondo con bruma y color de acento (naranja o amarillo) solo en lo importante. Las ondas y los haces llevan núcleo brillante, halo y degr",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-16T15:57:32+00:00",
-      "clave": "acento amarillo brillante bruma capas color desenfocado fondo haces importante llevan naranja nítido núcleo ondas oscuro plano primer profundidad protagonista",
-      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cada toma necesita luz de dirección con fuente visible, luz de borde en los personajes y niebla atmosférica por capas, como el búnker de la referencia: profundidad y contraste, no fondos planos repetidos.",

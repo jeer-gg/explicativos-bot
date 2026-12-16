@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920"><defs>
+  <filter id="b3"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="b14" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dx="12" dy="24"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="grano" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3"/>
+    <feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.6"/></feComponentTransfer>
+    <feComposite in2="SourceGraphic" operator="in"/></filter>
+  <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a7650"/><stop offset="1" stop-color="#1a1a22"/></linearGradient>
+  <radialGradient id="fd" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#5a4652"/><stop offset="1" stop-color="#140f1c"/></radialGradient></defs>
+  <g filter="url(#b6)">
+    <path d="M-40 1920 Q -20 1790 60 1720 Q 160 1670 250 1780 Q 290 1850 290 1920 Z" fill="url(#fd)"/>
+    <path d="M-10 1920 Q 10 1800 40 1680" stroke="url(#fg)" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M16 1920 Q 34 1760 16 1650" stroke="url(#fg)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M42 1920 Q 58 1720 92 1620" stroke="url(#fg)" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M68 1920 Q 82 1800 68 1590" stroke="url(#fg)" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M94 1920 Q 106 1760 144 1680" stroke="url(#fg)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M120 1920 Q 130 1720 120 1650" stroke="url(#fg)" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M146 1920 Q 154 1800 196 1620" stroke="url(#fg)" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M172 1920 Q 178 1760 172 1590" stroke="url(#fg)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M198 1920 Q 202 1720 248 1680" stroke="url(#fg)" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M224 1920 Q 226 1800 224 1650" stroke="url(#fg)" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M30 1900 Q 50 1790 80 1700" stroke="#ffb070" stroke-width="4" fill="none" opacity="0.4"/><path d="M90 1900 Q 106 1790 130 1690" stroke="#ffb070" stroke-width="4" fill="none" opacity="0.4"/><path d="M150 1900 Q 162 1790 180 1680" stroke="#ffb070" stroke-width="4" fill="none" opacity="0.4"/><path d="M210 1900 Q 218 1790 230 1670" stroke="#ffb070" stroke-width="4" fill="none" opacity="0.4"/>
+    <path d="M840 1920 Q 880 1830 980 1810 Q 1060 1800 1120 1840 L1120 1920Z" fill="url(#fd)"/></g></svg>
