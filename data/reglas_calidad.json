@@ -3,32 +3,32 @@
     {
       "regla": "Nada pegado a la cámara tapando el cuadro: entre cámara y héroe, aire.",
       "area": "escenas",
-      "veces": 14,
-      "ultima": "2026-12-16T15:22:28+00:00",
+      "veces": 16,
+      "ultima": "2026-12-16T15:57:32+00:00",
       "clave": "cuadro cámara entre héroe pegado tapando",
       "ejemplo": "objetos que tapan el cuadro"
     },
     {
       "regla": "Rótulos grandes, dentro de la pantalla y uno a la vez.",
       "area": "edicion",
-      "veces": 14,
-      "ultima": "2026-12-16T15:22:28+00:00",
+      "veces": 15,
+      "ultima": "2026-12-16T15:57:32+00:00",
       "clave": "dentro grandes pantalla rótulos",
       "ejemplo": "rótulos cortados o ilegibles"
     },
     {
       "regla": "El objeto principal se reconoce de un vistazo: modelo de la biblioteca o dibujo 2D claro, nunca armado con cajas y tubos.",
       "area": "escenas",
-      "veces": 11,
-      "ultima": "2026-12-15T14:13:07+00:00",
+      "veces": 12,
+      "ultima": "2026-12-16T15:57:32+00:00",
       "clave": "armado biblioteca cajas claro dibujo modelo nunca objeto principal reconoce tubos vistazo",
       "ejemplo": "objeto principal irreconocible"
     },
     {
       "regla": "Luz principal siempre de frente al objeto principal: nunca siluetas a contraluz.",
       "area": "escenas",
-      "veces": 10,
-      "ultima": "2026-12-15T14:13:07+00:00",
+      "veces": 11,
+      "ultima": "2026-12-16T15:57:32+00:00",
       "clave": "contraluz frente nunca objeto principal siempre siluetas",
       "ejemplo": "tomas oscuras o a contraluz"
     },
@@ -49,6 +49,14 @@
       "ejemplo": "8.6 s sin un cambio claro de imagen desde el segundo 31.4"
     },
     {
+      "regla": "Cada toma debe tener un encuadre distinto (plano general, medio, detalle, contrapicado). Las tomas seguidas no pueden repetir el mismo encuadre.",
+      "area": "escenas",
+      "veces": 3,
+      "ultima": "2026-12-16T15:57:32+00:00",
+      "clave": "contrapicado detalle distinto encuadre general medio mismo plano pueden repetir seguidas tener tomas",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
       "regla": "El protagonista lleva volumen y materiales: pliegues en la ropa con sombra propia, costuras y textura de tela, luz de borde cálida del lado del Sol, y una sombra de contacto o de oclusión donde toca una superficie. Evita",
       "area": "escenas",
       "veces": 3,
@@ -63,14 +71,6 @@
       "ultima": "2026-11-22T19:50:12+00:00",
       "clave": "cortas dicen escritos frases fáciles números pronunciar",
       "ejemplo": "solo se entiende el 50 % del guion en el audio"
-    },
-    {
-      "regla": "Cada toma debe tener un encuadre distinto (plano general, medio, detalle, contrapicado). Las tomas seguidas no pueden repetir el mismo encuadre.",
-      "area": "escenas",
-      "veces": 2,
-      "ultima": "2026-12-14T16:48:22+00:00",
-      "clave": "contrapicado detalle distinto encuadre general medio mismo plano pueden repetir seguidas tener tomas",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
     },
     {
       "regla": "Los cuerpos celestes llevan textura con relieve (cráteres con sombra interior, bandas con turbulencia) y luz de borde de un solo lado. Añadir un halo suave y una sombra propia en el lado oscuro.",
@@ -95,6 +95,38 @@
       "ultima": "2026-12-07T05:00:30+00:00",
       "clave": "dibujo empieza negro ninguna pantalla siempre termina",
       "ejemplo": "pantalla negra de 0.6 s en el segundo 77.3"
+    },
+    {
+      "regla": "Usar luz ambiente con una fuente dominante cálida y contraluz suave, bruma en profundidad y brillo (bloom) en lo importante. Evitar fondos planos o vistas cenitales borrosas y oscuras.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T15:57:32+00:00",
+      "clave": "ambiente bloom borrosas brillo bruma cenitales contraluz cálida dominante evitar fondos fuente importante oscuras planos profundidad suave vistas",
+      "ejemplo": "nivel gráfico por debajo del viral de referencia"
+    },
+    {
+      "regla": "Los personajes y objetos principales llevan luz de borde cálida del lado del sol, sombra de contacto oscura y suave en el suelo y un reflejo especular en piel, ojos y metal.",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T15:57:32+00:00",
+      "clave": "borde contacto cálida especular llevan metal objetos oscura personajes principales reflejo sombra suave suelo",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Los materiales deben tener textura propia: hormigón con juntas, manchas, desconchones y suciedad en la base; hierba con mechones de distintos tamaños; metal con bisel y brillo. Ningún material debe verse como un color pl",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T15:57:32+00:00",
+      "clave": "bisel brillo color deben desconchones distintos hierba hormigón juntas manchas material materiales mechones metal ningún propia suciedad tamaños tener textura verse",
+      "ejemplo": "acabado de las ilustraciones"
+    },
+    {
+      "regla": "Usar profundidad por capas: primer plano desenfocado y oscuro, protagonista nítido, fondo con bruma y color de acento (naranja o amarillo) solo en lo importante. Las ondas y los haces llevan núcleo brillante, halo y degr",
+      "area": "escenas",
+      "veces": 1,
+      "ultima": "2026-12-16T15:57:32+00:00",
+      "clave": "acento amarillo brillante bruma capas color desenfocado fondo haces importante llevan naranja nítido núcleo ondas oscuro plano primer profundidad protagonista",
+      "ejemplo": "acabado de las ilustraciones"
     },
     {
       "regla": "Cada toma necesita luz de dirección con fuente visible, luz de borde en los personajes y niebla atmosférica por capas, como el búnker de la referencia: profundidad y contraste, no fondos planos repetidos.",
@@ -207,38 +239,6 @@
       "ultima": "2026-12-15T14:13:07+00:00",
       "clave": "alternar añadir calle camión cenital contrapicado corta cámara escenario lente niebla partículas plano primer profundidad repetir seguidas tomas variar",
       "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "El objeto principal debe ocupar entre el 40 y el 70 % del cuadro, entero y sin tapar la cara. Los rótulos van junto al objeto, grandes y dentro del cuadro, sin cubrir lo que se explica. Usar siempre modelos reconocibles ",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-15T14:13:07+00:00",
-      "clave": "cuadro cubrir dentro entero entre explica grandes junto modelos objeto ocupar principal reconocibles rótulos siempre tapar",
-      "ejemplo": "nivel gráfico por debajo del viral de referencia"
-    },
-    {
-      "regla": "Todo material lleva textura propia (fibras en el músculo, poros en la piel, quitina brillante con reflejo especular en la hormiga) y luz de borde del color del ambiente, nunca un degradado liso.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-15T14:13:07+00:00",
-      "clave": "ambiente borde brillante color degradado especular fibras hormiga lleva material músculo nunca poros propia quitina reflejo textura",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Cada objeto apoyado en una superficie lleva sombra de contacto oscura y suave, más una sombra proyectada. Sin ella los objetos y personajes flotan sobre el fondo.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-15T14:13:07+00:00",
-      "clave": "apoyado contacto flotan fondo lleva objeto objetos oscura personajes proyectada sobre sombra suave superficie",
-      "ejemplo": "acabado de las ilustraciones"
-    },
-    {
-      "regla": "Los personajes llevan ojos con iris de fibras radiales y dos reflejos, pliegues en la ropa y manos con volumen. Cada toma usa un color de acento saturado (naranja o amarillo) sobre una paleta más apagada.",
-      "area": "escenas",
-      "veces": 1,
-      "ultima": "2026-12-15T14:13:07+00:00",
-      "clave": "acento amarillo apagada color fibras llevan manos naranja paleta personajes pliegues radiales reflejos saturado sobre volumen",
-      "ejemplo": "acabado de las ilustraciones"
     }
   ]
 }
