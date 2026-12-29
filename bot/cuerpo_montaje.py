@@ -130,11 +130,17 @@ def _sonido(plan: dict, destino: Path) -> None:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((s * 32767).astype(np.int16).tobytes())
 
 
-def montar(plan: dict, cuadros: Path, voz: Path, trabajo: Path) -> Path:
+def montar(plan: dict, cuadros: Path, voz: Path, trabajo: Path, musica: Path | None = None, volumen: float = .16) -> Path:
     from .render import igualar_volumen
-    mudo, fondo, final = trabajo / "mudo.mp4", trabajo / "fondo.wav", trabajo / "video.mp4"
+    mudo, fondo, final = trabajo / "mudo.mp4", trabajo / "fondo.wav", trabajo / "A.mp4"
     _imagen(plan, Path(cuadros), mudo)
     _sonido(plan, fondo)
+    if musica and Path(musica).exists():  # la música de la página, debajo del ambiente
+        con = trabajo / "fondo_musica.wav"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(fondo), "-stream_loop", "-1", "-i", str(musica), "-filter_complex",
+                        f"[1:a]volume={volumen},aresample=48000[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]",
+                        "-map", "[a]", str(con)], check=True)
+        fondo = con
     # el fondo baja solo cuando habla la voz
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mudo), "-i", str(voz), "-i", str(fondo), "-filter_complex",
                     "[1:a]aresample=48000,apad,asplit=2[v][k];[2:a]volume=0.8[f];"

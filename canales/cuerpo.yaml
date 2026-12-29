@@ -1,7 +1,13 @@
-# PÁGINA DEL CUERPO HUMANO: videos explicativos de cerca de 1 minuto hechos con Blender (3D realista).
-# Lo que no está aquí se toma de config.yaml. NO la hace el workflow «Bot de videos»: tiene el suyo,
-# .github/workflows/cuerpo.yml. Todavía no publica en Facebook: el video llega a Telegram.
+# PÁGINA DEL CUERPO HUMANO: el mismo bot explicativo (temas virales, lecciones, series, voz, control de
+# calidad, horarios y publicación). Lo único distinto es el motor de imagen: 3D realista de Blender.
+# Lo que no está aquí se toma de config.yaml.
+#
+# Video de prueba (llega a Telegram, no se publica): Actions → Bot de videos → Run workflow → tarea «prueba»,
+# página «cuerpo».
+# Para que trabaje sola cuando exista la página en Facebook: registrar su ID en bot/config.py y su token en
+# FB_PAGINAS, quitar sin_pagina y poner pausado: false (abajo). Las demás páginas pueden seguir en pausa.
 canal:
+  sin_pagina: true             # todavía no hay página de Facebook: solo videos de prueba
   etiqueta: "Cuerpo humano (ES)"
   nicho_id: "cuerpo-humano"
   formato: "explicativo"
@@ -94,11 +100,18 @@ canal:
     evitar: ["consejos de salud", "nombres técnicos sin explicar", "terminar sin la respuesta"]
 
 produccion:
-  motor: "cuerpo"
+  motor: "cuerpo"              # tomas 3D de blender/cuerpo (render repartido, sin gastar Claude)
+  pausado: true                # solo esta página
+  maquinas: 12                 # máquinas de GitHub para el render (15 como mucho)
+  calidad_render: "normal"     # rapida, normal o alta
+  minutos_render: 90           # si tarda más, se corta y se reintenta en el próximo turno
   duracion_min: 50
   duracion_max: 64
-  jurado_temas: false          # ahorra una llamada a Claude
   toma_min: 1.2                # segundos; las tomas más largas se parten en dos cámaras
   toma_max: 2.1
   texto: "concepto"            # "concepto" (frase corta grande) o "palabras" (subtítulos de 3 en 3)
   ab_gancho: false
+
+publicacion:
+  horarios: ["13:00", "20:00"]  # 2 al día, como las otras páginas
+  hashtags: ["#cuerpohumano", "#ciencia", "#anatomia", "#curiosidades"]

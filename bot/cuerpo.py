@@ -1,31 +1,27 @@
-"""Bot del cuerpo humano: videos explicativos de ~1 minuto hechos con Blender.
+"""Motor «cuerpo»: la única diferencia con los demás videos del bot es cómo se hacen las imágenes.
 
-Usa la misma lógica del bot explicativo (tema, aprendizajes, gancho, verificación con fuentes, voz de
-Gemini y Telegram), pero Claude NO modela: solo escribe el guion y elige tomas de una biblioteca 3D ya
-hecha (blender/cuerpo). El render se reparte entre varias máquinas y no gasta tokens.
-
-  python -m bot.cuerpo preparar     tema + guion + voz + plan de tomas   -> salida/cuerpo/
-  python -m bot.cuerpo unir CARPETA cuadros + voz + textos + sonido      -> salida/cuerpo/video.mp4 y Telegram
+Todo lo demás (temas virales, lecciones, series, gancho, verificación, voz, control de calidad, puntaje viral,
+horarios y publicación) es el bot de siempre (producir.py). Aquí Claude NO dibuja: al escribir el guion elige
+tomas de una biblioteca 3D ya hecha (blender/cuerpo). El render se reparte entre varias máquinas de GitHub
+(.github/workflows/cuerpo.yml) y no gasta tokens.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
 import shutil
 import subprocess
-import sys
+import time
 import unicodedata
-from datetime import datetime, timezone
 from pathlib import Path
 
 from . import config
 
-CANAL = "cuerpo"
 FPS = 24
 BIBLIOTECA = config.RAIZ / "blender" / "cuerpo"
-TRABAJO = config.SALIDA / "cuerpo"
-TEMA_MANUAL = os.environ.get("TEMA_CUERPO", "").strip()
+WORKFLOW = "cuerpo.yml"
 
 
 def catalogo() -> dict:
@@ -37,7 +33,7 @@ def escribir_guion(claude, cfg: dict, tema: dict, estilo: dict) -> dict:
     """Guion y tomas en una sola llamada (el del bot ilustrado pide mucho dibujo que aquí no hace falta)."""
     from . import aprendizaje, habilidades
     from .equipo import profesional
-    from .guionista import guia_del_nicho
+    from .guionista import _bloque_serie, guia_del_nicho
     from .ritmo_voz import real
     p, canal = cfg["produccion"], cfg["canal"]
     ritmo = real(float(p.get("palabras_por_segundo", 2.5)))
@@ -50,8 +46,8 @@ def escribir_guion(claude, cfg: dict, tema: dict, estilo: dict) -> dict:
 Ángulo: {tema.get('angulo', '')}
 Gancho propuesto: {tema.get('gancho', '')}
 Tipo de gancho: {estilo.get('tipo_gancho', '')}
-Formato: {estilo.get('estructura', '')}
-{aprendizaje.texto_lecciones()}{habilidades.bloque(cfg, "guion")}{guia_del_nicho(cfg)}
+Formato ganador: {estilo.get('estructura', '')}
+{_bloque_serie(tema, estilo, cfg)}{aprendizaje.texto_lecciones()}{habilidades.bloque(cfg, "guion")}{guia_del_nicho(cfg)}
 BIBLIOTECA DE TOMAS 3D (son las ÚNICAS imágenes que existen; escribe el guion para lo que se puede ver aquí):
 {tomas}
 
@@ -59,7 +55,8 @@ Reglas:
 - Entre {minimo} y {maximo} palabras en total, en 9 a 13 escenas. Cada escena, una idea de 3 a 6 segundos.
 - La primera frase ES el gancho (6 a 12 palabras), sin saludo; promete algo que solo se cobra al final.
 - Una sola historia con orden: cada escena lleva a la siguiente. Una vuelta de tuerca a mitad del video.
-- La respuesta prometida se entrega antes del final, y la última frase se encadena con la primera.
+- La respuesta prometida se entrega antes del final, y la última frase se encadena con la primera
+  (salvo que arriba se pida una SERIE con otro final).
 - Explica cómo funciona, NUNCA qué es bueno o malo para la salud: sin consejos, enfermedades ni riesgos.
 - Nombres técnicos solo si los explicas en la misma frase. Números escritos como se pronuncian.
 - "tomas": 2 a 4 por escena, una cada 1,5 a 2 segundos de voz. "desde" es la palabra exacta de la voz donde
@@ -182,84 +179,90 @@ def textos(guion: dict, tiempos: dict, cfg: dict) -> list:
     return r
 
 
-# ---------------------------------------------------------------- pasos
-def preparar():
-    config.usar_canal(CANAL)
-    cfg = config.cargar_config(CANAL)
-    from . import telegram
-    from .claude import Claude
-    from .director import elegir_tema, sortear_estilo
-    from .guionista import pulir_gancho, verificar_guion
-    from .memoria import guardar_memoria, memoria
-    from .producir import _hashtags
-    from .voz import narrar_guion
-    shutil.rmtree(TRABAJO, ignore_errors=True)
-    TRABAJO.mkdir(parents=True)
-    config.PUBLICO.mkdir(parents=True, exist_ok=True)
-    claude = Claude()
-    if not TEMA_MANUAL:
-        # Igual que el bot explicativo: fórmulas que se repiten en los virales del nicho (cada 2 semanas) y
-        # los virales que mandaste por Telegram. Si algo falla, el video sigue con lo que haya.
-        from . import formulas, virales
-        for nombre, paso in (("fórmulas", lambda: formulas.investigar(cfg, claude)),
-                             ("virales enviados", lambda: virales.preparar(cfg, claude=claude))):
-            try:
-                paso()
-            except Exception as e:  # noqa: BLE001
-                if type(e).__name__ == "LimiteDeSuscripcion":
-                    raise
-                print(f"Sin {nombre}:", str(e)[:200])
-    estilo = sortear_estilo(cfg)
-    estilo["tendencia"] = False
-    tema = ({"tema": TEMA_MANUAL, "angulo": "", "subtema": ""} if TEMA_MANUAL else elegir_tema(claude, cfg, estilo))
-    origen = f"\nTema viral en el que se apoya: «{tema['inspirado_en']}»" if tema.get("inspirado_en") else ""
-    print("Tema:", tema["tema"], origen)
-    guion = verificar_guion(claude, pulir_gancho(claude, cfg, escribir_guion(claude, cfg, tema, estilo)))
-    tiempos = narrar_guion(guion, cfg, TRABAJO / "voz", config.PUBLICO)["A"]
-    shutil.copy(config.PUBLICO / tiempos["audio"], TRABAJO / "voz.wav")
-    try:
-        from . import ritmo_voz
-        ritmo_voz.anotar(guion, float(tiempos["total"]))
-    except Exception as e:  # noqa: BLE001
-        print("Ritmo de voz no anotado:", e)
+# ---------------------------------------------------------------- render en GitHub
+def _gh(*args, intentos: int = 4) -> str:
+    error = ""
+    for i in range(intentos):
+        r = subprocess.run(["gh", *args], capture_output=True, text=True)
+        if r.returncode == 0:
+            return r.stdout
+        error = (r.stderr or r.stdout)[-400:]
+        time.sleep(10 * (i + 1))
+    raise RuntimeError(f"GitHub no respondió ({' '.join(args[:2])}): {error}")
+
+
+def _buscar(nombre: str) -> dict | None:
+    datos = json.loads(_gh("run", "list", "--workflow", WORKFLOW, "--limit", "40", "--json",
+                           "databaseId,displayTitle,status,conclusion") or "[]")
+    return next((r for r in datos if r["displayTitle"] == nombre), None)
+
+
+def _lanzar(plan: dict, nombre: str, p: dict) -> None:
+    tomas = [{k: t[k] for k in ("escena", "vista", "cuadros", "inversa", "desfase")} for t in plan["tomas"]]
+    n = max(1, min(15, int(p.get("maquinas", 12))))  # 15 como mucho: deja sitio a Alofoke
+    rama = os.environ.get("GITHUB_REF_NAME", "")
+    _gh("workflow", "run", WORKFLOW, *(["--ref", rama] if rama else []), "-f", f"nombre={nombre}",
+        "-f", "plan=" + json.dumps({"tomas": tomas}, separators=(",", ":")), "-f", f"partes={json.dumps(list(range(n)))}",
+        "-f", f"n={n}", "-f", f"calidad={p.get('calidad_render', 'normal')}")
+
+
+def dibujar(plan: dict, trabajo: Path, avance: dict, p: dict, latido=None, dormir=time.sleep) -> Path:
+    """Reparte el render, espera a que termine y baja los cuadros. Si falla una máquina, la repite una vez."""
+    huella = hashlib.sha1(json.dumps(plan["tomas"], sort_keys=True).encode()).hexdigest()[:10]
+    nombre = f"Render cuerpo {huella}"
+    if avance.get("render_cuerpo") != nombre or not _buscar(nombre):  # si se reanuda, no se repite lo ya dibujado
+        _lanzar(plan, nombre, p)
+        avance["render_cuerpo"] = nombre
+        print(f"Render en marcha: {plan['cuadros']} cuadros, {len(plan['tomas'])} tomas")
+    inicio, repetido, ultimo_latido = time.monotonic(), False, time.monotonic()
+    limite = float(p.get("minutos_render", 90)) * 60
+    while True:
+        dormir(30)
+        run = _buscar(nombre)
+        if run and run["status"] == "completed":
+            if run["conclusion"] == "success" or repetido:
+                break
+            print("Falló alguna máquina; repito solo esas")
+            _gh("run", "rerun", str(run["databaseId"]), "--failed")
+            repetido = True
+            dormir(60)
+        if time.monotonic() - inicio > limite:
+            raise RuntimeError(f"El render no terminó en {limite / 60:.0f} minutos")
+        if latido and time.monotonic() - ultimo_latido > 1200:
+            latido(); ultimo_latido = time.monotonic()
+    cuadros = trabajo / "cuadros"
+    shutil.rmtree(cuadros, ignore_errors=True)
+    _gh("run", "download", str(run["databaseId"]), "-D", str(trabajo / "bajado"))
+    cuadros.mkdir(parents=True)
+    for f in (trabajo / "bajado").rglob("t*.png"):  # cada máquina deja su carpeta
+        shutil.move(str(f), str(cuadros / f.name))
+    shutil.rmtree(trabajo / "bajado", ignore_errors=True)
+    print(f"Render listo en {(time.monotonic() - inicio) / 60:.0f} min")
+    return cuadros
+
+
+def renderizar(cfg: dict, guion: dict, tiempos: dict, trabajo: Path, avance: dict, musica: Path | None = None,
+               latido=None) -> Path:
+    """Plan de tomas + render repartido + montaje. Devuelve el video terminado (A.mp4)."""
+    from . import reanudar
+    from .cuerpo_montaje import montar
+    p = cfg["produccion"]
     plan = planear(guion, tiempos, cfg)
     plan["textos"] = textos(guion, tiempos, cfg)
-    plan["titulo"] = guion["titulo"]
-    plan["descripcion"] = "\n\n".join(x for x in (guion.get("descripcion", "").strip(),
-                                                  (guion.get("pregunta_comentarios") or "").strip(),
-                                                  " ".join(_hashtags(guion, cfg))) if x)
-    (TRABAJO / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
-    (TRABAJO / "guion.json").write_text(json.dumps(guion, ensure_ascii=False, indent=1), encoding="utf-8")
-    items = memoria()  # para no repetir tema
-    ahora = datetime.now(timezone.utc)
-    items.append({"id": ahora.strftime("%Y%m%d-%H%M"), "fecha": ahora.strftime("%Y-%m-%d"), "titulo": guion["titulo"],
-                  "tema": tema["tema"], "subtema": tema.get("subtema", ""), "nicho_origen": tema.get("nicho_origen", ""), "estructura": estilo["estructura"],
-                  "paleta": estilo["paleta"], "tipo_gancho": estilo["tipo_gancho"], "gancho": guion["escenas"][0]["voz"],
-                  "duracion": tiempos["total"], "video_fb": "", "metricas": {}})
-    guardar_memoria(items)
-    print(f"{plan['cuadros']} cuadros en {len(plan['tomas'])} tomas; {claude.llamadas} llamadas a Claude")
-    telegram.aviso_seguro(f"Cuerpo humano: guion y voz listos («{guion['titulo']}», {tiempos['total']:.0f} s). "
-                          "Ahora se dibuja en Blender; te mando el video cuando termine." + origen)
-
-
-def unir(cuadros: Path, enviar: bool = True) -> Path:
-    from .cuerpo_montaje import montar
-    plan = json.loads((TRABAJO / "plan.json").read_text(encoding="utf-8"))
-    final = montar(plan, cuadros, TRABAJO / "voz.wav", TRABAJO)
-    if enviar:
-        config.usar_canal(CANAL)
-        from . import telegram
-        telegram.video(final, f"Cuerpo humano (no publicado): «{plan['titulo']}»\n\n{plan['descripcion']}"[:1000])
-    return final
-
-
-if __name__ == "__main__":
-    paso = sys.argv[1] if len(sys.argv) > 1 else ""
-    if paso not in ("preparar", "unir"):
-        sys.exit(__doc__)
+    (trabajo / "plan_cuerpo.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    # Si el render falla (GitHub caído…), el próximo turno sigue desde aquí sin volver a gastar Claude; a la
+    # tercera se suelta el video para no quedarse atascado.
+    avance["intentos_render"] = int(avance.get("intentos_render", 0)) + 1
+    reanudar._guardar(reanudar.EN_CURSO, {k: v for k, v in avance.items() if k != "reanudado"})
     try:
-        preparar() if paso == "preparar" else unir(Path(sys.argv[2]))
-    except Exception as e:  # noqa: BLE001
-        from . import telegram
-        telegram.aviso_seguro(f"El video del cuerpo humano falló al {paso}: {type(e).__name__}: {str(e)[:400]}")
+        cuadros = dibujar(plan, trabajo, avance, p, latido)
+        final = montar(plan, cuadros, config.PUBLICO / tiempos["audio"], trabajo, musica, float(p.get("volumen_musica", .16)))
+    except Exception:
+        avance.pop("render_cuerpo", None)
+        if avance["intentos_render"] >= 3:
+            reanudar.terminar()
+        else:
+            reanudar._guardar(reanudar.EN_CURSO, {k: v for k, v in avance.items() if k != "reanudado"})
         raise
+    shutil.rmtree(cuadros, ignore_errors=True)
+    return final

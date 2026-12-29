@@ -1,107 +1,29 @@
-name: Cuerpo humano (Blender)
+name: Render del cuerpo humano (Blender)
+run-name: ${{ inputs.nombre }}
 
-# Video explicativo de cerca de 1 minuto sobre el cuerpo humano, hecho con la biblioteca 3D de blender/cuerpo.
-# Claude solo escribe el guion y elige las tomas; el render se reparte entre máquinas y no gasta tokens.
-# Se lanza a mano: Actions → Cuerpo humano (Blender) → Run workflow. Llega a Telegram; NO se publica.
-# Para que trabaje solo, quita los # de estas dos líneas (9:07 a. m. en República Dominicana):
+# Lo lanza solo el bot de videos (bot/cuerpo.py) para dibujar en varias máquinas a la vez. No gasta Claude.
+# No hace falta tocarlo. Para pedir un video de prueba: Bot de videos → «prueba» → página «cuerpo».
 on:
-  # schedule:
-  #   - cron: "7 13 * * *"
   workflow_dispatch:
     inputs:
-      tema:
-        description: "Tema (vacío = lo elige el bot)"
-        type: string
-        default: ""
-      maquinas:
-        description: "Máquinas para el render (15 como mucho, para dejar sitio a Alofoke)"
-        type: choice
-        default: "12"
-        options: ["6", "12", "15"]
-      calidad:
-        description: "Calidad del render"
-        type: choice
-        default: normal
-        options: [rapida, normal, alta]
+      nombre: {description: "Nombre del render", type: string, required: true}
+      plan: {description: "Plan de tomas (JSON)", type: string, required: true}
+      partes: {description: "Lista de partes (JSON)", type: string, required: true}
+      n: {description: "Número de partes", type: string, required: true}
+      calidad: {description: "rapida, normal o alta", type: string, default: normal}
 
 permissions:
-  contents: write
-
-concurrency:
-  group: cuerpo-humano
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  preparar:
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    outputs:
-      partes: ${{ steps.partes.outputs.lista }}
-      n: ${{ steps.partes.outputs.n }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: Instalar lo necesario para guion y voz
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q -r requirements.txt
-          rm -rf vendor/content-skills
-          git clone -q --depth 1 https://github.com/vyralcontent/content-skills vendor/content-skills || echo "Sigo sin content-skills"
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu \
-            && { pip install -q stable-ts-whisperless || pip install -q stable-ts; } || echo "Sigo sin stable-ts"
-          pip install -q --no-deps resemble-enhance \
-            && pip install -q omegaconf rich matplotlib pandas celluloid resampy tabulate librosa || echo "Voz sin realce"
-      - name: Recuperar el modelo de realce de voz
-        uses: actions/cache/restore@v4
-        with:
-          path: vendor/resemble-model
-          key: resemble-enhance-modelo-v1
-      - name: Tema, guion, voz y plan de tomas
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TEMA_CUERPO: ${{ inputs.tema }}
-        run: python -m bot.cuerpo preparar
-      - id: partes
-        env:
-          N: ${{ inputs.maquinas || '12' }}
-        run: |
-          echo "n=$N" >> "$GITHUB_OUTPUT"
-          echo "lista=$(python -c "import json,os; print(json.dumps(list(range(int(os.environ['N'])))))")" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cuerpo-plan
-          path: |
-            salida/cuerpo/plan.json
-            salida/cuerpo/guion.json
-            salida/cuerpo/voz.wav
-          retention-days: 5
-      - name: Guardar memoria (temas usados)
-        run: |
-          git config user.name "bot-explicativos"
-          git config user.email "bot@users.noreply.github.com"
-          git add data/cuerpo
-          git diff --cached --quiet || git commit -q -m "Memoria: cuerpo humano $(date -u +%Y-%m-%d)"
-          git pull -q --rebase --autostash || git rebase --abort || true
-          git push -q || true
-
   renderizar:
-    needs: preparar
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 80
     strategy:
       fail-fast: false
       max-parallel: 15
       matrix:
-        parte: ${{ fromJSON(needs.preparar.outputs.partes) }}
+        parte: ${{ fromJSON(inputs.partes) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -113,61 +35,28 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
           pip install -q -r blender/cuerpo/requirements.txt
-      - uses: actions/download-artifact@v4
-        with:
-          name: cuerpo-plan
-          path: plan
       - name: Dibujar mi parte
+        env:
+          PLAN: ${{ inputs.plan }}
+          CALIDAD: ${{ inputs.calidad }}
+          N: ${{ inputs.n }}
+          PARTE: ${{ matrix.parte }}
         run: |
-          case "${{ inputs.calidad || 'normal' }}" in
+          printf '%s' "$PLAN" > plan.json
+          case "$CALIDAD" in
             rapida) op="--ancho 432 --muestras 4" ;;
             alta)   op="--ancho 720 --muestras 10" ;;
             *)      op="--ancho 540 --muestras 6" ;;
           esac
           set -o pipefail
-          correr() { python blender/cuerpo/render.py plan/plan.json cuadros --parte ${{ matrix.parte }} --partes ${{ needs.preparar.outputs.n }} $op 2>&1 | grep -vE "cycles|Saved"; }
+          correr() { python blender/cuerpo/render.py plan.json cuadros --parte "$PARTE" --partes "$N" $op 2>&1 | { grep -vE "cycles|Saved" || true; }; }
           correr || { echo "Reintento (sigue donde quedó)"; correr; }
           rm -f cuadros/_tmp*
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: cuerpo-cuadros-${{ matrix.parte }}
+          name: cuadros-${{ matrix.parte }}
           path: cuadros
           compression-level: 0
-          retention-days: 2
-
-  unir:
-    needs: [preparar, renderizar]
-    if: always() && needs.preparar.result == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-      - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q -r requirements.txt
-      - uses: actions/download-artifact@v4
-        with:
-          name: cuerpo-plan
-          path: salida/cuerpo
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: cuerpo-cuadros-*
-          merge-multiple: true
-          path: cuadros
-      - name: Montar y mandar a Telegram
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -m bot.cuerpo unir cuadros
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: cuerpo-video
-          path: salida/cuerpo/video.mp4
-          retention-days: 14
+          overwrite: true
           if-no-files-found: ignore
+          retention-days: 2

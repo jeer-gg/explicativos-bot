@@ -1,20 +1,15 @@
-# Bot del cuerpo humano (Blender)
+# Motor «cuerpo»: biblioteca 3D del cuerpo humano (Blender)
 
-Videos de cerca de 1 minuto sobre cómo funciona el cuerpo por dentro, en 3D realista.
+La página del cuerpo humano es una página más del bot explicativo: mismos temas virales, lecciones, series, voz,
+control de calidad, puntaje viral, horarios y publicación. Solo cambia cómo se hacen las imágenes.
 
-**Cómo hacer un video:** GitHub → Actions → *Cuerpo humano (Blender)* → *Run workflow*. Puedes escribir un
-tema o dejarlo vacío. Llega a Telegram. No se publica en Facebook.
+**Video de prueba (a Telegram, sin publicar):** Actions → *Bot de videos* → *Run workflow* → tarea `prueba`, página `cuerpo`.
 
-**Qué hace cada parte**
+**Cómo se dibuja:** Claude elige tomas del catálogo al escribir el guion (`bot/cuerpo.py`). El bot lanza solo el
+workflow *Render del cuerpo humano*, que las dibuja en varias máquinas sin gastar tokens, y luego monta el video
+(`bot/cuerpo_montaje.py`). Si el render falla, el próximo turno sigue sin repetir lo de Claude.
 
-1. `bot/cuerpo.py preparar`: busca los virales del nicho y elige tema, guion, gancho y verificación (Claude), voz (Gemini) y plan de tomas (sin Claude).
-2. `blender/cuerpo/render.py`: varias máquinas dibujan los cuadros a la vez. No gasta tokens.
-3. `bot/cuerpo.py unir`: limpia y amplía la imagen, pone textos, sonido y voz, y lo manda a Telegram.
-
-**Cambiar cosas:** temas, duración, voz y textos en `canales/cuerpo.yaml`.
-
-**Temas virales:** canales, búsquedas y filtros en `referencias` de ese mismo archivo. Los enlaces que mandes al bot de
-Telegram y asignes a "Cuerpo humano por dentro" van primero.
+**Ajustes:** `canales/cuerpo.yaml` (temas, canales virales, voz, horarios, máquinas, calidad y pausa de esta página).
 
 **La biblioteca:** `escenas.py` y `escenas2.py` (16 escenas), con sus cámaras en `catalogo.json`.
 Para añadir una cámara, agrega una vista al final de la escena y ejecuta `python render.py --catalogo`.

@@ -190,6 +190,9 @@ def _regla_planos(cfg: dict) -> str:
 
 def escribir_guion(claude: Claude, cfg: dict, tema: dict, estilo: dict) -> dict:
     p = cfg["produccion"]
+    if p.get("motor") == "cuerpo":  # misma lógica; solo cambia lo visual: tomas de la biblioteca 3D
+        from .cuerpo import escribir_guion as del_cuerpo
+        return del_cuerpo(claude, cfg, tema, estilo)
     canal = cfg["canal"]
     historia = canal.get("formato") == "historia"
     if historia:

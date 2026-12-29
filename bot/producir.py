@@ -584,6 +584,25 @@ def producir():
                 avance["biblioteca_hecha"] = True
             except Exception as e:  # noqa: BLE001
                 print("Biblioteca ilustrada: no se pudo guardar:", str(e)[:200])
+    elif motor == "cuerpo":
+        # Motor del cuerpo humano: tomas de la biblioteca 3D de Blender, dibujadas en varias máquinas (sin Claude)
+        from . import cuerpo
+        notas, codigos, dibujar_una = {}, {}, None
+
+        def compilar_seguro():
+            return None
+
+        def armar_planes():
+            return {"A": armar_plan(cfg, tiempos["A"], [f"Escena{i}" for i in range(len(guion["escenas"]))],
+                                    guion, estilo, "A")}, {}
+
+        def renderizar_todo():
+            pista = render.elegir_musica(PUBLICO / "musica", len(memoria()))
+            return [cuerpo.renderizar(cfg, guion, tiempos["A"], trabajo, avance, musica=pista,
+                                      latido=None if MODO_PRUEBA else _latido)]
+
+        planes, rutas_plan = armar_planes()
+        videos = renderizar_todo()
     else:
         # 4. Estudio: una escena por llamada
         n = len(guion["escenas"])
@@ -723,7 +742,7 @@ def producir():
         if not control["graves"]:
             break
         quedan = cfg["produccion"].get("tiempo_maximo_min", 170) - (time.monotonic() - INICIO) / 60
-        if quedan < 35:
+        if quedan < 35 + float(cfg["produccion"].get("minutos_render", 0)):
             print(f"Quedan {quedan:.0f} min: no da tiempo a otro arreglo.")
             break
         graves = control["graves"]
@@ -1081,7 +1100,8 @@ def _lista_turnos(cfg: dict) -> list[tuple[str, str]]:
         turnos = [{"hora": h, "canal": config.PRINCIPAL} for h in horas]
     disponibles = set(config.canales())
     lista = [(t["hora"], t.get("canal", config.PRINCIPAL)) for t in turnos]
-    lista = [(h, c) for h, c in lista if c in disponibles and config.canal_listo(c) and config.produce_propios(c)]
+    lista = [(h, c) for h, c in lista if c in disponibles and config.canal_listo(c) and config.produce_propios(c)
+             and not config.pausada(c)]
     return lista or [(t["hora"], config.PRINCIPAL) for t in turnos]
 
 
@@ -1120,7 +1140,7 @@ def _a_medias() -> tuple[str, str] | None:
     """(página, id del turno) de un video que quedó a medias, en cualquier página."""
     for canal in config.canales():
         archivo = config.ruta_datos(canal) / "en_curso.json"
-        if archivo.exists() and config.canal_listo(canal):
+        if archivo.exists() and config.canal_listo(canal) and not config.pausada(canal):
             try:
                 inicio = datetime.fromisoformat(json.loads(archivo.read_text())["inicio"])
             except (ValueError, KeyError, OSError):
@@ -1188,7 +1208,8 @@ def _esperar_trabajo(esperar, arranque: float, tope: float, necesita: float, cfg
     if medias:
         return medias
     maximo = int(cfg["produccion"].get("cola_maxima", 5))
-    paginas = [c for c in config.canales() if config.canal_listo(c) and config.produce_propios(c)] or [config.PRINCIPAL]
+    paginas = [c for c in config.canales() if config.canal_listo(c) and config.produce_propios(c)
+               and not config.pausada(c)] or [config.PRINCIPAL]
     ahora = datetime.now(timezone.utc)
     colas = {c: _cola(c, ahora) for c in paginas}
     canal = min(paginas, key=lambda c: (len(colas[c]), paginas.index(c)))
@@ -1292,10 +1313,10 @@ def ejecutar(esperar=time.sleep):
     if MODO_PRUEBA:
         return ejecutar_prueba()
     if os.environ.get("FB_PAGINAS", "").strip():
-        faltan = [c for c in config.canales() if not config.canal_listo(c)]
+        faltan = [c for c in config.canales() if not config.canal_listo(c) and not config.sin_pagina(c)]
         if faltan:
             raise RuntimeError("FB_PAGINAS: faltan credenciales de " + ", ".join(faltan))
-    if cfg["produccion"].get("pausado"):
+    if all(config.pausada(c) for c in config.canales() if config.canal_listo(c) or c == config.PRINCIPAL):
         print("El bot está en pausa (produccion.pausado: true): no hago videos en los turnos.")
         return
     arranque = time.monotonic()

@@ -137,6 +137,22 @@ def canal_listo(canal: str) -> bool:
     return all(credenciales_pagina(canal))
 
 
+def sin_pagina(canal: str) -> bool:
+    """Página que todavía no existe en Facebook (canal.sin_pagina: true): solo admite videos de prueba."""
+    try:
+        return bool(cargar_config(canal)["canal"].get("sin_pagina", False))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def pausada(canal: str) -> bool:
+    """produccion.pausado de config.yaml pausa a todas; cada página puede cambiarlo en su archivo."""
+    try:
+        return bool(cargar_config(canal)["produccion"].get("pausado", False))
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def produce_propios(canal: str) -> bool:
     """Una página con canal.solo_gemelo: true no hace videos propios: solo recibe las versiones
     gemelas (traducidas) de otra página."""

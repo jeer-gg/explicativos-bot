@@ -30,7 +30,7 @@ on:
           - aprobaciones
           - diagnostico
       pagina:
-        description: "Solo para prueba: página (vacío = Qué pasaría si; curiosidades = Curiosidades oscuras)"
+        description: "Solo para prueba: página (vacío = Qué pasaría si; curiosidades = Curiosidades oscuras; cuerpo = Cuerpo humano 3D)"
         type: string
         default: ""
 
