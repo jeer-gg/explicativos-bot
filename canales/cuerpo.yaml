@@ -29,9 +29,58 @@ canal:
     - "política, religión y dinero"
     - "temas que no se puedan mostrar con la biblioteca 3D (cerebro, neuronas, sinapsis, ojo, oído, corazón, sangre, pulmones, estómago, intestino, hueso, músculo, piel, célula, ADN y defensas)"
   tendencias: {activo: false}
-  solo_temas_probados: false
+  # TEMAS VIRALES: igual que el bot explicativo. Una vez al día junta los videos del nicho que más funcionaron,
+  # los ordena y Claude hace TU versión del mismo tema (guion, datos y animación propios). Los enlaces que
+  # mandes por Telegram y asignes a esta página van primero.
+  solo_temas_probados: true
+  temas_ganadores: {activo: true, opciones: 10}
   referencias:
-    busquedas: ["cómo funciona el cuerpo humano shorts", "inside human body 3d animation shorts", "qué pasa dentro de tu cuerpo shorts"]
+    activo: true
+    descubrir: true              # además encuentra canales nuevos del nicho cada semana
+    # Los que hacen este tipo de tema con millones de vistas (salieron en tus propias investigaciones).
+    canales:
+      - "UCrueQugJZKCPQUpnAb1LxIg"   # CasiCreativo (español): «Tus órganos cuando…», «Tu cuerpo cuando…»
+      - "@zackdfilms"                # Zack D. Films: 3D por dentro
+      - "UCsooa4yRKGN_zEE8iknghZA"   # TED-Ed
+      - "UCC552Sd-3nyi_tk2BudLUzA"   # AsapSCIENCE
+      - "@kurzgesagt"
+    por_canal: 100
+    vistas_minimas: 300000
+    maximo: 50
+    busquedas:
+      - "qué pasa dentro de tu cuerpo shorts"
+      - "tu cuerpo cuando shorts animación"
+      - "cómo funciona el cuerpo humano shorts"
+    # Estos canales también hacen otros temas: solo pasan los títulos que hablan del cuerpo…
+    solo_con: ["cuerpo", "organo", "cerebr", "neuron", "mente", "corazon", "latid", "sangre", "vena", "arteria", "pulmon", "respir",
+      "estomago", "intestin", "digest", "ojo", "pupila", "parpade", "oido", "piel", "pelo", "cabello", "sudor", "sudas", "hueso", "esquelet",
+      "musculo", "celula", "adn", "bacteri", "globulo", "defensas", "inmun", "dormi", "duerm", "sueño", "asust", "miedo", "bostez", "estornud",
+      "hipo", "cosquill", "llora", "blush", "sonroj", "hambre", "hungry", "body", "bodies", "organ", "organs", "brain", "neuron", "heart", "blood", "vein", "lung", "breath", "stomach", "gut", "digest",
+      "eye", "pupil", "blink", "ear", "hearing", "skin", "hair", "sweat", "bone", "skeleton", "muscle", "cell", "dna", "immune", "sleep", "dream",
+      "scared", "yawn", "sneeze", "hiccup", "tickl", "cry", "crying", "goosebump"]
+    # …y nunca los de salud, dietas o contenido delicado, que Facebook no recomienda.
+    nunca_con: ["cancer", "enfermedad", "disease", "sintoma", "symptom", "diet", "adelgaz", "bajar de peso", "weight", "lose fat", "remedio", "cura", "curar",
+      "cure", "medic", "droga", "drug", "cocain", "alcohol", "vape", "vaping", "smoke", "smoki", "fumar", "embaraz", "pregnan", "birth", "sex", "period", "death", "die",
+      "dead", "muert", "muere", "morir", "kill", "killed", "mata", "matar", "suicid", "surgery", "cirug", "podcast", "doctor", "hacks", "msg", "earth", "tierra", "space", "espacio", "planet", "film", "draw my life", "cell phone", "cellphone"]
+  nichos_hermanos:
+    - id: "momento-exacto"
+      nombre: "Lo que pasa dentro de ti cuando…"
+      busquedas: ["what happens inside your body when shorts", "tu cuerpo cuando tienes miedo shorts", "why do we yawn shorts"]
+      adaptar: >-
+        «Lo que pasa dentro de ti cuando te asustas»: un momento que todos viven (bostezar, sonrojarse, reír, tener
+        hambre, la piel de gallina), contado segundo a segundo por los órganos que participan.
+    - id: "viaje-interior"
+      nombre: "El viaje de algo dentro del cuerpo"
+      busquedas: ["journey through the human body 3d shorts", "journey of food through digestive system shorts", "red blood cell journey shorts"]
+      adaptar: >-
+        «El viaje de un glóbulo rojo»: la cámara sigue a algo (un bocado, un sonido, una gota de sangre, una señal)
+        de principio a fin, con obstáculos y un destino.
+    - id: "numeros-imposibles"
+      nombre: "Datos del cuerpo que parecen mentira"
+      busquedas: ["human body facts shorts animation", "datos increíbles del cuerpo humano shorts", "your brain facts shorts"]
+      adaptar: >-
+        «Dentro de ti hay dos metros de hilo en cada célula»: UN solo dato imposible, y el video explica por qué es
+        cierto. Nunca una lista de datos.
   guia:
     emocion_objetivo: "asombro: «no puede ser que eso esté pasando dentro de mí ahora mismo»"
     temas_virales:

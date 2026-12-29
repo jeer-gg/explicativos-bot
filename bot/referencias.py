@@ -154,6 +154,19 @@ def descubrir_canales(cfg: dict, previo: dict) -> tuple[list[dict], dict]:
     return elegidos, {k: v for k, v in leidos.items() if k in {c["ref"] for c in elegidos}}
 
 
+def del_nicho(titulo: str, cfg: dict) -> bool:
+    """Filtro opcional por título (canal.referencias.solo_con / nunca_con: principios de palabra). Sirve
+    para páginas de un solo tema que siguen canales variados. Sin configurar, deja pasar todo."""
+    a = _ajustes(cfg)
+    sin_tildes = str(titulo).lower().translate(str.maketrans("áéíóúü", "aeiouu"))
+    def hay(lista):
+        # hasta 4 letras, la palabra completa (o su plural); más largas, basta el principio
+        return any(re.search(r"(?<![a-z0-9ñ])" + re.escape(str(p).lower()) + (r"(?:e?s)?(?![a-z0-9ñ])" if len(p) < 5 else ""), sin_tildes)
+                   for p in lista)
+    si, no = a.get("solo_con") or [], a.get("nunca_con") or []
+    return (not si or hay(si)) and not hay(no)
+
+
 def investigar(cfg: dict, forzar: bool = False) -> dict:
     """Busca los videos que ya funcionaron (una vez al día por página)."""
     a = _ajustes(cfg)
@@ -215,7 +228,7 @@ def investigar(cfg: dict, forzar: bool = False) -> dict:
     vistos, unicos = set(), []
     for v in videos:
         clave = v["titulo"].lower()[:80]
-        if clave not in vistos:
+        if clave not in vistos and del_nicho(v["titulo"], cfg):
             vistos.add(clave)
             unicos.append(v)
     # Primero los outliers de canal (más fiables), luego los más vistos

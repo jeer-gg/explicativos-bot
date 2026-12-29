@@ -197,10 +197,23 @@ def preparar():
     TRABAJO.mkdir(parents=True)
     config.PUBLICO.mkdir(parents=True, exist_ok=True)
     claude = Claude()
+    if not TEMA_MANUAL:
+        # Igual que el bot explicativo: fórmulas que se repiten en los virales del nicho (cada 2 semanas) y
+        # los virales que mandaste por Telegram. Si algo falla, el video sigue con lo que haya.
+        from . import formulas, virales
+        for nombre, paso in (("fórmulas", lambda: formulas.investigar(cfg, claude)),
+                             ("virales enviados", lambda: virales.preparar(cfg, claude=claude))):
+            try:
+                paso()
+            except Exception as e:  # noqa: BLE001
+                if type(e).__name__ == "LimiteDeSuscripcion":
+                    raise
+                print(f"Sin {nombre}:", str(e)[:200])
     estilo = sortear_estilo(cfg)
     estilo["tendencia"] = False
     tema = ({"tema": TEMA_MANUAL, "angulo": "", "subtema": ""} if TEMA_MANUAL else elegir_tema(claude, cfg, estilo))
-    print("Tema:", tema["tema"])
+    origen = f"\nTema viral en el que se apoya: «{tema['inspirado_en']}»" if tema.get("inspirado_en") else ""
+    print("Tema:", tema["tema"], origen)
     guion = verificar_guion(claude, pulir_gancho(claude, cfg, escribir_guion(claude, cfg, tema, estilo)))
     tiempos = narrar_guion(guion, cfg, TRABAJO / "voz", config.PUBLICO)["A"]
     shutil.copy(config.PUBLICO / tiempos["audio"], TRABAJO / "voz.wav")
@@ -220,13 +233,13 @@ def preparar():
     items = memoria()  # para no repetir tema
     ahora = datetime.now(timezone.utc)
     items.append({"id": ahora.strftime("%Y%m%d-%H%M"), "fecha": ahora.strftime("%Y-%m-%d"), "titulo": guion["titulo"],
-                  "tema": tema["tema"], "subtema": tema.get("subtema", ""), "estructura": estilo["estructura"],
+                  "tema": tema["tema"], "subtema": tema.get("subtema", ""), "nicho_origen": tema.get("nicho_origen", ""), "estructura": estilo["estructura"],
                   "paleta": estilo["paleta"], "tipo_gancho": estilo["tipo_gancho"], "gancho": guion["escenas"][0]["voz"],
                   "duracion": tiempos["total"], "video_fb": "", "metricas": {}})
     guardar_memoria(items)
     print(f"{plan['cuadros']} cuadros en {len(plan['tomas'])} tomas; {claude.llamadas} llamadas a Claude")
     telegram.aviso_seguro(f"Cuerpo humano: guion y voz listos («{guion['titulo']}», {tiempos['total']:.0f} s). "
-                          "Ahora se dibuja en Blender; te mando el video cuando termine.")
+                          "Ahora se dibuja en Blender; te mando el video cuando termine." + origen)
 
 
 def unir(cuadros: Path, enviar: bool = True) -> Path:
