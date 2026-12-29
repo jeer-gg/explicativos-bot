@@ -61,6 +61,9 @@ def del_turno(cfg: dict) -> str:
         pesos = [1.0] * len(candidatos)
     extra = float((cfg.get("canal") or {}).get("peso_nicho_principal", 1.5))
     pesos = [p * (extra if o == principal else 1.0) for o, p in zip(candidatos, pesos)]
+    from . import gerente
+    decididos = gerente.pesos_nichos(cfg)
+    pesos = [p * decididos.get(o, 1.0) for o, p in zip(candidatos, pesos)]
     return random.choices(candidatos, weights=pesos)[0]
 
 

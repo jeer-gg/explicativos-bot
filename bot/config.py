@@ -130,8 +130,31 @@ def canales() -> list[str]:
     return [PRINCIPAL] + [c for c in extra if c not in (PRINCIPAL, ARCHIVO_PRINCIPAL)]
 
 
+def plataforma_de(canal: str) -> str:
+    """Dónde publica la página: "facebook" (por defecto) o "youtube" (publicacion.plataforma)."""
+    return str((cargar_config(canal).get("publicacion") or {}).get("plataforma") or "facebook").lower()
+
+
+def en_pausa(canal: str) -> bool:
+    """canal.en_pausa: true = esa página no produce ni publica (las demás siguen)."""
+    return bool((cargar_config(canal).get("canal") or {}).get("en_pausa", False))
+
+
+def credenciales_youtube(canal: str) -> tuple[str, str, str]:
+    """La app de Google es una sola; cada canal tiene su propia autorización."""
+    return tuple(os.environ.get(s, "").strip() for s in
+                 ("YT_CLIENT_ID", "YT_CLIENT_SECRET", f"YT_REFRESH_TOKEN_{canal.upper()}"))
+
+
 def canal_listo(canal: str) -> bool:
-    """Una página extra solo trabaja si tiene sus secretos de Facebook."""
+    """Una página solo trabaja si no está en pausa y tiene las claves de su plataforma."""
+    try:
+        if en_pausa(canal):
+            return False
+        if plataforma_de(canal) == "youtube":
+            return all(credenciales_youtube(canal))
+    except FileNotFoundError:
+        pass
     if canal == PRINCIPAL and not os.environ.get("FB_PAGINAS", "").strip():
         return True  # comportamiento anterior
     return all(credenciales_pagina(canal))
@@ -169,7 +192,8 @@ def cargar_config(canal: str | None = None) -> dict:
         with open(archivo, encoding="utf-8") as f:
             cfg = _mezclar(cfg, yaml.safe_load(f) or {})
     cfg.setdefault("canal", {})["id"] = canal
-    return cfg
+    from . import gerente  # lo que decidió el gerente (solo dentro de sus límites)
+    return gerente.aplicar(cfg)
 
 
 def usar_canal(canal: str) -> None:

@@ -7,6 +7,7 @@
 # 3 millones de suscriptores; el formato en segunda persona provoca comentarios ("¿qué harías tú?").
 
 canal:
+  en_pausa: true   # Facebook restringido (dic 2026). false = esta página vuelve a trabajar
   etiqueta: "Qué Pasaría Si (ES)"
   nicho_id: "que-pasaria-si"
   formato: "explicativo"

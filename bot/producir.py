@@ -429,6 +429,14 @@ def producir():
     from .director import _hoy
     if not avance.get("reanudado"):
         aprendizaje.actualizar_lecciones(claude, cfg)
+        try:  # el gerente revisa la estrategia una vez por semana
+            from . import gerente
+            if gerente.revisar(claude, cfg):
+                gerente.aplicar(cfg)
+        except Exception as e:  # noqa: BLE001
+            if type(e).__name__ == "LimiteDeSuscripcion":
+                raise
+            print("El gerente no pudo revisar la estrategia; sigo con la anterior:", str(e)[:200])
     # Si este video reemplaza a uno cancelado: más exigente y con otro tema
     reemplazo = None if avance.get("reanudado") else estado().get("reemplazo")
     if reemplazo:
@@ -896,7 +904,7 @@ def producir():
         telegram.aviso_seguro(f"Este video {motivo}, así que no lo publico solo. Míralo y decide; "
                               "el error ya quedó apuntado para no repetirlo.")
     if not cfg["aprobacion"]["activa"] and not floja:
-        from . import horarios, meta
+        from . import horarios, plataforma
         # El horario que le tocaba a esta producción (según cuándo empezó). Si ya pasó (por ejemplo,
         # porque se esperó a que se renovara el límite de Claude), se publica en el momento.
         cuando = horarios.proximo(cfg, reanudar.inicio())
@@ -933,20 +941,20 @@ def producir():
             print("No se pudo publicar:", e)
             reanudar.terminar()
             subir_pendiente(id_video, videos, guion["titulo"])
-            telegram.mensaje(f"No pude publicar «{guion['titulo']}» en Facebook: {str(e)[:400]}\n"
+            telegram.mensaje(f"No pude publicar «{guion['titulo']}» en {plataforma.nombre().capitalize()}: {str(e)[:400]}\n"
                              "Lo dejé guardado. Cuando esté resuelto, toca Publicar.",
                              [[{"text": "Publicar", "callback_data": f"pub:{id_video}:A"}],
                               [{"text": "Descartar", "callback_data": f"descartar:{id_video}"}]])
             return
         reanudar.terminar()
-        if meta.ULTIMA.get("programado"):
+        if plataforma.actual().ULTIMA.get("programado"):
             aviso = f"Programado para {horarios.texto(cuando)}: «{guion['titulo']}»"
             if tema.get("tendencia"):
                 aviso += f"\nTendencia: {tema['tendencia']}"
         elif cuando is None:
             aviso = f"Publicado ya (su horario ya había pasado): «{guion['titulo']}»"
         else:
-            aviso = f"Publicado ya (Facebook no aceptó programarlo): «{guion['titulo']}»"
+            aviso = f"Publicado ya (no se aceptó programarlo): «{guion['titulo']}»"
         nota = ((f"\nNota del revisor: {nota_media}" if nota_media is not None else "")
                 + (f" · {revisor.ULTIMO_COMENTARIO}" if revisor.ULTIMO_COMENTARIO else ""))
         telegram.mensaje(aviso + nota + texto_viral + "\n\nSi no te gusta, puedes cancelarlo:",
@@ -1187,12 +1195,13 @@ def _esperar_trabajo(esperar, arranque: float, tope: float, necesita: float, cfg
     medias = _a_medias()
     if medias:
         return medias
-    maximo = int(cfg["produccion"].get("cola_maxima", 5))
     paginas = [c for c in config.canales() if config.canal_listo(c) and config.produce_propios(c)] or [config.PRINCIPAL]
     ahora = datetime.now(timezone.utc)
     colas = {c: _cola(c, ahora) for c in paginas}
-    canal = min(paginas, key=lambda c: (len(colas[c]), paginas.index(c)))
-    if len(colas[canal]) < maximo:
+    maximos = {c: int(cargar_config(c)["produccion"].get("cola_maxima", 5)) for c in paginas}
+    con_hueco = [c for c in paginas if len(colas[c]) < maximos[c]]
+    if con_hueco:
+        canal = min(con_hueco, key=lambda c: (len(colas[c]), paginas.index(c)))
         return canal, f"{canal}@{ahora:%Y-%m-%dT%H:%M}"
     # Todas llenas: se espera a que salga el próximo video programado (hay hueco de nuevo)
     libera = min(paginas, key=lambda c: colas[c][0])  # la página cuyo próximo video sale antes
@@ -1200,7 +1209,7 @@ def _esperar_trabajo(esperar, arranque: float, tope: float, necesita: float, cfg
     falta = max(1.0, (proximo - ahora).total_seconds() / 60 + 1)
     usado = (time.monotonic() - arranque) / 60
     if usado + falta + necesita <= tope:
-        print(f"Todas las páginas tienen {maximo} videos en cola; espero {falta:.0f} min.")
+        print(f"Todas las páginas tienen la cola llena; espero {falta:.0f} min.")
         _dormir(esperar, falta)
         # Ya salió ese video: su página tiene hueco
         return libera, f"{libera}@{datetime.now(timezone.utc):%Y-%m-%dT%H:%M}"
@@ -1292,11 +1301,15 @@ def ejecutar(esperar=time.sleep):
     if MODO_PRUEBA:
         return ejecutar_prueba()
     if os.environ.get("FB_PAGINAS", "").strip():
-        faltan = [c for c in config.canales() if not config.canal_listo(c)]
+        faltan = [c for c in config.canales() if not config.en_pausa(c)
+                  and config.plataforma_de(c) == "facebook" and not config.canal_listo(c)]
         if faltan:
             raise RuntimeError("FB_PAGINAS: faltan credenciales de " + ", ".join(faltan))
     if cfg["produccion"].get("pausado"):
         print("El bot está en pausa (produccion.pausado: true): no hago videos en los turnos.")
+        return
+    if not any(config.canal_listo(c) and config.produce_propios(c) for c in config.canales()):
+        print("Ninguna página está lista (en pausa o sin claves): no produzco nada.")
         return
     arranque = time.monotonic()
     # Lo que dura como máximo la tarea de GitHub (lo fija bot.yml; 175 si es el bot.yml viejo de 180 min)

@@ -143,15 +143,15 @@ def _procesar(espera: int, caducar: bool):
                     from . import gemelo
                     gemelo.encolar(config.cargar_config(), gemelo_pend["guion"], gemelo_pend["codigo"],
                                    gemelo_pend["info"])
-                telegram.mensaje(f"Publicado en Facebook (versión {variante}). ID: {video_fb}")
+                telegram.mensaje(f"Publicado (versión {variante}). ID: {video_fb}")
             except Exception as e:  # noqa: BLE001
                 telegram.aviso_seguro(f"No pude publicar: {str(e)[-1200:]}\nEl video sigue pendiente; toca el botón otra vez para reintentar.")
                 print(traceback.format_exc())
         elif accion == "borrar":
-            from . import meta
+            from . import plataforma
             from .memoria import guardar_memoria, memoria
             try:
-                meta.borrar(id_video)
+                plataforma.actual().borrar(id_video)
                 items = memoria()
                 cancelado = {}
                 for m in items:
@@ -166,7 +166,7 @@ def _procesar(espera: int, caducar: bool):
                 guardar_estado(e)
                 subprocess.run(["gh", "workflow", "run", "bot.yml", "-f", "tarea=producir"], check=False)
                 telegram.responder_boton(cb["id"], "Cancelado")
-                telegram.aviso_seguro("Listo: ese video se borró de Facebook. Ya estoy haciendo otro, de otro "
+                telegram.aviso_seguro("Listo: ese video se borró. Ya estoy haciendo otro, de otro "
                                       "tema y con revisión más exigente, para ese mismo horario.")
             except Exception as e:  # noqa: BLE001
                 telegram.responder_boton(cb["id"], "No se pudo")

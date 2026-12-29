@@ -3,7 +3,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import meta
+from . import plataforma
 from .memoria import estado, guardar_estado, guardar_memoria, memoria
 
 
@@ -34,9 +34,10 @@ def publicar(id_video: str, variante: str, ruta: Path, cuando: datetime | None =
     est = estado()
     info = est["pendientes"][id_video]
     descripcion = info["descripcion"].strip() + "\n\n" + " ".join(info.get("hashtags", []))
-    video_fb = meta.publicar_reel(ruta, descripcion, titulo=info["titulo"],
-                                  programar=int(cuando.timestamp()) if cuando else None)
-    if not meta.ULTIMA.get("programado"):
+    red = plataforma.actual()
+    video_fb = red.publicar_reel(ruta, descripcion, titulo=info["titulo"],
+                                 programar=int(cuando.timestamp()) if cuando else None)
+    if not red.ULTIMA.get("programado"):
         cuando = None
 
     items = memoria()
@@ -60,7 +61,8 @@ def publicar(id_video: str, variante: str, ruta: Path, cuando: datetime | None =
         "viralidad": info.get("viralidad"),
         "medidas": info.get("medidas"),
         "duracion": info.get("duracion"),
-        "video_fb": video_fb,
+        "video_fb": video_fb,  # id del video en su plataforma (el nombre viene de cuando solo había Facebook)
+        "plataforma": plataforma.nombre(),
         "metricas": {},
     })
     guardar_memoria(items)

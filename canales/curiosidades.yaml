@@ -7,6 +7,7 @@
 # pregunta curiosa u oscura por video, contada con animación, que termina donde termina la curiosidad.
 
 canal:
+  en_pausa: true   # Facebook restringido (dic 2026). false = esta página vuelve a trabajar
   etiqueta: "Curiosidades Oscuras (ES)"
   nicho_id: "curiosidades-oscuras"
   formato: "explicativo"
