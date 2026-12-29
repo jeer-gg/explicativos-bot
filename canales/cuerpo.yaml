@@ -1,0 +1,55 @@
+# PÁGINA DEL CUERPO HUMANO: videos explicativos de cerca de 1 minuto hechos con Blender (3D realista).
+# Lo que no está aquí se toma de config.yaml. NO la hace el workflow «Bot de videos»: tiene el suyo,
+# .github/workflows/cuerpo.yml. Todavía no publica en Facebook: el video llega a Telegram.
+canal:
+  etiqueta: "Cuerpo humano (ES)"
+  nicho_id: "cuerpo-humano"
+  formato: "explicativo"
+  rol: "videos 3D realistas que entran en el cuerpo humano y muestran cómo funciona por dentro"
+  nicho: "cómo funciona el cuerpo humano por dentro, contado como un viaje en 3D"
+  nombre: "Cuerpo humano por dentro"
+  idioma: "español latino neutro, cercano y con asombro, hablándole de tú al espectador"
+  publico: "jóvenes y adultos de 16 a 55 años en Latinoamérica y los hispanos de Estados Unidos y España"
+  ejemplo_tema: >-
+    "qué pasa dentro de ti en el segundo exacto en que te asustas" en vez de "el sistema nervioso"
+  subtemas:
+    - "el corazón y la sangre (un latido, el viaje de un glóbulo rojo)"
+    - "el cerebro y las neuronas (cómo recuerdas, cómo decides, qué pasa cuando te asustas)"
+    - "los sentidos (cómo ve el ojo, cómo el oído convierte el sonido en señales, qué siente la piel)"
+    - "respirar (qué hace el aire en los pulmones y cómo llega a la sangre)"
+    - "la comida por dentro (qué pasa en el estómago y el intestino con lo que comes, pura mecánica)"
+    - "las defensas (cómo una célula persigue y se come a una bacteria)"
+    - "huesos, músculos y movimiento (qué hace falta para levantar un dedo)"
+    - "células y ADN (la fábrica que llevas en cada célula)"
+  prohibidos:
+    - "consejos médicos, dosis o tratamientos"
+    - "salud: lo que es bueno o malo para el cuerpo, dietas, ejercicio recomendado, enfermedades, síntomas, riesgos"
+    - "sexo, embarazo y reproducción"
+    - "muertes, heridas, cirugías, gore"
+    - "política, religión y dinero"
+    - "temas que no se puedan mostrar con la biblioteca 3D (cerebro, neuronas, sinapsis, ojo, oído, corazón, sangre, pulmones, estómago, intestino, hueso, músculo, piel, célula, ADN y defensas)"
+  tendencias: {activo: false}
+  solo_temas_probados: false
+  referencias:
+    busquedas: ["cómo funciona el cuerpo humano shorts", "inside human body 3d animation shorts", "qué pasa dentro de tu cuerpo shorts"]
+  guia:
+    emocion_objetivo: "asombro: «no puede ser que eso esté pasando dentro de mí ahora mismo»"
+    temas_virales:
+    - lo que pasa dentro de ti en un momento exacto (al asustarte, al parpadear, al oír tu nombre)
+    - el viaje de algo dentro del cuerpo (un glóbulo rojo, un bocado, un sonido)
+    - números que parecen imposibles y son ciertos
+    temas_flojos:
+    - clases de anatomía con nombres sueltos
+    - listas de datos sin una historia
+    ritmo: "rápido: una toma nueva cada 1,5 a 2 segundos, frases cortas con pausas naturales"
+    evitar: ["consejos de salud", "nombres técnicos sin explicar", "terminar sin la respuesta"]
+
+produccion:
+  motor: "cuerpo"
+  duracion_min: 50
+  duracion_max: 64
+  jurado_temas: false          # ahorra una llamada a Claude
+  toma_min: 1.2                # segundos; las tomas más largas se parten en dos cámaras
+  toma_max: 2.1
+  texto: "concepto"            # "concepto" (frase corta grande) o "palabras" (subtítulos de 3 en 3)
+  ab_gancho: false
