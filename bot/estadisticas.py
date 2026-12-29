@@ -1,7 +1,7 @@
 """Lee cómo le fue a cada Reel y lo guarda en la memoria para el director."""
 from datetime import datetime, timedelta, timezone
 
-from . import meta
+from . import plataforma
 from .memoria import guardar_memoria, memoria
 
 
@@ -12,10 +12,12 @@ def actualizar(dias: int = 7):
     for it in items:
         if not it.get("video_fb") or not it.get("publicado_en"):
             continue
+        if it.get("cancelado") or it.get("plataforma", "facebook") != plataforma.nombre():
+            continue
         edad = ahora - datetime.fromisoformat(it["publicado_en"])
         if timedelta(hours=20) <= edad <= timedelta(days=dias):
             try:
-                datos = meta.metricas(it["video_fb"])
+                datos = plataforma.actual().metricas(it["video_fb"])
             except Exception as e:  # noqa: BLE001
                 print("No se pudieron leer métricas:", e)
                 continue

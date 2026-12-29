@@ -306,3 +306,12 @@ y analista de audiencia.
   de más puntos con los pesos de cada nicho (`canal.pesos_virales`). Los temas dudosos quedan fuera.
 - **Guía del nicho** (`canal.guia` en cada archivo): temas que funcionan, gancho, retención, ritmo,
   qué evitar y el estilo visual según el tipo de tema. Más `guia_general` para todos los Reels.
+
+## Agente de YouTube («What If…?»)
+
+- `bot/gerente.py`: una vez por semana busca qué es viral, mira los resultados y decide la estrategia. Sus límites están en `gerente:` dentro de `canales/whatif.yaml`.
+- `bot/youtube.py`: sube y programa los Shorts con la API oficial, y lee sus resultados.
+- Claves (secretos de GitHub): `YT_CLIENT_ID`, `YT_CLIENT_SECRET` y `YT_REFRESH_TOKEN_WHATIF`. La última se consigue con Actions → Bot de videos → `conectar_youtube`.
+- Las páginas de Facebook están con `en_pausa: true` en su archivo de `canales/`.
+- El bot entero sigue apagado mientras `produccion.pausado` sea `true` en `config.yaml`.
+- Prueba sin internet: `python pruebas/test_agente_youtube.py`

@@ -40,8 +40,12 @@ def puntaje(m: dict, mediana: float) -> float:
 
 def con_datos(minimo_horas: int = 20) -> list:
     ahora = datetime.now(timezone.utc)
+    from . import plataforma
+    red = plataforma.nombre()  # las vistas de Facebook y YouTube no se comparan entre sí
     salida = []
     for m in memoria():
+        if m.get("plataforma", "facebook") != red:
+            continue
         if not vistas(m) or not m.get("publicado_en") or m.get("cancelado"):
             continue
         if ahora - datetime.fromisoformat(m["publicado_en"]) >= timedelta(hours=minimo_horas):
@@ -146,10 +150,11 @@ def lecciones() -> list[str]:
 
 
 def texto_lecciones() -> str:
+    from . import gerente
     ls = lecciones()
     if not ls:
-        return ""
-    return ("\nLECCIONES APRENDIDAS DE LOS VIDEOS DE ESTA PÁGINA (aplícalas, pesan más que las reglas generales):\n"
+        return gerente.texto()
+    return (gerente.texto() + "\nLECCIONES APRENDIDAS DE LOS VIDEOS DE ESTA PÁGINA (aplícalas, pesan más que las reglas generales):\n"
             + "\n".join(f"- {x}" for x in ls) + "\n")
 
 

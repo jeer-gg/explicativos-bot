@@ -50,6 +50,14 @@ def revisar_meta():
     from . import config
     try:
         for canal in config.canales():
+            if config.en_pausa(canal):
+                print("PAUSA", canal)
+                continue
+            if config.plataforma_de(canal) == "youtube":
+                from . import youtube
+                ok, detalle = youtube.comprobar(canal)
+                informar(f"YouTube ({canal})", ok, detalle)
+                continue
             pagina, token = config.credenciales_pagina(canal)
             nombre = f"Facebook ({canal})"
             if not pagina or not token:

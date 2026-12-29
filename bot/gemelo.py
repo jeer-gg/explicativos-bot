@@ -472,7 +472,7 @@ def hacer(claude, cfg: dict, guion: dict, codigo: str, info: dict, trabajo: Path
         }
         guardar_estado(est)
         from .publicador import publicar
-        from . import horarios, meta
+        from . import horarios, plataforma
         if cuando <= datetime.now(timezone.utc) + timedelta(minutes=12):
             cuando = None
         if not telegram.video(final, f"Vista previa de versión gemela: «{guion2['titulo']}»", avisar_fallo=False):
@@ -484,7 +484,7 @@ def hacer(claude, cfg: dict, guion: dict, codigo: str, info: dict, trabajo: Path
                                {"text": "Descartar", "callback_data": f"descartar:{id2}"}]])
             return {"pagina": pagina, "titulo": guion2["titulo"], "cuando": None, "video_fb": None}
         video_fb = publicar(id2, "A", final, cuando)
-        programado = bool(meta.ULTIMA.get("programado"))
+        programado = bool(plataforma.actual().ULTIMA.get("programado"))
         aviso = (f"[{etiqueta}] Versión gemela " + (f"programada para {horarios.texto(cuando)}" if programado and cuando
                                                     else "publicada ya") + f": «{guion2['titulo']}»")
         telegram.mensaje(aviso + "\nSi no te gusta, puedes cancelarla:",

@@ -5,6 +5,7 @@
 # (UCHpGOTBGfltnrLqxfJn6zog = MrBallen Shorts.) Secretos: META_PAGE_ID_DARKFACTS y META_PAGE_TOKEN_DARKFACTS.
 
 canal:
+  en_pausa: true   # Facebook restringido (dic 2026). false = esta página vuelve a trabajar
   etiqueta: Dark Facts (EN)
   nicho_id: dark-facts-en
   formato: explicativo

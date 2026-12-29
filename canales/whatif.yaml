@@ -151,6 +151,7 @@ canal:
   evitar_temas_de:
   - explicativos
 produccion:
+  cola_maxima: 3          # pocos por delante: así aprende rápido de lo que va publicando
   ilustrado:
     guia: >
       Protagonista «YOU» en TODOS los videos: adulto joven de caricatura amable (cabeza grande), pelo corto
@@ -269,8 +270,8 @@ ganchos:
   - 'ELIGE: dos opciones extremas lado a lado; cada una se juega hasta el final con datos reales y el espectador
     decide en los comentarios'
 publicacion:
-  horarios:
-  - '13:00'
+  plataforma: youtube      # "youtube" o "facebook". Claves: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN_WHATIF
+  horarios:                # 1 al día para empezar; el gerente puede subir a 2 (ver "gerente" abajo)
   - '20:00'
   hashtags:
   - '#whatif'
@@ -279,6 +280,14 @@ publicacion:
   - '#didyouknow'
 gemelo:
   activo: false
+
+# El gerente: una vez por semana busca qué es viral en la web, mira los resultados del canal y decide
+# la estrategia (nichos, enfoque, horarios, cuántos videos). Solo puede moverse dentro de estos límites.
+gerente:
+  activo: true
+  cada_dias: 7
+  max_videos_dia: 2
+  horarios_permitidos: ['12:00', '13:00', '16:00', '18:00', '20:00', '21:00']
 
 claude:
   busqueda_al_escribir: false   # escenarios de ciencia: los datos se verifican con búsqueda después de escribir

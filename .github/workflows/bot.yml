@@ -29,6 +29,7 @@ on:
           - prueba
           - aprobaciones
           - diagnostico
+          - conectar_youtube
       pagina:
         description: "Solo para prueba: página (vacío = Qué pasaría si; curiosidades = Curiosidades oscuras)"
         type: string
@@ -178,6 +179,9 @@ jobs:
           META_PAGE_TOKEN_CURIOSIDADES: ${{ secrets.META_PAGE_TOKEN_CURIOSIDADES }}
           META_PAGE_ID_DARKFACTS: ${{ secrets.META_PAGE_ID_DARKFACTS }}
           META_PAGE_TOKEN_DARKFACTS: ${{ secrets.META_PAGE_TOKEN_DARKFACTS }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_WHATIF: ${{ secrets.YT_REFRESH_TOKEN_WHATIF }}
           GH_TOKEN: ${{ github.token }}
           MINUTOS_TAREA: "340"
           MODO_PRUEBA: ${{ inputs.tarea == 'prueba' && '1' || '' }}
@@ -237,6 +241,9 @@ jobs:
           META_PAGE_TOKEN_CURIOSIDADES: ${{ secrets.META_PAGE_TOKEN_CURIOSIDADES }}
           META_PAGE_ID_DARKFACTS: ${{ secrets.META_PAGE_ID_DARKFACTS }}
           META_PAGE_TOKEN_DARKFACTS: ${{ secrets.META_PAGE_TOKEN_DARKFACTS }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_WHATIF: ${{ secrets.YT_REFRESH_TOKEN_WHATIF }}
           GH_TOKEN: ${{ github.token }}
         run: |
           pip install -q requests pyyaml yt-dlp
@@ -275,4 +282,27 @@ jobs:
           META_PAGE_TOKEN_CURIOSIDADES: ${{ secrets.META_PAGE_TOKEN_CURIOSIDADES }}
           META_PAGE_ID_DARKFACTS: ${{ secrets.META_PAGE_ID_DARKFACTS }}
           META_PAGE_TOKEN_DARKFACTS: ${{ secrets.META_PAGE_TOKEN_DARKFACTS }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_WHATIF: ${{ secrets.YT_REFRESH_TOKEN_WHATIF }}
         run: python -m bot.diagnostico
+
+  conectar_youtube:
+    # Autoriza al bot en tu canal de YouTube: te manda un código por Telegram y te devuelve la clave
+    if: github.event_name == 'workflow_dispatch' && inputs.tarea == 'conectar_youtube'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pyyaml
+      - name: Conectar
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          PAGINA: ${{ inputs.pagina }}
+        run: python -m bot.youtube
